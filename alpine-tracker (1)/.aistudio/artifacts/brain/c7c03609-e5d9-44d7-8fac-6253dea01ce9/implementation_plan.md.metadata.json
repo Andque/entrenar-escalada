@@ -1,0 +1,6 @@
+{
+  "summary": "Plan integral de mejoras transversales para Alpine Tracker que abarca: (1) restauración del botón de guardado al final del formulario junto al de la cabecera superior (sin la barra flotante), (2) pulido visual y ergonomía móvil según las reglas de aplicaciones táctiles, (3) mejoras de usabilidad en formularios y detalle de actividad (incluido acción rápida de completar proyectos planeados), (4) optimización de navegación, filtros, estados vacíos y feedback en Inicio, Estadísticas, Mapa, Planeadas, Ajustes, Material y Guías, y (5) rendimiento y limpieza interna del código.",
+  "updatedAt": "2026-11-30T21:22:52.683817558Z",
+  "requestFeedback": true,
+  "userFacing": true
+}

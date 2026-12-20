@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 2,
+  "id": "personal",
+  "name": "Plan Personal — Objetivo 7b Todos los Estilos",
+  "isTemplate": false,
+  "routeScale": "french",
+  "boulderScale": "font",
+  "currentRouteGrade": "7a",
+  "currentBoulderGrade": "6B+",
+  "goalType": "specific_project",
+  "projectName": "7b en todos los estilos (placa, vertical, desplome, dinámicos)",
+  "projectTargetGrade": "7b",
+  "projectStyle": "mixed",
+  "planWeeks": 12,
+  "daysPerWeek": 3,
+  "minutesPerSession": 150,
+  "yearsClimbing": 6,
+  "bodyWeightKg": 68,
+  "includeGeneralStrength": true,
+  "includeMobilityWork": true,
+  "equipment": [
+    "boulder_gym",
+    "system_board",
+    "hangboard",
+    "campus_board",
+    "weights_rings",
+    "lead_wall",
+    "spray_wall"
+  ],
+  "injuries": [],
+  "limiters": [
+    "power_endurance",
+    "technique",
+    "mobility_flexibility"
+  ],
+  "ageYears": null,
+  "ageCategory": "adult",
+  "sex": "male",
+  "primaryDiscipline": "sport_lead",
+  "preferredDaysOfWeek": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "outdoorCalendar": {
+    "typicalWeekendOutdoor": true,
+    "upcomingTrips": []
+  },
+  "externalLoad": {
+    "otherSports": [
+      {
+        "name": "Ciclismo commuting",
+        "hoursPerWeek": 3,
+        "intensity": "low",
+        "notes": "Bicicleta diaria al trabajo"
+      },
+      {
+        "name": "Esquí de travesía",
+        "hoursPerWeek": 4,
+        "intensity": "moderate",
+        "notes": "Salidas de fin de semana en temporada; evitar agujetas de pierna al fallo"
+      }
+    ],
+    "sleepHoursAvg": 7.5,
+    "lifeStressLevel": 2
+  },
+  "mentalProfile": {
+    "fallComfortLevel": 3,
+    "mainMentalLimiter": "lectura_visualizacion"
+  }
+}

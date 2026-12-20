@@ -1,0 +1,35 @@
+{
+  "name": "atlas-escalada-mobile",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "sync-data": "node scripts/sync-biblioteca.mjs",
+    "dev": "node scripts/sync-biblioteca.mjs && vite --port 5174",
+    "build": "node scripts/sync-biblioteca.mjs && tsc -p tsconfig.json --noEmit && vite build",
+    "test": "node scripts/sync-biblioteca.mjs && vitest run",
+    "typecheck": "node scripts/sync-biblioteca.mjs && tsc -p tsconfig.json --noEmit",
+    "cap:sync": "npm run build && cap sync android",
+    "apk:debug": "npm run cap:sync && android\\gradlew.bat -p android assembleDebug"
+  },
+  "dependencies": {
+    "@capacitor/core": "^6.2.4",
+    "@capacitor/haptics": "^6.0.3",
+    "@capacitor/status-bar": "^6.0.3",
+    "lucide-react": "^0.483.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0"
+  },
+  "devDependencies": {
+    "@capacitor/android": "^6.2.4",
+    "@capacitor/cli": "^6.2.4",
+    "@tailwindcss/vite": "^4.1.3",
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "@vitejs/plugin-react": "^4.3.4",
+    "tailwindcss": "^4.1.3",
+    "typescript": "^5.8.2",
+    "vite": "^6.2.3",
+    "vitest": "^3.1.1"
+  }
+}

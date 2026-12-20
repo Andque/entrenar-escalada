@@ -1,0 +1,269 @@
+[
+  {
+    "id": "book_01_climbing_bible_technical",
+    "kind": "book",
+    "title": "The Climbing Bible",
+    "authors": "Martin Mobråten & Stian Christophersen",
+    "year": 2020,
+    "publisherOrJournal": "Vertebrate Publishing",
+    "identifier": "ISBN 978-1-912560-70-7",
+    "focusAreas": ["Fuerza de dedos", "Resistencia", "Fuerza general", "Movilidad", "Periodización", "Lesiones"]
+  },
+  {
+    "id": "book_02_beastmaking",
+    "kind": "book",
+    "title": "Beastmaking: A Fingers-First Approach to Becoming a Better Climber",
+    "authors": "Ned Feehally",
+    "year": 2021,
+    "publisherOrJournal": "Vertebrate Publishing",
+    "identifier": "book_02_beastmaking",
+    "focusAreas": ["Multipresa", "Tipos de agarre", "Board climbing", "Fuerza sin pies", "Elasticidad y mantenimiento"]
+  },
+  {
+    "id": "book_03_climbing_bible_practical",
+    "kind": "book",
+    "title": "The Climbing Bible: Practical Exercises",
+    "authors": "Martin Mobråten & Stian Christophersen",
+    "year": 2022,
+    "publisherOrJournal": "Vertebrate Publishing",
+    "identifier": "ISBN 978-1-83981-104-3",
+    "focusAreas": ["Drills técnicos", "Fuerza en muro", "Potencia", "Campus", "Calentamiento"]
+  },
+  {
+    "id": "book_04_science_of_climbing",
+    "kind": "book",
+    "title": "The Science of Climbing Training",
+    "authors": "Sergio Consuegra",
+    "year": 2022,
+    "publisherOrJournal": "Vertebrate Publishing",
+    "identifier": "book_04_science_of_climbing",
+    "focusAreas": ["Fisiología energética", "ATR / Periodización", "VL20", "Fuerza general y PNF", "Benchmarks", "Tapering"]
+  },
+  {
+    "id": "book_05_training_for_climbing",
+    "kind": "book",
+    "title": "Training for Climbing (3rd ed.)",
+    "authors": "Eric J. Hörst",
+    "year": 2016,
+    "publisherOrJournal": "FalconGuides",
+    "identifier": "book_05_training_for_climbing",
+    "focusAreas": ["Ciclo 4-3-2-1", "DUP", "ARC", "4x4", "Estabilizadores y antagonistas", "SMR y movilidad"]
+  },
+  {
+    "id": "book_06_rock_warriors_way",
+    "kind": "book",
+    "title": "The Rock Warrior's Way: Mental Training for Climbers",
+    "authors": "Arno Ilgner",
+    "year": 2003,
+    "publisherOrJournal": "Desiderata Institute",
+    "identifier": "book_06_rock_warriors_way",
+    "focusAreas": ["Entrenamiento mental", "Caídas progresivas", "Respiración", "Atención", "Compromiso en crux"]
+  },
+  {
+    "id": "book_07_new_alpinism",
+    "kind": "book",
+    "title": "Training for the New Alpinism",
+    "authors": "Steve House & Scott Johnston",
+    "year": 2014,
+    "publisherOrJournal": "Patagonia Books",
+    "identifier": "book_07_new_alpinism",
+    "focusAreas": ["Base aeróbica Z1", "Fuerza máx sin fallo", "Resistencia muscular (ME)", "Core", "Sobreentrenamiento"]
+  },
+  {
+    "id": "book_08_self_coached_climber",
+    "kind": "book",
+    "title": "The Self-Coached Climber",
+    "authors": "Dan M. Hague & Douglas Hunter",
+    "year": 2006,
+    "publisherOrJournal": "Stackpole Books",
+    "identifier": "book_08_self_coached_climber",
+    "focusAreas": ["Equilibrio y centro de gravedad", "Pies silenciosos", "Brazos rectos", "Bandera/giro", "Autoevaluación"]
+  },
+  {
+    "id": "lopez_rivera_2012",
+    "kind": "paper",
+    "title": "The effects of two maximum grip strength training methods using the same effort duration and different edge depth on grip endurance in elite climbers",
+    "authors": "Eva López-Rivera & Juan José González-Badillo",
+    "year": 2012,
+    "publisherOrJournal": "Sports Technology",
+    "identifier": "DOI: 10.1080/19346182.2012.716061",
+    "url": "https://doi.org/10.1080/19346182.2012.716061",
+    "focusAreas": ["Max hangs", "Min edge", "Fuerza de agarre"]
+  },
+  {
+    "id": "lopez_rivera_2019",
+    "kind": "paper",
+    "title": "Comparison of the Effects of Three Hangboard Strength and Endurance Training Programs on Grip Endurance in Sport Climbers",
+    "authors": "Eva López-Rivera & Juan José González-Badillo",
+    "year": 2019,
+    "publisherOrJournal": "Journal of Human Kinetics",
+    "identifier": "PMID: 30988852 | DOI: 10.2478/hukin-2018-0057",
+    "url": "https://doi.org/10.2478/hukin-2018-0057",
+    "focusAreas": ["Max hangs", "Repeaters", "Resistencia de agarre"]
+  },
+  {
+    "id": "lopez_rivera_2022",
+    "kind": "paper",
+    "title": "Which is the most reliable edge depth to measure maximum hanging time in sport climbers?",
+    "authors": "Eva López-Rivera & Juan José González-Badillo",
+    "year": 2022,
+    "publisherOrJournal": "Gait & Posture",
+    "identifier": "DOI: 10.1016/j.gaitpost.2021.09.200",
+    "url": "https://doi.org/10.1016/j.gaitpost.2021.09.200",
+    "focusAreas": ["Evaluación", "Fiabilidad de regleta"]
+  },
+  {
+    "id": "stien_2023",
+    "kind": "paper",
+    "title": "Systematic review and meta-analysis of climbing-specific resistance training vs standard climbing training",
+    "authors": "N. Stien et al.",
+    "year": 2023,
+    "publisherOrJournal": "Biology of Sport",
+    "identifier": "DOI: 10.5114/biolsport.2023.113295",
+    "url": "https://doi.org/10.5114/biolsport.2023.113295",
+    "focusAreas": ["Meta-análisis", "Fuerza de dedos", "Resistencia de antebrazo"]
+  },
+  {
+    "id": "saul_2019",
+    "kind": "paper",
+    "title": "Determinants of success in rock climbing: A systematic review",
+    "authors": "D. Saul et al.",
+    "year": 2019,
+    "publisherOrJournal": "Journal of Exercise Science & Fitness",
+    "identifier": "DOI: 10.1016/j.jesf.2019.04.002",
+    "url": "https://doi.org/10.1016/j.jesf.2019.04.002",
+    "focusAreas": ["Determinantes fisiológicos", "Fuerza de antebrazo"]
+  },
+  {
+    "id": "giles_2021",
+    "kind": "paper",
+    "title": "An All-Out Test to Determine Finger Flexor Critical Force in Rock Climbers",
+    "authors": "D. Giles et al.",
+    "year": 2021,
+    "publisherOrJournal": "International Journal of Sports Physiology and Performance",
+    "identifier": "DOI: 10.1123/ijspp.2020-0637",
+    "url": "https://doi.org/10.1123/ijspp.2020-0637",
+    "focusAreas": ["Fuerza crítica (CF)", "Test 7:3 all-out", "Capacidad aeróbica local"]
+  },
+  {
+    "id": "schoffl_2003",
+    "kind": "paper",
+    "title": "Pulley injuries in rock climbers",
+    "authors": "Volker Schöffl et al.",
+    "year": 2003,
+    "publisherOrJournal": "Wilderness & Environmental Medicine",
+    "identifier": "DOI: 10.1580/1080-6032(2003)014[0094:piirc]2.0.co;2",
+    "url": "https://doi.org/10.1580/1080-6032(2003)014[0094:piirc]2.0.co;2",
+    "focusAreas": ["Clasificación Schöffl", "Poleas A2/A4"]
+  },
+  {
+    "id": "schoffl_2006",
+    "kind": "paper",
+    "title": "Injuries to the finger flexor pulley system in rock climbers: current concepts",
+    "authors": "Volker R. Schöffl & Isabelle Schöffl",
+    "year": 2006,
+    "publisherOrJournal": "Journal of Hand Surgery (Am)",
+    "identifier": "DOI: 10.1016/j.jhsa.2006.02.011",
+    "url": "https://doi.org/10.1016/j.jhsa.2006.02.011",
+    "focusAreas": ["Manejo conservador", "Poleas"]
+  },
+  {
+    "id": "schoffl_2007",
+    "kind": "paper",
+    "title": "Impact of taping after finger flexor tendon pulley ruptures in rock climbers",
+    "authors": "Isabelle Schöffl et al.",
+    "year": 2007,
+    "publisherOrJournal": "Journal of Applied Biomechanics",
+    "identifier": "DOI: 10.1123/jab.23.1.52",
+    "url": "https://doi.org/10.1123/jab.23.1.52",
+    "focusAreas": ["H-taping", "Biomecánica de poleas"]
+  },
+  {
+    "id": "schweizer_2008",
+    "kind": "paper",
+    "title": "Biomechanics of the interaction of finger flexor tendons and pulleys in rock climbing",
+    "authors": "Andreas Schweizer",
+    "year": 2008,
+    "publisherOrJournal": "Sports Technology",
+    "identifier": "DOI: 10.1002/jst.68",
+    "url": "https://doi.org/10.1002/jst.68",
+    "focusAreas": ["Arqueo cerrado", "Fricción tendón-polea", "Calentamiento"]
+  },
+  {
+    "id": "ehiogu_2023",
+    "kind": "paper",
+    "title": "Rehabilitation of Annular Pulley Injuries of the Fingers in Climbers: A Clinical Commentary",
+    "authors": "U. D. Ehiogu, V. Schöffl & G. Jones",
+    "year": 2023,
+    "publisherOrJournal": "Current Sports Medicine Reports",
+    "identifier": "DOI: 10.1249/JSR.0000000000001107",
+    "url": "https://doi.org/10.1249/JSR.0000000000001107",
+    "focusAreas": ["Rehabilitación progresiva", "Remodelado de colágeno", "Poleas A2/A4"]
+  },
+  {
+    "id": "foster_2001",
+    "kind": "paper",
+    "title": "A new approach to monitoring exercise training",
+    "authors": "Carl Foster et al.",
+    "year": 2001,
+    "publisherOrJournal": "Journal of Strength and Conditioning Research",
+    "identifier": "PMID: 11708692 | DOI: 10.1519/00124278-200102000-00019",
+    "url": "https://doi.org/10.1519/00124278-200102000-00019",
+    "focusAreas": ["Session-RPE (sRPE)", "Cuantificación de carga interna"]
+  },
+  {
+    "id": "gabbett_2016",
+    "kind": "paper",
+    "title": "The training-injury prevention paradox: should athletes be training smarter and harder?",
+    "authors": "Tim J. Gabbett",
+    "year": 2016,
+    "publisherOrJournal": "British Journal of Sports Medicine",
+    "identifier": "PMID: 26755866 | DOI: 10.1136/bjsports-2015-095788",
+    "url": "https://doi.org/10.1136/bjsports-2015-095788",
+    "focusAreas": ["ACWR", "Picos de carga", "Prevención de lesiones"]
+  },
+  {
+    "id": "crimpd_lattice",
+    "kind": "reference_platform",
+    "title": "Crimpd App & Lattice Training Structured Protocols",
+    "authors": "Tom Randall, Ollie Torr & Lattice Coaching Team",
+    "year": 2024,
+    "publisherOrJournal": "Lattice Training Ltd",
+    "identifier": "crimpd.com / latticetraining.com",
+    "url": "https://crimpd.com",
+    "focusAreas": ["Multipresa (% Carga Total)", "AeroCap / AeroPow", "AnCap / AnPow", "Acondicionamiento Gym", "Movilidad"]
+  },
+  {
+    "id": "power_company",
+    "kind": "reference_platform",
+    "title": "The Atomic Elements of Climbing Movement & Proven Plans",
+    "authors": "Kris Hampton",
+    "year": 2023,
+    "publisherOrJournal": "Power Company Climbing",
+    "identifier": "powercompanyclimbing.com",
+    "url": "https://www.powercompanyclimbing.com",
+    "focusAreas": ["Técnica de pies", "Rooting esquelético", "Ritmo Sloth/Monkey", "Hover Hands"]
+  },
+  {
+    "id": "camp4_nelson",
+    "kind": "reference_platform",
+    "title": "Overcoming vs. Yielding Isometrics, Recruitment Pulls & Density Hangs",
+    "authors": "Dr. Tyler Nelson",
+    "year": 2024,
+    "publisherOrJournal": "Camp4 Human Performance (C4HP)",
+    "identifier": "camp4humanperformance.com",
+    "url": "https://www.camp4humanperformance.com",
+    "focusAreas": ["Overcoming Isometrics (PIMA)", "Recruitment Pulls", "Density Hangs (HIMA)", "RFD de dedos"]
+  },
+  {
+    "id": "hoopers_vagy",
+    "kind": "reference_platform",
+    "title": "Climb Injury-Free & Evidence-Based Climbing Prehab/Rehab Protocols",
+    "authors": "Dr. Jason Hooper & Dr. Jared Vagy",
+    "year": 2024,
+    "publisherOrJournal": "Hooper's Beta / The Climbing Doctor",
+    "identifier": "hoopersbeta.com / theclimbingdoctor.com",
+    "url": "https://www.hoopersbeta.com",
+    "focusAreas": ["Prehab hombro I-Y-T en desplome", "Estabilidad de muñeca", "Lumbricales e interóseos", "Rehab tendinosa"]
+  }
+]

@@ -1,0 +1,1357 @@
+{
+  "book_id": "book_01_climbing_bible_technical",
+  "source_file": "01_The_Climbing_Bible_Technical.pdf",
+  "total_pages": 693,
+  "toc_entries": 155,
+  "suspicious_count": 192,
+  "suspicious_pages": [
+    {
+      "pagina_pdf": 1,
+      "densidad_texto": 0,
+      "razones_sospecha": [
+        "low_text_with_visuals"
+      ]
+    },
+    {
+      "pagina_pdf": 2,
+      "densidad_texto": 0,
+      "razones_sospecha": [
+        "low_text_with_visuals"
+      ]
+    },
+    {
+      "pagina_pdf": 3,
+      "densidad_texto": 0,
+      "razones_sospecha": [
+        "low_text_with_visuals"
+      ]
+    },
+    {
+      "pagina_pdf": 4,
+      "densidad_texto": 0,
+      "razones_sospecha": [
+        "low_text_with_visuals"
+      ]
+    },
+    {
+      "pagina_pdf": 5,
+      "densidad_texto": 94,
+      "razones_sospecha": [
+        "low_text_with_visuals"
+      ]
+    },
+    {
+      "pagina_pdf": 9,
+      "densidad_texto": 72,
+      "razones_sospecha": [
+        "low_text_with_visuals"
+      ]
+    },
+    {
+      "pagina_pdf": 10,
+      "densidad_texto": 170,
+      "razones_sospecha": [
+        "low_text_with_visuals"
+      ]
+    },
+    {
+      "pagina_pdf": 31,
+      "densidad_texto": 207,
+      "razones_sospecha": [
+        "low_text_with_visuals"
+      ]
+    },
+    {
+      "pagina_pdf": 36,
+      "densidad_texto": 0,
+      "razones_sospecha": [
+        "low_text_with_visuals"
+      ]
+    },
+    {
+      "pagina_pdf": 44,
+      "densidad_texto": 46,
+      "razones_sospecha": [
+        "low_text_with_visuals"
+      ]
+    },
+    {
+      "pagina_pdf": 46,
+      "densidad_texto": 161,
+      "razones_sospecha": [
+        "low_text_with_visuals"
+      ]
+    },
+    {
+      "pagina_pdf": 48,
+      "densidad_texto": 35,
+      "razones_sospecha": [
+        "low_text_with_visuals"
+      ]
+    },
+    {
+      "pagina_pdf": 50,
+      "densidad_texto": 142,
+      "razones_sospecha": [
+        "low_text_with_visuals"
+      ]
+    },
+    {
+      "pagina_pdf": 54,
+      "densidad_texto": 0,
+      "razones_sospecha": [
+        "low_text_with_visuals"
+      ]
+    },
+    {
+      "pagina_pdf": 56,
+      "densidad_texto": 0,
+      "razones_sospecha": [
+        "low_text_with_visuals"
+      ]
+    },
+    {
+      "pagina_pdf": 62,
+      "densidad_texto": 0,
+      "razones_sospecha": [
+        "low_text_with_visuals"
+      ]
+    },
+    {
+      "pagina_pdf": 64,
+      "densidad_texto": 135,
+      "razones_sospecha": [
+        "low_text_with_visuals"
+      ]
+    },
+    {
+      "pagina_pdf": 65,
+      "densidad_texto": 188,
+      "razones_sospecha": [
+        "low_text_with_visuals"
+      ]
+    },
+    {
+      "pagina_pdf": 66,
+      "densidad_texto": 0,
+      "razones_sospecha": [
+        "low_text_with_visuals"
+      ]
+    },
+    {
+      "pagina_pdf": 67,
+      "densidad_texto": 108,
+      "razones_sospecha": [
+        "low_text_with_visuals"
+      ]
+    },
+    {
+      "pagina_pdf": 69,
+      "densidad_texto": 0,
+      "razones_sospecha": [
+        "low_text_with_visuals"
+      ]
+    },
+    {
+      "pagina_pdf": 71,
+      "densidad_texto": 0,
+      "razones_sospecha": [
+        "low_text_with_visuals"
+      ]
+    },
+    {
+      "pagina_pdf": 76,
+      "densidad_texto": 167,
+      "razones_sospecha": [
+        "low_text_with_visuals"
+      ]
+    },
+    {
+      "pagina_pdf": 78,
+      "densidad_texto": 133,
+      "razones_sospecha": [
+        "low_text_with_visuals"
+      ]
+    },
+    {
+      "pagina_pdf": 79,
+      "densidad_texto": 75,
+      "razones_sospecha": [
+        "low_text_with_visuals"
+      ]
+    },
+    {
+      "pagina_pdf": 85,
+      "densidad_texto": 83,
+      "razones_sospecha": [
+        "low_text_with_visuals"
+      ]
+    },
+    {
+      "pagina_pdf": 87,
+      "densidad_texto": 87,
+      "razones_sospecha": [
+        "low_text_with_visuals"
+      ]
+    },
+    {
+      "pagina_pdf": 90,
+      "densidad_texto": 113,
+      "razones_sospecha": [
+        "low_text_with_visuals"
+      ]
+    },
+    {
+      "pagina_pdf": 100,
+      "densidad_texto": 174,
+      "razones_sospecha": [
+        "low_text_with_visuals"
+      ]
+    },
+    {
+      "pagina_pdf": 103,
+      "densidad_texto": 230,
+      "razones_sospecha": [
+        "low_text_with_visuals"
+      ]
+    },
+    {
+      "pagina_pdf": 104,
+      "densidad_texto": 180,
+      "razones_sospecha": [
+        "low_text_with_visuals"
+      ]
+    },
+    {
+      "pagina_pdf": 106,
+      "densidad_texto": 26,
+      "razones_sospecha": [
+        "low_text_with_visuals"
+      ]
+    },
+    {
+      "pagina_pdf": 107,
+      "densidad_texto": 95,
+      "razones_sospecha": [
+        "low_text_with_visuals"
+      ]
+    },
+    {
+      "pagina_pdf": 112,
+      "densidad_texto": 136,
+      "razones_sospecha": [
+        "low_text_with_visuals"
+      ]
+    },
+    {
+      "pagina_pdf": 116,
+      "densidad_texto": 102,
+      "razones_sospecha": [
+        "low_text_with_visuals"
+      ]
+    },
+    {
+      "pagina_pdf": 119,
+      "densidad_texto": 0,
+      "razones_sospecha": [
+        "low_text_with_visuals"
+      ]
+    },
+    {
+      "pagina_pdf": 124,
+      "densidad_texto": 168,
+      "razones_sospecha": [
+        "low_text_with_visuals"
+      ]
+    },
+    {
+      "pagina_pdf": 129,
+      "densidad_texto": 0,
+      "razones_sospecha": [
+        "low_text_with_visuals"
+      ]
+    },
+    {
+      "pagina_pdf": 132,
+      "densidad_texto": 131,
+      "razones_sospecha": [
+        "low_text_with_visuals"
+      ]
+    },
+    {
+      "pagina_pdf": 134,
+      "densidad_texto": 85,
+      "razones_sospecha": [
+        "low_text_with_visuals"
+      ]
+    },
+    {
+      "pagina_pdf": 135,
+      "densidad_texto": 63,
+      "razones_sospecha": [
+        "low_text_with_visuals"
+      ]
+    },
+    {
+      "pagina_pdf": 139,
+      "densidad_texto": 88,
+      "razones_sospecha": [
+        "low_text_with_visuals"
+      ]
+    },
+    {
+      "pagina_pdf": 146,
+      "densidad_texto": 0,
+      "razones_sospecha": [
+        "low_text_with_visuals"
+      ]
+    },
+    {
+      "pagina_pdf": 148,
+      "densidad_texto": 202,
+      "razones_sospecha": [
+        "low_text_with_visuals"
+      ]
+    },
+    {
+      "pagina_pdf": 154,
+      "densidad_texto": 88,
+      "razones_sospecha": [
+        "low_text_with_visuals"
+      ]
+    },
+    {
+      "pagina_pdf": 158,
+      "densidad_texto": 88,
+      "razones_sospecha": [
+        "low_text_with_visuals"
+      ]
+    },
+    {
+      "pagina_pdf": 159,
+      "densidad_texto": 111,
+      "razones_sospecha": [
+        "low_text_with_visuals"
+      ]
+    },
+    {
+      "pagina_pdf": 161,
+      "densidad_texto": 63,
+      "razones_sospecha": [
+        "low_text_with_visuals"
+      ]
+    },
+    {
+      "pagina_pdf": 162,
+      "densidad_texto": 86,
+      "razones_sospecha": [
+        "low_text_with_visuals"
+      ]
+    },
+    {
+      "pagina_pdf": 163,
+      "densidad_texto": 99,
+      "razones_sospecha": [
+        "low_text_with_visuals"
+      ]
+    },
+    {
+      "pagina_pdf": 165,
+      "densidad_texto": 114,
+      "razones_sospecha": [
+        "low_text_with_visuals"
+      ]
+    },
+    {
+      "pagina_pdf": 166,
+      "densidad_texto": 0,
+      "razones_sospecha": [
+        "low_text_with_visuals"
+      ]
+    },
+    {
+      "pagina_pdf": 178,
+      "densidad_texto": 0,
+      "razones_sospecha": [
+        "low_text_with_visuals"
+      ]
+    },
+    {
+      "pagina_pdf": 184,
+      "densidad_texto": 217,
+      "razones_sospecha": [
+        "low_text_with_visuals"
+      ]
+    },
+    {
+      "pagina_pdf": 195,
+      "densidad_texto": 121,
+      "razones_sospecha": [
+        "low_text_with_visuals"
+      ]
+    },
+    {
+      "pagina_pdf": 203,
+      "densidad_texto": 47,
+      "razones_sospecha": [
+        "low_text_with_visuals"
+      ]
+    },
+    {
+      "pagina_pdf": 205,
+      "densidad_texto": 97,
+      "razones_sospecha": [
+        "low_text_with_visuals"
+      ]
+    },
+    {
+      "pagina_pdf": 208,
+      "densidad_texto": 19,
+      "razones_sospecha": [
+        "low_text_with_visuals"
+      ]
+    },
+    {
+      "pagina_pdf": 210,
+      "densidad_texto": 117,
+      "razones_sospecha": [
+        "low_text_with_visuals"
+      ]
+    },
+    {
+      "pagina_pdf": 212,
+      "densidad_texto": 93,
+      "razones_sospecha": [
+        "low_text_with_visuals"
+      ]
+    },
+    {
+      "pagina_pdf": 213,
+      "densidad_texto": 85,
+      "razones_sospecha": [
+        "low_text_with_visuals"
+      ]
+    },
+    {
+      "pagina_pdf": 215,
+      "densidad_texto": 205,
+      "razones_sospecha": [
+        "low_text_with_visuals"
+      ]
+    },
+    {
+      "pagina_pdf": 221,
+      "densidad_texto": 115,
+      "razones_sospecha": [
+        "low_text_with_visuals"
+      ]
+    },
+    {
+      "pagina_pdf": 223,
+      "densidad_texto": 17,
+      "razones_sospecha": [
+        "low_text_with_visuals"
+      ]
+    },
+    {
+      "pagina_pdf": 224,
+      "densidad_texto": 891,
+      "razones_sospecha": [
+        "potential_table_or_chart"
+      ]
+    },
+    {
+      "pagina_pdf": 225,
+      "densidad_texto": 672,
+      "razones_sospecha": [
+        "potential_table_or_chart"
+      ]
+    },
+    {
+      "pagina_pdf": 226,
+      "densidad_texto": 725,
+      "razones_sospecha": [
+        "potential_table_or_chart"
+      ]
+    },
+    {
+      "pagina_pdf": 228,
+      "densidad_texto": 22,
+      "razones_sospecha": [
+        "low_text_with_visuals"
+      ]
+    },
+    {
+      "pagina_pdf": 236,
+      "densidad_texto": 0,
+      "razones_sospecha": [
+        "low_text_with_visuals"
+      ]
+    },
+    {
+      "pagina_pdf": 239,
+      "densidad_texto": 0,
+      "razones_sospecha": [
+        "low_text_with_visuals"
+      ]
+    },
+    {
+      "pagina_pdf": 241,
+      "densidad_texto": 0,
+      "razones_sospecha": [
+        "low_text_with_visuals"
+      ]
+    },
+    {
+      "pagina_pdf": 243,
+      "densidad_texto": 0,
+      "razones_sospecha": [
+        "low_text_with_visuals"
+      ]
+    },
+    {
+      "pagina_pdf": 251,
+      "densidad_texto": 0,
+      "razones_sospecha": [
+        "low_text_with_visuals"
+      ]
+    },
+    {
+      "pagina_pdf": 255,
+      "densidad_texto": 0,
+      "razones_sospecha": [
+        "low_text_with_visuals"
+      ]
+    },
+    {
+      "pagina_pdf": 257,
+      "densidad_texto": 81,
+      "razones_sospecha": [
+        "low_text_with_visuals"
+      ]
+    },
+    {
+      "pagina_pdf": 261,
+      "densidad_texto": 169,
+      "razones_sospecha": [
+        "low_text_with_visuals"
+      ]
+    },
+    {
+      "pagina_pdf": 263,
+      "densidad_texto": 0,
+      "razones_sospecha": [
+        "low_text_with_visuals"
+      ]
+    },
+    {
+      "pagina_pdf": 270,
+      "densidad_texto": 236,
+      "razones_sospecha": [
+        "low_text_with_visuals"
+      ]
+    },
+    {
+      "pagina_pdf": 273,
+      "densidad_texto": 616,
+      "razones_sospecha": [
+        "potential_table_or_chart"
+      ]
+    },
+    {
+      "pagina_pdf": 274,
+      "densidad_texto": 522,
+      "razones_sospecha": [
+        "potential_table_or_chart"
+      ]
+    },
+    {
+      "pagina_pdf": 288,
+      "densidad_texto": 91,
+      "razones_sospecha": [
+        "low_text_with_visuals"
+      ]
+    },
+    {
+      "pagina_pdf": 291,
+      "densidad_texto": 73,
+      "razones_sospecha": [
+        "low_text_with_visuals"
+      ]
+    },
+    {
+      "pagina_pdf": 294,
+      "densidad_texto": 1369,
+      "razones_sospecha": [
+        "potential_table_or_chart"
+      ]
+    },
+    {
+      "pagina_pdf": 295,
+      "densidad_texto": 178,
+      "razones_sospecha": [
+        "low_text_with_visuals"
+      ]
+    },
+    {
+      "pagina_pdf": 299,
+      "densidad_texto": 611,
+      "razones_sospecha": [
+        "potential_table_or_chart"
+      ]
+    },
+    {
+      "pagina_pdf": 302,
+      "densidad_texto": 158,
+      "razones_sospecha": [
+        "low_text_with_visuals"
+      ]
+    },
+    {
+      "pagina_pdf": 303,
+      "densidad_texto": 79,
+      "razones_sospecha": [
+        "low_text_with_visuals"
+      ]
+    },
+    {
+      "pagina_pdf": 307,
+      "densidad_texto": 546,
+      "razones_sospecha": [
+        "potential_table_or_chart"
+      ]
+    },
+    {
+      "pagina_pdf": 309,
+      "densidad_texto": 39,
+      "razones_sospecha": [
+        "low_text_with_visuals"
+      ]
+    },
+    {
+      "pagina_pdf": 318,
+      "densidad_texto": 89,
+      "razones_sospecha": [
+        "low_text_with_visuals"
+      ]
+    },
+    {
+      "pagina_pdf": 320,
+      "densidad_texto": 53,
+      "razones_sospecha": [
+        "low_text_with_visuals"
+      ]
+    },
+    {
+      "pagina_pdf": 327,
+      "densidad_texto": 64,
+      "razones_sospecha": [
+        "low_text_with_visuals"
+      ]
+    },
+    {
+      "pagina_pdf": 333,
+      "densidad_texto": 24,
+      "razones_sospecha": [
+        "low_text_with_visuals"
+      ]
+    },
+    {
+      "pagina_pdf": 342,
+      "densidad_texto": 109,
+      "razones_sospecha": [
+        "low_text_with_visuals"
+      ]
+    },
+    {
+      "pagina_pdf": 349,
+      "densidad_texto": 99,
+      "razones_sospecha": [
+        "low_text_with_visuals"
+      ]
+    },
+    {
+      "pagina_pdf": 353,
+      "densidad_texto": 191,
+      "razones_sospecha": [
+        "low_text_with_visuals"
+      ]
+    },
+    {
+      "pagina_pdf": 361,
+      "densidad_texto": 112,
+      "razones_sospecha": [
+        "low_text_with_visuals"
+      ]
+    },
+    {
+      "pagina_pdf": 366,
+      "densidad_texto": 242,
+      "razones_sospecha": [
+        "low_text_with_visuals"
+      ]
+    },
+    {
+      "pagina_pdf": 378,
+      "densidad_texto": 198,
+      "razones_sospecha": [
+        "low_text_with_visuals"
+      ]
+    },
+    {
+      "pagina_pdf": 382,
+      "densidad_texto": 0,
+      "razones_sospecha": [
+        "low_text_with_visuals"
+      ]
+    },
+    {
+      "pagina_pdf": 383,
+      "densidad_texto": 157,
+      "razones_sospecha": [
+        "low_text_with_visuals"
+      ]
+    },
+    {
+      "pagina_pdf": 393,
+      "densidad_texto": 0,
+      "razones_sospecha": [
+        "low_text_with_visuals"
+      ]
+    },
+    {
+      "pagina_pdf": 394,
+      "densidad_texto": 0,
+      "razones_sospecha": [
+        "low_text_with_visuals"
+      ]
+    },
+    {
+      "pagina_pdf": 399,
+      "densidad_texto": 0,
+      "razones_sospecha": [
+        "low_text_with_visuals"
+      ]
+    },
+    {
+      "pagina_pdf": 400,
+      "densidad_texto": 101,
+      "razones_sospecha": [
+        "low_text_with_visuals"
+      ]
+    },
+    {
+      "pagina_pdf": 402,
+      "densidad_texto": 106,
+      "razones_sospecha": [
+        "low_text_with_visuals"
+      ]
+    },
+    {
+      "pagina_pdf": 403,
+      "densidad_texto": 34,
+      "razones_sospecha": [
+        "low_text_with_visuals"
+      ]
+    },
+    {
+      "pagina_pdf": 405,
+      "densidad_texto": 217,
+      "razones_sospecha": [
+        "low_text_with_visuals"
+      ]
+    },
+    {
+      "pagina_pdf": 413,
+      "densidad_texto": 108,
+      "razones_sospecha": [
+        "low_text_with_visuals"
+      ]
+    },
+    {
+      "pagina_pdf": 414,
+      "densidad_texto": 87,
+      "razones_sospecha": [
+        "low_text_with_visuals"
+      ]
+    },
+    {
+      "pagina_pdf": 419,
+      "densidad_texto": 0,
+      "razones_sospecha": [
+        "low_text_with_visuals"
+      ]
+    },
+    {
+      "pagina_pdf": 420,
+      "densidad_texto": 63,
+      "razones_sospecha": [
+        "low_text_with_visuals"
+      ]
+    },
+    {
+      "pagina_pdf": 428,
+      "densidad_texto": 26,
+      "razones_sospecha": [
+        "low_text_with_visuals"
+      ]
+    },
+    {
+      "pagina_pdf": 431,
+      "densidad_texto": 87,
+      "razones_sospecha": [
+        "low_text_with_visuals"
+      ]
+    },
+    {
+      "pagina_pdf": 432,
+      "densidad_texto": 127,
+      "razones_sospecha": [
+        "low_text_with_visuals"
+      ]
+    },
+    {
+      "pagina_pdf": 437,
+      "densidad_texto": 174,
+      "razones_sospecha": [
+        "low_text_with_visuals"
+      ]
+    },
+    {
+      "pagina_pdf": 440,
+      "densidad_texto": 100,
+      "razones_sospecha": [
+        "low_text_with_visuals"
+      ]
+    },
+    {
+      "pagina_pdf": 444,
+      "densidad_texto": 45,
+      "razones_sospecha": [
+        "low_text_with_visuals"
+      ]
+    },
+    {
+      "pagina_pdf": 449,
+      "densidad_texto": 27,
+      "razones_sospecha": [
+        "low_text_with_visuals"
+      ]
+    },
+    {
+      "pagina_pdf": 450,
+      "densidad_texto": 84,
+      "razones_sospecha": [
+        "low_text_with_visuals"
+      ]
+    },
+    {
+      "pagina_pdf": 456,
+      "densidad_texto": 186,
+      "razones_sospecha": [
+        "low_text_with_visuals"
+      ]
+    },
+    {
+      "pagina_pdf": 461,
+      "densidad_texto": 108,
+      "razones_sospecha": [
+        "low_text_with_visuals"
+      ]
+    },
+    {
+      "pagina_pdf": 465,
+      "densidad_texto": 245,
+      "razones_sospecha": [
+        "low_text_with_visuals"
+      ]
+    },
+    {
+      "pagina_pdf": 469,
+      "densidad_texto": 134,
+      "razones_sospecha": [
+        "low_text_with_visuals"
+      ]
+    },
+    {
+      "pagina_pdf": 472,
+      "densidad_texto": 112,
+      "razones_sospecha": [
+        "low_text_with_visuals"
+      ]
+    },
+    {
+      "pagina_pdf": 477,
+      "densidad_texto": 24,
+      "razones_sospecha": [
+        "low_text_with_visuals"
+      ]
+    },
+    {
+      "pagina_pdf": 478,
+      "densidad_texto": 68,
+      "razones_sospecha": [
+        "low_text_with_visuals"
+      ]
+    },
+    {
+      "pagina_pdf": 483,
+      "densidad_texto": 66,
+      "razones_sospecha": [
+        "low_text_with_visuals"
+      ]
+    },
+    {
+      "pagina_pdf": 485,
+      "densidad_texto": 0,
+      "razones_sospecha": [
+        "low_text_with_visuals"
+      ]
+    },
+    {
+      "pagina_pdf": 486,
+      "densidad_texto": 0,
+      "razones_sospecha": [
+        "low_text_with_visuals"
+      ]
+    },
+    {
+      "pagina_pdf": 487,
+      "densidad_texto": 0,
+      "razones_sospecha": [
+        "low_text_with_visuals"
+      ]
+    },
+    {
+      "pagina_pdf": 489,
+      "densidad_texto": 581,
+      "razones_sospecha": [
+        "potential_table_or_chart"
+      ]
+    },
+    {
+      "pagina_pdf": 490,
+      "densidad_texto": 0,
+      "razones_sospecha": [
+        "low_text_with_visuals"
+      ]
+    },
+    {
+      "pagina_pdf": 491,
+      "densidad_texto": 0,
+      "razones_sospecha": [
+        "low_text_with_visuals"
+      ]
+    },
+    {
+      "pagina_pdf": 493,
+      "densidad_texto": 197,
+      "razones_sospecha": [
+        "low_text_with_visuals"
+      ]
+    },
+    {
+      "pagina_pdf": 494,
+      "densidad_texto": 0,
+      "razones_sospecha": [
+        "low_text_with_visuals"
+      ]
+    },
+    {
+      "pagina_pdf": 495,
+      "densidad_texto": 0,
+      "razones_sospecha": [
+        "low_text_with_visuals"
+      ]
+    },
+    {
+      "pagina_pdf": 498,
+      "densidad_texto": 0,
+      "razones_sospecha": [
+        "low_text_with_visuals"
+      ]
+    },
+    {
+      "pagina_pdf": 499,
+      "densidad_texto": 0,
+      "razones_sospecha": [
+        "low_text_with_visuals"
+      ]
+    },
+    {
+      "pagina_pdf": 501,
+      "densidad_texto": 210,
+      "razones_sospecha": [
+        "low_text_with_visuals"
+      ]
+    },
+    {
+      "pagina_pdf": 502,
+      "densidad_texto": 411,
+      "razones_sospecha": [
+        "broken_ocr_or_table",
+        "potential_table_or_chart"
+      ]
+    },
+    {
+      "pagina_pdf": 504,
+      "densidad_texto": 166,
+      "razones_sospecha": [
+        "low_text_with_visuals"
+      ]
+    },
+    {
+      "pagina_pdf": 505,
+      "densidad_texto": 214,
+      "razones_sospecha": [
+        "low_text_with_visuals"
+      ]
+    },
+    {
+      "pagina_pdf": 513,
+      "densidad_texto": 756,
+      "razones_sospecha": [
+        "potential_table_or_chart"
+      ]
+    },
+    {
+      "pagina_pdf": 514,
+      "densidad_texto": 855,
+      "razones_sospecha": [
+        "potential_table_or_chart"
+      ]
+    },
+    {
+      "pagina_pdf": 525,
+      "densidad_texto": 137,
+      "razones_sospecha": [
+        "low_text_with_visuals"
+      ]
+    },
+    {
+      "pagina_pdf": 532,
+      "densidad_texto": 0,
+      "razones_sospecha": [
+        "low_text_with_visuals"
+      ]
+    },
+    {
+      "pagina_pdf": 535,
+      "densidad_texto": 97,
+      "razones_sospecha": [
+        "low_text_with_visuals"
+      ]
+    },
+    {
+      "pagina_pdf": 538,
+      "densidad_texto": 146,
+      "razones_sospecha": [
+        "low_text_with_visuals"
+      ]
+    },
+    {
+      "pagina_pdf": 541,
+      "densidad_texto": 29,
+      "razones_sospecha": [
+        "low_text_with_visuals"
+      ]
+    },
+    {
+      "pagina_pdf": 542,
+      "densidad_texto": 36,
+      "razones_sospecha": [
+        "low_text_with_visuals"
+      ]
+    },
+    {
+      "pagina_pdf": 546,
+      "densidad_texto": 87,
+      "razones_sospecha": [
+        "low_text_with_visuals"
+      ]
+    },
+    {
+      "pagina_pdf": 547,
+      "densidad_texto": 0,
+      "razones_sospecha": [
+        "low_text_with_visuals"
+      ]
+    },
+    {
+      "pagina_pdf": 549,
+      "densidad_texto": 110,
+      "razones_sospecha": [
+        "low_text_with_visuals"
+      ]
+    },
+    {
+      "pagina_pdf": 550,
+      "densidad_texto": 114,
+      "razones_sospecha": [
+        "low_text_with_visuals"
+      ]
+    },
+    {
+      "pagina_pdf": 552,
+      "densidad_texto": 201,
+      "razones_sospecha": [
+        "low_text_with_visuals"
+      ]
+    },
+    {
+      "pagina_pdf": 553,
+      "densidad_texto": 0,
+      "razones_sospecha": [
+        "low_text_with_visuals"
+      ]
+    },
+    {
+      "pagina_pdf": 554,
+      "densidad_texto": 309,
+      "razones_sospecha": [
+        "potential_table_or_chart"
+      ]
+    },
+    {
+      "pagina_pdf": 555,
+      "densidad_texto": 356,
+      "razones_sospecha": [
+        "potential_table_or_chart"
+      ]
+    },
+    {
+      "pagina_pdf": 556,
+      "densidad_texto": 0,
+      "razones_sospecha": [
+        "low_text_with_visuals"
+      ]
+    },
+    {
+      "pagina_pdf": 557,
+      "densidad_texto": 0,
+      "razones_sospecha": [
+        "low_text_with_visuals"
+      ]
+    },
+    {
+      "pagina_pdf": 558,
+      "densidad_texto": 450,
+      "razones_sospecha": [
+        "potential_table_or_chart"
+      ]
+    },
+    {
+      "pagina_pdf": 563,
+      "densidad_texto": 100,
+      "razones_sospecha": [
+        "low_text_with_visuals"
+      ]
+    },
+    {
+      "pagina_pdf": 564,
+      "densidad_texto": 76,
+      "razones_sospecha": [
+        "low_text_with_visuals"
+      ]
+    },
+    {
+      "pagina_pdf": 565,
+      "densidad_texto": 0,
+      "razones_sospecha": [
+        "low_text_with_visuals"
+      ]
+    },
+    {
+      "pagina_pdf": 573,
+      "densidad_texto": 0,
+      "razones_sospecha": [
+        "low_text_with_visuals"
+      ]
+    },
+    {
+      "pagina_pdf": 574,
+      "densidad_texto": 215,
+      "razones_sospecha": [
+        "low_text_with_visuals"
+      ]
+    },
+    {
+      "pagina_pdf": 575,
+      "densidad_texto": 0,
+      "razones_sospecha": [
+        "low_text_with_visuals"
+      ]
+    },
+    {
+      "pagina_pdf": 578,
+      "densidad_texto": 0,
+      "razones_sospecha": [
+        "low_text_with_visuals"
+      ]
+    },
+    {
+      "pagina_pdf": 579,
+      "densidad_texto": 0,
+      "razones_sospecha": [
+        "low_text_with_visuals"
+      ]
+    },
+    {
+      "pagina_pdf": 580,
+      "densidad_texto": 0,
+      "razones_sospecha": [
+        "low_text_with_visuals"
+      ]
+    },
+    {
+      "pagina_pdf": 587,
+      "densidad_texto": 90,
+      "razones_sospecha": [
+        "low_text_with_visuals"
+      ]
+    },
+    {
+      "pagina_pdf": 593,
+      "densidad_texto": 0,
+      "razones_sospecha": [
+        "low_text_with_visuals"
+      ]
+    },
+    {
+      "pagina_pdf": 599,
+      "densidad_texto": 184,
+      "razones_sospecha": [
+        "low_text_with_visuals"
+      ]
+    },
+    {
+      "pagina_pdf": 603,
+      "densidad_texto": 6,
+      "razones_sospecha": [
+        "low_text_with_visuals"
+      ]
+    },
+    {
+      "pagina_pdf": 605,
+      "densidad_texto": 22,
+      "razones_sospecha": [
+        "low_text_with_visuals"
+      ]
+    },
+    {
+      "pagina_pdf": 606,
+      "densidad_texto": 202,
+      "razones_sospecha": [
+        "low_text_with_visuals"
+      ]
+    },
+    {
+      "pagina_pdf": 608,
+      "densidad_texto": 192,
+      "razones_sospecha": [
+        "low_text_with_visuals"
+      ]
+    },
+    {
+      "pagina_pdf": 611,
+      "densidad_texto": 188,
+      "razones_sospecha": [
+        "low_text_with_visuals"
+      ]
+    },
+    {
+      "pagina_pdf": 613,
+      "densidad_texto": 354,
+      "razones_sospecha": [
+        "potential_table_or_chart"
+      ]
+    },
+    {
+      "pagina_pdf": 615,
+      "densidad_texto": 0,
+      "razones_sospecha": [
+        "low_text_with_visuals"
+      ]
+    },
+    {
+      "pagina_pdf": 617,
+      "densidad_texto": 23,
+      "razones_sospecha": [
+        "low_text_with_visuals"
+      ]
+    },
+    {
+      "pagina_pdf": 621,
+      "densidad_texto": 169,
+      "razones_sospecha": [
+        "low_text_with_visuals"
+      ]
+    },
+    {
+      "pagina_pdf": 633,
+      "densidad_texto": 0,
+      "razones_sospecha": [
+        "low_text_with_visuals"
+      ]
+    },
+    {
+      "pagina_pdf": 641,
+      "densidad_texto": 0,
+      "razones_sospecha": [
+        "low_text_with_visuals"
+      ]
+    },
+    {
+      "pagina_pdf": 643,
+      "densidad_texto": 104,
+      "razones_sospecha": [
+        "low_text_with_visuals"
+      ]
+    },
+    {
+      "pagina_pdf": 655,
+      "densidad_texto": 0,
+      "razones_sospecha": [
+        "low_text_with_visuals"
+      ]
+    },
+    {
+      "pagina_pdf": 656,
+      "densidad_texto": 0,
+      "razones_sospecha": [
+        "low_text_with_visuals"
+      ]
+    },
+    {
+      "pagina_pdf": 662,
+      "densidad_texto": 231,
+      "razones_sospecha": [
+        "low_text_with_visuals"
+      ]
+    },
+    {
+      "pagina_pdf": 665,
+      "densidad_texto": 150,
+      "razones_sospecha": [
+        "low_text_with_visuals"
+      ]
+    },
+    {
+      "pagina_pdf": 670,
+      "densidad_texto": 222,
+      "razones_sospecha": [
+        "low_text_with_visuals",
+        "broken_ocr_or_table"
+      ]
+    },
+    {
+      "pagina_pdf": 671,
+      "densidad_texto": 24,
+      "razones_sospecha": [
+        "low_text_with_visuals"
+      ]
+    }
+  ],
+  "original_md_lines": 28,
+  "original_md_bytes": 4519
+}

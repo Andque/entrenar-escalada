@@ -1,0 +1,1601 @@
+[PAGE 391 | chars=1789 | img=0 | sospechosa=False]
+Chapter 12
+Altitude: Climbing Higher, Faster
+“Every alpinist who climbs 8,000-meter peaks searches for ways to prepare the
+body so that it will adjust to the variables. The environment at extreme altitudes
+is as alien as outer space; the dynamics play out in ways that we cannot fully
+understand. A mountaineer can only hope that a commitment to constant training
+will prop up his or her ambitions to explore the earth’s highest reaches.”
+— ANATOLI BOUKREEV, Above the Clouds
+ALTITUDE PHYSIOLOGY BASICS
+Let’s review a few important facts of altitude climbing and physiology.
+Perhaps one of the most obvious and least discussed facts of altitude is that
+we need to provide the same amount of oxygen to our muscles to do a given
+workload at sea level as we do at 10,000 feet (3,048 meters) and at 26,247
+feet (8,000 meters). The VO2 max of an acclimated climber at 29,028 feet
+(8,848 meters), the top of Everest, is 20 percent of his VO2 max at sea level.
+Recall from chapter 3 that VO2 max represents the maximal amount of
+combined aerobic and anaerobic power that your body is capable of for a few
+short minutes. This translates directly to how fast you can move. At 29,028
+feet (8,848 meters) a climber will be 80 percent slower at any given task,
+whether it’s packing a tent or ascending a snow ridge. Above 26,247 feet
+(8,000 meters) the volume of ventilation, air in and out, approaches the lungs’
+mechanical limits, approximately 200 liters per minute. Maximum attainable
+heart rate and the volume of blood pumped with each heartbeat are reduced at
+altitude.
+The history of mountaineering is full of great ascents by difficult routes
+of the highest peaks. How is it physically possible to make these climbs?
+Where is the boundary of possible and impossible? It will soon be abundantly
+
+[PAGE 392 | chars=971 | img=2 | sospechosa=False]
+clear that high levels of fitness pay the biggest dividends at the most extreme
+altitudes.
+To climb high mountains you have to adapt to new altitudes, to acclimate.
+There are two pathways by which your body can acclimate:
+Increasing its ability to deliver oxygen to the muscles.
+Increasing the efficiency with which those muscles use oxygen.
+The first happens as your body’s natural response to going high. The
+second can only be affected by the training you’ve done before you set out on
+your expedition.
+Relationship Between Barometric Pressure and Altitude
+Source: US Army Technical Bulletin, Medical #505
+The First Adaptations to Altitude
+Within hours of getting to high altitude your bone marrow gets the message
+to start making new red blood cells, your diaphragm ramps up your
+respiratory rate, your heart beats faster, and your blood pressure increases.
+These changes are obvious as you feel yourself get out of breath and your
+heart beating harder as you ascend.
+
+[PAGE 393 | chars=1219 | img=1 | sospechosa=False]
+The new altitude immediately stimulates the release of erythropoietin in
+your body. Erythropoietin is the hormone that triggers your bone marrow to
+build more red blood cells. Newly minted red blood cells take seven to ten
+days to mature. During this time, your plasma volume decreases. (Red blood
+cell volume plus plasma volume equals your total blood volume.) This drop
+in blood volume was originally thought to be due to dehydration. The current
+theory is that the body reduces the plasma in order to effectively increase the
+concentration of red blood cells. This increased concentration of red blood
+cells does not mean that more oxygen can be carried to the muscles as the
+number of oxygen-carrying red blood cells does not increase until the new
+red blood cells are produced and have time to mature, then total blood
+volume begins to increase.
+Steve House and Vince Anderson heading up for their first acclimatization climb during a
+2008 expedition to Makalu (27,825', 8,481m). Photo: Marko Prezelj
+It is worth stating that doping with synthetic erythropoietin (commonly
+known as EPO) for purposes of ascending to high altitude would be
+extremely dangerous. The sudden rise in red blood cells would increase your
+
+[PAGE 394 | chars=1325 | img=0 | sospechosa=True | razones=potential_table_or_chart]
+blood’s viscosity and result in a very high risk of stroke. I believe that due to
+this danger, and the expense, it is unlikely to have ever been attempted in
+climbing.
+One of the most difficult to observe bodily changes is the shift in the pH
+of your blood to greater alkalinity (increased pH). Once you get to very high
+altitude, above about 16,000 feet (4,877 meters), blood pH rises because
+when you breathe more, you hyperventilate, so you are exhaling a greater
+than normal volume of carbon dioxide.
+Mechanisms for Increased O2 delivery in Response to
+Altitude
+Adaptation
+Time for adaptation to
+begin
+Time to end
+Increased ventilation rate
+Immediate and ongoing
+Weeks
+Increased heart rate and blood
+pressure
+Immediate
+1 week
+Blood pH increases
+1–3 days, above 16,400
+feet/5,000 meters
+Several weeks
+Decrease in plasma volume
+(Effectively increases
+hemoglobin concentration)
+1–2 days
+1–2 days
+Increase in red blood cell mass
+and increase in hemoglobin
+concentrations
+Within hours
+10–14 days
+Decrease in the size of muscle
+cells
+Weeks
+Months
+Increase in capillary density
+(due to shrinking muscle cell
+size)
+Weeks
+Months
+Increase the density of
+mitochondria
+Weeks
+Months
+A decrease in muscle fiber size and an increase in the capillary density
+has been verified in studies of subjects who spent seventy-five days at 17,225
+
+[PAGE 395 | chars=2237 | img=0 | sospechosa=False]
+feet (5,250 meters). This makes sense as an adaptation; it gives the oxygen
+less distance to travel from the capillary to the mitochondria. Scientists are
+unclear whether capillary density actually increases during this stage or
+simply appears to in the face of reduced muscle cell size.
+Respiratory Muscles at Altitude
+At altitude, the respiratory muscles, primarily the diaphragm muscle, require
+a greater portion of your cardiac output than the muscles being used for
+locomotion. Only 5.5 percent of your cardiac output goes to respiration while
+you are at rest at sea level. But at an altitude of 16,400 feet (5,000 meters), a
+full 26 percent of your cardiac output must be dedicated to the effort of
+operating your cardiovascular system while at rest. It is obvious that with
+only 74 percent of your engine available to supply oxygen to climbing
+muscles instead of 94.5 percent, you’re working at a great disadvantage that
+increases the higher you go. While exercise physiologists debate whether the
+muscles’ ability to take up and use arterial oxygen or the heart’s ability to
+supply oxygenated blood is the main limiter to exercise at sea level, at
+altitude cardiac output very much limits exercise.
+It follows that we should train the diaphragm muscles to be miserly in
+their use of oxygen. After reading about the physiology of training
+endurance, you will know that, like any other muscle, efficient diaphragm
+muscles are best gained by high volumes of heavy breathing over long
+periods: lots of long-duration aerobic efforts. The diaphragm and cardiac
+muscles are almost entirely made up of slow twitch fibers that respond best to
+long-duration training.
+The work done by the diaphragm muscles can be measured as maximum
+ventilations. The first three examples in the table below were measured
+during 1960–1961 Silver Hut expedition and the value for 27,230 feet (8,300
+meters) was measured by Dr. Chris Pizzo on the 1981 American Mount
+Everest expedition. Though not ideally executed scientific studies, this is still
+the best information available. The lower max exercise ventilation at higher
+altitudes reflects that the diaphragm muscles themselves can do less work at
+height.
+Maximum Exercise Ventilation at High Elevation
+
+[PAGE 396 | chars=1095 | img=0 | sospechosa=False]
+Altitude
+Max exercise ventilation
+per minute
+Power
+19,000 feet (5,800 meters)
+173 L/min
+1,200 kg-meters/min or
+196 Watts
+21,000 feet (6,400 meters)
+161 L/min
+900 kg-meters/min or 147
+Watts
+24,400 feet (7,440 meters)
+122 L/min
+600 kg-meters/min or 98
+Watts
+27,230 feet (8,300 meters)
+107 L/min
+Not measured
+During the test at 27,230 feet (8,300 meters) in 1981 Dr. Pizzo observed
+his breathing to be extremely shallow and rapid, eighty-six breaths per
+minute at an average volume of 1.26 liters. At sea level it is not uncommon
+for an athlete to be able to inhale six liters in one breath. The rapid, shallow
+breathing seemingly preferred by the body is thought to be indicative of the
+body’s attempt to minimize the work of breathing.
+Looking at this chart, notice the drop in the amount of power the climbers
+could produce. Your body is clearly incapable of achieving anywhere near
+sea-level rates of work at high altitude. One of the most common mistakes
+first-time altitude climbers make is expecting their bodies, once acclimated,
+to feel as strong at height as down low; that never happens.
+
+[PAGE 397 | chars=917 | img=1 | sospechosa=False]
+A team of Slovenian climbers acclimates before an ascent of Chomolhari (24,035', 7,326m)
+in Tibet. Photo: Marko Prezelj
+Heart Adaptations to Altitude
+What happens to the heart at altitude is extremely interesting and sometimes
+seems contradictory. When you first go to altitude, you feel your heart
+pounding, leaping out of your chest. But once acclimated your heart rate at
+rest will drop. Logic seems to indicate that due to less available oxygen your
+heart rate for climbing at a given pace would be higher than it would be at
+lower altitude. A higher heart rate for a fit climber should be no problem,
+right?
+Not so fast: In fact your maximum heart rate decreases at altitude. The
+brain appears to limit your maximum heart rate at altitude. As at sea level,
+your heart has some regulator on it that keeps its rate below a certain level,
+presumably to keep it from damaging itself. That level is further reduced as
+
+[PAGE 398 | chars=1327 | img=1 | sospechosa=False]
+you go to higher elevations. A reduced maximum heart rate reduces the
+volume of blood pumped by your heart each minute; this is thought to be a
+major part of the reason for the reduction in cardiac output found at an early
+stage of altitude exposure. Less blood pumped means less oxygen carried to
+the muscles, which in turn means less power capacity. The outcome is that
+you climb more slowly at high altitude and it takes more effort.
+Let’s review what happens in the first days you ascend.
+Your respiratory rate increases.
+Your resting heart rate increases.
+Erythropoietin (a hormone that stimulates red blood cell production)
+levels increase.
+Red blood cell production begins.
+Your maximum achievable heart rate is reduced the higher you go.
+Your heart’s stroke volume drops.
+For any given workload, your heart must beat more to deliver sufficient
+oxygen to the working muscles.
+The higher you go, the less oxygen is available to the red blood cells.
+Plasma volume decreases.
+Blood pH shifts to become more alkaline.
+All of this information is evidence to further support the value of training
+our cardiovascular system to do days and days of relatively low-intensity
+work. Long days of low-to-moderate heart rate and lots of rapid, shallow
+breathing is the most specific training for altitude.
+How Hard Can You Go up High?
+
+[PAGE 399 | chars=1214 | img=1 | sospechosa=False]
+Because your maximum heart rate is reduced, the stroke volume of each
+heartbeat is reduced, and you can breathe less deeply, your VO2 max drops as
+you increase altitude. Remember that VO2 max is the maximum work rate (or
+power) you can achieve. The figure below shows a clear curvilinear
+relationship between decreasing VO2 max and increasing elevation. Notice
+that reductions in VO2 max are measurable at elevations as low or lower than
+2,000 feet (600 meters). It is also interesting to note that studies have found a
+wide variation in VO2 max decline between individuals at nearly all
+elevations, especially between 6,560 feet and 18,040 feet (2,000 meters and
+5,500 meters). It would be interesting to examine whether or not that
+variation had any relation to sea-level interpersonal anaerobic threshold
+variations.
+The Relationship Between Elevation and VO2 Max
+With increasing elevation comes a drop in the amount of oxygen contained in each breath
+you inhale. The red dots represent the measured VO2 max of individual climbers the
+researchers studied. This has the result of dropping your aerobic power output as measured
+by VO2 max. A 10–15 percent decline in aerobic power even at submaximal exertion will
+
+[PAGE 400 | chars=1351 | img=1 | sospechosa=True | razones=potential_table_or_chart]
+have a noticeable effect on your climbing speed. By the time you get over 20,000 feet
+(about 6,100 meters) your will be a mere shadow of your sea level self with only about one
+half of your aerobic power available. Source: US Army Technical Bulletin, Medical #505
+Work capacity progressively decreases with increasing elevation. It has
+been measured that mountaineers self-select a pace 50–75 percent of their
+VO2 max at any given altitude up to 19,685 feet (6,000 meters). Higher
+altitudes have not been studied, but it can be assumed that the same trend
+would continue.
+The end result of an increase in elevation like that shown in this figure is
+that your perceived exertion increases dramatically.
+Consequences of Diminished VO2 Max
+For the same climber, it takes the same amount of oxygen to complete the same amount of
+work whether the climber is at sea level or 14,000 feet (about 4,300 meters). With the
+diminished aerobic power due to the lowered amount of oxygen you are breathing, the task
+of climbing at altitude requires a greater percentage of your maximum aerobic capacity. In
+this case your VO2 max is reduced by 27 percent but the work rate has stayed the same.
+The intensity of this same work rate has increased from 50 percent of VO2 max to 68
+percent of VO2 max. This is a 36 percent increase in effort.
+What Role Do Genetics Play?
+
+[PAGE 401 | chars=2590 | img=0 | sospechosa=False]
+You often hear it said that your physical capacity at altitude is largely
+predetermined by your genetics. It is true that some people simply acclimate
+more quickly and more thoroughly than others. A good portion of that
+difference between people may be due to their body size, shape, and aerobic
+background. As you can see by the data scatter in the figure on the
+relationship between elevation and VO2 max, there are large differences
+between how much individuals’ work capacities are diminished at altitude.
+Marko Prezelj acclimates more quickly than anyone Steve has climbed with,
+although after a few weeks, others tend to catch up with him.
+The fact that genetics do play a role in adaptation to altitude was
+demonstrated clearly by a study published in the Journal of Applied
+Physiology in 1994 by Dr. R. L. Ge of the Qinghai High Altitude Medical
+Science Institute in China. He studied seventeen Tibetans and fourteen
+recently migrated Han Chinese, all living at 15,420 feet (4,700 meters) in
+Tibet. The Han had higher VO2 max levels (36 cubic centimeters per
+kilogram per minute) than did the Tibetans (30 cubic centimeters per
+kilogram per minute), but the Tibetans did more work in less time at their
+maximal levels than the Han (176 versus 150 watts), had higher lactate
+thresholds as a percent of maximum (84 percent versus 62 percent), and
+lower blood lactate levels.
+The Tibetans had what we referred to in chapter 3 as a high fractional
+utilization of their VO2 max, which allows them to function at a higher work
+rate level than the Han despite that the Han are, on paper, fitter. These are
+remarkable measurements, and in fact it has often been observed that
+Tibetans, who typically live their entire lives above 15,000 feet (4,600
+meters), are superb performers at high altitude.
+Then the question becomes: Are these characteristics inborn or adaptive?
+If they are the latter, then it would be helpful to know the what and the how
+of the adaptations so we can train efficiently.
+Charles Houston, MD, writes in his book Going Higher, “Based on what
+we know today, most of the extreme climbers differ very little from the rest
+of us. Whether genetically or through exposure, they may have a larger
+ventilator capacity or a more sensitive hypoxic ventilator response. . . . After
+having acclimatized many times, their bodies remember how and do so more
+easily and completely. These are the only differences we recognize today.”
+Dr. Houston thinks the ability to acclimate is adaptive. Thinking back on
+our twenty or so Himalayan expeditions, I would concur with him and add a
+
+[PAGE 402 | chars=1638 | img=1 | sospechosa=False]
+few specific observations. In my experience, those who acclimate best meet
+several conditions.
+They have been to altitude before. Experience teaches you when to push
+and when to rest.
+They are slim of build.
+They are great eaters.
+They are fit and have a high anaerobic threshold. This high fractional
+utilization of VO2 max, what gives the Tibetans their edge over the Han,
+is one of the most trainable qualities we possess.
+They are efficient. Efficiency in specific movement has been studied in
+Tour de France riders whose continual, specific training leads to marked
+gains in efficiency of movement. Such gains can also make a climber
+more efficient. These efficiency differences are clearly visible if you
+watch a veteran and a beginner ascend an alpine peak side by side. In
+environments such as extreme altitude, every small advantage in oxygen
+delivery, or oxygen utilization, will be crucial.
+HOW TO ACCLIMATE: TWO STRATEGIES
+Strategy One: Climb High, Sleep Low
+The phrase, Climb high, sleep low, may have first been proposed to
+mountaineers by Dr. Houston, and it indeed has proven to be invaluable
+advice for acclimating. Houston’s Law is that your average elevation gain of
+each night’s sleeping elevation shouldn’t exceed approximately 300 meters or
+1,000 feet. That’s not much if you’re moving fast. A strong climber will be
+able to ascend 1,000 feet of elevation in an hour below 16,000 feet (4,900
+meters) assuming good conditions. Yet, when this 1,000 feet per day is
+considered as an average over the course of an expedition, it’s not far off
+what is commonly practiced while climbers are prepping for their summit
+bids.
+
+[PAGE 403 | chars=1029 | img=1 | sospechosa=False]
+Strategy Two: The Soviet System—Spend One Night High,
+Descend Low
+Another approach was developed in the Soviet Union, specifically in their
+mountaineering camps in Kazakhstan, home to the five northernmost peaks
+above 23,000 feet (7,000 meters). Their methods differ in that when they
+ascend to a new elevation they carry a light kit to spend the night and then
+return all the way down to base camp the next morning to rest. Each
+acclimatization trip takes two to four days, and each rest period is of equal
+length.
+The massif of Kanchenjunga (28,169', 8,586m), the world's third highest peak, viewed
+from seventy miles away. Photo: Marko Prezelj
+The Soviet system seems to express something I have also experienced.
+The body cannot easily do the work of acclimating while remaining up high.
+The night spent high provides the stress, and the recovery period at base
+camp allows better recovery and rest, which provides the energy for
+physiological changes.
+In one remarkable expedition, eleven years after the first ascent of any
+
+[PAGE 404 | chars=711 | img=2 | sospechosa=False]
+8,000-meter peak without bottled oxygen (Habeler-Messner, Hidden Peak
+1978), and shortly before the Soviet Union collapsed, thirty-two Soviet men
+and seventeen Sherpa men demonstrated how well they understood high-
+altitude climbing. During an expedition to Kanchenjunga, the world’s third-
+highest peak, they recorded the following:
+Eighty-five 
+individual 
+summit 
+successes, 
+most 
+without 
+using
+supplemental oxygen.
+Six Soviet members ascended the highest peak twice.
+The first traverse of all four summits (following the difficult crest) by ten
+climbers climbing simultaneously in two directions. (Using bottled
+oxygen.)
+New route variations.
+Comparison of Acclimatization Schedules for Several
+High Peaks
+
+[PAGE 405 | chars=1520 | img=0 | sospechosa=False]
+The blue line shows the acclimatization schedule of Steve House and Marko
+Prezelj during a thirty-two-day trip to Peru. After a relatively long period,
+eight nights, at a 15,100 feet (4,600 meters) base camp climbing one-day rock
+routes up to 17,470 feet (5,320 meters) they gained a solid base of
+acclimatization. After resting in the town of Huaraz (9,843 feet/3,000 meters)
+for three days they went on to climb three much bigger (in terms of vertical
+gain and loss) single and multi-day alpine objectives as none of those
+summits were more than 3,000 feet (roughly 1,000 meters) higher than the
+summit they’d been on two times during their first week.
+The red line shows Steve’s acclimatization for and attempts on K7. You
+can see that on the fourteenth day of the trip he was acclimated enough to
+sleep at 19,685 feet (6,000 meters) and climb a 21,500-foot (6,554-meter)
+summit, Kapura Peak. After a four-day rest he began to attempt his route on
+K7, eventually succeeding on the fourth try.
+What these examples have in common is ten days spent sleeping and
+climbing between 14,100 feet (4,300 meters) and 17,500 feet (5,335 meters)
+followed by a succession of quick ascents and descents to elevations up to
+approximately 23,000 feet (7,000 meters). This strategy works very well for
+trips to sub-7,000 meter summits. In our experience this amount of
+acclimatization allows us to move fast and climb technical terrain to 23,000
+feet (7,000 meters) within a three-week trip.
+Gasherbrum, Kanchenjunga, and Nanga Parbat
+
+[PAGE 406 | chars=1263 | img=1 | sospechosa=False]
+These three expeditions to three different 8,000-meter peaks all show remarkably similar
+acclimatization schedules despite the differing camp elevations. The valleys and peaks of
+the three lines show all these teams going up high for one to six days, then returning to
+base camp to rest. On Steve House and Vince Anderson’s Nanga Parbat climb they had a
+considerable period of bad weather to wait out before starting their climb. They were
+counting on the further acclimatizing during their six-day ascent followed by a very rapid
+descent back to base camp. It’s also worth noting that in all of these examples the climbers
+are above 20,000 feet (6,000 meters) in seven to ten days after arriving in base camp. In the
+case of Denis Urubko’s Kanchenjunga expedition, they were above 6,000 meters for
+multiple days starting on the seventh day of their trip. In the case of Nanga Parbat, very
+short rests at base camp were utilized because of the extremely low altitude of the Rupal
+Face base camp (11,750 feet/3,580 meters). The altitude they stayed at during their first
+two forays up the mountain were lower than the base camps of Gasherbrum I (with Denis
+Urubko as team leader) or Kanchenjunga.
+Acclimatization Schedules for Several 8,000-Meter
+Peaks (continued)
+
+[PAGE 407 | chars=738 | img=1 | sospechosa=False]
+This graph shows the typical difference between traditional expedition-style
+acclimatization strategy versus alpine-style acclimatization strategy. The red line illustrates
+the traditional expedition-style strategy with the expedition members staying high for a
+long time. This is not the strategy favored by these authors, but it has worked many times.
+The blue line is for a moderately technical route (the south face) and it shows that they
+made a summit attempt after only one significant acclimatization foray to less than 7,000
+meters on the tenth day of their expedition, which was followed by prolonged bad weather.
+During the attempt their ascent was not overly rapid; they spend four days to arrive at a
+bivouac at 7,000 meters.
+
+[PAGE 408 | chars=1251 | img=1 | sospechosa=False]
+The blue line shows a commercially guided expedition to Cho Oyu and the
+red line is the alpine-style ascent of that peak by these two authors. One
+difference is that Scott and Steve spent the first five nights at lower elevations
+with day trips higher every second day followed by a prolonged rest period at
+the usual, and very high, Advance Base Camp. Both expeditions climbed
+above 6,000 meters for the first time on day eleven. After this first foray you
+will notice quicker ascents and descents by Steve and Scott compared to the
+commercially guided expedition, which resulted in more rest time and less
+total time high. Though the maximum altitudes reached at each stage of
+acclimatization are the same, Steve and Scott didn’t climb on Cho Oyu itself
+until the twentieth day of their expedition. Otherwise the length of the rest
+intervals were similar.
+Altitudes shown represent that day’s maximum elevation. All climbs
+were accomplished without supplemental oxygen.
+In terms of the number of people to summit a high mountain, eighty-five,
+it surely stands as the single most successful expedition of all time. They
+clearly understood acclimating and climbing to high altitudes.
+Unfortunately much of this Soviet experience was scattered with the
+
+[PAGE 409 | chars=2384 | img=0 | sospechosa=False]
+break-up of the Soviet Union and the 1997 death of Anatoli Boukreev on
+Annapurna. Today, Russian-born Kazakh Denis Urubko carries on their
+tradition. Besides having climbed all the 8,000-meter peaks, Denis won the
+2006 Elbrus speed climbing competition, climbing at the incredible ascent
+rate of over 2,600 feet (792 meters) per hour to a finishing altitude of 18,510
+feet (5,642 meters). This is 10,663 feet (3,250 meters) of vertical gain in less
+than four hours! The climbers of the Soviet tradition clearly remain among
+the strongest high-altitude alpinists in the world.
+The Russian Rest
+The Soviets conceived the idea that after spending one night at the highest
+camp, typically within 3,300 feet (1,000 meters) of the summit, they would
+go very low, preferably below 13,000 feet (4,000 meters) for three nights of
+total rest. It was Anatoli Boukreev, the highly accomplished altitude climber
+who stood on 8,000-meter high summits twenty-two times, who popularized
+with Western climbers what he called the Russian Rest. Today many
+Himalayan climbers choose to walk to a lower elevation for a thorough rest
+before embarking on a final summit push. It is not unusual of late for those
+with the means to helicopter from Everest base camp to Kathmandu for a few
+days of rest, a few beers, and then heli back in. Must be nice!
+How High Do You Need to Go?
+Before climbing 26,660-foot (8,126-meter) high Nanga Parbat, Vince
+Anderson and Steve House had one ascent to 23,000 feet (7,010 meters) and
+eight nights sleeping at 20,000 feet (6.096 meters) under their belts. They
+spent about one hour at 23,000 feet before descending back to base camp at
+11,750 feet (3,581 meters). There they rested and waited for eleven days
+before starting their final ascent. They estimated their climb would take six
+days during which time they’d gain an average of less than 3,000 feet (914
+meters) per day, further time to acclimate. This acclimatization regime gave
+them enough stimuli to begin the adaptation process, but the rest phase at
+base camp is most probably where the real physiological adaptations
+happened. As in training, the gains are realized during rest, not activity.
+Just how high do you have to go? If you study the figures of various
+acclimatization schedules you’ll notice that in every case the climbers
+ascended to within approximately 3,300 feet (1,000 meters) of the summit.
+
+[PAGE 410 | chars=2280 | img=0 | sospechosa=False]
+This seems to work well, building up to a high altitude, then returning low for
+a rest period, then shooting up high quickly to make the most of typically
+short weather windows.
+Acclimating really is not so different from training. Steve’s mantra for
+acclimating is “Stress the system. Rest the system.” You have to climb high,
+introduce your body to the stress of altitude, and then rest to allow your body
+to make necessary adaptations. Staying at one elevation acclimates you only
+to that elevation. Only climbing high acclimates you for climbing high.
+HIGH ALTITUDE: YOUR FIRST TIME
+Denali is typically a North American alpinist’s first taste of a big, high peak.
+It was Steve’s first high-altitude summit, and he spent every season of the
+next decade climbing and guiding people to its 20,320-foot (6,194-meter)
+high summit. People understandably approach such a serious peak cautiously,
+often in big groups and with heavy stores of food and fuel.
+The chart below shows two acclimatization schedules: a normal schedule
+and an alternate (fast) schedule that both authors and many others have used
+to climb Denali’s West Buttress and West Rib routes. The alternate schedule
+is not unreasonable for a very fit climber and stays mostly within Houston’s
+Law of 1,000 feet (305 meters) per night gain recommendation except at the
+lower altitudes below 14,000 feet (4,267 meters). The physically hardest day
+in this accelerated schedule for most people is the move to the 14,200-foot
+(4,328-meter) camp. This is a big day by any standard considering the heavy
+packs involved. In our experience, if a climber can successfully make this
+day then he or she will be able to make the summit from 14,200 feet in a
+single day with a light pack once acclimated. In the traditional schedule, the
+move from 14,200 to 17,200 (5,243 meters) is typically more difficult.
+To achieve these schedules, and feel good, one must stay within a low
+exertion level. Conversational pace all the way up; going faster than this is
+counterproductive in the long run. Scott advised four non-climber Nordic ski
+racers to a successful Denali summit using the acclimatization plan outlined
+below; all four were fit but none had been above 10,000 feet (3,048 meters)
+before nor had any of them stood on a glacier.
+
+[PAGE 411 | chars=2716 | img=0 | sospechosa=False]
+W
+My First 8,000er
+____________
+By Gerlinde Kaltenbrunner
+hen I was twenty-three years old I started for Broad Peak, my first big
+expedition. I had no idea about mountains of this height, and before that trip
+Mont Blanc was the highest mountain I had climbed. I had a lot of experience
+in rock and ice climbing, but no experience with acclimatizing.
+When we hiked into the Karakoram, along the legendary Baltoro Glacier, I moved
+very slow, trying to give my body enough time to adapt to the lower oxygen pressure.
+At the same time, a Czech expedition passed us, barreling ahead toward the base camp
+of Broad Peak. They were very fast and reached base camp earlier than we did.
+As I was approaching base camp a group was coming down the glacier toward us.
+One of the Czech climbers had pulmonary edema and his team was transporting him
+down to the lower elevation of Concordia. He died before they got there. This was a
+first tough impression of how serious high-altitude climbing can be.
+During this expedition I focused on any advice I could get from the many very
+experienced high-altitude climbers I met. Once we reached a new camp, I learned to
+keep moving a little bit instead of resting or sleeping. I collected snow and shoveled,
+and for hours I melted ice and snow. I always drink a lot, four to five liters per day
+when possible. I feel very comfortable with that and I believe, because of this big
+amount of liquid, I never get headaches or have frostbite.
+On Broad Peak we did a very nice acclimatization. Many times we moved up and
+down the mountain, always trying to climb a bit higher than our sleeping elevation.
+First we climbed up to 5,700 meters (18,701 feet) to establish Camp 1, and that same
+day we went down to base camp. We rested there for two days before climbing again
+up to Camp 1. This time we spent one night up there and headed on to 6,300 meters
+(20,669 feet) to bring up some gear, which we deposited before again going down to
+base camp.
+Afterward we had six days’ rest because of bad weather, which for our
+acclimatization was very good. Again we climbed up to Camp 1 to sleep there, and the
+next day up to Camp 2 for a night there, and then further up to 7,000 meters (22,966
+feet) to deposit gear for Camp 3 and immediately down for four days of rest in base
+camp.
+On our first summit attempt we climbed from base camp to Camp 2, spent one
+night there, and the next day went directly up to Camp 3 and the next day to 7,600
+meters (24,934 feet). We turned back that day when we couldn’t feel our toes anymore.
+Since that expedition I have spent at least three months a year at high altitude. I’ve
+noticed over time that my body adapts more quickly to the altitude than in the years
+
+[PAGE 412 | chars=626 | img=1 | sospechosa=False]
+prior. Nowadays, if we have the possibility, we acclimatize on a 6,000-meter (19,685-
+foot) peak first so we don’t need to climb up and down the 8,000ers as much.
+Austrian Gerlinde Kaltenbrunner was introduced to the mountains by her priest,
+who took the local kids hiking every Sunday after mass.
+Gerlinde Kaltenbrunner standing on the summit of her final 8,000er, K2 (28,251', 8,611m)
+which she climbed during her seventh expedition to the peak. With this ascent, she became
+the first woman to climb all fourteen 8,000 meter peaks (without supplemental oxygen).
+Photo: Maxut Zhumayev
+Two Acclimatization Schedules for Denali
+
+[PAGE 413 | chars=964 | img=1 | sospechosa=False]
+Steve has guided eleven parties carrying sixty- to eighty-pound loads on
+the arduous climb from the 14,200-foot (4,328-meter) camp to the 17,200-
+foot (5,243-meter) camp on Denali’s West Buttress, often to find that almost
+everyone is too tired to make the summit when the weather did clear. Unless
+you are really fit, it is nearly impossible to recover at this altitude because
+your body has so much to do with managing basic functions, let alone
+acclimatizing. Aim to be fit enough and go slow enough that you arrive in
+each camp in a reasonable amount of time, feeling fresh. This is a good time
+to know what to eat for recovery; consume a good snack as soon as you
+arrive.
+In 1978, Galen Rowell and Ned Gillette climbed from the original base
+camp site at 10,000 feet (3,048 meters) to the summit in nineteen hours with
+no prior acclimatization. That’s an average ascent rate of 544 feet (166
+meters) per hour. Fast by the standards of the Himalayan giants and
+
+[PAGE 414 | chars=1237 | img=1 | sospechosa=False]
+considering their utter lack of acclimatization. We have both been to the
+summit as quickly as day five of a Denali trip from sea level. Fully
+acclimated, Chad Kellogg went from the current base camp at 7,200 feet
+(2,195 meters) to the summit in fourteen hours and twenty-two minutes, an
+average ascent rate 917 feet (280 meters) per hour.
+How Long Will My High-Altitude Climb Take?
+On the twenty-fourth day of an expedition to Cho Oyu, the world’s sixth-
+highest peak, the authors were faced with the question: How long will it take
+to climb 8,500 vertical feet (2,591 meters) from base camp to the summit?
+We might have been wise to ask this before the expedition so we could have
+done some research. We had to guess, but we’ve since done that research and
+have compiled ascent rates from various mountaineers at various altitudes.
+Ascent rates can vary considerably based on conditions as well as fitness, but
+the numbers in the chart on the next page provide a basic guideline.
+The 14,200-foot (4,330m) camp on Denali (20,320’, 6,194m) with view of Mount Foraker
+(17,402', 5,304m). The climb of Denali by the West Buttress route is most North
+American's first exposure to high altitude. The cold weather and harsh environment make it
+
+[PAGE 415 | chars=1388 | img=0 | sospechosa=False]
+a difficult place to learn how to acclimate. Photo: Marko Prezelj
+General Ascent Rates for Nontechnical Climbing in Good Conditions.
+Altitude
+Ascent rates for a fit,
+acclimated climber
+Actual ascent rates will
+vary considerably
+13,123 ft 4,000 m
+1,000–2,000 ft per hour
+300–600 m per hour
+3,300 ft per hour is not
+unheard of; 2,600 ft per
+hour of technical climbing
+has been recorded by
+soloists.
+16,404 ft 5,000 m
+1,000 ft per hour 300 m
+per hour
+Infinte Spur: 400 ft per hr
+Cayesh: 240 ft per hour
+19,685 ft 6,000 m
+820 ft per hour 250 m per
+hour
+Slovak Direct: 133 ft per
+hr Rupal Face day 3: 165 ft
+per hr
+22,965 ft 7,000 m
+656 ft per hour 200 m per
+hour
+K7 (6,942m): 340 ft per hr
+26,246 ft 8,000 m
+328 ft per hour 100 m per
+hour
+Rupal Face summit day:
+190 ft per hr Cho Oyu
+8,201m (from BC): 500
+ft/hr
+27,887 ft 8,500 m
+164 ft per hour 50 m per
+hour
+ 
+*These figures assume no supplemental oxygen.
+ACCLIMATIZING: TIPS AND TRICKS
+The trickiest part of acclimating is having the right strategy. There are several
+different approaches, including pre-acclimating at home.
+The Scott Method
+Doug Scott, one of the godfathers of alpine style, may be the pioneer of the
+multi-peak expedition. In 1983 he and a number of strong climbers started
+their season in the Karakoram by making technical ascents on rock towers
+low on the Baltoro Glacier, then climbed Broad Peak before unsuccessfully
+
+[PAGE 416 | chars=2122 | img=0 | sospechosa=False]
+attempting K2, all in alpine style.
+Marko Prezelj has leveraged this strategy to allow him to climb more new
+routes in the Himalaya than any one person in history. He routinely ascends
+three to five routes per expedition and has been known to go on as many as
+three expeditions per year.
+An Experiment on Cho Oyu
+The authors combined the Soviet method of acclimating with the
+Scott/Prezelj approach to ascending multiple peaks when we went to Cho
+Oyu in 2001. We climbed three 20,000-foot (6,096-meter) peaks and one
+23,000-foot (7,010-meter) peak before stepping onto Cho Oyu. There we
+made one acclimatization trip to Camp 2 at 23,000 feet (7,010 meters), spent
+a restless night, hiked up to 24,000 feet (7,315 meters) the next morning, and
+returned to base camp that day. After four days of rest Steve climbed to the
+summit in seventeen hours, but Scott unfortunately was turned back by
+intestinal illness at 24,000 feet on the dawn of his forty-seventh birthday.
+On the 26,906-foot (8,201-meter) high summit, Steve felt great, drank a
+liter of water, and ate two energy bars. Our acclimatization strategy coupled
+with sufficient fitness is clearly a safe way to climb a big mountain. Other
+climbers, with less fitness, needed six days above base camp to reach the
+same summit. Scott and Steve spent a total of twenty-seven hours on their
+final ascent and descent of Cho Oyu, thereby reducing their exposure to the
+objective hazards inherent to any big mountain.
+The Denali Method
+This requires access to a relatively easy route. The common practice for
+people attempting technical routes on Denali’s South Face is to first ascend
+the West Buttress route, usually to the summit if weather allows. Steve did
+this before two of his new routes on Denali—First Born and Beauty is a Rare
+Thing—as well as before ascending the Slovak Direct, and on Mount
+Foraker, the Infinite Spur. After all of these ascents he returned to 7,200-foot
+(2,195-meter) base camp, in one case even flying out to Talkeetna. These
+precautions gave him the necessary acclimatization followed by solid rest
+before taking on high, strenuous climbing.
+
+[PAGE 417 | chars=612 | img=0 | sospechosa=False]
+CAN YOU PRE-ACCLIMATE AT YOUR LOW-
+ELEVATION HOME?
+The short answer to that question is no, almost certainly not. The long answer
+is more interesting.
+Intermittent Hypoxic Exposure, sometimes called altitude training, is
+living at low elevations and periodically exposing your body to a simulated
+or real high altitude. Simulating altitude usually involves sleeping in a tent
+with a mechanical compressor that pumps low-oxygen air into the tent. This
+is certainly the most common and most affordable method. Altitude tents are
+used by triathletes and other endurance competitors to improve sea-level
+performance.
+
+[PAGE 418 | chars=2734 | img=0 | sospechosa=False]
+A
+Climb and Acclimatize
+____________
+By Marko Prezelj
+daptation, to new situations and to altitude, is necessary for every high-alpine
+ascent. This process is most pronounced on expeditions where you must adjust
+to changes in environment, food, and even the people with whom you will share
+your experiences. With so much new information, my senses intensely perceive these
+differences, which triggers strong reactions and impressions—the high of being on an
+expedition. Spontaneity and relaxation are both essential for all types of adaptation;
+you need to tune both the body and mind into the new environment.
+In 1991, Andrej Štremfelj and I wanted to climb the first ascent of the south pillar
+of the south summit of Kanchenjunga (27,808 feet/8,476 meters). We were independent
+members of a larger expedition organized by the Alpine Association of Slovenia. This
+was a big relief for us because this meant that we didn’t have to concern ourselves with
+expedition logistics. We left home ten days after the majority of the group. At the last
+herder’s pasture before the Yalung Glacier we caught up with the main group. United
+with our expedition we were able to slow down, settle into the mountain environment,
+and focus our thoughts on climbing.
+After a rainy day and night, we woke to a clear morning. The view from the tent
+door was the top of the pyramid of Boktoh (20,091 feet/6,142 meters).
+“Should we go climbing?” was the question at breakfast.
+“When we run out of breath, we can turn around. Come on,” was the spontaneous
+answer.
+Uroš Rupar joined us. Our line of ascent was not technically difficult, but we did
+need to use both axes. After six hours, we were on the summit. Of course we felt the air
+was thinner, but we didn’t think about it much. At the time, we did not know we had
+made the first ascent of the peak.
+Several days later, at base camp, we decided to climb the striking Talung (24,110
+feet/7349 meters). This time we wanted to get high enough to visually explore and
+understand the upper reaches of Kanchenjunga South. The first day we ascended to a
+bivouac in the middle of Talung, the next day a strong wind accompanied us as we
+climbed separately. Andrej decided to descend 160 feet (49 meters) below the summit.
+I was able to stand on top. Ten days after Boktoh I was 3,900 feet (1,189 meters)
+higher. At the time I did not suspect that I had made the second ascent of the peak.
+After five days of rest we approached Kanchenjunga by saying that we had to give
+it a try. Andrej brought his extensive experience and let me ascend in my youthful
+enthusiasm. On the fifth day we reached the south summit of Kanchenjunga, and we
+descended, with luck, to the Normal Route where we joined other members of the
+
+[PAGE 419 | chars=560 | img=1 | sospechosa=False]
+expedition.
+On any climb, I remain chronically curious to explore everything around me. When
+I’m not deliberately thinking about it, the acclimatization to altitude occurs by itself.
+Marko Prezelj in the French Alps. Photo: Manu Pellissier
+Since the late 1980s Slovenian alpinist Marko Prezelj has consistently made
+successful expeditions to peaks around the world, succeeding in all forms of
+alpinism. He has climbed many high-altitude summits as well as new routes on
+demanding summits in the mountains of the Alps, Patagonia, Alaska, Peru, Canada,
+and Iran.
+
+[PAGE 420 | chars=1057 | img=1 | sospechosa=False]
+Marko Prezelj descending after making the first ascent of an unnamed, unclimbed
+20,000-foot (6,000m) peak while acclimating to attempt Makalu (27,825', 8,481m) in
+Nepal during a 2011 expedition. Photo: Steve House
+In some countries it is possible to find special nitrogen houses built for
+World Cup–level competitive athletes. These houses change the ratio of
+oxygen to nitrogen in the air to simulate altitude; you can rent time in them
+like a high-altitude hotel. In a few places in North America, especially in
+California and Colorado, you may have easy access to 13,000- or 14,000-foot
+(3,962- or 4,267-meter) peaks. Breathing exercises with masks that restrict
+airflow have also been studied, and found ineffective. The US military favors
+the use of unpressurized aircraft flying at high altitudes as their low-pressure
+environment.
+Most of the studies on hypoxic training have been completed without
+control groups doing the same exercises at normal altitudes. Because of this
+flaw it is impossible to separate the improvements in performance from the
+
+[PAGE 421 | chars=1221 | img=1 | sospechosa=False]
+training effect resulting from the ongoing physical exercise and the
+artificially induced hypoxia. When used under close supervision these
+modalities return, at most, a 1 percent improvement in VO2 max. That 1
+percent may be the difference between first place and fifteenth place in the
+Olympic marathon, but for climbing at high altitude, the performance gain
+does not seem relevant.
+When planning an expedition try to research routes where you can easily and safely reach a
+high elevation for acclimatization. Here two climbers ascend an easy snow peak in the
+Karakoram Range in Pakistan. Photo: Steve House
+Is IHE for Climbers?
+The important question for climbers is whether or not this approach could
+help us to pre-acclimate before a high-altitude expedition. No studies
+concerning intermittent hypoxia have been made concerning climbers or
+trekkers ascending to very high altitude, which we would define as above
+16,000 feet (4,900 meters). When you speak with altitude experts, most
+quickly point out that it is unknown if the modality of these tents, which work
+by pulling oxygen from the air as opposed to lowering the pressure, trigger
+precisely the same physiologic response as does the decreased pressure that
+
+[PAGE 422 | chars=2243 | img=0 | sospechosa=False]
+you experience as you ascend. This is one problem. The second big problem
+for alpinists is that it simply takes a long time to travel from your home to the
+high mountains.
+In 2003, we conducted our own experiment with hypoxic tents. Before
+traveling to Pakistan, Steve slept in a tent that lowered the oxygen content of
+the air to the equivalent of 10,000 feet (3,048 meters) for several weeks. It
+took seven days of travel from Steve’s home to reach 10,000 feet again in the
+Karakoram; he felt no extra acclimatization. The tent rental had been
+expensive, and it was difficult to sleep with the noisy compressor switching
+on and off all night. He actually acclimated worse than usual on that
+expedition, most likely due to a recent illness. We did not repeat the
+experiment.
+The Central Governor Theory
+The central governor theory predicts IHE as a pre-acclimatization supplement
+to altitude will not be useful because, according to this theory, it is the heart
+that limits exercise performance at altitude, as well as at sea level. The central
+governor theory leads us to the conclusion that the only altitude training that
+will be of any value are modalities that contribute to increases in the amount
+of oxygenated blood reaching the heart muscle itself. Going back to
+fundamentals, remember that the heart needs the same amount of oxygen to
+produce one full contraction at sea level as it needs at 8,000 meters. More red
+blood cells delivering more oxygen to the heart muscle has been identified in
+studies as a limiting factor for increasing performance at altitude. In testing,
+no amount of time spent in an altitude tent or nitrogen house resulted in
+increased red blood cell counts.
+Right now there is zero evidence that the body will perform better on a
+climb at moderate or high altitude after IHE. We would like to see a well-
+designed study aimed at rapid ascents to moderate altitudes (below 13,000
+feet/3,962 meters), as this seems the only likely area for successes for these
+tools.
+Go High, Naturally
+The most relevant type of pre-acclimatization is to have access to relatively
+high mountains all year long. Anatoli Boukreev, who made his home in
+Kazakhstan, wrote: “To maintain a basic level of adjustment to altitude and to
+
+[PAGE 423 | chars=2337 | img=0 | sospechosa=False]
+keep up endurance, my routine training includes rapid ascents on 10,000- to
+13,000-foot (3,048- to 3,962-meter) high peaks all year.” For those lucky
+enough to live in Colorado, California, Washington, or Western Canada, this
+is not unreasonable and seems likely to be the best way to help yourself
+perform at altitude in the long term. Any adaptations must be the result of
+years of repeated exposure to exercise at these moderately high elevations.
+This matches our own observations of native altitude dwellers and highly
+experienced high-altitude mountaineers, and we would hypothesize that this
+adaptation is long-term and in fact the result of increased capillarization of
+the heart muscle itself, which allows the heart to beat more strongly and with
+greater stroke volume at altitude.
+PREPARING YOUR BODY TO GO HIGH
+Pre-Expedition Weight Gain
+There is a persistent idea in expedition climbing that you should gain weight
+before an expedition because one invariably loses weight at high altitude.
+This has considerable anecdotal evidence in successful 8,000-meter peak
+climbers such as Jerzy Kukuczka. However, there are many more examples
+of climbers—Messner, Habeler, Bonatti, Scott, Prezelj, and Bookreev, to
+name just a few—who accomplished their greatest climbing in the peak
+fitness of their lives. A quick look through archival photographs of these
+climbers will reveal that they were very slim in their primes.
+Personally we don’t like the “fat down low to be fit up high” philosophy.
+In fact we believe that it slows acclimatization. Our experience is that extra
+body mass puts more stress on your circulatory and respiratory systems. The
+less energy your body has for acclimatization, the less well one acclimates.
+Marko Prezelj, who concurs with this theory, acclimates better and more
+rapidly than anyone we’ve climbed with; his 5’10” frame carries a mere 145
+pounds. Boukreev was also tall and thin. Denis Urubko, among the most
+accomplished alpinists on 8,000-meter peaks in history, is also tall and lean.
+Five pounds of fat is five pounds of extra tissue to keep oxygenated and fed
+no matter what it’s made of. Remember the piano mover analogy from
+chapter 3? On your next training mission bring an extra half-gallon of water,
+or four additional pounds, and see if you don’t notice the weight by the end
+of the day.
+
+[PAGE 424 | chars=1095 | img=1 | sospechosa=False]
+Some argue that being overweight gives them valuable energy stores up
+high. Accessing subcutaneous fat and metabolizing it is more expensive from
+the physiological standpoint than is accessing intramuscular fat and fat stored
+around your organs. Recall from the previous chapter that we have enough of
+the intramuscular and intra-organ fat to fuel many hundreds of miles of
+running.
+Our view is that you want to be as healthy and fit as possible when you
+depart on your expedition or climb. Your body will have a lot of stress to
+cope with and the healthier it is, the more easily it will deal with the
+challenges to come. Expeditions are stressful, and the final weeks before
+departure are full of last-minute tasks, spending time with family, and of
+course making sure you’ve packed all of your equipment. If you’ve
+completed a long-term training program, the drop in intensity and volume of
+physical work will have the effect of creating a period of super-fitness exactly
+when you need it most.
+Colin Simon ascending a route on Mount Sneffels (14,157', 4,315m) in Colorado. Photo:
+Steve House
+
+[PAGE 425 | chars=2046 | img=1 | sospechosa=False]
+Staying Healthy
+Staying healthy on long expeditions in developing countries can be one of the
+biggest challenges to the climber. Paying a bit more money to stay in cleaner
+hotels and lodges, hiring more experienced base camp staff, and using a
+reputable trekking agency to help you organize your logistics all pay
+dividends in staying healthy. A wonderful, but expensive, solution is to bring
+an expedition doctor. A better alternative for most expeditions is to have a
+doctor familiar with expedition climbing and developing-world travel help
+you assemble a solid arsenal of medicine, and be available to consult with
+you by satellite phone.
+Eating at Altitude
+We’ve already discussed nutrition extensively in the previous chapter, but
+here’s the reminder: at altitude, everything is magnified—including your
+need for eating well. We follow three simple rules:
+Try to eat frequently; every two hours is ideal.
+Eat as much as you can while at base camp.
+Eat lightly and mostly carbohydrates while acclimating and climbing.
+Appetite is an excellent indicator of acclimatization, and therefore
+performance. Exploring why this might be will illuminate some basic truths
+we’ve already learned about acclimating.
+When you go to a new altitude, and stay there, your appetite is usually
+weak. In our experience it will be good for the first two to six hours after you
+arrive, and then it will diminish as your body registers the new altitude. Use
+this window of time when you’re feeling good one of two ways: either get a
+bit higher to stress the system—1,000 feet (305 meters) higher is highly
+relevant to furthering your acclimatization—or use the time while you still
+have an appetite to eat and drink. Eat simple foods that are palatable and easy
+to digest. Nothing processed. A handful of roasted, unsalted cashews and half
+a packet of ramen noodle soup without the spice packet is plenty; dehydrated
+potatoes flavored with melted cheese is a feast. Expecting a diminished
+appetite, and eating while you can, will help your body get the calories it
+
+[PAGE 426 | chars=6 | img=0 | sospechosa=False]
+needs.
+
+[PAGE 427 | chars=1573 | img=0 | sospechosa=False]
+W
+The Khumbu Cough
+____________
+By Steve House
+e crossed the last glacial stream and walked into Makalu Base Camp after
+seven long, wet days of trekking through the end of the monsoon. It had been a
+difficult trip to here: cancelled flights, porters stealing some loads and
+breaking into others, and coaching two friends who had not been to the Himalaya
+before. I approached the kitchen tent and heard the distinctive, hollow sound of a deep
+cough.
+“Oh, dammit!” I stopped in my tracks, staring at the tent door, suddenly afraid to go
+in despite my chill and hunger.
+Ian looked at me quizzically.
+“Our cook is sick. That’s not good.” I went inside, accepted a cup of tea, made the
+introductions, and began to inquire about the kitchen’s sanitation precautions.
+On Himalayan expeditions it is mandatory that the expedition hire a base camp
+cook to prepare meals and serve the government-assigned liaison officer. The same
+cook also serves all the base camp meals for all the members, which is a huge benefit,
+especially when you find a good cook who can prepare diverse and tasty meals. Chest
+infections are common because the immune system is depressed by the other stresses
+on the body and the dry, often raw state of mucous membranes in the nose and throat.
+Sure enough, within a week I had my own horrible cough. Vince, Marko, and Ian
+somehow escaped, but I stayed sick for the entire expedition. Vince and Marko climbed
+a new route on 25,190-foot (7,678-meter) Makalu II while I watched from below.
+When it came time to attempt Makalu itself, I was dragging far behind.
+
+[PAGE 428 | chars=329 | img=2 | sospechosa=False]
+The trek to Makalu takes you up the remote Barun Valley. Here two climbers complete
+the final leg of the trek to the Hillary Base Camp at 15,750 feet (4,800m) with the south
+face of Makalu (27,825', 8,481m) looming above. Photo: Marko Prezelj
+The Fresh and Nice Hotel in Khaplu, northeastern Pakistan. We did not have lunch here.
+
+[PAGE 429 | chars=2529 | img=0 | sospechosa=False]
+Photo: Steve House
+Entering a negative energy balance—losing weight—on an alpine climb
+is normal, whether it’s a one-day ascent of Mount Whitney or a sixty-day
+siege of K2. This is due to a number of factors: eating less, possible altitude
+illness, diuresis, increased time being physically active, heavier loads being
+carried, malabsorption of nutrients above 20,000 feet (6,100 meters), and
+elevated basal metabolic rate when you are living high. Body weight losses of
+5 percent are typical and should not affect performance. After climbing
+Nanga Parbat in 2005 Steve lost seventeen pounds, 11 percent of his body
+weight. This type of weight loss will affect strength and endurance, and if
+you’ve lost that much weight, your expedition is finished, with or without the
+summit.
+It can take months to recover from the stresses imposed on your body that
+caused the weight loss in the first place. Not to mention regaining the muscle
+and other vital tissues that were broken down during such an extreme
+catabolic period. Recall Steve’s story in chapter 2 of not allowing enough
+recovery after his Rupal Face climb before starting back into serious training.
+The lack of complete recovery came back to haunt him months later when he
+struggled to regain strength.
+The best altitude climbers invariably seem to be smart eaters. Ask
+someone about time spent on an expedition with Anatoli Boukreev how he
+would sit, teaspoon in hand, and consume an entire jar of jam for dessert in
+base camp. It might take him two hours, but he’d do it. While climbing, he
+would not eat much, preferring light, carbohydrate-rich dinners, sometimes
+only dried fruit for dinner and hot chocolate or coffee for breakfast. In his
+2001 book, Above the Clouds, Boukreev wrote: “Appetite at high altitude is
+an individual thing. For me it is generally best to consume as little as possible
+(while climbing), and then only those foods that are metabolized quickly.”
+We concur. As you ascend, eat frequent, small meals with the aim of
+maintaining your muscle glycogen stores. Eat as if you’re on a long training
+run or hike back home. An energy gel and a handful of nuts may be enough
+for dinner at a new elevation. This works for a number of reasons: When
+burdened with the work of acclimating, your body does not need the added
+strain of difficult digestion. It is also important to minimize the weight of
+food and fuel because you have to carry it all up there. Plus you have little
+time to devote to the difficult task of melting snow into water and heating
+
+[PAGE 430 | chars=192 | img=0 | sospechosa=False]
+enough water to make food. Forcing larger amounts of food at altitude may
+put you at risk of nausea and vomiting, a sure way to lose loads of fluids and
+calories that only have to be replaced.
+
+[PAGE 431 | chars=1042 | img=1 | sospechosa=False]
+A
+Expedition Eating
+____________
+By Steve Swenson
+Steve Swenson approaching Whiteman Falls, a classic ice climb in Alberta, Canada.
+Photo: Steve House
+t base camp where you are at altitude for extended periods, my one suggestion is
+to eat as much as you can. You can never eat too much. Your appetite will be
+naturally depressed, and if you let yourself succumb to that you will become
+progressively weaker. Force yourself to eat if you need to. If you really can’t eat, then
+you are moving up too quickly and need to go down to an elevation where you can eat
+more. I don’t believe that fancy diets with special foods are necessary—eat what you
+enjoy so you can get enough down, as long as it is a good mix of fats, proteins, and
+carbohydrates.
+Once you go high on the mountain and are eating your mountain food, weight
+becomes more of an issue, so it’s acceptable to have a more minimalist approach to
+food as it’s only for short periods of time. I can always tell who is strong enough to get
+up a high mountain by how they eat at base camp.
+
+[PAGE 432 | chars=2146 | img=0 | sospechosa=False]
+Past-president of the American Alpine Club, Steve Swenson has been climbing since
+1968 and made twenty expeditions to mountains in Asia. He has made ascents of K2
+and Everest without supplemental oxygen.
+The most common strategy for eating on expeditions is to follow your
+appetite—and the human appetite at altitude can be a strange thing.
+Slovenians love to eat raw garlic, six to eight cloves in a sitting, which they
+believe helps acclimatization. Many Americans, these authors not included,
+seem to be fixated on Pringles potato chips. We like strawberry jam on
+chapattis or canned mackerel in a spicy tomato sauce. Instant soups are
+popular, but from the nutritional standpoint, salty foods are best avoided. Salt
+is overused in most expedition kitchens. As is the case with too much water,
+too much sodium can cause trouble at altitude. Bring a supply of low-sodium
+instant soups and other simple, easily digestible foods from home.
+Caffeine: Help or Hindrance?
+Many altitude residents are known to drink frequent cups of black tea heavily
+laden with milk and sugar. Caffeine is commonly thought to be bad at
+altitude, because of its possible negative effects on sleep and fears of
+dehydration. In a thorough 2010 review, altitude expert Dr. Peter Hackett
+concludes: “Fears of dehydration from caffeine are exaggerated. Its effect on
+ventilation and cerebral circulation and its action as a psychostimulant are
+likely to be helpful at altitude. Caffeine may also help exercise performance
+at high altitude. Importantly, habitual caffeine users should not discontinue
+caffeine because of travel to altitude.” You will also remember from our
+discussion of nutrition that caffeine is known to have a positive effect on fat
+metabolism.
+HYDRATION AT HIGH ALTITUDE
+You will hear it frequently repeated that at altitude you must drink six liters
+of water per day. According to the Wilderness Medicine Newsletter, this is
+based on dehydration by exhaling 250 cc of water per hour, which computes
+to six liters per day. We have been unable to find any studies that measured
+this much dehydration by respiration. On Steve’s first expedition to Nanga
+
+[PAGE 433 | chars=1664 | img=1 | sospechosa=True | razones=potential_table_or_chart]
+Parbat in 1990 he and a German climber did drink six liters each on a rest day
+at 20,000 feet (6,096 meters). It was difficult and time consuming to melt
+enough snow to get so much fluid, and they both felt nauseous and
+uncomfortably bloated afterward, so much so that they couldn’t eat dinner. In
+fact too much water can result in problems because the body secretes
+abnormally large amounts of antidiuretic hormone at altitude, meaning you
+don’t pee off as much as you normally would.
+Steve House proving that he is not well hydrated at the third bivouac at 20,000 feet
+(6,100m) during the the first ascent of the Central Pillar of the Rupal Face of Nanga Parbat
+(26,660', 8,126m). Photo: Vince Anderson
+According to the most recent research the best indicator of hydration is
+the degree of your thirst. You should certainly endeavor to stay hydrated, but
+do not obsess about hitting six liters or peeing clear; straw-colored urine is
+ideal. There are in fact many stories of climbers staying out for multiple days
+above 8,000 meters with nothing to drink. This is not recommended, but a fit
+climber can survive and climb on much less than you think. It’s one paradox
+of alpine climbing that when you need fluids the most, while climbing hard
+and high, they are the most difficult to produce.
+At high altitude there are physiological reasons behind your abnormal
+thirst. After ten weeks at 20,000 feet (6,096 meters), total body water is 20
+percent above normal, plasma volume is 30 percent above normal, and total
+blood volume is 84 percent above normal. All that fluid starts as liquid you
+drink. That said, it should never be necessary to spend ten weeks above
+
+[PAGE 434 | chars=2227 | img=0 | sospechosa=False]
+20,000 feet. In our experience more than two weeks that high begins to
+produce diminishing returns of fitness.
+On expeditions you should bring a wide variety of herbal teas and drink
+flavors to keep yourself motivated to drink. Marko Prezelj insists on
+portering in at least one case of beer per climber to base camp. (You can’t put
+a price on morale!) When climbing, try to avoid cooking in the pot used to
+melt snow for water. This keeps your water tasting like water, since nothing
+dispels the urge to drink faster than water that tastes like ramen.
+SLEEPING AT ALTITUDE
+Sleeping well at altitude is both the most important thing and one of the most
+elusive. Plan ahead to be as comfortable as possible during an expedition.
+Your own tent, a wide, warm base camp sleeping bag, extra sleeping pads,
+pillow, and down booties—whatever it takes. Boukreev wrote: “After years
+of self-analysis, I know that the ability to fall asleep after hard work is an
+indication that my body is properly adjusting to the altitude. Difficulty falling
+asleep indicates that I must reduce the stress on my body and slow my rate of
+ascent.” You will recall that this concurs with the earlier discussion of
+autonomic nervous system balance between sympathetic and parasympathetic
+systems. An overstimulation of the sympathetic can leave you feeling wired
+and restless in bed, even when you’re exhausted.
+Sleep is made difficult by any number of factors, but the primary culprit
+is that your respiratory rate naturally drops when you go to sleep, leading to
+lower oxygen-saturation levels in your blood, which can cause periodic
+breathing that, if it’s bad enough, can wake you up. This breathing pattern,
+known as Cheynes-Stokes breathing, is exceedingly common during
+acclimatization. When Steve first gets to any new sleeping altitude above
+20,000 feet (6,096 meters), he knows he will not sleep a wink. Headaches, an
+inability to eat enough, feeling cold, periodic breathing, and general
+discomfort all will conspire against you. Expect it. Take some aspirin against
+the headache and keep a large thermos and your pee bottle nearby, put a hot
+water bottle in your bag, and frequently sip tea to soothe your throat.
+HOW FAST DO YOU DE-ACCLIMATE?
+
+[PAGE 435 | chars=2078 | img=0 | sospechosa=False]
+In one of the best studies of this question, sixteen-day residents of a 13,287-
+foot (4,050-meter) altitude were brought to sea level for seven days and then
+taken back to 14,107 feet (4,300 meters) and tested to assess acclimatization.
+They were found to retain about 50 percent of their acclimatization.
+Adaptation to higher altitudes is postulated to take longer to lose than
+adaptation to moderate altitudes. In Operation Everest III after thirty days in a
+chamber ascending to the equivalent height of the summit of Everest, the
+subjects’ hemoglobin levels were back to normal values after only four days
+at sea level. The previous hypothesis seems to conflict with this data, but we
+find that studies on altitude done in laboratories more often than not do not
+correlate to what we’ve experienced in the field. When we examine our own
+experience, look at the historical record of high-altitude climbing, and ask
+others, we find that the most common rule of thumb is that you lose your
+adaptation to altitude at about the same rate as you gain it.
+ALTITUDE ILLNESSES AND THEIR CAUSES
+As you ascend, your brain swells inside the rigid container of your skull.
+Picture a bag of potato chips at high altitude. This swelling of your most
+important organ can lead to acute mountain sickness (AMS) and high altitude
+cerebral edema (HACE). You may also encounter high altitude pulmonary
+edema (HAPE), the leaking of fluid into your lungs due to excessive blood
+pressure in the pulmonary capillaries. A full review of altitude illnesses is
+beyond the scope of this book and indeed there are many good books devoted
+solely to this subject. The most compact, simple, and concise book is Dr.
+Peter Hackett’s Mountain Sickness. Dr. Charles Houston’s book Going
+Higher is the classic in the field and delivers much rich history written by one
+of the pioneers of altitude medicine. Mike Farris’ The Altitude Experience is
+a comprehensive and up-to-date treatment of the full spectrum of altitude
+issues and covers the science as well as a number of specific
+recommendations for climbers.
+
+[PAGE 436 | chars=1122 | img=1 | sospechosa=False]
+Bruce Miller and Steve House at a bivouac at 23,620 feet (7,200m) with typical symptoms
+of altitude illness, including lassitude and edema of the face and extremities. Photo: Bruce
+Miller
+Field Treatment for Altitude Illnesses
+All altitude illnesses have, to use Dr. Hackett’s popular dictum, three cures:
+descent, descent, and descent. Failing descent, medical doctors have studied a
+number of drugs, some of which will help to buy you time so that you can
+descend.
+Altitude Drugs
+Climbing at altitude seems to bring out the drug users. In no other area of
+climbing do people take so many medicines to try to help themselves adapt. I
+want to discuss drugs used at altitude from the perspective of training and
+performance. The previously mentioned books will discuss in much more
+detail how these drugs actually work and when they are contraindicated. As
+always, a medical doctor must be consulted before ingesting any of these
+medicines.
+Disclaimer
+The following descriptions of prescription drugs, over-the-counter medicines, vitamins,
+and nutritional supplements are for informational purposes only. You should consult
+
+[PAGE 437 | chars=2093 | img=0 | sospechosa=False]
+with your physician concerning the proper use of any of these items. If you find that
+you are suffering from the symptoms of any physical or medical condition, you should
+consult with your physician or other qualified health care provider immediately. Do not
+avoid or disregard professional medical advice or delay in seeking it because of
+something you have read in this book.
+Most of the properly designed clinical studies related to altitude medicine
+are conducted at altitudes below 13,000 feet (3,962 meters), which is not
+really high altitude in the sense of mountaineering, so right away most of
+these studies should be viewed skeptically if your goal is to climb high.
+Aspirin
+Aspirin is perhaps the most common, and one of the most helpful medicines
+to have on an expedition. It has long been the practice of many high-altitude
+mountaineers to take a children’s aspirin daily to help thin the blood;
+remember that your plasma volume drops as you ascend. Buffered aspirin can
+be nice in the event you want to take it on an upset stomach while at altitude.
+We found no studies that show any effects, positive or negative, of taking
+aspirin at altitude.
+Acetaminophen
+Acetaminophen, or Tylenol, is a great drug to have on an expedition for its
+fever-reducing capacity and as a headache medicine at altitude. Tylenol PM
+is popular at many base camps because it contains acetaminophen as well as
+diphenhydramine, which is the active ingredient in Benadryl and causes
+drowsiness as well as being a cough suppressant. It is a very mild respiratory
+depressant, so should be used very sparingly at altitude and not at all above
+base camp.
+Non-Steroidal Anti-Inflammatories (NSAIDs)
+NSAIDs, such as ibuprofen (Advil) and naproxen (Aleve), may be the most
+used medicines at altitude. These medicines are effective at helping with
+altitude headaches, a common cause of sleeplessness. We suspect that the
+same anti-inflammatory effect they have on the muscles acts on the brain and
+the brain swelling that is the root cause of AMS (acute mountain sickness)
+and HACE (High Altitude Cerebral Edema).
+
+[PAGE 438 | chars=2187 | img=0 | sospechosa=False]
+A 2012 study found that 600 mg of ibuprofen three times a day starting
+six hours before ascent resulted in a 26 percent reduction in symptoms of
+Acute Mountain Sickness versus the placebo group. How this works and
+whether or not ibuprofen will replace acetazolamide as the altitude drug of
+choice remains to be learned.
+The downside of NSAIDs is that because they take a lot of water to
+process in your kidneys, they dry your throat, make you thirsty, and therefore
+tend to exacerbate any dry-air or altitude cough you might have.
+Acetazolamide (Diamox)
+Acetazolamide is a well-understood and frequently used medication for
+prevention and treatment of Acute Mountain Sickness by North Americans.
+We find that Europeans use this drug much less frequently.
+There are good studies that show it works to both prevent and treat AMS.
+As with any medication, there are responders and nonresponders. We’ve
+personally climbed with and without it at elevations of up to 26,000 feet
+(7,925 meters). It does help us to sleep, though we find ¼ tablet (62mg)
+before bedtime to be enough to affect improved sleep without the annoying
+side effects of having to pee all the time (it’s a diuretic). The tingling of
+fingers and toes that is a usual side effect is distracting during technical
+climbing.
+In our experience Diamox is not the altitude wonder drug people want it
+to be. We have concluded that it is only marginally effective in relieving
+AMS symptoms, and the side effects are annoying. We haven’t used it in
+about ten years.
+Need another reason to skip the Diamox? Acetazolamide has been found
+in studies to worsen performance of high-intensity tasks that involve
+prolonged whole-body effort or rapidly repeated local muscular effort.
+Dexamethasone
+Dexamethasone is a steroidal anti-inflammatory used in the treatment of High
+Altitude Cerebral Edema (HACE) and sometimes High Altitude Pulmonary
+Edema (HAPE). In North America this must be prescribed and administered
+by a physician and is available as a tablet or as an intramuscular injection.
+We’ve heard, but not observed, that it is becoming common to use “Dex”
+in an attempt to prevent symptoms brought on by insufficient acclimatization,
+
+[PAGE 439 | chars=2138 | img=0 | sospechosa=False]
+effectively as a performance aid. It seems unlikely to have significant benefits
+in this way and there is little science to back up this type of use. The best
+study showed an almost immeasurable preservation of individual VO2 max at
+altitude; this test was conducted at only 14,750 feet/4,559 meters.
+Tadalafil and Sildenafil
+Tadalafil (Cialis) and sildenafil (Viagra) came onto the altitude-medicine
+scene with quite a lot of buzz. We have not known anyone who has taken
+sildenafil or tadalafil prophylactically against the effects of altitude. In some
+well-designed studies it has been shown to prevent HAPE and significantly
+increase an athlete’s abilities to exercise at altitude. As is often the case with
+these studies, the modalities and altitudes don’t strongly correlate to what
+we’re interested in as alpine climbers. The best study used a 10-kilometer
+time trial on a road bike at 3,874 meters, quite different than the intensity and
+the task faced by a mountaineer.
+While these drugs have been hailed as a major advance in the field
+treatment of HAPE, in our one experience we have been unimpressed.
+Phenergan
+Phenergan is an anti-nausea medication that climbers have used successfully
+at altitude to help reduce the nausea and vomiting often inherent in climbing
+to very high elevations. As does aspirin for a headache, this drug has the
+advantage of making the symptom tolerable without completely masking it.
+This is important because if your nausea (or headache) gets worse you may
+have Acute Mountain Sickness—and that needs to be treated with immediate
+descent.
+Ginkgo Biloba
+Ginkgo biloba became the focus of a lot of attention after a 1996 French
+study caught the eye of Dr. Peter Hackett. Hackett designed further studies
+carried out at Pikes Peak in Colorado, and they do show that Ginkgo biloba
+reduces the incidence of AMS, though not as well as acetazolamide, which
+was used as a control. The latest review states that the primary challenge to
+investigating whether Ginkgo biloba is effective for preventing or
+ameliorating AMS symptoms is the lack of standardization in the Ginkgo
+biloba preparations themselves.
+
+[PAGE 440 | chars=1862 | img=0 | sospechosa=False]
+Ginger and Garlic
+Ginger and garlic are two common foods that many high-altitude climbers
+swear by. There is no scientific evidence to support their efficacy as an
+acclimatization aid, but these foods have never been studied.
+Iron
+Hypoxia (low blood oxygen) is known to increase the demand for iron in
+athletes training at altitude and many, especially women, may prove to be
+iron deficient. Again, few altitude studies have been conducted, but
+differences in iron status was proposed as an explanation of differences in
+individual hematological response, meaning differing abilities to generate
+new red blood cells at altitude.
+Hemoglobin, the iron-containing protein in our red blood cells, is an
+important determinant of oxygen transport, but iron is only one factor in the
+complex biochemistry of oxygen transport. If you’re not sure if you are iron
+deficient, get tested, as recommended in the previous chapter. You want to
+make sure your iron levels are within normal range before embarking on an
+expedition to altitude.
+Having above-normal levels of iron is unhealthy and so supplementation
+must be done intelligently, if at all.
+Supplemental Oxygen
+Supplemental oxygen is by far the most effective drug at altitude. A three-
+liter bottle holds about 720 liters of compressed oxygen. Typical flow rates
+are one to four liters per minute for climbing and one liter per minute for
+sleeping. So it follows that you have 180 minutes to 720 minutes of climbing
+or rescue oxygen in one full three-liter bottle. Above four liters per minute is
+too much, and at higher flow rates it becomes toxic. Guided parties on
+Everest reportedly carry three to five bottles per client on a summit day.
+Small, privately funded expeditions can rarely afford to have bottled oxygen
+as a base-camp emergency drug due to its high up-front cost and the expense
+of transporting it.
+
+[PAGE 441 | chars=1010 | img=1 | sospechosa=False]
+I
+Alone with HAPE
+____________
+By Steve House
+n 2009 I was alone at 21,000 feet (6,401 meters) on the west face of Makalu when
+an unexpected storm began. I decided to wait out the bad weather since I had a tent
+and plenty of food and fuel. The second night of the storm I noticed a funny noise in
+my lungs and realized I had high altitude pulmonary edema (HAPE). I immediately
+took sildenafil as well as nifedipine, the more traditional drug indicated for HAPE. At
+first light I began to fight my way down 3,300 feet (1,006 meters) of exposed down
+climbing and rappelling in a raging storm. I had real difficulty breathing and was
+scared. My pulmonary edema continued to get a lot worse, even after I got to base
+camp at 13,800 feet (4,206 meters). My symptoms weren’t relieved until I walked
+down below 11,000 feet (3,353 meters) the next morning.
+Steve House, very weak and very sick, prepares to leave the tent at first light. His
+HAPE continued to worsen over the next twenty-four hours. Photo: Steve House
+
+[PAGE 442 | chars=267 | img=2 | sospechosa=False]
+The first rappel anchor at the top of a long descent. Since Steve did not take drugs
+prophylactically to aid his acclimatization, starting the medicine may have bought him
+enough time to be able to extricate himself from a very dangerous situation. Photo:
+Steve House
+
+[PAGE 443 | chars=2386 | img=0 | sospechosa=False]
+Steve House tries to catch his breath just a few feet below the summit of Nanga Parbat
+(26,660', 8,126m). Photo: Vince Anderson
+Using oxygen to ascend lowers the altitude of the peak you’re climbing.
+Supplementing with a flow-rate of two liters per minute effectively reduces
+the summit of Everest by 3,300 feet or 1,000 meters. This classifies it as a
+performance-enhancing drug in our book. Some argue that supplemental
+oxygen is a tool, like an ice ax or a rope. However, a tool is an inert object.
+Supplemental oxygen is a gas that you inhale to endow yourself with physical
+capacities you otherwise wouldn’t have. Administering drugs to an athlete,
+whether by injection, pill, or gas, to enhance physical performance is the
+definition of doping.
+Everest was very nearly ascended without supplemental oxygen during
+the British expedition in the 1920s and again in 1952, the year before the first
+ascent. In 1939 German-American climber Fritz Wiessner climbed within
+660 feet (201 meters) of the summit of K2 without supplemental oxygen. One
+wonders how different the history of climbing would be had they succeeded.
+We believe that the use of supplemental oxygen is ethical to facilitate
+emergency descent, to keep someone alive while awaiting improved weather
+that would allow an emergency descent, or by rescue personnel trying to
+reach a patient.
+BE TOUGH AND SMART
+Acclimatization turns out to be a fine microcosm of alpinism, embodying so
+much of what makes climbing mountains compelling and interesting. It takes
+years of apprenticeship in the various acts of climbing rock and ice to gain
+the efficiencies you need before beginning to climb really big mountains.
+Having a healthy and strong heart and robust diaphragm muscles are
+exceedingly important and can only be developed by years of climbing and
+training. Arriving at the start of an expedition to high altitude in prime fitness
+and extraordinary health is as important as clear skies on summit day. What
+you eat and how much you can eat becomes critical. Arriving at a new
+altitude, your body will react differently than others. Your own body will feel
+a bit differently each time you go high.
+In all of these ways, climbing at high altitude becomes a goal and a
+specialty in and of itself. The only way to improve is to do it often. Boukreev,
+who we’ve mentioned frequently, once summited four 8,000-meter peaks in a
+
+[PAGE 444 | chars=2752 | img=0 | sospechosa=False]
+span of four months. Based on these types of experiences he was able to
+climb 26,906-foot (8,201-meter) high Cho Oyu in five days with no prior
+acclimatization. Of course he had summited 8,000-meter peaks without
+supplemental oxygen five times in the previous twelve months, including
+Everest twice. Cho Oyu in five days was only possible in his mind and body
+after he had spent countless weeks living and climbing above 8,000 meters
+and even more months living and climbing above 16,404 feet (5,000 meters).
+After studying this chapter, you will be familiar with the basic science of
+acclimatization. To learn the art of acclimatization, you must climb high
+yourself. We feel compelled to warn people embarking on high-altitude
+climbing for the first time: It is uncomfortable, painful, and often sickening.
+There is, as is so often the case with climbing mountains, a fine line between
+being tough and being smart. You have to be both. Successful high-altitude
+mountaineers are survivors who look to the long-term success and not the
+short term of a single day, a single summit, or even a single expedition.
+Listen to your body and what you are feeling. Listen carefully. Each
+experience going high is a lesson. Make frequent adjustments to your
+expectations based on the changing realities of your body’s performance,
+weather, conditions, and partners. It will get easier the more you climb.
+“You get these high-powered people who want to climb Mount Everest, they
+spend $85,000 . . . there is a Sherpa in the front pulling, a Sherpa in the back
+pushing, carrying extra oxygen bottles so you can cheat the altitude. You haven’t
+climbed Everest. The purpose of climbing something like that is to affect some
+kind of spiritual or physical change. When you compromise the process, you’re
+an asshole when you start out, and you’re an asshole when you get back.”
+– YVON CHOUINARD, founder of Patagonia
+Altitude: A Sufferfest
+After winning the grueling Mount Elbrus running race Kevin Cooney was invited to
+join a 1991 Soviet expedition to Everest. There he partnered with the second-place
+finisher on Elbrus, Anatoli Boukreev, in a speed attempt during which they used
+Adidas javelin spikes with super gaitors up to Camp 2 in the Western Cwm. The
+expedition was an eye-opening experience in the Soviet climber’s toughness and
+created a strong friendship between Cooney and Boukreev. A few years later Kevin
+remarked to author Scott Johnston while the pair was at 22,966 feet (7,000 meters) on
+K2 that high-altitude climbing is like having the flu all the time: “If I felt this shitty at
+home I’d call in sick at work.” Yet, far from being able to pull the covers up and have
+another bowl of chicken soup, they were trying climb the world’s second-highest
+
+[PAGE 445 | chars=9 | img=0 | sospechosa=False]
+mountain.
+
+[PAGE 446 | chars=1934 | img=0 | sospechosa=False]
+I
+The Art of Suffering
+____________
+By Voytek Kurtyka
+*Originally printed in Mountain Magazine, #121, May/June 1988. Reprinted by
+permission of Voytek Kurtyka.
+t’s hard to believe, but the tongue-in-cheek speculation in the pub in the ’70s has
+become a Himalayan reality of the ’80s. We once joked about climbing naked at
+night (the ultimate lightweight), and it’s now happening! During the past few years
+a new Franco-Swiss generation have made a number of ascents at night, and given the
+circumstances, they might well be considered naked. But no perverse sense of humor
+drove them to choose such outrageous tactics, rather a spirit of adventure and sporting
+calculation.
+There was once much truth in the saying “alpinism is the art of suffering.” The
+masters of this art ruled and shaped Himalayan climbing. Neither age nor lack of ability
+deterred the masters of suffering from achieving their aims. To survive intense cold,
+starve for days on end at high altitude, and still be able to wade through deep snow, a
+man requires a peculiar and stolid brand of passion and determination. A prerequisite
+for Himalayan climbing was an ability to accept pain. It was considered a sort of
+psychological triumph of mind over matter.
+Only a few appreciated the psychological costs, yet it is true that inner strength is
+sometimes mirrored by an outward callousness. Physical dangers and the distress of
+partners may be blotted out. Hard work and suppressed fear, when combined with
+competitive determination, tend to narrow the field of vision. I am sadly convinced that
+egocentricity and a kind of inner deafness are common personality blemishes in our
+climbing community, more so than many care to admit.
+Am I merely being sarcastic? I may be, but not without reason. Too often heroic
+performances are achieved at the expense of partners. “He’s tired, well so am I.
+Someone’s coughing behind? There’s always someone coughing behind . . .”
+
+[PAGE 447 | chars=1653 | img=1 | sospechosa=False]
+Voytek Kurtyka during the ascent the 10,000-foot (3,000m) west face of Gasherbrum
+IV (26,001’, 7,925m) which he and Robert Schauer climbed in alpine style to the North
+Summit in 1985. Photo: Robert Schauer
+This attitude is not an inevitable consequence of Himalayan climbing. The choice
+of a partner in the Himalaya is increasingly important to the successful lightweight
+group. If there is a strong bond, stronger than just companionship, an individual is less
+likely to miss possible fatal signs of distress in a partner.
+I believe that the latest trends exhibit different qualities than those of the traditional
+masters of suffering. They are successes both in sporting and human terms. Extreme
+lightness, the ease of action, and the natural relationship with the mountain
+environment characterize these ascents. Mind and body seem to listen to a new voice,
+follow a different rhythm. Suffering has been replaced by composure as the long hours
+of the night are paced away. In two of the following ascents, it is astonishing that the
+climbers seem not only to have deceived the human psyche, but also the human body
+since acclimatization was minimal. Possibly the speed of the ascents, with only short
+spells at altitude, prevented deterioration. Erhard Loretan for one is convinced that by
+depriving the body of sleep, stagnation is inhibited and the chance of edema and
+altitude sickness is reduced.
+The first ascent I will relate was a relatively cautious affair on the Abruzzi Spur of
+K2 climbed in July 1985. The team members, Loretan, Eric Escoffier, Yves Morand,
+and Jean Troillet, acclimatized traditionally, spending one night at 8,000 meters
+
+[PAGE 448 | chars=2244 | img=1 | sospechosa=False]
+(26,247 feet). At midnight on July 3, they left base camp at 5,000 meters (16,4040 feet)
+and by 10 a.m. were at Camp 2 at 6,800 meters (22,310 feet). Here they stayed until 7
+a.m. the following morning. Previous ascents from this point had taken at least three
+days, but the plan now called for a single push. At 11 a.m. they reached Camp 3 at
+7,300 meters (23,950 feet), where the lads fancied a “picnic” and waited for dusk.
+Leaving behind bivy gear and even the stove, they climbed through the night and
+reached the summit at 2 p.m. on July 6, having climbed 1,800 meters (5,906 feet)
+without sleep. They descended to Camp 3 before nightfall and down to base camp the
+next day.
+Next, the east face of Dhaulagiri, which Alex Maclntyre, René Ghilini, and I had
+first climbed in 1981. The Swiss team consisted of Loretan, Steincr, and Troillet, and
+this time they chose winter for their night-naked tactics.
+The team spent little time acclimatizing, spending one night at 5,700 meters (18,700
+feet) and climbing to 6,500 meters (21,325 feet) on the NE Ridge as a warm-up. At
+midnight on December 5, they left base camp and climbed to the camp at 5,700 meters.
+Here they rested in a snow hole, departing at midnight on the 2,500-meter (8.200 feet),
+50-degree ice face. This time they were not only naked, but cheeky: no ropes,
+hardware, sleeping bags, or bivy tent; just their one-piece suits, one stove, and a
+chocolate bar each. Winter in the Himalaya is characterized by continuous hurricane
+winds and –forty degrees C, but the lads guessed the weather right. They climbed
+continuously for nineteen hours through the night and the following day, emerging on
+the summit ridge at 7,700 meters (25,262 feet) at 7 p.m. Here they sat out the night,
+huddled together, brewing drinks during twelve hours of what Loretan described as
+“convulsive shivering.” At first light the desire for the summit was still with them and
+at 8 a.m. they set off again, reaching the summit six hours later. They descended
+immediately and at 2 a.m. reached their snow cave at 5,700 meters (18,700 feet).
+Voytek Kurtyka leading on the eighth day of the first ascent of the south face of
+Changabang (22,520', 6,864m) in September 1978. At this point they had climbed the
+
+[PAGE 449 | chars=3470 | img=0 | sospechosa=False]
+crux of the route, but did not know what lay ahead. Photo: John Porter
+This incredibly bold and cold feat is to me more inspirational and revelatory than
+frenzied 8,000er collecting. These three had discovered a new secret, proved the
+possibilities of extremely lightweight winter ascents, and suffered successfully
+together. Peak bagging is a form of emotional consumption, a sign of a mountaineer
+overwhelmed by a desire to collect. If there is such a thing as spiritual materialism, it is
+displayed in the urge to possess the mountains rather than to unravel and accept their
+mysteries. Adventure is thus replaced by a regimen of routine actions and emotions.
+The collectors make clever use of the magic of numbers such as 8,000 and 14 x
+8,000. These figures were once symbols of extremes in Himalayan achievement, but
+now have been skillfully turned into commercial measures of mountaineering fame.
+Numbers are simple and understandable, even by those who have never had cold
+fingers. The demand for numbers is unlimited. The number eaters gulp them greedily,
+for they confirm the illusion of possession and soothe the nerves of the consumers.
+It is difficult to imagine a sport without numbers, and many now classify
+mountaineering as sport. No doubt, there is excellent sport to be found in the hills, but
+is it merely sport? How do we excuse the common and horrifying presence of death in
+the mountains? Do we really accept it as part of a funny game and competition? I
+believe that the inner response that drives us onto the precipices and into danger has
+nothing to do with competition. As an activity, it expresses the classical opposition of
+the urge for self-preservation and the need to test mortality. To feel in control of one’s
+fate spontaneously frees the spirit from mortal skin. While sensing these frontiers, a
+mountaineer experiences his greatest joy. How much of this is expressed in collecting
+numbers? To me, the Swiss ascent of Dhaulagiri, gambling with their nakedness at
+night, was a return to the essence and good taste in mountaineering.
+In 1986, there were two superb night-naked-style ascents on Everest and K2. The
+first, an ascent of Everest’s fine Japanese/Hornbein Couloir Direct, was made by
+Loretan and Troillet. With them was Beghin, but he rebelled after the first night, when
+instead of sleep the team climbed a mere 2,000 meters (6,560 feet). The total ascent
+time from the base of the wall to the summit was forty hours! Almost as incredible was
+the time of descent. Finding the snow in condition, the pair made a sitting glissade (in
+Polish this is literally translated as “arse sliding”) down the majority of the route and
+reached Advanced Base Camp in only four hours. As a Pole, I find it difficult to stay
+cool knowing that the Swiss have beaten us at one of our national sports! I don’t mind
+hangliding or parapenting from 8000ers, but I am boiling with rage to know that these
+two Swiss have experienced the greatest arse slide in the world! This very rapid ascent
+was preceded by a five-week stay during the monsoon in a base camp at 5,500 meters
+(18,045 feet). Acclimatization above base camp, however, was minimal. They spent
+one night in Advanced Base Camp (ABC) at 5,850 meters (19,029 feet) and ascended
+two 6,500-meter (21,325-foot) neighboring peaks.
+That was enough; all other energy was saved for the face. They left ABC at 10 p.m.
+on August 28 carrying no more than had been used on Dhaulagiri. The first 2,000
+
+[PAGE 450 | chars=1524 | img=1 | sospechosa=False]
+meters (6,560 feet) took thirteen hours. At 11 a.m., the team had reached 7,800 meters
+(25,590 feet), where they spent the rest of the day continuously brewing up. At 9 p.m.,
+Loretan and Troillet continued without Beghin. Sometime after midnight, at about
+8,400 meters (27,560 feet), the intense cold and pitch darkness forced them to a halt.
+They huddled close together and waited for the cruelest hours to slip past. Around 4
+a.m. when the first glimmer of dawn had crept into the couloir, they set off and at 1
+p.m. they reached the summit. They lounged on top of the world for one hour. By 7
+p.m., and hopefully a little sore in the hind parts, they were 3,000 meters lower.
+Marko Prezelj and Matic Jost relax during a climb of Biarachedi (22,247’, 6,781m). K2
+(28,251’, 8,611m) on the left and Broad Peak (26,414’, 8,051m) are both visibile
+behind them. Both peaks have seen several history-making ascents. The Abuzzi Spur,
+the most frequently ascended route on K2, is visible as the right skyline. Photo: Steve
+House
+The one night and day ascent of the Abruzzi Spur of K2 by Benoit Chamoux is the
+simplest story to tell. He set out from base camp at 5 p.m. on July 4 and at 4 p.m. the
+next day he stood on the summit. Clearly, he had no time to sleep. A few days earlier
+he had made a sixteen-hour ascent of Broad Peak.
+When I met Loretan and Troillet in Kathmandu two summers ago, my curiosity
+provoked a few questions aimed at Loretan.
+“Do you train for climbs?”
+“No, the best training’s here,” tapping his forehead.
+
+[PAGE 451 | chars=1816 | img=1 | sospechosa=False]
+“Do you smoke or drink?”
+“No to the first, yes to the second.”
+“Any medications taken?”
+“Only mild sleeping pills, never anything to improve blood supply.”
+“What do you want most in high-altitude mountaineering?”
+“As difficult, high, and quick as possible; alpine style of course.”
+“What advice would you give to aspiring Himalayan climbers?”
+“Try to listen to and to understand your body systems.”
+Although the four climbs described here are athletic feats, their appeal is not that of
+sport, but lies in the style in which they were done. Traditional methods were
+abandoned in favor of a new approach.
+Whenever a climber leaves the known paths, he enters an area without rules or
+routines to rely on. The only advice comes from deep inside the self, and hopefully the
+motivation is true. At such moments, the mountaineer is creative, not merely a
+participant in sport. This creativity manifests itself in styles of climbing or in
+exploration of unknown areas. It is impossible to cram mountaineering into a sport
+framework. To me there are as many ways to experience the mountains as there are real
+and passionate emotional bonds with the mountains. If you allow my earlier sarcasm,
+permit me a momentary contact with the mystical. I conclude that mystery is essential
+to mountaineering. What is unveiled to the individual when involved with creative
+mountaineering forms part of a new bond with the mountain experience.
+One needs to recall only a few figures such as Bill Tilman, Naomi Uemura, or Gary
+Hemming. It is in forging true bonds rather than the collection of numbers or
+establishment of records that unveils a bit of mystery. But mystery remains a mystery
+and sport is sport.
+Voytek Kurtyka relaxing and hydrating near base camp before the ascent of the west
+face of Gasherbrum IV. Photo: Robert Schauer
+
+[PAGE 452 | chars=862 | img=0 | sospechosa=False]
+Polish climber Wojciech (Voytek) Kurtyka, born in 1947, was one of the most
+influential and important practitioners of alpine-style climbing in the Himalaya. He
+climbed many important new routes, always in small teams, expeditioning with
+many of the most important alpinists of the twentieth century: Alex MacIntyre, Jerzy
+Kukuczka, Doug Scott, Erhard Loretan, Reinhold Messner, and Yasushi Yamanoi,
+to name a few. In 1985 with Robert Schauer, he climbed the west face of
+Gasherbrum IV in alpine style to the summit ridge, an ascent considered by many to
+be one of the finest climbs of all time. Writing about that ascent in 2003 he said,
+“Strangely enough, the climbing community accepted the ascent as a finished work.
+That’s an obvious hint that alpinism is an art rather than a sport. Only in art does a
+missing piece contribute to the meaning of the piece.”
+
+[PAGE 453 | chars=230 | img=1 | sospechosa=True | razones=low_text_with_visuals]
+Steve House soloing across a short, dangerous section of rock at 21,000 feet (6,400m),
+carrying a pack with food, fuel, shelter, and clothing for a planned seven-day ascent of
+Makalu (27,825’, 8,481m) in 2011. Photo: Marko Prezelj
+

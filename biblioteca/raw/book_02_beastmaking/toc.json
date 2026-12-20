@@ -1,0 +1,545 @@
+{
+  "book_id": "book_02_beastmaking",
+  "source_file": "02_Beastmaking (Ned Feehally) (z-library.sk, 1lib.sk, z-lib.sk).pdf",
+  "total_pages": 361,
+  "metadata": {
+    "format": "PDF 1.4",
+    "title": "Beastmaking",
+    "author": "Ned Feehally",
+    "subject": "",
+    "keywords": "",
+    "creator": "calibre (6.15.1) [http://calibre-ebook.com]",
+    "producer": "calibre (6.15.1) [http://calibre-ebook.com]",
+    "creationDate": "D:20230411123610+00'00'",
+    "modDate": "D:20230411123610+00'00'",
+    "trapped": "",
+    "encryption": null
+  },
+  "toc": [
+    {
+      "level": 1,
+      "title": "ABOUT THE AUTHOR",
+      "page": 6
+    },
+    {
+      "level": 1,
+      "title": "CONTENTS",
+      "page": 10
+    },
+    {
+      "level": 1,
+      "title": "FOREWORD",
+      "page": 17
+    },
+    {
+      "level": 1,
+      "title": "INTRODUCTION",
+      "page": 21
+    },
+    {
+      "level": 1,
+      "title": "ACKNOWLEDGEMENTS",
+      "page": 28
+    },
+    {
+      "level": 1,
+      "title": "01: TRAINING: THE BASICS",
+      "page": 31
+    },
+    {
+      "level": 2,
+      "title": "WHY TRAIN?",
+      "page": 32
+    },
+    {
+      "level": 2,
+      "title": "CLIMBING, TRAINING & LIFE",
+      "page": 37
+    },
+    {
+      "level": 2,
+      "title": "CLIMBING IS THE BEST TRAINING FOR CLIMBING",
+      "page": 38
+    },
+    {
+      "level": 2,
+      "title": "GENETICS",
+      "page": 40
+    },
+    {
+      "level": 2,
+      "title": "CAN ANYONE CLIMB HARD?",
+      "page": 43
+    },
+    {
+      "level": 2,
+      "title": "A SHORT HISTORY OF TRAINING FOR CLIMBING",
+      "page": 48
+    },
+    {
+      "level": 1,
+      "title": "02: TRAINING STRUCTURE",
+      "page": 55
+    },
+    {
+      "level": 2,
+      "title": "STRUCTURING YOUR TRAINING",
+      "page": 57
+    },
+    {
+      "level": 2,
+      "title": "TAPERING",
+      "page": 61
+    },
+    {
+      "level": 2,
+      "title": "UPPER BODY, HAND & FINGER ANATOMY",
+      "page": 63
+    },
+    {
+      "level": 2,
+      "title": "BODY OVERVIEW",
+      "page": 64
+    },
+    {
+      "level": 2,
+      "title": "HAND",
+      "page": 71
+    },
+    {
+      "level": 1,
+      "title": "03: FINGER STRENGTH",
+      "page": 73
+    },
+    {
+      "level": 2,
+      "title": "WHAT IS ‘FINGER STRENGTH’?",
+      "page": 75
+    },
+    {
+      "level": 2,
+      "title": "WHERE DOES FINGER STRENGTH COME FROM?",
+      "page": 76
+    },
+    {
+      "level": 2,
+      "title": "FINGER MORPHOLOGY",
+      "page": 78
+    },
+    {
+      "level": 2,
+      "title": "IMPROVING FINGER STRENGTH",
+      "page": 79
+    },
+    {
+      "level": 1,
+      "title": "04: ACTIVE VS PASSIVE FINGER STRENGTH",
+      "page": 84
+    },
+    {
+      "level": 2,
+      "title": "TRAINING ACTIVE GRIP STRENGTH",
+      "page": 90
+    },
+    {
+      "level": 2,
+      "title": "TACTICS PART 1",
+      "page": 93
+    },
+    {
+      "level": 1,
+      "title": "05: INTRODUCTION TO FINGERBOARDING",
+      "page": 96
+    },
+    {
+      "level": 2,
+      "title": "INTRODUCTION",
+      "page": 97
+    },
+    {
+      "level": 2,
+      "title": "PRACTICALITIES",
+      "page": 99
+    },
+    {
+      "level": 2,
+      "title": "WHEN SHOULD I START FINGERBOARDING?",
+      "page": 101
+    },
+    {
+      "level": 2,
+      "title": "WHAT’S THE BEST WAY OF FINGERBOARDING?",
+      "page": 102
+    },
+    {
+      "level": 2,
+      "title": "FINGERBOARDING VARIABLES",
+      "page": 102
+    },
+    {
+      "level": 2,
+      "title": "FINGERBOARDING PROGRESS",
+      "page": 112
+    },
+    {
+      "level": 1,
+      "title": "06: FINGERS: GRIP TYPES & FORM",
+      "page": 121
+    },
+    {
+      "level": 2,
+      "title": "GRIP TYPES",
+      "page": 124
+    },
+    {
+      "level": 2,
+      "title": "SKIN",
+      "page": 135
+    },
+    {
+      "level": 1,
+      "title": "07: FINGERBOARD EXERCISES",
+      "page": 140
+    },
+    {
+      "level": 2,
+      "title": "REPEATERS",
+      "page": 143
+    },
+    {
+      "level": 2,
+      "title": "MAXIMUM HANGS",
+      "page": 144
+    },
+    {
+      "level": 2,
+      "title": "ONE ARM OR TWO?",
+      "page": 149
+    },
+    {
+      "level": 2,
+      "title": "FURTHER EDGE-U-CATION …",
+      "page": 151
+    },
+    {
+      "level": 2,
+      "title": "TACTICS PART 2",
+      "page": 156
+    },
+    {
+      "level": 1,
+      "title": "08: SHOULD I TRAIN FULL CRIMPED?",
+      "page": 161
+    },
+    {
+      "level": 2,
+      "title": "HALF VS FULL CRIMPING",
+      "page": 163
+    },
+    {
+      "level": 2,
+      "title": "GETTING TO GRIPS WITH YOUR FULL CRIMP",
+      "page": 166
+    },
+    {
+      "level": 1,
+      "title": "09: PINCHING",
+      "page": 174
+    },
+    {
+      "level": 2,
+      "title": "TRAINING PINCH STRENGTH",
+      "page": 177
+    },
+    {
+      "level": 1,
+      "title": "10: BOARD TRAINING",
+      "page": 182
+    },
+    {
+      "level": 2,
+      "title": "WHAT IS A BOARD?",
+      "page": 184
+    },
+    {
+      "level": 2,
+      "title": "BOARD DESIGN",
+      "page": 188
+    },
+    {
+      "level": 2,
+      "title": "BOARD TRAINING",
+      "page": 201
+    },
+    {
+      "level": 2,
+      "title": "STRUCTURING YOUR SESSIONS",
+      "page": 209
+    },
+    {
+      "level": 1,
+      "title": "11: ENDURANCE TRAINING",
+      "page": 219
+    },
+    {
+      "level": 2,
+      "title": "ENERGY SYSTEMS",
+      "page": 221
+    },
+    {
+      "level": 2,
+      "title": "PRIORITIES",
+      "page": 226
+    },
+    {
+      "level": 2,
+      "title": "HOW DO I TRAIN ENDURANCE?",
+      "page": 227
+    },
+    {
+      "level": 2,
+      "title": "THE PEAK",
+      "page": 233
+    },
+    {
+      "level": 1,
+      "title": "12: FOOTLESS TRAINING",
+      "page": 235
+    },
+    {
+      "level": 2,
+      "title": "TACTICS PART 3",
+      "page": 246
+    },
+    {
+      "level": 1,
+      "title": "13: ARM EXERCISES",
+      "page": 251
+    },
+    {
+      "level": 2,
+      "title": "ON THE MINUTES",
+      "page": 254
+    },
+    {
+      "level": 2,
+      "title": "MAX PULL-UPS",
+      "page": 255
+    },
+    {
+      "level": 2,
+      "title": "PYRAMIDS",
+      "page": 255
+    },
+    {
+      "level": 2,
+      "title": "OFFSET PULL-UPS",
+      "page": 258
+    },
+    {
+      "level": 2,
+      "title": "ONE-ARMERS",
+      "page": 259
+    },
+    {
+      "level": 2,
+      "title": "NEGATIVES",
+      "page": 260
+    },
+    {
+      "level": 1,
+      "title": "14: CORE",
+      "page": 264
+    },
+    {
+      "level": 2,
+      "title": "WHERE DOES BODY TENSION COME FROM?",
+      "page": 267
+    },
+    {
+      "level": 2,
+      "title": "CLIMBING-BASED CORE EXERCISES",
+      "page": 268
+    },
+    {
+      "level": 2,
+      "title": "MAKE UP BODY TENSION TRAINING PROBLEMS",
+      "page": 270
+    },
+    {
+      "level": 2,
+      "title": "WALKAROUNDS",
+      "page": 271
+    },
+    {
+      "level": 2,
+      "title": "NO CUT LOOSE",
+      "page": 272
+    },
+    {
+      "level": 2,
+      "title": "FEET OFF AND HANG ON EVERY MOVE",
+      "page": 272
+    },
+    {
+      "level": 2,
+      "title": "BAR-BASED EXERCISES",
+      "page": 273
+    },
+    {
+      "level": 1,
+      "title": "15: FLEXIBILITY & MOBILITY",
+      "page": 279
+    },
+    {
+      "level": 2,
+      "title": "FLEXIBILITY VS MOBILITY",
+      "page": 281
+    },
+    {
+      "level": 2,
+      "title": "STRETCHING",
+      "page": 282
+    },
+    {
+      "level": 2,
+      "title": "ADVANTAGES OF STRETCHING",
+      "page": 285
+    },
+    {
+      "level": 2,
+      "title": "DISADVANTAGES OF STRETCHING",
+      "page": 286
+    },
+    {
+      "level": 2,
+      "title": "SHOULD I STRETCH BEFORE I CLIMB?",
+      "page": 286
+    },
+    {
+      "level": 2,
+      "title": "FORM A HABIT",
+      "page": 286
+    },
+    {
+      "level": 2,
+      "title": "RECOMMENDED STRETCHES",
+      "page": 287
+    },
+    {
+      "level": 2,
+      "title": "UPPER BODY",
+      "page": 289
+    },
+    {
+      "level": 2,
+      "title": "LOWER BODY",
+      "page": 292
+    },
+    {
+      "level": 1,
+      "title": "16: HAND & UPPER BODY MAINTENANCE",
+      "page": 300
+    },
+    {
+      "level": 2,
+      "title": "HANDS",
+      "page": 302
+    },
+    {
+      "level": 2,
+      "title": "WRISTS & ELBOWS",
+      "page": 308
+    },
+    {
+      "level": 2,
+      "title": "SHOULDERS",
+      "page": 316
+    },
+    {
+      "level": 2,
+      "title": "BACK",
+      "page": 317
+    },
+    {
+      "level": 1,
+      "title": "17: QUICK SESSIONS",
+      "page": 319
+    },
+    {
+      "level": 2,
+      "title": "FINGERBOARD",
+      "page": 321
+    },
+    {
+      "level": 2,
+      "title": "ARMS",
+      "page": 323
+    },
+    {
+      "level": 2,
+      "title": "BOARD",
+      "page": 324
+    },
+    {
+      "level": 2,
+      "title": "MAINTENANCE",
+      "page": 325
+    },
+    {
+      "level": 2,
+      "title": "STRETCHING",
+      "page": 326
+    },
+    {
+      "level": 1,
+      "title": "18: PRO TIPS",
+      "page": 333
+    },
+    {
+      "level": 2,
+      "title": "ALEX PUCCIO",
+      "page": 335
+    },
+    {
+      "level": 2,
+      "title": "ADAM ONDRA",
+      "page": 338
+    },
+    {
+      "level": 2,
+      "title": "JERRY MOFFATT",
+      "page": 340
+    },
+    {
+      "level": 2,
+      "title": "MÉLISSA LA NEVÉ",
+      "page": 345
+    },
+    {
+      "level": 2,
+      "title": "TOMOA NARASAKI",
+      "page": 346
+    },
+    {
+      "level": 2,
+      "title": "ALEX MEGOS",
+      "page": 347
+    },
+    {
+      "level": 2,
+      "title": "ALEX HONNOLD",
+      "page": 350
+    },
+    {
+      "level": 2,
+      "title": "SHAUNA COXSEY",
+      "page": 354
+    },
+    {
+      "level": 2,
+      "title": "FREQUENTLY ASKED QUESTIONS",
+      "page": 356
+    }
+  ]
+}

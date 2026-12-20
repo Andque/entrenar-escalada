@@ -1,0 +1,6 @@
+{
+  "name": "Alpine Tracker",
+  "description": "Logbook deportivo y auditoría de seguridad para escalada, alpinismo, senderismo, esquí y BTT.",
+  "requestFramePermissions": ["geolocation", "camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

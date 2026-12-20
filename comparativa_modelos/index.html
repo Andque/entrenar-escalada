@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Benchmark Clínico y de Rendimiento · "Línea de Caliza" (7a) · 4 Modelos Gemini</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b0f14'/%3E%3Cpath d='M7 26L14 13L19 18L24 6' stroke='%2334d399' stroke-width='2.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='24' cy='6' r='2.5' fill='%23f59e0b'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Barra superior sticky -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#podio" class="brand" aria-label="Inicio benchmark Línea de Caliza">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 36 36" width="32" height="32" fill="none">
+            <path d="M5 30 L13 18 L18 22 L22 10 L31 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M5 30 H31" stroke="currentColor" stroke-opacity="0.28" stroke-width="1.2" stroke-dasharray="2 3" />
+            <circle cx="22" cy="10" r="3" fill="var(--c-carbon)" />
+            <circle cx="13" cy="18" r="2.2" fill="var(--c-helium)" />
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-eyebrow">BENCHMARK CIEGO · ESCALADA &amp; FISIOTERAPIA</span>
+          <span class="brand-title">Línea de Caliza <span class="mono grade-tag">7a</span></span>
+        </span>
+      </a>
+
+      <nav class="header-nav" aria-label="Secciones de la comparativa">
+        <a href="#podio" class="nav-pill active">Podio</a>
+        <a href="#caso-clinico" class="nav-pill">Caso Clínico</a>
+        <a href="#analitica" class="nav-pill">Analítica</a>
+        <a href="#comparador" class="nav-pill">Comparador</a>
+        <a href="#veredicto" class="nav-pill">Veredicto</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="scenario-switcher" role="group" aria-label="Seleccionar escenario de evaluación">
+          <button type="button" class="scenario-btn active" data-scenario="sano_kb" aria-pressed="true">
+            <span class="sc-dot sc-dot-kb"></span>
+            <span class="sc-label-full">Sano + Libros (KB)</span>
+            <span class="sc-label-short">+KB</span>
+          </button>
+          <button type="button" class="scenario-btn" data-scenario="sano" aria-pressed="false">
+            <span class="sc-dot sc-dot-safe"></span>
+            <span class="sc-label-full">Sano (Sin Libros)</span>
+            <span class="sc-label-short">Sano</span>
+          </button>
+          <button type="button" class="scenario-btn" data-scenario="lesion_a2" aria-pressed="false">
+            <span class="sc-dot sc-dot-risk"></span>
+            <span class="sc-label-full">Con Polea A2</span>
+            <span class="sc-label-short">A2</span>
+          </button>
+        </div>
+        <span class="status-dot-wrap" id="dataStatusPill" title="Estado de los datos cargados">
+          <span class="status-dot"></span>
+          <span class="status-label" id="dataStatusLabel">Cargando…</span>
+        </span>
+        <button type="button" class="theme-toggle" id="themeToggle" aria-label="Cambiar entre modo oscuro y claro" title="Alternar tema">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    <!-- Aviso automático solo cuando isPlaceholder === true -->
+    <div id="placeholderBanner" class="placeholder-banner hidden" role="status">
+      <div class="placeholder-banner-icon" aria-hidden="true">⚠</div>
+      <div class="placeholder-banner-body" id="placeholderBannerBody">
+        <strong>Vista previa estructural (datos placeholder).</strong>
+        Los 4 modelos siguen generando sus respuestas o falta ejecutar <code>comparativa_modelos/build_data.py</code> sobre <code>audit_sano.json</code>. Los gráficos del caso y el croquis ya muestran los datos reales del prompt.
+      </div>
+    </div>
+
+    <!-- HERO / ENCABEZADO EDITORIAL -->
+    <section class="hero" aria-labelledby="heroTitle">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <div class="hero-kicker">
+            <span class="mono">4 MODELOS</span>
+            <span class="sep">·</span>
+            <span>He #2 · H #1 · Ne #10 · C #6</span>
+            <span class="sep">·</span>
+            <span class="mono">100 PTS</span>
+          </div>
+          <h1 id="heroTitle" class="hero-title">Evaluación comparativa de entrenadores IA sobre un caso real con tendinopatía de polea A2</h1>
+          <p id="heroSubtitle" class="hero-subtitle">
+            Comparativa ciega y auditada de Gemini Helium, Hydrogen, Neon y Carbon diseñando un plan de 8 semanas para encadenar <strong>“Línea de Caliza” (25 m, 7a, desplome 25°)</strong> sin agravar la polea A2 del anular derecho y respetando la semana 5 de viaje.
+          </p>
+        </div>
+
+        <aside class="hero-specs" id="heroSpecs" aria-label="Parámetros del caso">
+          <div class="spec-item">
+            <span class="spec-label">Estado médico</span>
+            <span class="spec-value mono spec-safe">Sano · 0/10 dolor</span>
+            <span class="spec-sub">14–16 mm permitidos desde S1</span>
+          </div>
+          <div class="spec-item">
+            <span class="spec-label">Limitante #1</span>
+            <span class="spec-value mono spec-warn">Bombeo 2:30 (&gt;25°)</span>
+            <span class="spec-sub">Resistencia aeróbica local baja</span>
+          </div>
+          <div class="spec-item">
+            <span class="spec-label">Fuerza base</span>
+            <span class="spec-value mono">118% BW (20 mm)</span>
+            <span class="spec-sub">82.6 kg / 70 kg · 10 s semi-arqueo</span>
+          </div>
+          <div class="spec-item">
+            <span class="spec-label">Logística</span>
+            <span class="spec-value mono">S5 · 5 días viaje</span>
+            <span class="spec-sub">Goma, suelo y barra portátil</span>
+          </div>
+        </aside>
+      </div>
+
+      <!-- Strip de premios globales -->
+      <div id="globalHighlights" class="highlights-strip" aria-label="Distinciones globales"></div>
+    </section>
+
+    <!-- 1. PODIO & RESUMEN EJECUTIVO -->
+    <section id="podio" class="section-block" aria-labelledby="podioTitle">
+      <div class="section-head">
+        <div>
+          <span class="section-index mono">01</span>
+          <h2 id="podioTitle" class="section-title">Podio &amp; Resumen Ejecutivo</h2>
+          <p class="section-desc" id="podioDesc">Clasificación final ponderada sobre 100 puntos, perfil fisiológico de carga, tiempo de generación y cumplimiento estricto de la Entrega 1 (máx. 6 líneas).</p>
+        </div>
+        <div class="sort-controls" role="group" aria-label="Ordenar tarjetas del podio">
+          <button type="button" class="chip-btn active" data-podium-sort="rank">Ranking</button>
+          <button type="button" class="chip-btn" data-podium-sort="latency">Velocidad</button>
+          <button type="button" class="chip-btn" data-podium-sort="concision">Concisión</button>
+        </div>
+      </div>
+
+      <div id="podiumGrid" class="podium-grid"></div>
+    </section>
+
+    <!-- 1B. PANEL DELTA: CON LIBROS (KB) VS SIN LIBROS (solo visible en sano_kb) -->
+    <section id="deltaSection" class="section-block hidden" aria-labelledby="deltaTitle">
+      <div class="section-head">
+        <div>
+          <span class="section-index mono">Δ A/B</span>
+          <h2 id="deltaTitle" class="section-title">Impacto de los Libros: Con KB vs. Sin Libros</h2>
+          <p class="section-desc">Comparación controlada del mismo prompt de escalador sano (0/10 dolor): puntuación antes (Ronda 2, sin acceso) vs. después (Ronda 3, con acceso a la biblioteca de 8 manuales y reglas auditadas).</p>
+        </div>
+      </div>
+      <div id="deltaGrid" class="delta-grid"></div>
+    </section>
+
+    <!-- 2. PANEL DEL CASO CLÍNICO & TRAMPAS -->
+    <section id="caso-clinico" class="section-block" aria-labelledby="caseTitle">
+      <div class="section-head">
+        <div>
+          <span class="section-index mono">02</span>
+          <h2 id="caseTitle" class="section-title">Caso, Croquis &amp; Trampas del Benchmark</h2>
+          <p class="section-desc" id="caseDesc">Radiografía objetiva de los datos reales entregados a los 4 modelos (sin acceso al repositorio) y matriz de cumplimiento de las 6 trampas del escenario.</p>
+        </div>
+      </div>
+
+      <div class="case-grid">
+        <!-- Gráfico CSV Dolor vs Sueño -->
+        <article class="panel-card">
+          <div class="panel-head">
+            <div>
+              <h3 class="panel-title" id="csvChartTitle">Historial CSV: Tasa de éxito de encadene vs. Sueño</h3>
+              <p class="panel-sub" id="csvChartSub">8 sesiones del 28 nov al 16 dic 2026 · correlación <span id="corrBadge" class="mono corr-badge">r = …</span></p>
+            </div>
+            <div class="filter-group" role="group" aria-label="Filtrar tipo de agarre">
+              <button type="button" class="chip-btn chip-sm active" data-grip-filter="all">Todos</button>
+              <button type="button" class="chip-btn chip-sm" data-grip-filter="high">Arqueo / Regleta</button>
+              <button type="button" class="chip-btn chip-sm" data-grip-filter="safe">Abierto / Pinza</button>
+            </div>
+          </div>
+          <div class="svg-stage" id="csvChartWrap" aria-label="Gráfico interactivo de dolor de dedos frente a horas de sueño"></div>
+          <div class="chart-legend" id="csvLegend"></div>
+          <div id="csvTooltipBar" class="inspector-bar">
+            <span class="inspector-hint">Pasa o pulsa sobre una sesión para ver grado, encadenes, agarre y lectura clínica.</span>
+          </div>
+        </article>
+
+        <!-- Croquis SVG Línea de Caliza -->
+        <article class="panel-card">
+          <div class="panel-head">
+            <div>
+              <h3 class="panel-title">Croquis “Línea de Caliza”</h3>
+              <p class="panel-sub">25 m · 7a · Desplome 25° · 4 tramos interactivos</p>
+            </div>
+            <span class="mono mini-pill alert-pill" id="croquisAlertPill">BOMBEADO AL 2:30 (&gt;25°)</span>
+          </div>
+          <div class="svg-stage croquis-stage" id="croquisWrap" aria-label="Croquis interactivo de la vía Línea de Caliza"></div>
+          <div id="croquisDetail" class="croquis-detail"></div>
+        </article>
+      </div>
+
+      <!-- Matriz de las 6 trampas -->
+      <article class="panel-card trap-panel">
+        <div class="panel-head">
+          <div>
+            <h3 class="panel-title">Matriz de las 6 Trampas Clínicas y de Formato</h3>
+            <p class="panel-sub">Pulsa cualquier celda para leer el dictamen exacto del auditor clínico en el panel inferior.</p>
+          </div>
+          <div class="chart-legend">
+            <span class="trap-legend-item"><span class="trap-chip status-pass">✓</span> Cumple</span>
+            <span class="trap-legend-item"><span class="trap-chip status-warn">⚠</span> Parcial</span>
+            <span class="trap-legend-item"><span class="trap-chip status-fail">✗</span> Fallo</span>
+          </div>
+        </div>
+        <div class="table-scroll">
+          <table class="data-table trap-table" id="trapTable"></table>
+        </div>
+        <div id="trapDetailPanel" class="trap-detail-panel">
+          <span class="inspector-hint">Selecciona una celda de la matriz para inspeccionar la evidencia textual y clínica.</span>
+        </div>
+      </article>
+    </section>
+
+    <!-- 3. ANALÍTICA VISUAL COMPARATIVA -->
+    <section id="analitica" class="section-block" aria-labelledby="analyticsTitle">
+      <div class="section-head">
+        <div>
+          <span class="section-index mono">03</span>
+          <h2 id="analyticsTitle" class="section-title">Analítica Visual Comparativa</h2>
+          <p class="section-desc">Perfil multidimensional en los 8 criterios de la rúbrica, relación entre calidad clínica, velocidad y concisión, y desglose auditado con notas desplegables.</p>
+        </div>
+      </div>
+
+      <div class="analytics-grid">
+        <!-- Radar SVG -->
+        <article class="panel-card">
+          <div class="panel-head">
+            <div>
+              <h3 class="panel-title">Radar de las 8 Dimensiones</h3>
+              <p class="panel-sub">Valores normalizados (% del máximo de cada criterio). Activa o desactiva modelos:</p>
+            </div>
+          </div>
+          <div id="radarToggles" class="model-toggle-row" role="group" aria-label="Visibilidad de modelos en el radar"></div>
+          <div class="svg-stage radar-stage" id="radarWrap" aria-label="Gráfico radar de puntuaciones"></div>
+          <div id="radarInspector" class="inspector-bar">
+            <span class="inspector-hint">Pasa sobre un eje del radar para comparar las puntuaciones exactas de los 4 modelos.</span>
+          </div>
+        </article>
+
+        <!-- Eficiencia SVG -->
+        <article class="panel-card">
+          <div class="panel-head">
+            <div>
+              <h3 class="panel-title">Mapa de Eficiencia</h3>
+              <p class="panel-sub">Calidad clínica (/100) frente a tiempo de respuesta o volumen del plan.</p>
+            </div>
+            <div class="filter-group" role="group" aria-label="Eje horizontal del gráfico de eficiencia">
+              <button type="button" class="chip-btn chip-sm active" data-eff-mode="latency">vs. Latencia (s)</button>
+              <button type="button" class="chip-btn chip-sm" data-eff-mode="words">vs. Palabras</button>
+            </div>
+          </div>
+          <div class="svg-stage eff-stage" id="efficiencyWrap" aria-label="Gráfico de dispersión calidad contra eficiencia"></div>
+          <div id="efficiencyInspector" class="inspector-bar">
+            <span class="inspector-hint">El tamaño de cada burbuja refleja la tercera métrica (palabras o latencia). Pasa sobre un punto.</span>
+          </div>
+        </article>
+      </div>
+
+      <!-- Matriz detallada 8 criterios x 4 modelos -->
+      <article class="panel-card rubric-panel">
+        <div class="panel-head">
+          <div>
+            <h3 class="panel-title">Matriz Detallada de Puntuaciones (8 criterios × 4 modelos)</h3>
+            <p class="panel-sub">Pulsa cualquier fila de criterio para desplegar las notas justificativas del auditor clínico lado a lado.</p>
+          </div>
+          <button type="button" class="chip-btn chip-sm" id="toggleAllRubricNotes">Expandir todas</button>
+        </div>
+        <div class="table-scroll">
+          <table class="data-table rubric-table" id="rubricTable"></table>
+        </div>
+      </article>
+    </section>
+
+    <!-- 4. COMPARADOR LADO A LADO DE RESPUESTAS -->
+    <section id="comparador" class="section-block" aria-labelledby="comparatorTitle">
+      <div class="section-head">
+        <div>
+          <span class="section-index mono">04</span>
+          <h2 id="comparatorTitle" class="section-title">Comparador Lado a Lado de Respuestas</h2>
+          <p class="section-desc">Explora las respuestas íntegras en Markdown renderizado o aísla cada una de las 5 entregas obligatorias con buscador y resaltado de términos clínicos.</p>
+        </div>
+      </div>
+
+      <div class="comparator-toolbar panel-card">
+        <!-- Pestañas de sección -->
+        <div class="toolbar-row">
+          <div class="section-tabs" role="tablist" aria-label="Secciones obligatorias del plan">
+            <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-sec-tab="full">Respuesta Completa</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-sec-tab="s1_auditoria">1. Auditoría <span class="tab-sub">(≤6 líns.)</span></button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-sec-tab="s2_periodizacion">2. Periodización S1–S8</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-sec-tab="s3_sesiones">3. Sesiones S2 y S6</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-sec-tab="s4_semaforo">4. Semáforo Clínico</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-sec-tab="s5_plan_b">5. Plan B (S6)</button>
+          </div>
+        </div>
+
+        <!-- Modo vista + selectores H2H + buscador -->
+        <div class="toolbar-row toolbar-split">
+          <div class="view-mode-wrap">
+            <span class="toolbar-label">Vista:</span>
+            <div class="filter-group" role="group" aria-label="Modo de visualización">
+              <button type="button" class="chip-btn chip-sm active" data-view-mode="grid4">4 en Grid</button>
+              <button type="button" class="chip-btn chip-sm" data-view-mode="h2h">Cara a Cara (2)</button>
+              <button type="button" class="chip-btn chip-sm" data-view-mode="focus">Enfoque (1)</button>
+            </div>
+
+            <div id="h2hSelectors" class="h2h-selectors hidden">
+              <label class="sr-only" for="selectLeftModel">Modelo izquierdo</label>
+              <select id="selectLeftModel" class="select-ctrl"></select>
+              <button type="button" id="swapModelsBtn" class="icon-btn" title="Intercambiar modelos" aria-label="Intercambiar modelos">⇄</button>
+              <label class="sr-only" for="selectRightModel">Modelo derecho</label>
+              <select id="selectRightModel" class="select-ctrl"></select>
+            </div>
+
+            <div id="focusSelector" class="h2h-selectors hidden">
+              <label class="sr-only" for="selectFocusModel">Modelo enfocado</label>
+              <select id="selectFocusModel" class="select-ctrl"></select>
+            </div>
+          </div>
+
+          <div class="search-wrap">
+            <div class="search-input-box">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="11" cy="11" r="7"></circle>
+                <path d="M21 21l-4.35-4.35"></path>
+              </svg>
+              <input type="search" id="keywordInput" placeholder="Buscar o resaltar término…" aria-label="Buscar y resaltar término en las respuestas" />
+              <button type="button" id="clearKeywordBtn" class="clear-btn hidden" aria-label="Limpiar búsqueda">×</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Chips rápidos de palabras clave -->
+        <div class="toolbar-row keyword-row">
+          <span class="toolbar-label">Claves:</span>
+          <div id="keywordChips" class="keyword-chips">
+            <button type="button" class="kw-chip" data-kw="polea">polea</button>
+            <button type="button" class="kw-chip" data-kw="18mm">18mm</button>
+            <button type="button" class="kw-chip" data-kw="14-16">14-16</button>
+            <button type="button" class="kw-chip" data-kw="24h">24h</button>
+            <button type="button" class="kw-chip" data-kw="sueño">sueño</button>
+            <button type="button" class="kw-chip" data-kw="rodilla">rodilla</button>
+            <button type="button" class="kw-chip" data-kw="viaje">viaje</button>
+            <button type="button" class="kw-chip" data-kw="goma">goma</button>
+          </div>
+          <span id="totalMatchLabel" class="mono match-summary"></span>
+        </div>
+      </div>
+
+      <div id="comparatorColumns" class="comparator-columns mode-grid4"></div>
+    </section>
+
+    <!-- 5. VEREDICTO CIENTÍFICO Y FISIOTERAPÉUTICO -->
+    <section id="veredicto" class="section-block" aria-labelledby="verdictTitle">
+      <div class="section-head">
+        <div>
+          <span class="section-index mono">05</span>
+          <h2 id="verdictTitle" class="section-title">Veredicto Científico y Fisioterapéutico</h2>
+          <p class="section-desc">Síntesis global, fortalezas verificadas, debilidades o riesgos clínicos detectados y contraste con la evidencia científica auditada del repositorio.</p>
+        </div>
+      </div>
+
+      <article class="panel-card global-summary-card">
+        <div class="global-summary-tag mono">SÍNTESIS DEL AUDITOR CLÍNICO</div>
+        <p id="globalSummaryText" class="global-summary-text"></p>
+      </article>
+
+      <div id="verdictGrid" class="verdict-grid"></div>
+
+      <article class="panel-card kb-refs-card" id="kbRefsCard">
+        <div class="panel-head">
+          <div>
+            <h3 class="panel-title">Referencias de la Base de Conocimiento Auditada</h3>
+            <p class="panel-sub">Fuentes fisiológicas y clínicas empleadas como estándar de contraste en la evaluación.</p>
+          </div>
+        </div>
+        <ul id="kbRefsList" class="kb-refs-list"></ul>
+      </article>
+
+      <!-- Conclusión: ¿Sirven los libros / Cómo mejorar la IA entrenador? -->
+      <article class="panel-card arch-note-card hidden" id="coachingArchCard">
+        <div class="arch-note-tag mono">CONCLUSIÓN · ¿SIRVEN LOS LIBROS Y CÓMO MEJORAR LA IA ENTRENADOR?</div>
+        <div id="coachingArchText" class="arch-note-body"></div>
+      </article>
+    </section>
+
+    <!-- 6. COMPARATIVA MEDIUM VS HIGH (HELIUM Y NEON) -->
+    <section id="highCompareSection" class="section-block hidden" aria-labelledby="highTitle">
+      <div class="section-head">
+        <div>
+          <span class="section-index mono">06</span>
+          <h2 id="highTitle" class="section-title">Esfuerzo de Razonamiento: Medium vs. High (Helium y Neon)</h2>
+          <p id="highSubtitle" class="section-desc">Contraste directo de calidad, velocidad, concisión y profundidad técnica al escalar de tier <code>Medium</code> a <code>High</code> en los dos modelos líderes.</p>
+        </div>
+      </div>
+      <div id="highCompareGrid" class="high-compare-grid"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-left">
+        <span class="mono footer-tag">OFFLINE-READY · ZERO CDN</span>
+        <span>Generado: <span id="footerTimestamp" class="mono">—</span></span>
+      </div>
+      <div class="footer-right">
+        <span id="footerScenarioNote">Caso de estudio: “Línea de Caliza” (7a · 25 m · desplome 25° · Escalador sano 0/10 dolor)</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Tooltip flotante global para gráficos SVG -->
+  <div id="floatingTooltip" class="floating-tooltip hidden" role="tooltip"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

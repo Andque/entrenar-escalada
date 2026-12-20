@@ -1,0 +1,12 @@
+{
+  "appId": "com.entrenarescalada.atlas",
+  "appName": "Atlas Escalada",
+  "webDir": "dist",
+  "plugins": {
+    "StatusBar": {
+      "overlaysWebView": false,
+      "backgroundColor": "#ffffff",
+      "style": "LIGHT"
+    }
+  }
+}

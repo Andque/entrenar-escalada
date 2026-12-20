@@ -1,0 +1,5451 @@
+[
+  {
+    "schemaVersion": 2,
+    "id": "warmup_progressive_standard",
+    "name": "Calentamiento Progresivo (>100 Movimientos)",
+    "domain": "climbing",
+    "category": "warmup",
+    "energySystem": "technique_skill",
+    "durationMinutes": 20,
+    "intensityPrescription": "RPE 2-5/10 progresivo sin congestión",
+    "gripTypes": [
+      "Mano abierta",
+      "Presas grandes"
+    ],
+    "requiredEquipment": [],
+    "minTier": "novice",
+    "minYearsClimbing": 0,
+    "contraindicatedInjuries": [],
+    "highTendonLoad": false,
+    "progressionRule": "Completar mínimo 100 movimientos fáciles antes de tocar regletas o pasos intensos.",
+    "coachingCues": [
+      "10 min movilidad articular dinámica (<8s por estiramiento: cosaca, rotaciones, puente torácico).",
+      "Prohibido estiramiento estático largo de antebrazos antes de escalar.",
+      "4-6 min escalada fácil aumentando dificultad hasta ~75-80% sin fatiga."
+    ],
+    "citations": [
+      {
+        "sourceId": "book_04_science_of_climbing",
+        "chapter": "Ch. 8: Warm-Up & Injury Prevention",
+        "pages": "106-117, 215",
+        "rationale": "Calentamiento mejora rendimiento hasta 20%; ≥100 movimientos reducen riesgo de polea A2/A4."
+      },
+      {
+        "sourceId": "schweizer_2008",
+        "chapter": "Pulley Friction & Warm-up",
+        "pages": "DOI 10.1002/jst.68",
+        "rationale": "Prepara lubricación y viscoelasticidad tendinosa antes del arqueo."
+      },
+      {
+        "sourceId": "book_03_climbing_bible_practical",
+        "chapter": "Ch. 1: The Warm-Up Programme",
+        "pages": "19-25",
+        "rationale": "10 min calentamiento general + >100 movimientos específicos progresivos reduce riesgo lesivo en dedos."
+      }
+    ],
+    "disciplines": [
+      "boulder",
+      "sport_lead",
+      "trad_multipitch",
+      "alpine",
+      "competition"
+    ],
+    "sessionPlacement": "warmup",
+    "incompatibleWithCategories": [],
+    "stopCriterion": "Terminar al completar >=100 movimientos fluidos sin congestión (RPE <=5/10); nunca provocar pump en calentamiento.",
+    "ageRestrictions": {
+      "minAge": 6,
+      "youthForbidden": false,
+      "notes": "En niños prepuberales ampliar calentamiento general a >=20 min (30-35 min total)."
+    },
+    "consensusDomain": "warmup_activation",
+    "evidencePriority": "primary",
+    "sourceBookIds": [
+      "book_04_science_of_climbing",
+      "book_03_climbing_bible_practical",
+      "book_01_climbing_bible_technical"
+    ]
+  },
+  {
+    "schemaVersion": 2,
+    "id": "max_hang_7_10s",
+    "name": "Suspensiones Máximas Lastradas (MAW 10s)",
+    "domain": "climbing",
+    "category": "finger_max",
+    "energySystem": "max_strength_neural",
+    "sets": 5,
+    "reps": "1 suspensión/serie",
+    "workSeconds": 10,
+    "restBetweenSetsSeconds": 180,
+    "intensityPrescription": "Carga para fallo en ~13s (margen 3s, RPE 8.5-9/10)",
+    "edgeSizeMm": 18,
+    "gripTypes": [
+      "Half crimp (semiarqueo)",
+      "Open hand (mano abierta)"
+    ],
+    "durationMinutes": 25,
+    "requiredEquipment": [
+      "hangboard"
+    ],
+    "minTier": "intermediate",
+    "minYearsClimbing": 2,
+    "contraindicatedInjuries": [
+      "pulley_a2_a4",
+      "finger_synovitis",
+      "youth_epiphysis_growth_plate"
+    ],
+    "highTendonLoad": true,
+    "progressionRule": "Subir +1-2.5 kg solo cuando las 5 series mantengan ángulo PIP ±15° y margen de 3s.",
+    "coachingCues": [
+      "Retracción escapular activa, codos suaves, cabeza neutra.",
+      "Si los dedos se abren >15°, soltar inmediatamente.",
+      "Nunca arqueo cerrado con pulgar montado en multipresa."
+    ],
+    "citations": [
+      {
+        "sourceId": "book_01_climbing_bible_technical",
+        "chapter": "Ch. 2: Eva López MAW-MED",
+        "pages": "225-235",
+        "rationale": "Protocolo MAW 18mm: 10s + 3s margen, 4-5 series, 3 min descanso."
+      },
+      {
+        "sourceId": "lopez_rivera_2012",
+        "chapter": "Max Grip Strength Methods",
+        "pages": "DOI 10.1080/19346182.2012.716061",
+        "rationale": "Mejoras de fuerza máxima combinando carga máxima y regleta mínima."
+      },
+      {
+        "sourceId": "book_02_beastmaking",
+        "chapter": "Ch. 6 & 7: Short Max Hangs",
+        "pages": "130-131, 146-147",
+        "rationale": "Regla de especificidad angular ±15° y prioridad neuromuscular."
+      },
+      {
+        "sourceId": "book_05_training_for_climbing",
+        "chapter": "Ch. 8: Maximum Weight 10-Second Protocol (Table 8.3)",
+        "pages": "362-367",
+        "rationale": "10s en regleta 14-20mm con carga de fallo a los 13s, 3 min descanso, máx. 2 días/sem."
+      }
+    ],
+    "disciplines": [
+      "boulder",
+      "sport_lead",
+      "trad_multipitch",
+      "competition"
+    ],
+    "sessionPlacement": "early_fresh",
+    "incompatibleWithCategories": [
+      "endurance_aerobic",
+      "power_endurance",
+      "finger_pe"
+    ],
+    "stopCriterion": "Soltar inmediatamente si los dedos se abren >15° respecto a half crimp, se pierden escápulas activas o aparece dolor/pinchazo.",
+    "ageRestrictions": {
+      "minAge": 16,
+      "youthForbidden": true,
+      "notes": "Prohibido en <16 años (placas epifisarias abiertas) y <2 años de entrenamiento sistemático (López-Rivera / Climbing Bible pp. 219-220, 568; Science of Climbing p. 122)."
+    },
+    "consensusDomain": "finger_strength_grip",
+    "evidencePriority": "primary",
+    "sourceBookIds": [
+      "book_01_climbing_bible_technical",
+      "book_02_beastmaking",
+      "book_04_science_of_climbing",
+      "book_05_training_for_climbing"
+    ]
+  },
+  {
+    "schemaVersion": 2,
+    "id": "min_edge_hang",
+    "name": "Suspensiones en Regleta Mínima (MED)",
+    "domain": "climbing",
+    "category": "finger_max",
+    "energySystem": "max_strength_neural",
+    "sets": 5,
+    "reps": "1 suspensión/serie",
+    "workSeconds": 10,
+    "restBetweenSetsSeconds": 180,
+    "intensityPrescription": "Peso corporal en regleta mínima sostenible 12-13s (margen 2-3s)",
+    "edgeSizeMm": 10,
+    "gripTypes": [
+      "Half crimp (semiarqueo)"
+    ],
+    "durationMinutes": 25,
+    "requiredEquipment": [
+      "hangboard"
+    ],
+    "minTier": "advanced",
+    "minYearsClimbing": 2.5,
+    "contraindicatedInjuries": [
+      "pulley_a2_a4",
+      "finger_synovitis",
+      "skin_overuse",
+      "youth_epiphysis_growth_plate"
+    ],
+    "highTendonLoad": true,
+    "progressionRule": "Reducir profundidad 1-2mm tras bloque previo de 4 semanas de MAW.",
+    "coachingCues": [
+      "Aplicar tras bloque previo de MAW en regleta cómoda para máxima transferencia (+10%).",
+      "Detener si hay dolor articular en PIP o desgaste excesivo de piel."
+    ],
+    "citations": [
+      {
+        "sourceId": "book_04_science_of_climbing",
+        "chapter": "Ch. 8: López-Rivera MAW->MED",
+        "pages": "124-126",
+        "rationale": "4 sem MAW -> 2 sem descanso -> 4 sem MED maximiza fuerza."
+      },
+      {
+        "sourceId": "book_03_climbing_bible_practical",
+        "chapter": "Ch. 2: Shallow Edge",
+        "pages": "156",
+        "rationale": "10s × 5 series, 3 min descanso, margen 1-3s."
+      },
+      {
+        "sourceId": "book_05_training_for_climbing",
+        "chapter": "Ch. 8: Minimum Edge Hangs (Table 8.2)",
+        "pages": "360-362",
+        "rationale": "12s exactos con 3s de margen, 5 suspensiones × 2-5 series, 3 min descanso; prohibido full crimp."
+      }
+    ],
+    "disciplines": [
+      "boulder",
+      "sport_lead",
+      "trad_multipitch",
+      "competition"
+    ],
+    "sessionPlacement": "early_fresh",
+    "incompatibleWithCategories": [
+      "endurance_aerobic",
+      "power_endurance",
+      "finger_pe"
+    ],
+    "stopCriterion": "Cortar a los 10-12s (margen 2-3s antes del fallo) o antes si los dedos ceden >15°, duele PIP o la piel limita la carga.",
+    "ageRestrictions": {
+      "minAge": 16,
+      "youthForbidden": true,
+      "notes": "No apto para <16 años ni <2 años de experiencia; aplicar tras fase previa de MAW o como entrada intermedia en regleta >=12-14mm."
+    },
+    "consensusDomain": "finger_strength_grip",
+    "evidencePriority": "primary",
+    "sourceBookIds": [
+      "book_04_science_of_climbing",
+      "book_03_climbing_bible_practical",
+      "book_05_training_for_climbing"
+    ]
+  },
+  {
+    "schemaVersion": 2,
+    "id": "repeaters_7_3",
+    "name": "Repeaters 7:3 en Multipresa",
+    "domain": "climbing",
+    "category": "finger_pe",
+    "energySystem": "anaerobic_lactic_pe",
+    "sets": 4,
+    "reps": "6-7 reps/serie",
+    "workSeconds": 7,
+    "restBetweenRepsSeconds": 3,
+    "restBetweenSetsSeconds": 180,
+    "intensityPrescription": "70-80% del máx (fallo técnico en última rep de últimas series)",
+    "edgeSizeMm": 20,
+    "gripTypes": [
+      "Half crimp",
+      "Open hand",
+      "Pinch"
+    ],
+    "durationMinutes": 25,
+    "requiredEquipment": [
+      "hangboard"
+    ],
+    "minTier": "intermediate",
+    "minYearsClimbing": 1.5,
+    "contraindicatedInjuries": [
+      "pulley_a2_a4",
+      "youth_epiphysis_growth_plate"
+    ],
+    "highTendonLoad": true,
+    "progressionRule": "Subir de 3 a 5 series o +2 kg al completar todas las repeticiones limpias.",
+    "coachingCues": [
+      "Mantener hombros activos en micro-pausas de 3s o bajar con control.",
+      "Dejar ≥48-72h antes de otra sesión intensa de dedos."
+    ],
+    "citations": [
+      {
+        "sourceId": "book_02_beastmaking",
+        "chapter": "Ch. 7 & 11: Repeaters",
+        "pages": "143-144, 231-233",
+        "rationale": "6 × (7s:3s) al 70-80% con 3 min entre series."
+      },
+      {
+        "sourceId": "lopez_rivera_2019",
+        "chapter": "Intermittent Dead-Hangs",
+        "pages": "PMID 30988852 | DOI 10.2478/hukin-2018-0057",
+        "rationale": "Protocolo validado en escaladores deportivos."
+      },
+      {
+        "sourceId": "book_01_climbing_bible_technical",
+        "chapter": "Ch. 2: Intermittent Repeaters 7:3",
+        "pages": "308-312",
+        "rationale": "7:3 repeaters en multipresa con >=48-72h de separación; no mezclar con escalada regular intensa el mismo día."
+      }
+    ],
+    "disciplines": [
+      "sport_lead",
+      "boulder",
+      "trad_multipitch",
+      "competition"
+    ],
+    "sessionPlacement": "main_endurance",
+    "incompatibleWithCategories": [
+      "finger_max",
+      "campus"
+    ],
+    "stopCriterion": "Cortar la serie si el ángulo PIP se abre >15°, los hombros se encogen o el fallo llega antes de la última serie (bajar carga/subir regleta).",
+    "ageRestrictions": {
+      "minAge": 16,
+      "youthForbidden": true,
+      "notes": "Evitar en <16 años; en adultos no combinar el mismo día con sesión larga de escalada dura (Climbing Bible p. 310)."
+    },
+    "consensusDomain": "finger_strength_grip",
+    "evidencePriority": "primary",
+    "sourceBookIds": [
+      "book_02_beastmaking",
+      "book_01_climbing_bible_technical",
+      "book_04_science_of_climbing"
+    ]
+  },
+  {
+    "schemaVersion": 2,
+    "id": "tendon_hangs_long",
+    "name": "Suspensiones Largas de Salud Tendinosa (30-45s)",
+    "domain": "climbing",
+    "category": "finger_aerobic",
+    "energySystem": "aerobic_cap",
+    "sets": 3,
+    "reps": "1 suspensión/serie",
+    "workSeconds": 35,
+    "restBetweenSetsSeconds": 240,
+    "intensityPrescription": "Carga submáxima (~60-70% máx) para alcanzar 30-45s limpios",
+    "edgeSizeMm": 24,
+    "gripTypes": [
+      "Open hand (mano abierta)",
+      "Half crimp suave"
+    ],
+    "durationMinutes": 20,
+    "requiredEquipment": [
+      "hangboard"
+    ],
+    "minTier": "novice",
+    "minYearsClimbing": 0.5,
+    "contraindicatedInjuries": [],
+    "highTendonLoad": false,
+    "progressionRule": "Descargar con polea o pies si no se alcanzan 30s sin abrir la mano.",
+    "coachingCues": [
+      "Mejora rigidez tendinosa y tolerancia del tejido conectivo sin estrés neural máximo."
+    ],
+    "citations": [
+      {
+        "sourceId": "book_02_beastmaking",
+        "chapter": "Ch. 7: Tendon Hangs",
+        "pages": "147-148, 322-323",
+        "rationale": "Suspensiones 30-45s para salud del tejido conectivo."
+      },
+      {
+        "sourceId": "book_01_climbing_bible_technical",
+        "chapter": "Ch. 2: Hang On",
+        "pages": "221-222",
+        "rationale": "Suspensiones >30s como primer ciclo de adaptación."
+      }
+    ],
+    "disciplines": [
+      "boulder",
+      "sport_lead",
+      "trad_multipitch",
+      "alpine",
+      "competition"
+    ],
+    "sessionPlacement": "main_strength",
+    "incompatibleWithCategories": [
+      "campus"
+    ],
+    "stopCriterion": "Soltar si los dedos comienzan a abrirse o el hombro pierde depresión escapular antes de alcanzar 30s; si supera 40-45s, ajustar carga o regleta.",
+    "ageRestrictions": {
+      "minAge": 14,
+      "youthForbidden": false,
+      "notes": "En jóvenes puberales (14-16) solo descargado con pies/polea (15-20s con margen 3-5s, Practical p. 241)."
+    },
+    "consensusDomain": "finger_strength_grip",
+    "evidencePriority": "primary",
+    "sourceBookIds": [
+      "book_02_beastmaking",
+      "book_01_climbing_bible_technical",
+      "book_03_climbing_bible_practical"
+    ]
+  },
+  {
+    "schemaVersion": 2,
+    "id": "aerobic_cap_hangs",
+    "name": "Repeaters Aeróbicos de Capilarización (30-40% Máx)",
+    "domain": "climbing",
+    "category": "finger_aerobic",
+    "energySystem": "aerobic_cap",
+    "sets": 10,
+    "reps": "6 reps/serie (7s:3s) × 2-3 bloques",
+    "workSeconds": 7,
+    "restBetweenRepsSeconds": 3,
+    "restBetweenSetsSeconds": 60,
+    "intensityPrescription": "30-40% de suspensión máxima (con polea/pies), congestión ≤3/10",
+    "edgeSizeMm": 22,
+    "gripTypes": [
+      "Open hand",
+      "Half crimp"
+    ],
+    "durationMinutes": 30,
+    "requiredEquipment": [
+      "hangboard"
+    ],
+    "minTier": "intermediate",
+    "minYearsClimbing": 1,
+    "contraindicatedInjuries": [],
+    "highTendonLoad": false,
+    "progressionRule": "Empezar con 2 bloques de 10 min (10 min pausa) y progresar a 3 bloques.",
+    "coachingCues": [
+      "Mantener congestión ≤3/10 para evitar oclusión y estimular capilarización.",
+      "Hacer después de escalar o en día aeróbico, nunca antes de fuerza máxima."
+    ],
+    "citations": [
+      {
+        "sourceId": "book_02_beastmaking",
+        "chapter": "Ch. 11: Long Endurance Training",
+        "pages": "231-233, 328-329",
+        "rationale": "30-40% máx relación 1:1 para capilarización local."
+      },
+      {
+        "sourceId": "giles_2021",
+        "chapter": "Finger Flexor Critical Force",
+        "pages": "DOI 10.1123/ijspp.2020-0637",
+        "rationale": "La capacidad aeróbica local determina la Fuerza Crítica 7:3."
+      }
+    ],
+    "disciplines": [
+      "sport_lead",
+      "trad_multipitch",
+      "alpine",
+      "boulder"
+    ],
+    "sessionPlacement": "main_endurance",
+    "incompatibleWithCategories": [
+      "finger_max",
+      "campus"
+    ],
+    "stopCriterion": "Reducir inmediatamente la intensidad (más descarga con pies/polea) si la congestión supera 3/10 o te acercas al fallo muscular.",
+    "ageRestrictions": {
+      "minAge": 14,
+      "youthForbidden": false,
+      "notes": "Baja carga mecánica (30-40% máx); nunca realizar antes de sesiones de fuerza máxima."
+    },
+    "consensusDomain": "endurance_pe",
+    "evidencePriority": "primary",
+    "sourceBookIds": [
+      "book_02_beastmaking",
+      "book_04_science_of_climbing"
+    ]
+  },
+  {
+    "schemaVersion": 2,
+    "id": "one_arm_hang_prog",
+    "name": "Progresión Suspensiones a Un Brazo (Asistida)",
+    "domain": "climbing",
+    "category": "finger_max",
+    "energySystem": "max_strength_neural",
+    "sets": 4,
+    "reps": "1 rep/brazo por serie",
+    "workSeconds": 7,
+    "restBetweenRepsSeconds": 60,
+    "restBetweenSetsSeconds": 180,
+    "intensityPrescription": "Asistencia con polea o goma para fallo en 9-10s",
+    "edgeSizeMm": 20,
+    "gripTypes": [
+      "Half crimp",
+      "Open hand"
+    ],
+    "durationMinutes": 25,
+    "requiredEquipment": [
+      "hangboard"
+    ],
+    "minTier": "elite",
+    "minYearsClimbing": 4,
+    "contraindicatedInjuries": [
+      "pulley_a2_a4",
+      "shoulder_impingement",
+      "elbow_tendinopathy",
+      "youth_epiphysis_growth_plate"
+    ],
+    "highTendonLoad": true,
+    "progressionRule": "Prerrequisito obligatorio: bloqueo estable a un brazo en barra durante ≥7s.",
+    "coachingCues": [
+      "Usar mano libre sobre cuerda/polea para estabilizar rotación de hombro."
+    ],
+    "citations": [
+      {
+        "sourceId": "book_02_beastmaking",
+        "chapter": "Ch. 5 & 7: One Arm or Two?",
+        "pages": "104-105, 149-151",
+        "rationale": "No entrenar a 1 brazo si el hombro/bloqueo limita antes que los dedos."
+      },
+      {
+        "sourceId": "book_04_science_of_climbing",
+        "chapter": "Ch. 8: One-Arm Progression",
+        "pages": "128, 138-139",
+        "rationale": "Asistencia con cuerda para controlar rotación escapular."
+      }
+    ],
+    "disciplines": [
+      "boulder",
+      "sport_lead",
+      "competition"
+    ],
+    "sessionPlacement": "early_fresh",
+    "incompatibleWithCategories": [
+      "endurance_aerobic",
+      "power_endurance",
+      "finger_pe"
+    ],
+    "stopCriterion": "Detener si el brazo/hombro cede antes que los dedos, si rota el tronco sin control o si la mano se abre >15°.",
+    "ageRestrictions": {
+      "minAge": 18,
+      "youthForbidden": true,
+      "notes": "Exclusivo élite adulta (>=18 años, >=4 años escalando; prohibido en >50 años con riesgo de hombro, Hörst p. 480)."
+    },
+    "consensusDomain": "finger_strength_grip",
+    "evidencePriority": "alternative",
+    "sourceBookIds": [
+      "book_02_beastmaking",
+      "book_04_science_of_climbing"
+    ]
+  },
+  {
+    "schemaVersion": 2,
+    "id": "limit_bouldering",
+    "name": "Bloque al Límite (Limit Bouldering)",
+    "domain": "climbing",
+    "category": "power_boulder",
+    "energySystem": "max_strength_neural",
+    "sets": 4,
+    "reps": "3-5 movimientos/bloque, 2-3 intentos/bloque",
+    "restBetweenSetsSeconds": 240,
+    "intensityPrescription": "RPE 9/10 (50% éxito / 50% fallo)",
+    "gripTypes": [
+      "Variados según proyecto"
+    ],
+    "durationMinutes": 50,
+    "requiredEquipment": [
+      "boulder_gym"
+    ],
+    "minTier": "intermediate",
+    "minYearsClimbing": 1.5,
+    "contraindicatedInjuries": [
+      "pulley_a2_a4"
+    ],
+    "highTendonLoad": true,
+    "progressionRule": "Descansar ≥3-4 min entre pegues de calidad; cortar al caer velocidad/tensión.",
+    "coachingCues": [
+      "Seleccionar 3-4 bloques de 3-5 movimientos en el estilo objetivo.",
+      "Calidad máxima en cada intento; evitar intentos basura."
+    ],
+    "citations": [
+      {
+        "sourceId": "book_01_climbing_bible_technical",
+        "chapter": "Ch. 2: Maximum Intensity Bouldering",
+        "pages": "247",
+        "rationale": "4-5 bloques cerca del límite, 4-5 movimientos, ≥3 min descanso."
+      },
+      {
+        "sourceId": "book_02_beastmaking",
+        "chapter": "Ch. 10: Hard Board Sessions",
+        "pages": "207-214",
+        "rationale": "Ratio 50:50 éxito-fallo en 1-5 movimientos entrena fuerza máxima."
+      },
+      {
+        "sourceId": "book_04_science_of_climbing",
+        "chapter": "Ch. 8: Integrated Bouldering",
+        "pages": "155-157, 231",
+        "rationale": "Bloques de ~5 movimientos explosivos con 3-5 min de descanso; cortar si cae el rendimiento por fatiga."
+      }
+    ],
+    "disciplines": [
+      "boulder",
+      "sport_lead",
+      "competition"
+    ],
+    "sessionPlacement": "early_fresh",
+    "incompatibleWithCategories": [
+      "endurance_aerobic",
+      "power_endurance"
+    ],
+    "stopCriterion": "Finalizar el bloque en cuanto caigas por fatiga en el mov. 3 o antes de un bloque de 5 pasos, o al perder explosividad/tensión (Science of Climbing p. 231).",
+    "ageRestrictions": {
+      "minAge": 14,
+      "youthForbidden": false,
+      "notes": "En <16 años evitar regletas pequeñas/arqueos forzados y priorizar variedad técnica."
+    },
+    "consensusDomain": "power_campus_board",
+    "evidencePriority": "primary",
+    "sourceBookIds": [
+      "book_01_climbing_bible_technical",
+      "book_02_beastmaking",
+      "book_04_science_of_climbing"
+    ]
+  },
+  {
+    "schemaVersion": 2,
+    "id": "board_hard_session",
+    "name": "Sesión de Plafón / System Board (40-56°)",
+    "domain": "climbing",
+    "category": "power_boulder",
+    "energySystem": "max_strength_neural",
+    "sets": 5,
+    "reps": "6-10 bloques exigentes",
+    "restBetweenSetsSeconds": 210,
+    "intensityPrescription": "RPE 8.5-9.5/10 (75-95% máx)",
+    "gripTypes": [
+      "Regletas",
+      "Pinzas",
+      "Tensión corporal"
+    ],
+    "durationMinutes": 55,
+    "requiredEquipment": [
+      "system_board"
+    ],
+    "minTier": "intermediate",
+    "minYearsClimbing": 2,
+    "contraindicatedInjuries": [
+      "pulley_a2_a4",
+      "youth_epiphysis_growth_plate"
+    ],
+    "highTendonLoad": true,
+    "progressionRule": "Máximo 2-3 sesiones/semana con ≥48h de separación.",
+    "coachingCues": [
+      "Mantener tensión pies-core en desplome sin cortar pies innecesariamente.",
+      "Alternar lados en board simétrico para detectar asimetrías."
+    ],
+    "citations": [
+      {
+        "sourceId": "book_02_beastmaking",
+        "chapter": "Ch. 10: Board Training",
+        "pages": "189-191, 201, 213-214",
+        "rationale": "Plafón ≥45° entrena tensión corporal y fuerza de dedos con ratio 50:50."
+      }
+    ],
+    "disciplines": [
+      "boulder",
+      "sport_lead",
+      "competition"
+    ],
+    "sessionPlacement": "early_fresh",
+    "incompatibleWithCategories": [
+      "endurance_aerobic",
+      "power_endurance"
+    ],
+    "stopCriterion": "Si en el circuito de calentamiento caes más de lo habitual, reconvertir a kilometraje (50-70%) o terminar; cortar al decaer la tensión corporal.",
+    "ageRestrictions": {
+      "minAge": 16,
+      "youthForbidden": true,
+      "notes": "Plafón >40° al límite exige tendones maduros; evitar alta intensidad repetida en <16 años."
+    },
+    "consensusDomain": "power_campus_board",
+    "evidencePriority": "primary",
+    "sourceBookIds": [
+      "book_02_beastmaking",
+      "book_01_climbing_bible_technical"
+    ]
+  },
+  {
+    "schemaVersion": 2,
+    "id": "boulder_pyramids",
+    "name": "Pirámides de Bloque Submáximo",
+    "domain": "climbing",
+    "category": "power_boulder",
+    "energySystem": "max_strength_neural",
+    "sets": 1,
+    "reps": "3-2-1-2-3 bloques (máx 2 intentos/bloque)",
+    "restBetweenSetsSeconds": 180,
+    "intensityPrescription": "RPE 7-8.5/10 (pico 1-2 grados bajo máx)",
+    "gripTypes": [
+      "Todos los agarres"
+    ],
+    "durationMinutes": 45,
+    "requiredEquipment": [
+      "boulder_gym"
+    ],
+    "minTier": "novice",
+    "minYearsClimbing": 0.5,
+    "contraindicatedInjuries": [],
+    "highTendonLoad": false,
+    "progressionRule": "Subir un escalón la cima al encadenar la bajada al primer intento.",
+    "coachingCues": [
+      "Máximo 2 intentos por bloque; descansar ≥3 min en bloques duros."
+    ],
+    "citations": [
+      {
+        "sourceId": "book_01_climbing_bible_technical",
+        "chapter": "Ch. 2: Pyramids",
+        "pages": "248-249",
+        "rationale": "Estructura 3-2-1-2-3 con ≤2 intentos por bloque."
+      }
+    ],
+    "disciplines": [
+      "boulder",
+      "sport_lead",
+      "competition"
+    ],
+    "sessionPlacement": "main_strength",
+    "incompatibleWithCategories": [
+      "campus"
+    ],
+    "stopCriterion": "Máximo 2 intentos por bloque; descansar >=3 min en bloques duros y evitar aparición de congestión láctica.",
+    "ageRestrictions": {
+      "minAge": 12,
+      "youthForbidden": false
+    },
+    "consensusDomain": "power_campus_board",
+    "evidencePriority": "primary",
+    "sourceBookIds": [
+      "book_01_climbing_bible_technical"
+    ]
+  },
+  {
+    "schemaVersion": 2,
+    "id": "volume_mileage_boulders",
+    "name": "Kilometraje de Bloques Técnicos (75% Éxito)",
+    "domain": "climbing",
+    "category": "endurance_aerobic",
+    "energySystem": "technique_skill",
+    "sets": 1,
+    "reps": "10-15 bloques variados (≤75% máx)",
+    "restBetweenSetsSeconds": 150,
+    "intensityPrescription": "RPE 5.5-6.5/10 (75% éxito / 25% fallo)",
+    "gripTypes": [
+      "Mano abierta",
+      "Romos",
+      "Presas variadas"
+    ],
+    "durationMinutes": 45,
+    "requiredEquipment": [
+      "boulder_gym"
+    ],
+    "minTier": "novice",
+    "minYearsClimbing": 0,
+    "contraindicatedInjuries": [],
+    "highTendonLoad": false,
+    "progressionRule": "Priorizar perfección técnica y variedad de ángulos.",
+    "coachingCues": [
+      "Cambiar de ángulo cada 3-4 bloques; descansar 2-5 min."
+    ],
+    "citations": [
+      {
+        "sourceId": "book_02_beastmaking",
+        "chapter": "Ch. 10 & 17: Mileage Session",
+        "pages": "213, 324-325",
+        "rationale": "Kilometraje al ≤75% con ratio 75:25 para técnica y capacidad."
+      }
+    ],
+    "disciplines": [
+      "boulder",
+      "sport_lead",
+      "trad_multipitch",
+      "competition"
+    ],
+    "sessionPlacement": "main_endurance",
+    "incompatibleWithCategories": [],
+    "stopCriterion": "Mantener tasa de éxito ~75%; detener o bajar grado si aparece fatiga técnica o congestión >3/10.",
+    "ageRestrictions": {
+      "minAge": 8,
+      "youthForbidden": false
+    },
+    "consensusDomain": "power_campus_board",
+    "evidencePriority": "primary",
+    "sourceBookIds": [
+      "book_02_beastmaking"
+    ]
+  },
+  {
+    "schemaVersion": 2,
+    "id": "campus_laddering",
+    "name": "Campus Board: Escaleras y Fuerza de Contacto",
+    "domain": "climbing",
+    "category": "campus",
+    "energySystem": "alactic_power",
+    "sets": 6,
+    "reps": "1-3-5 / 1-4-7 (cortar al perder 15-20% velocidad)",
+    "workSeconds": 6,
+    "restBetweenSetsSeconds": 180,
+    "intensityPrescription": "Máxima velocidad intencional (RPE 9/10), ≤10% tiempo semanal",
+    "edgeSizeMm": 25,
+    "gripTypes": [
+      "Half crimp / Open crimp (sin full crimp)"
+    ],
+    "durationMinutes": 25,
+    "requiredEquipment": [
+      "campus_board"
+    ],
+    "minTier": "advanced",
+    "minYearsClimbing": 2,
+    "contraindicatedInjuries": [
+      "pulley_a2_a4",
+      "elbow_tendinopathy",
+      "shoulder_impingement",
+      "finger_synovitis",
+      "wrist_strain",
+      "skin_overuse",
+      "youth_epiphysis_growth_plate"
+    ],
+    "highTendonLoad": true,
+    "progressionRule": "Prerrequisitos: ≥10 dominadas, ≥2 años escalando, V5/6c+ mínimo. Cortar al perder explosividad.",
+    "coachingCues": [
+      "Aterrizar con codos ligeramente flexionados y escápulas activas.",
+      "Solo al principio de sesión tras ≥30 min calentamiento."
+    ],
+    "citations": [
+      {
+        "sourceId": "book_05_training_for_climbing",
+        "chapter": "Ch. 8: Campus Prerequisites",
+        "pages": "377-380, 429",
+        "rationale": "Prerrequisitos ≥2 años, V5/5.11, sin lesiones recientes y <10% volumen."
+      },
+      {
+        "sourceId": "book_04_science_of_climbing",
+        "chapter": "Ch. 8: Campus & VL20",
+        "pages": "140-155",
+        "rationale": "Cortar serie al perder 15-20% de velocidad; 3-5 min descanso."
+      }
+    ],
+    "disciplines": [
+      "boulder",
+      "sport_lead",
+      "competition"
+    ],
+    "sessionPlacement": "early_fresh",
+    "incompatibleWithCategories": [
+      "endurance_aerobic",
+      "power_endurance",
+      "finger_pe"
+    ],
+    "stopCriterion": "Cortar la serie inmediatamente al perder 15-20% de velocidad (VL20) respecto a la 1.ª rep, si reajustas dedos o ante cualquier molestia articular (Science of Climbing pp. 140, 155).",
+    "ageRestrictions": {
+      "minAge": 16,
+      "youthForbidden": true,
+      "notes": "Estrictamente prohibido en <16-18 años (fracturas epifisarias) y desaconsejado en >50 años (Hörst pp. 380, 480; Practical pp. 183, 241)."
+    },
+    "consensusDomain": "power_campus_board",
+    "evidencePriority": "primary",
+    "sourceBookIds": [
+      "book_05_training_for_climbing",
+      "book_04_science_of_climbing",
+      "book_01_climbing_bible_technical"
+    ]
+  },
+  {
+    "schemaVersion": 2,
+    "id": "campus_double_dyno",
+    "name": "Campus Explosivo: Dobles Lanzamientos (Double Dynos)",
+    "domain": "climbing",
+    "category": "campus",
+    "energySystem": "alactic_power",
+    "sets": 4,
+    "reps": "3-5 dobles por serie (<10s)",
+    "workSeconds": 8,
+    "restBetweenSetsSeconds": 210,
+    "intensityPrescription": "Máxima potencia reactiva (contacto <0.5s)",
+    "edgeSizeMm": 30,
+    "gripTypes": [
+      "Open crimp / Regleta grande"
+    ],
+    "durationMinutes": 25,
+    "requiredEquipment": [
+      "campus_board"
+    ],
+    "minTier": "elite",
+    "minYearsClimbing": 4,
+    "contraindicatedInjuries": [
+      "pulley_a2_a4",
+      "elbow_tendinopathy",
+      "shoulder_impingement",
+      "finger_synovitis",
+      "wrist_strain",
+      "skin_overuse",
+      "youth_epiphysis_growth_plate"
+    ],
+    "highTendonLoad": true,
+    "progressionRule": "Solo élite (≥4 años, 7c+/V9, 5 dominadas con +33% PC).",
+    "coachingCues": [
+      "Recepción activa con flexión de codo y tensión escapular."
+    ],
+    "citations": [
+      {
+        "sourceId": "book_05_training_for_climbing",
+        "chapter": "Ch. 8: Campus Double Dynos",
+        "pages": "383-384, 432-433",
+        "rationale": "Prerrequisitos estrictos: ≥4 años, 5.13/V9 y +1/3 PC en dominadas."
+      },
+      {
+        "sourceId": "book_03_climbing_bible_practical",
+        "chapter": "Ch. 2: Campus Go Big / Fast",
+        "pages": "148-149, 183",
+        "rationale": "Reservado a escaladores con base previa en campus tradicional."
+      }
+    ],
+    "disciplines": [
+      "boulder",
+      "competition"
+    ],
+    "sessionPlacement": "early_fresh",
+    "incompatibleWithCategories": [
+      "endurance_aerobic",
+      "power_endurance",
+      "finger_pe",
+      "finger_max"
+    ],
+    "stopCriterion": "Cortar inmediatamente si el tiempo de rebote supera 0.5s, cae la altura/velocidad o aparece dolor en dedos, codos u hombros.",
+    "ageRestrictions": {
+      "minAge": 18,
+      "youthForbidden": true,
+      "notes": "Prohibido en <18 años (esperar cierre total de placas epifisarias, Hörst p. 491) y >50 años."
+    },
+    "consensusDomain": "power_campus_board",
+    "evidencePriority": "alternative",
+    "sourceBookIds": [
+      "book_05_training_for_climbing",
+      "book_03_climbing_bible_practical",
+      "book_01_climbing_bible_technical"
+    ]
+  },
+  {
+    "schemaVersion": 2,
+    "id": "arc_aerobic_cap",
+    "name": "ARC (Aeróbico, Recuperación y Capilarización)",
+    "domain": "climbing",
+    "category": "endurance_aerobic",
+    "energySystem": "aerobic_cap",
+    "sets": 3,
+    "reps": "10 min continuos (o 2×15 min / 30 min continuos)",
+    "workSeconds": 600,
+    "restBetweenSetsSeconds": 180,
+    "intensityPrescription": "RPE 4-6/10 (ritmo conversacional, congestión ≤2/10)",
+    "gripTypes": [
+      "Presas grandes",
+      "Mano abierta"
+    ],
+    "durationMinutes": 35,
+    "requiredEquipment": [
+      "boulder_gym"
+    ],
+    "minTier": "novice",
+    "minYearsClimbing": 0,
+    "contraindicatedInjuries": [],
+    "highTendonLoad": false,
+    "progressionRule": "Aumentar tiempo continuo de 15 a 30-45 min sin superar congestión 2/10.",
+    "coachingCues": [
+      "Mantener <25% MVC para no ocluir flujo sanguíneo del antebrazo.",
+      "Combinar con respiración deliberada y pies silenciosos."
+    ],
+    "citations": [
+      {
+        "sourceId": "book_05_training_for_climbing",
+        "chapter": "Ch. 8: ARC Traverses",
+        "pages": "232, 399-401, 549",
+        "rationale": "ARC a RPE 4-6/10 durante ~30 min para biogénesis mitocondrial y capilar."
+      },
+      {
+        "sourceId": "book_04_science_of_climbing",
+        "chapter": "Ch. 8: Low-Intensity Capillarisation",
+        "pages": "161-163",
+        "rationale": "Mantener <25% MVC (oclusión inicia al 30% MVC)."
+      },
+      {
+        "sourceId": "book_08_self_coached_climber",
+        "chapter": "Ch. 8: ARC Climbing",
+        "pages": "243-247",
+        "rationale": "Escalada continua 20-45 min bajo umbral anaeróbico para capilarización local."
+      }
+    ],
+    "disciplines": [
+      "sport_lead",
+      "trad_multipitch",
+      "alpine",
+      "boulder",
+      "competition"
+    ],
+    "sessionPlacement": "main_endurance",
+    "incompatibleWithCategories": [],
+    "stopCriterion": "Bajar inmediatamente de la pared o facilitar presas si la congestión supera 2/5 (<25% MVC) o aparece jadeo intenso (Science of Climbing pp. 161-163; Hörst p. 401).",
+    "ageRestrictions": {
+      "minAge": 8,
+      "youthForbidden": false,
+      "notes": "Siempre después de fuerza/técnica o en día dedicado; nunca antes de fuerza máxima."
+    },
+    "consensusDomain": "endurance_pe",
+    "evidencePriority": "primary",
+    "sourceBookIds": [
+      "book_05_training_for_climbing",
+      "book_04_science_of_climbing",
+      "book_01_climbing_bible_technical",
+      "book_08_self_coached_climber"
+    ]
+  },
+  {
+    "schemaVersion": 2,
+    "id": "threshold_intervals",
+    "name": "Intervalos en Umbral Aeróbico Local",
+    "domain": "climbing",
+    "category": "endurance_aerobic",
+    "energySystem": "aerobic_cap",
+    "sets": 5,
+    "reps": "3-5 min escalada continua",
+    "workSeconds": 240,
+    "restBetweenSetsSeconds": 240,
+    "intensityPrescription": "RPE 7-8/10 (congestión moderada 3/5, ratio 1:1)",
+    "gripTypes": [
+      "Variados submáximos"
+    ],
+    "durationMinutes": 40,
+    "requiredEquipment": [
+      "lead_wall"
+    ],
+    "minTier": "intermediate",
+    "minYearsClimbing": 1,
+    "contraindicatedInjuries": [],
+    "highTendonLoad": false,
+    "progressionRule": "Progresar de 4×3 min a 5×5 min manteniendo respiración controlada.",
+    "coachingCues": [
+      "Practicar sacudidas alternando manos (3-10s) antes de congestión límite."
+    ],
+    "citations": [
+      {
+        "sourceId": "book_05_training_for_climbing",
+        "chapter": "Ch. 5 & 8: Threshold Intervals",
+        "pages": "232, 234, 399",
+        "rationale": "Intervalos 3-6 min a RPE 7-8.5/10 relación 1:1."
+      },
+      {
+        "sourceId": "book_04_science_of_climbing",
+        "chapter": "Ch. 8: Active Wall Recovery",
+        "pages": "166-168",
+        "rationale": "Recuperación activa en pared supera al descanso pasivo."
+      }
+    ],
+    "disciplines": [
+      "sport_lead",
+      "trad_multipitch",
+      "competition"
+    ],
+    "sessionPlacement": "main_endurance",
+    "incompatibleWithCategories": [
+      "finger_max",
+      "campus"
+    ],
+    "stopCriterion": "Cortar intervalo o bajar grado si aparece bombeo ardiente/oclusión (>3/5) o jadeo descontrolado (Hörst pp. 404-406).",
+    "ageRestrictions": {
+      "minAge": 14,
+      "youthForbidden": false
+    },
+    "consensusDomain": "endurance_pe",
+    "evidencePriority": "primary",
+    "sourceBookIds": [
+      "book_05_training_for_climbing",
+      "book_04_science_of_climbing"
+    ]
+  },
+  {
+    "schemaVersion": 2,
+    "id": "boulder_4x4_pe",
+    "name": "4×4 de Fuerza-Resistencia en Bloque",
+    "domain": "climbing",
+    "category": "power_endurance",
+    "energySystem": "anaerobic_lactic_pe",
+    "sets": 4,
+    "reps": "4 ascensos/bloque (4 bloques = 16)",
+    "workSeconds": 30,
+    "restBetweenRepsSeconds": 30,
+    "restBetweenSetsSeconds": 240,
+    "intensityPrescription": "Bloques 3-5 grados bajo máx (~70%), RPE 8.5-9/10",
+    "gripTypes": [
+      "Variados sin pasos aleatorios"
+    ],
+    "durationMinutes": 35,
+    "requiredEquipment": [
+      "boulder_gym"
+    ],
+    "minTier": "intermediate",
+    "minYearsClimbing": 1.5,
+    "contraindicatedInjuries": [
+      "pulley_a2_a4"
+    ],
+    "highTendonLoad": false,
+    "progressionRule": "Limitar a 2-3 semanas consecutivas para evitar fatiga enzimática.",
+    "coachingCues": [
+      "4 ascensos en intervalos de 1 min (30s trabajo + 30s pausa), luego 4 min descanso."
+    ],
+    "citations": [
+      {
+        "sourceId": "book_05_training_for_climbing",
+        "chapter": "Ch. 8 & 10: Bouldering 4x4s",
+        "pages": "390-391, 455-456",
+        "rationale": "4 bloques × 4 ascensos en intervalos 1 min; fase máx 2-3 semanas."
+      },
+      {
+        "sourceId": "book_02_beastmaking",
+        "chapter": "Ch. 11: 4x4 Short Endurance",
+        "pages": "230-231, 325",
+        "rationale": "Bloques ~10 movimientos al ~70% con descanso 1:3."
+      },
+      {
+        "sourceId": "book_08_self_coached_climber",
+        "chapter": "Ch. 9: Activity 34 The 4x4",
+        "pages": "254-257",
+        "rationale": "Máx. 2 sesiones/semana con 1-3 días de recuperación."
+      }
+    ],
+    "disciplines": [
+      "sport_lead",
+      "boulder",
+      "competition"
+    ],
+    "sessionPlacement": "main_endurance",
+    "incompatibleWithCategories": [
+      "finger_max",
+      "campus"
+    ],
+    "stopCriterion": "Si fallas sistemáticamente antes de la 4ª vuelta, bajar grado de los bloques; limitar bloque anaeróbico a máx. 2-3 semanas y dejar día libre al día siguiente.",
+    "ageRestrictions": {
+      "minAge": 14,
+      "youthForbidden": false,
+      "notes": "Evitar en principiantes 5.9/5.10 antes de consolidar base aeróbica (Self-Coached Climber p. 330)."
+    },
+    "consensusDomain": "endurance_pe",
+    "evidencePriority": "primary",
+    "sourceBookIds": [
+      "book_05_training_for_climbing",
+      "book_02_beastmaking",
+      "book_08_self_coached_climber"
+    ]
+  },
+  {
+    "schemaVersion": 2,
+    "id": "lead_route_intervals",
+    "name": "Series de Vías / Circuitos Lácticos (3×5 / 1×4)",
+    "domain": "climbing",
+    "category": "power_endurance",
+    "energySystem": "anaerobic_lactic_pe",
+    "sets": 4,
+    "reps": "1-3 vías continuas por serie (40-60 movs)",
+    "workSeconds": 180,
+    "restBetweenSetsSeconds": 300,
+    "intensityPrescription": "RPE 8-9/10 (congestión nivel 4/5)",
+    "gripTypes": [
+      "Variados de vía deportiva"
+    ],
+    "durationMinutes": 50,
+    "requiredEquipment": [
+      "lead_wall"
+    ],
+    "minTier": "intermediate",
+    "minYearsClimbing": 1.5,
+    "contraindicatedInjuries": [
+      "pulley_a2_a4"
+    ],
+    "highTendonLoad": false,
+    "progressionRule": "Ajustar grado para caer solo en los últimos movimientos de las últimas series.",
+    "coachingCues": [
+      "Simular ritmo de encadene: chapajes fluidos y respiración audible."
+    ],
+    "citations": [
+      {
+        "sourceId": "book_01_climbing_bible_technical",
+        "chapter": "Ch. 2: Lead PE Methods",
+        "pages": "300-308",
+        "rationale": "Métodos 3×5, 2×4 y 1×4 rutas según fase."
+      }
+    ],
+    "disciplines": [
+      "sport_lead",
+      "competition",
+      "trad_multipitch"
+    ],
+    "sessionPlacement": "main_endurance",
+    "incompatibleWithCategories": [
+      "finger_max",
+      "campus"
+    ],
+    "stopCriterion": "Ajustar grado si la congestión llega a nivel 5/5 antes de la última serie; máx. 2 sesiones/sem en fase PE.",
+    "ageRestrictions": {
+      "minAge": 14,
+      "youthForbidden": false
+    },
+    "consensusDomain": "endurance_pe",
+    "evidencePriority": "primary",
+    "sourceBookIds": [
+      "book_01_climbing_bible_technical",
+      "book_08_self_coached_climber"
+    ]
+  },
+  {
+    "schemaVersion": 2,
+    "id": "muscular_endurance_laps",
+    "name": "Resistencia Muscular Continua (Laps / Chaleco Ligero)",
+    "domain": "climbing",
+    "category": "endurance_aerobic",
+    "energySystem": "aerobic_cap",
+    "sets": 3,
+    "reps": "10-15 min subiendo y destrepando",
+    "workSeconds": 720,
+    "restBetweenSetsSeconds": 300,
+    "intensityPrescription": "RPE 6.5-7.5/10 (Opcional +10% PC en chaleco/mochila si vía larga)",
+    "gripTypes": [
+      "Presas cómodas",
+      "Cantos"
+    ],
+    "durationMinutes": 45,
+    "requiredEquipment": [
+      "lead_wall"
+    ],
+    "minTier": "intermediate",
+    "minYearsClimbing": 1,
+    "contraindicatedInjuries": [
+      "youth_epiphysis_growth_plate"
+    ],
+    "highTendonLoad": false,
+    "progressionRule": "Progresar duración antes de añadir 10% PC (máx 20% PC). Dejar 72h recuperación.",
+    "coachingCues": [
+      "Ritmo nasal/conversacional al inicio; destrepar suavemente."
+    ],
+    "citations": [
+      {
+        "sourceId": "book_07_new_alpinism",
+        "chapter": "Ch. 8: Muscular Endurance (ME)",
+        "pages": "277-284",
+        "rationale": "Laps con 10-20% PC y 72h de recuperación."
+      }
+    ],
+    "disciplines": [
+      "alpine",
+      "trad_multipitch",
+      "sport_lead"
+    ],
+    "sessionPlacement": "main_endurance",
+    "incompatibleWithCategories": [
+      "finger_max",
+      "campus"
+    ],
+    "stopCriterion": "Nunca superar +20% PC en rocódromo (riesgo de lesión digital); detener ante molestia tendinosa o desgaste de piel y respetar >=72h de recuperación.",
+    "ageRestrictions": {
+      "minAge": 16,
+      "youthForbidden": true,
+      "notes": "Sin lastre adicional en <16 años; en adultos máx. 20% PC (New Alpinism p. 282)."
+    },
+    "consensusDomain": "endurance_pe",
+    "evidencePriority": "primary",
+    "sourceBookIds": [
+      "book_07_new_alpinism"
+    ]
+  },
+  {
+    "schemaVersion": 2,
+    "id": "aerobic_general_zone1",
+    "name": "Base Aeróbica General Zona 1 (Complementaria)",
+    "domain": "strength",
+    "category": "aerobic_general",
+    "energySystem": "aerobic_cap",
+    "sets": 1,
+    "reps": "30-45 min continuos (carrera suave, bici o remo)",
+    "workSeconds": 2100,
+    "intensityPrescription": "55-75% FC máx (respiración nasal cómoda / ritmo conversacional)",
+    "gripTypes": [
+      "Sin agarre"
+    ],
+    "durationMinutes": 35,
+    "requiredEquipment": [],
+    "minTier": "novice",
+    "minYearsClimbing": 0,
+    "contraindicatedInjuries": [],
+    "highTendonLoad": false,
+    "progressionRule": "Aumentar volumen ≤10-20% semanal sin cruzar a Zona 2/3.",
+    "coachingCues": [
+      "Hacer en día sin escalada o ≥6-8h separado de fuerza máxima.",
+      "Cura el síndrome de deficiencia aeróbica y acelera la recuperación entre sesiones."
+    ],
+    "citations": [
+      {
+        "sourceId": "book_07_new_alpinism",
+        "chapter": "Ch. 2: Zone 1 Basic Endurance",
+        "pages": "65-67",
+        "rationale": "Zona 1 nasal/conversacional (>75% volumen en resistencia) desarrolla base mitocondrial."
+      },
+      {
+        "sourceId": "book_05_training_for_climbing",
+        "chapter": "Ch. 7: Generalized Aerobic Training",
+        "pages": "339-341",
+        "rationale": "2-3 sesiones breves aceleran recuperación si no desplazan a la escalada."
+      }
+    ],
+    "disciplines": [
+      "alpine",
+      "trad_multipitch",
+      "sport_lead",
+      "boulder",
+      "competition"
+    ],
+    "sessionPlacement": "off_day",
+    "incompatibleWithCategories": [
+      "finger_max",
+      "pull_max",
+      "power_boulder"
+    ],
+    "stopCriterion": "Bajar el ritmo inmediatamente si la respiración nasal se vuelve forzada y obligas a abrir la boca (evitar cruzar a Zona 2/3, New Alpinism pp. 65-67).",
+    "ageRestrictions": {
+      "minAge": 10,
+      "youthForbidden": false,
+      "notes": "Si se hace el mismo día que escalada, realizar por la mañana con >=6-8h antes de fuerza/escalada (Hörst p. 217)."
+    },
+    "consensusDomain": "endurance_pe",
+    "evidencePriority": "primary",
+    "sourceBookIds": [
+      "book_07_new_alpinism",
+      "book_05_training_for_climbing"
+    ]
+  },
+  {
+    "schemaVersion": 2,
+    "id": "weighted_pullups_max",
+    "name": "Dominadas Lastradas de Fuerza Máxima (VL20)",
+    "domain": "strength",
+    "category": "pull_max",
+    "energySystem": "max_strength_neural",
+    "sets": 4,
+    "reps": "3-5 reps (85-90% 1RM, RIR 2-3)",
+    "restBetweenSetsSeconds": 210,
+    "intensityPrescription": "85-90% 1RM, máxima velocidad concéntrica (cortar al perder 20% velocidad)",
+    "gripTypes": [
+      "Barra prona / Presas grandes"
+    ],
+    "durationMinutes": 20,
+    "requiredEquipment": [
+      "weights_rings"
+    ],
+    "minTier": "intermediate",
+    "minYearsClimbing": 1,
+    "contraindicatedInjuries": [
+      "elbow_tendinopathy",
+      "shoulder_impingement",
+      "youth_epiphysis_growth_plate"
+    ],
+    "highTendonLoad": false,
+    "progressionRule": "Subir +2-2.5 kg cuando todas las series mantengan velocidad alta con RIR 2.",
+    "coachingCues": [
+      "Nunca llegar al fallo muscular: VL20 iguala ganancias sin hipertrofia ni fatiga excesiva.",
+      "Agarre prono o neutro (evitar supino/muy ancho si molestia subacromial)."
+    ],
+    "citations": [
+      {
+        "sourceId": "book_04_science_of_climbing",
+        "chapter": "Ch. 2 & 8: Pull-ups & VL20",
+        "pages": "31, 128-135, 180",
+        "rationale": "Parar al 15-20% de pérdida de velocidad; máxima velocidad concéntrica."
+      },
+      {
+        "sourceId": "book_07_new_alpinism",
+        "chapter": "Ch. 8: Max Strength Never to Failure",
+        "pages": "267-268",
+        "rationale": "85-90% 1RM, 1-4 reps, nunca al fallo para no ganar peso innecesario."
+      }
+    ],
+    "disciplines": [
+      "boulder",
+      "sport_lead",
+      "alpine",
+      "trad_multipitch",
+      "competition"
+    ],
+    "sessionPlacement": "main_strength",
+    "incompatibleWithCategories": [
+      "endurance_aerobic",
+      "power_endurance"
+    ],
+    "stopCriterion": "Cortar la serie al perder 15-20% de velocidad concéntrica (VL20, ~RIR 2) y terminar el ejercicio si la 1.ª rep de una serie sale 15-20% más lenta que el inicio (Science of Climbing p. 130).",
+    "ageRestrictions": {
+      "minAge": 16,
+      "youthForbidden": true,
+      "notes": "En <16 años usar solo peso corporal sin cargas máximas; prerequisito >=8-12 dominadas limpias."
+    },
+    "consensusDomain": "strength_pull_core",
+    "evidencePriority": "primary",
+    "sourceBookIds": [
+      "book_04_science_of_climbing",
+      "book_07_new_alpinism",
+      "book_03_climbing_bible_practical"
+    ]
+  },
+  {
+    "schemaVersion": 2,
+    "id": "lockoff_isometric",
+    "name": "Bloqueos Isométricos Multi-Ángulo",
+    "domain": "strength",
+    "category": "pull_max",
+    "energySystem": "max_strength_neural",
+    "sets": 4,
+    "reps": "2 reps × 4-6s por ángulo (90° y 120°)",
+    "workSeconds": 5,
+    "restBetweenSetsSeconds": 180,
+    "intensityPrescription": "85-100% 1RM o asistencia si es a 1 brazo",
+    "gripTypes": [
+      "Barra",
+      "Cazo"
+    ],
+    "durationMinutes": 18,
+    "requiredEquipment": [
+      "weights_rings"
+    ],
+    "minTier": "intermediate",
+    "minYearsClimbing": 1.5,
+    "contraindicatedInjuries": [
+      "elbow_tendinopathy",
+      "shoulder_impingement"
+    ],
+    "highTendonLoad": false,
+    "progressionRule": "Entrenar ángulos específicos (45°, 90°, 120°).",
+    "coachingCues": [
+      "Hombro encajado hacia abajo y atrás; evitar elevar trapecio."
+    ],
+    "citations": [
+      {
+        "sourceId": "book_04_science_of_climbing",
+        "chapter": "Ch. 8: Isometric Lock-Offs",
+        "pages": "135-136",
+        "rationale": "Fuerza isométrica específica del ángulo entrenado."
+      }
+    ],
+    "disciplines": [
+      "boulder",
+      "sport_lead",
+      "alpine",
+      "competition"
+    ],
+    "sessionPlacement": "main_strength",
+    "incompatibleWithCategories": [
+      "endurance_aerobic",
+      "power_endurance"
+    ],
+    "stopCriterion": "Soltar si el codo cae fuera del ángulo objetivo, se encogen trapecios o aparece dolor medial/anterior en codo.",
+    "ageRestrictions": {
+      "minAge": 14,
+      "youthForbidden": false,
+      "notes": "En jóvenes solo descarga/peso corporal moderado; evitar bloqueos máximos lastrados."
+    },
+    "consensusDomain": "strength_pull_core",
+    "evidencePriority": "primary",
+    "sourceBookIds": [
+      "book_04_science_of_climbing",
+      "book_01_climbing_bible_technical",
+      "book_07_new_alpinism"
+    ]
+  },
+  {
+    "schemaVersion": 2,
+    "id": "general_strength_weights",
+    "name": "Fuerza General con Pesas (Cadena Posterior, Empuje y Core)",
+    "domain": "strength",
+    "category": "general_strength",
+    "energySystem": "max_strength_neural",
+    "sets": 4,
+    "reps": "3-5 reps (avanzado) o 8-10 reps (base): Peso Muerto Rumano/Convencional, Sentadilla Overhead, Press Arnold, Pallof Press, Face Pull",
+    "restBetweenSetsSeconds": 180,
+    "intensityPrescription": "75-85% 1RM sin llegar al fallo (RIR 2-3)",
+    "gripTypes": [
+      "Barra / Mancuernas / Polea"
+    ],
+    "durationMinutes": 40,
+    "requiredEquipment": [
+      "weights_rings"
+    ],
+    "minTier": "novice",
+    "minYearsClimbing": 0,
+    "contraindicatedInjuries": [
+      "lower_back_knee_overuse"
+    ],
+    "highTendonLoad": false,
+    "progressionRule": "Mantener ≥48h entre sesiones de pesas y preferiblemente día de descanso antes de escalada dura.",
+    "coachingCues": [
+      "Evitar entrenar pectoral como 'antagonista' del dorsal (ambos son rotadores internos).",
+      "Priorizar trapecio medio/inferior, romboides, rotadores externos, glúteos e isquiotibiales."
+    ],
+    "citations": [
+      {
+        "sourceId": "book_01_climbing_bible_technical",
+        "chapter": "Ch. 5: Weight Training",
+        "pages": "507-515",
+        "rationale": "Peso muerto, sentadilla overhead, press Arnold y Pallof press en sesión separada."
+      },
+      {
+        "sourceId": "book_04_science_of_climbing",
+        "chapter": "Ch. 2 & 8: Injury Reduction & Climber Back",
+        "pages": "34-36, 199-217",
+        "rationale": "Fuerza reduce lesiones totales 30% y por sobreuso 50%; fortalece cadena posterior y espalda."
+      }
+    ],
+    "disciplines": [
+      "boulder",
+      "sport_lead",
+      "trad_multipitch",
+      "alpine",
+      "competition"
+    ],
+    "sessionPlacement": "off_day",
+    "incompatibleWithCategories": [
+      "finger_max",
+      "campus"
+    ],
+    "stopCriterion": "Mantener RIR 2-3 (nunca fallo muscular) y columna lumbar neutra; detener ante pérdida técnica o molestia lumbar/rodilla.",
+    "ageRestrictions": {
+      "minAge": 15,
+      "youthForbidden": false,
+      "notes": "Mínimo 18 meses consecutivos entrenando fuerza antes de 1-3RM (Science of Climbing p. 122); dejar >=1 día antes de escalada dura (Climbing Bible p. 515)."
+    },
+    "consensusDomain": "strength_pull_core",
+    "evidencePriority": "primary",
+    "sourceBookIds": [
+      "book_01_climbing_bible_technical",
+      "book_04_science_of_climbing"
+    ]
+  },
+  {
+    "schemaVersion": 2,
+    "id": "general_strength_bodyweight_rings",
+    "name": "Fuerza General en Anillas y Peso Corporal (Antagonistas y Pierna)",
+    "domain": "strength",
+    "category": "general_strength",
+    "energySystem": "antagonist_prehab",
+    "sets": 3,
+    "reps": "8-15 reps: Fondos (bajar SOLO a 90°), Flexiones/Aperturas en anillas, Sentadilla profunda/Búlgara, Zancadas, Superman",
+    "restBetweenSetsSeconds": 150,
+    "intensityPrescription": "Moderado-alto controlado (RIR 2-3), sin hipertrofia excesiva",
+    "gripTypes": [
+      "Anillas / Suelo"
+    ],
+    "durationMinutes": 35,
+    "requiredEquipment": [],
+    "minTier": "novice",
+    "minYearsClimbing": 0,
+    "contraindicatedInjuries": [
+      "shoulder_impingement"
+    ],
+    "highTendonLoad": false,
+    "progressionRule": "Pasar de rodillas a pies o añadir anillas al completar 3×10 limpios.",
+    "coachingCues": [
+      "En fondos (dips), detener la bajada estrictamente a 90° de flexión de codo para proteger hombro.",
+      "Progresar sentadillas a zancada búlgara o pistol asistida para fuerza unilateral de pierna."
+    ],
+    "citations": [
+      {
+        "sourceId": "book_01_climbing_bible_technical",
+        "chapter": "Ch. 5: Bodyweight & Sling Training",
+        "pages": "484-506",
+        "rationale": "Rutina antagonista en suelo y anillas (3-4×8-10, 2-3 min descanso)."
+      },
+      {
+        "sourceId": "book_05_training_for_climbing",
+        "chapter": "Ch. 6: Antagonist Pushing Exercises",
+        "pages": "297-303",
+        "rationale": "Fondos limitados a 90° y empujes 2x/semana."
+      }
+    ],
+    "disciplines": [
+      "boulder",
+      "sport_lead",
+      "trad_multipitch",
+      "alpine",
+      "competition"
+    ],
+    "sessionPlacement": "cooldown",
+    "incompatibleWithCategories": [],
+    "stopCriterion": "En fondos detener estrictamente a 90° de codo; parar la serie si los codos se abren o se hunde la cadera (Climbing Bible pp. 489, 493; Hörst p. 302).",
+    "ageRestrictions": {
+      "minAge": 10,
+      "youthForbidden": false
+    },
+    "consensusDomain": "strength_pull_core",
+    "evidencePriority": "primary",
+    "sourceBookIds": [
+      "book_01_climbing_bible_technical",
+      "book_05_training_for_climbing"
+    ]
+  },
+  {
+    "schemaVersion": 2,
+    "id": "core_climbing_tension",
+    "name": "Core Funcional y Tensión Corporal (Sin Crunches)",
+    "domain": "strength",
+    "category": "core",
+    "energySystem": "technique_skill",
+    "sets": 3,
+    "reps": "Plancha máx tensión 12-15s + Ab/TRX Roll-outs + Progresión Front Lever / Wipers / Tic-Tac",
+    "workSeconds": 20,
+    "restBetweenSetsSeconds": 120,
+    "intensityPrescription": "RPE 7-8/10 con control lumbar neutro",
+    "gripTypes": [
+      "Barra / Anillas / Suelo"
+    ],
+    "durationMinutes": 20,
+    "requiredEquipment": [],
+    "minTier": "novice",
+    "minYearsClimbing": 0,
+    "contraindicatedInjuries": [],
+    "highTendonLoad": false,
+    "progressionRule": "Avanzar de tuck front lever a 1 pierna al mantener 15s limpios.",
+    "coachingCues": [
+      "Evitar crunches y giros rusos (compresión/cizalla discal).",
+      "Conectar tensión desde dedos de pies y glúteos hasta escápulas."
+    ],
+    "citations": [
+      {
+        "sourceId": "book_04_science_of_climbing",
+        "chapter": "Ch. 8: Core Training",
+        "pages": "182-197",
+        "rationale": "Evitar crunches; plancha 12-15s máx tensión, roll-outs, Pallof y Front Lever."
+      },
+      {
+        "sourceId": "book_01_climbing_bible_technical",
+        "chapter": "Ch. 2: Core Training",
+        "pages": "264-279",
+        "rationale": "Tic-Tac, Diagonal y Front Lever 2-3x/semana."
+      }
+    ],
+    "disciplines": [
+      "boulder",
+      "sport_lead",
+      "trad_multipitch",
+      "alpine",
+      "competition"
+    ],
+    "sessionPlacement": "cooldown",
+    "incompatibleWithCategories": [],
+    "stopCriterion": "Acortar rango o cortar serie si aparece arqueamiento/dolor lumbar en ab roll-outs o planchas >15s (Science of Climbing pp. 188, 192-193).",
+    "ageRestrictions": {
+      "minAge": 10,
+      "youthForbidden": false
+    },
+    "consensusDomain": "strength_pull_core",
+    "evidencePriority": "primary",
+    "sourceBookIds": [
+      "book_04_science_of_climbing",
+      "book_01_climbing_bible_technical"
+    ]
+  },
+  {
+    "schemaVersion": 2,
+    "id": "mobility_hip_dynamic_static",
+    "name": "Elasticidad y Movilidad de Cadera (Cossack, Frog, Lotus y Splits)",
+    "domain": "mobility",
+    "category": "mobility_flexibility",
+    "energySystem": "antagonist_prehab",
+    "sets": 3,
+    "reps": "Dinámico (Cossack 6×4/lado, Open Squat 3×8) + Estático post-sesión (Lotus, Frog Pose, Splits 40-60s × 2-4)",
+    "workSeconds": 45,
+    "restBetweenSetsSeconds": 30,
+    "intensityPrescription": "Tensión suave-moderada sin dolor articular (RPE 3-4/10)",
+    "gripTypes": [
+      "Sin agarre"
+    ],
+    "durationMinutes": 25,
+    "requiredEquipment": [],
+    "minTier": "novice",
+    "minYearsClimbing": 0,
+    "contraindicatedInjuries": [],
+    "highTendonLoad": false,
+    "progressionRule": "Estático de 40-60s solo al finalizar sesión o en día aparte; dinámico sirve en calentamiento.",
+    "coachingCues": [
+      "Mantener espalda recta en Lotus y Frog Pose para aislar cadera y aductores.",
+      "Los estiramientos estáticos largos (>8s) no van antes de escalar."
+    ],
+    "citations": [
+      {
+        "sourceId": "book_01_climbing_bible_technical",
+        "chapter": "Ch. 2: Hip Mobility",
+        "pages": "319-332",
+        "rationale": "Lotus/Splits 40-60s post-sesión o aparte; Cossack y Open Squat dinámicos."
+      },
+      {
+        "sourceId": "book_02_beastmaking",
+        "chapter": "Ch. 15: Flexibility & Mobility",
+        "pages": "285-297",
+        "rationale": "≥10 min diarios, ≥30s × 3 series; Frog pose -> Box splits."
+      }
+    ],
+    "disciplines": [
+      "boulder",
+      "sport_lead",
+      "trad_multipitch",
+      "alpine",
+      "competition"
+    ],
+    "sessionPlacement": "cooldown",
+    "incompatibleWithCategories": [],
+    "stopCriterion": "Tensión suave-moderada sin dolor articular agudo en rodilla o cadera; reservar estáticos >8s solo para post-sesión o día libre.",
+    "ageRestrictions": {
+      "minAge": 6,
+      "youthForbidden": false
+    },
+    "consensusDomain": "mobility_prehab_rehab",
+    "evidencePriority": "primary",
+    "sourceBookIds": [
+      "book_01_climbing_bible_technical",
+      "book_02_beastmaking"
+    ]
+  },
+  {
+    "schemaVersion": 2,
+    "id": "mobility_thoracic_shoulder_pnf",
+    "name": "Movilidad Torácica, Hombros y PNF (CR / CRAC)",
+    "domain": "mobility",
+    "category": "mobility_flexibility",
+    "energySystem": "antagonist_prehab",
+    "sets": 3,
+    "reps": "Foam roll 8-10 pasadas + PNF (10-15s isométrico + 15-20s estiramiento) + Cobra torácica + Dislocaciones pica",
+    "workSeconds": 30,
+    "restBetweenSetsSeconds": 30,
+    "intensityPrescription": "Control respiratorio profundo (en día sin escalada o post-sesión)",
+    "gripTypes": [
+      "Pica / Rodillo / Suelo"
+    ],
+    "durationMinutes": 20,
+    "requiredEquipment": [],
+    "minTier": "novice",
+    "minYearsClimbing": 0,
+    "contraindicatedInjuries": [],
+    "highTendonLoad": false,
+    "progressionRule": "2-4 ciclos PNF por grupo muscular acortado (pectoral, dorsal, flexores cadera).",
+    "coachingCues": [
+      "PNF CR/CRAC en días sin escalada corrige la postura de 'espalda de escalador'.",
+      "En cobra modificada y dislocaciones con pica, evitar compensar arqueando zona lumbar."
+    ],
+    "citations": [
+      {
+        "sourceId": "book_04_science_of_climbing",
+        "chapter": "Ch. 8: PNF Mobility Training",
+        "pages": "222-224",
+        "rationale": "Foam roll 8-10 pasadas + PNF CR/CRAC (10-15s contracción + 15-20s estiramiento)."
+      },
+      {
+        "sourceId": "book_01_climbing_bible_technical",
+        "chapter": "Ch. 2: Shoulders & Thoracic Mobility",
+        "pages": "333-340",
+        "rationale": "Kneeling arch, stick dislocates, thoracic arch y rotating starfish."
+      },
+      {
+        "sourceId": "book_02_beastmaking",
+        "chapter": "Ch. 16: Modified Cobra & Shrugs",
+        "pages": "312-318",
+        "rationale": "Cobra modificada torácica y scapular shrugs."
+      }
+    ],
+    "disciplines": [
+      "boulder",
+      "sport_lead",
+      "trad_multipitch",
+      "alpine",
+      "competition"
+    ],
+    "sessionPlacement": "off_day",
+    "incompatibleWithCategories": [
+      "finger_max",
+      "campus",
+      "power_boulder"
+    ],
+    "stopCriterion": "No arquear zona lumbar en cobra/dislocaciones; realizar PNF CR/CRAC exclusivamente en días sin escalada o post-sesión (Science of Climbing pp. 222-224).",
+    "ageRestrictions": {
+      "minAge": 12,
+      "youthForbidden": false
+    },
+    "consensusDomain": "mobility_prehab_rehab",
+    "evidencePriority": "primary",
+    "sourceBookIds": [
+      "book_04_science_of_climbing",
+      "book_01_climbing_bible_technical",
+      "book_02_beastmaking"
+    ]
+  },
+  {
+    "schemaVersion": 2,
+    "id": "flexibility_forearm_posterior",
+    "name": "Elasticidad Post-Sesión: Antebrazos, Cadena Posterior y SMR",
+    "domain": "mobility",
+    "category": "mobility_flexibility",
+    "energySystem": "antagonist_prehab",
+    "sets": 3,
+    "reps": "Pin & stretch antebrazo (30s) + Flexores/Extensores (30s×3) + Isquios/Gemelos/Cat-Cow",
+    "workSeconds": 30,
+    "restBetweenSetsSeconds": 20,
+    "intensityPrescription": "Suave y relajado post-escalada o por la noche (RPE 2-3/10)",
+    "gripTypes": [
+      "Sin agarre"
+    ],
+    "durationMinutes": 15,
+    "requiredEquipment": [],
+    "minTier": "novice",
+    "minYearsClimbing": 0,
+    "contraindicatedInjuries": [],
+    "highTendonLoad": false,
+    "progressionRule": "Mantener hábito diario de 15-20 min; nunca estático largo de flexores antes de escalar.",
+    "coachingCues": [
+      "Regla: primero liberación miofascial (roll), después estiramiento.",
+      "Estiramiento estático >8s de antebrazo antes de escalar reduce fuerza 17-30%."
+    ],
+    "citations": [
+      {
+        "sourceId": "book_05_training_for_climbing",
+        "chapter": "Ch. 6: SMR & Stretching",
+        "pages": "242-274",
+        "rationale": "15-30 min/día: roll primero, estirar después; evitar estático largo pre-escalada."
+      },
+      {
+        "sourceId": "book_04_science_of_climbing",
+        "chapter": "Ch. 3: Autogenic Inhibition",
+        "pages": "54-55",
+        "rationale": "Estiramiento estático >8s inhibe fuerza de flexores durante 15-60 min."
+      }
+    ],
+    "disciplines": [
+      "boulder",
+      "sport_lead",
+      "trad_multipitch",
+      "alpine",
+      "competition"
+    ],
+    "sessionPlacement": "cooldown",
+    "incompatibleWithCategories": [
+      "warmup"
+    ],
+    "stopCriterion": "Prohibido estirar estáticamente flexores >8s antes de escalar (-17% a -30% fuerza durante 15-60 min, Science of Climbing pp. 54-55); sin dolor agudo.",
+    "ageRestrictions": {
+      "minAge": 8,
+      "youthForbidden": false
+    },
+    "consensusDomain": "mobility_prehab_rehab",
+    "evidencePriority": "primary",
+    "sourceBookIds": [
+      "book_05_training_for_climbing",
+      "book_04_science_of_climbing"
+    ]
+  },
+  {
+    "schemaVersion": 2,
+    "id": "antagonist_wrist_forearm",
+    "name": "Antagonistas y Estabilizadores de Antebrazo/Muñeca",
+    "domain": "prehab_mental",
+    "category": "antagonist_prehab",
+    "energySystem": "antagonist_prehab",
+    "sets": 2,
+    "reps": "Reverse wrist curls (20-25 + 10-15) + Pronador (20-25) + Pinza ancha (3×30s) + Goma extensores",
+    "restBetweenSetsSeconds": 90,
+    "intensityPrescription": "RPE 6-7/10 moderado sin dolor",
+    "gripTypes": [
+      "Mancuerna ligera / Banda / Martillo"
+    ],
+    "durationMinutes": 15,
+    "requiredEquipment": [],
+    "minTier": "novice",
+    "minYearsClimbing": 0,
+    "contraindicatedInjuries": [],
+    "highTendonLoad": false,
+    "progressionRule": "Obligatorio 2x/semana al final de sesión o en días complementarios.",
+    "coachingCues": [
+      "Si hay epicondilitis lateral, hacer solo fase excéntrica lenta en reverse wrist curls."
+    ],
+    "citations": [
+      {
+        "sourceId": "book_05_training_for_climbing",
+        "chapter": "Ch. 6: Wrist & Forearm Stabilizers",
+        "pages": "275-287",
+        "rationale": "Reverse wrist curls, pronador y pinza ancha 2x/semana."
+      },
+      {
+        "sourceId": "book_02_beastmaking",
+        "chapter": "Ch. 16: Forearm Extensor Curls",
+        "pages": "308-310",
+        "rationale": "Extensores de antebrazo con mancuerna (5-10 reps pesadas × 3-5)."
+      }
+    ],
+    "disciplines": [
+      "boulder",
+      "sport_lead",
+      "trad_multipitch",
+      "alpine",
+      "competition"
+    ],
+    "sessionPlacement": "cooldown",
+    "incompatibleWithCategories": [],
+    "stopCriterion": "No bajar muñeca bajo la horizontal neutra en extensores (Beastmaking p. 308); parar si aparece dolor punzante en epicóndilo.",
+    "ageRestrictions": {
+      "minAge": 10,
+      "youthForbidden": false
+    },
+    "consensusDomain": "mobility_prehab_rehab",
+    "evidencePriority": "primary",
+    "sourceBookIds": [
+      "book_05_training_for_climbing",
+      "book_02_beastmaking"
+    ]
+  },
+  {
+    "schemaVersion": 2,
+    "id": "shoulder_scapular_prehab",
+    "name": "Prehab Escapular y Manguito Rotador (T/Y + Rotadores)",
+    "domain": "prehab_mental",
+    "category": "antagonist_prehab",
+    "energySystem": "antagonist_prehab",
+    "sets": 2,
+    "reps": "Rotación interna/externa mancuerna (20-25/lado) + T/Y (10-20) + Scapular push-ups & pull-ups",
+    "restBetweenSetsSeconds": 90,
+    "intensityPrescription": "Carga ligera-moderada (rotación externa ~½ peso de interna)",
+    "gripTypes": [
+      "Mancuernas / TRX / Anillas"
+    ],
+    "durationMinutes": 15,
+    "requiredEquipment": [],
+    "minTier": "novice",
+    "minYearsClimbing": 0,
+    "contraindicatedInjuries": [],
+    "highTendonLoad": false,
+    "progressionRule": "Estabilidad antes que fuerza; no fatigar manguito justo antes de escalar al límite.",
+    "coachingCues": [
+      "Rotaciones externas fortalecen infraespinoso y redondo menor."
+    ],
+    "citations": [
+      {
+        "sourceId": "book_05_training_for_climbing",
+        "chapter": "Ch. 6: Rotator Cuff & Scapular",
+        "pages": "287-296",
+        "rationale": "Rotaciones con mancuerna, T/Y y push/pull-ups escapulares 2x/semana."
+      },
+      {
+        "sourceId": "book_04_science_of_climbing",
+        "chapter": "Ch. 8: Rotator Cuff Caution",
+        "pages": "110-111, 215-217",
+        "rationale": "No fatigar manguito antes de escalar para evitar pinzamiento."
+      }
+    ],
+    "disciplines": [
+      "boulder",
+      "sport_lead",
+      "trad_multipitch",
+      "alpine",
+      "competition"
+    ],
+    "sessionPlacement": "cooldown",
+    "incompatibleWithCategories": [],
+    "stopCriterion": "NO fatigar manguito rotador antes de escalar al límite (desestabiliza cabeza humeral, Science of Climbing p. 110); en lesión trabajar bajo nivel del hombro sin dolor.",
+    "ageRestrictions": {
+      "minAge": 10,
+      "youthForbidden": false
+    },
+    "consensusDomain": "mobility_prehab_rehab",
+    "evidencePriority": "primary",
+    "sourceBookIds": [
+      "book_05_training_for_climbing",
+      "book_04_science_of_climbing"
+    ]
+  },
+  {
+    "schemaVersion": 2,
+    "id": "tendon_glides_lumbricals",
+    "name": "Movilidad Tendinosa, Lumbricales e Interóseos",
+    "domain": "prehab_mental",
+    "category": "antagonist_prehab",
+    "energySystem": "antagonist_prehab",
+    "sets": 2,
+    "reps": "15-20 tendon glides + 15 finger slides en mesa + aprietes pelota blanda",
+    "restBetweenSetsSeconds": 60,
+    "intensityPrescription": "Suave sin dolor (RPE 3/10)",
+    "gripTypes": [
+      "Dedos rectos / Mesa / Pelota"
+    ],
+    "durationMinutes": 10,
+    "requiredEquipment": [],
+    "minTier": "novice",
+    "minYearsClimbing": 0,
+    "contraindicatedInjuries": [],
+    "highTendonLoad": false,
+    "progressionRule": "Practicable a diario en días de descanso.",
+    "coachingCues": [
+      "Mantener dedos rectos en finger slides y ball squeezes para activar lumbricales."
+    ],
+    "citations": [
+      {
+        "sourceId": "book_02_beastmaking",
+        "chapter": "Ch. 16: Hand Maintenance",
+        "pages": "302-308, 325-326",
+        "rationale": "Lumbricales, interóseos y tendon glides previenen lesiones de palma."
+      }
+    ],
+    "disciplines": [
+      "boulder",
+      "sport_lead",
+      "trad_multipitch",
+      "alpine",
+      "competition"
+    ],
+    "sessionPlacement": "off_day",
+    "incompatibleWithCategories": [],
+    "stopCriterion": "Ejecutar sin dolor articular (RPE <=3/10); detener si aumenta rigidez o inflamación en articulaciones PIP.",
+    "ageRestrictions": {
+      "minAge": 8,
+      "youthForbidden": false
+    },
+    "consensusDomain": "mobility_prehab_rehab",
+    "evidencePriority": "primary",
+    "sourceBookIds": [
+      "book_02_beastmaking"
+    ]
+  },
+  {
+    "schemaVersion": 2,
+    "id": "drill_silent_feet_glue_hands",
+    "name": "Drill Técnico: Pies Silenciosos y Manos Pegadas",
+    "domain": "climbing",
+    "category": "technique_drill",
+    "energySystem": "technique_skill",
+    "sets": 4,
+    "reps": "4 travesías o vías fáciles (objetivo ≤1 error/15m)",
+    "restBetweenSetsSeconds": 90,
+    "intensityPrescription": "Terreno fácil (3-4 grados bajo máx, RPE 4-5/10)",
+    "gripTypes": [
+      "Presas cómodas"
+    ],
+    "durationMinutes": 25,
+    "requiredEquipment": [
+      "boulder_gym"
+    ],
+    "minTier": "novice",
+    "minYearsClimbing": 0,
+    "contraindicatedInjuries": [],
+    "highTendonLoad": false,
+    "progressionRule": "Solo subir ángulo o reducir presas al lograr ≤1 error por cada 15 metros.",
+    "coachingCues": [
+      "Mirar el pie hasta apoyarlo en silencio y cargar peso antes de apartar la vista.",
+      "Glue Hands: prohibido reajustar la mano tras tocar la presa."
+    ],
+    "citations": [
+      {
+        "sourceId": "book_08_self_coached_climber",
+        "chapter": "Ch. 2: Silent Feet & Glue Hands",
+        "pages": "82-84",
+        "rationale": "Construye base de apoyo precisa; ahorra hasta 11% energía."
+      },
+      {
+        "sourceId": "book_03_climbing_bible_practical",
+        "chapter": "Ch. 1: Ninja Feet & Sticky Feet",
+        "pages": "36-38",
+        "rationale": "Cero ruido y cero reajustes."
+      }
+    ],
+    "disciplines": [
+      "boulder",
+      "sport_lead",
+      "trad_multipitch",
+      "alpine",
+      "competition"
+    ],
+    "sessionPlacement": "early_fresh",
+    "incompatibleWithCategories": [
+      "power_endurance"
+    ],
+    "stopCriterion": "Si la fatiga provoca >1 error/15m o reajustes frecuentes, terminar bloque técnico (no practicar técnica fatigado, Climbing Bible p. 168).",
+    "ageRestrictions": {
+      "minAge": 6,
+      "youthForbidden": false
+    },
+    "consensusDomain": "technique_movement",
+    "evidencePriority": "primary",
+    "sourceBookIds": [
+      "book_08_self_coached_climber",
+      "book_03_climbing_bible_practical"
+    ]
+  },
+  {
+    "schemaVersion": 2,
+    "id": "drill_straight_arms_press",
+    "name": "Drill Técnico: Brazos Rectos y Empuje de Piernas (Press)",
+    "domain": "climbing",
+    "category": "technique_drill",
+    "energySystem": "technique_skill",
+    "sets": 3,
+    "reps": "3-4 largos o bloques fáciles sin flexionar codos",
+    "restBetweenSetsSeconds": 90,
+    "intensityPrescription": "RPE 4-5/10 en placa o vertical",
+    "gripTypes": [
+      "Mano abierta"
+    ],
+    "durationMinutes": 20,
+    "requiredEquipment": [
+      "boulder_gym"
+    ],
+    "minTier": "novice",
+    "minYearsClimbing": 0,
+    "contraindicatedInjuries": [],
+    "highTendonLoad": false,
+    "progressionRule": "Integrar en calentamientos sobre vías 2-3 grados bajo el máximo.",
+    "coachingCues": [
+      "Imaginar escayola en codos; generar desplazamiento desde caderas, rodillas y empuje de piernas."
+    ],
+    "citations": [
+      {
+        "sourceId": "book_08_self_coached_climber",
+        "chapter": "Ch. 3: Press & Straight-Arm Climbing",
+        "pages": "102-111",
+        "rationale": "Transfiere carga de brazos a tren inferior."
+      }
+    ],
+    "disciplines": [
+      "boulder",
+      "sport_lead",
+      "trad_multipitch",
+      "alpine",
+      "competition"
+    ],
+    "sessionPlacement": "early_fresh",
+    "incompatibleWithCategories": [],
+    "stopCriterion": "Si los codos comienzan a flexionarse para traccionar, bajar la dificultad del muro y reiniciar desde empuje de piernas.",
+    "ageRestrictions": {
+      "minAge": 6,
+      "youthForbidden": false
+    },
+    "consensusDomain": "technique_movement",
+    "evidencePriority": "primary",
+    "sourceBookIds": [
+      "book_08_self_coached_climber"
+    ]
+  },
+  {
+    "schemaVersion": 2,
+    "id": "drill_twist_flag_dropknee",
+    "name": "Drill Técnico: Mismo Lado Dentro, Bandera y Drop-Knee",
+    "domain": "climbing",
+    "category": "technique_drill",
+    "energySystem": "technique_skill",
+    "sets": 4,
+    "reps": "4 travesías o bloques (ritmo: girar → empujar → alcanzar)",
+    "restBetweenSetsSeconds": 90,
+    "intensityPrescription": "RPE 5-6/10 en vertical o desplome suave",
+    "gripTypes": [
+      "Variados"
+    ],
+    "durationMinutes": 25,
+    "requiredEquipment": [
+      "boulder_gym"
+    ],
+    "minTier": "novice",
+    "minYearsClimbing": 0,
+    "contraindicatedInjuries": [
+      "lower_back_knee_overuse"
+    ],
+    "highTendonLoad": false,
+    "progressionRule": "Dominar en vertical antes de desplomes >20°.",
+    "coachingCues": [
+      "Meter cadera del brazo que avanza antes de soltar la mano.",
+      "Line & Flag: un solo pie apoyado al alcanzar cada presa."
+    ],
+    "citations": [
+      {
+        "sourceId": "book_08_self_coached_climber",
+        "chapter": "Ch. 4: Turning, Flagging & Drop Knees",
+        "pages": "117-155",
+        "rationale": "Secuencia girar-empujar-alcanzar amplía la base de apoyo."
+      }
+    ],
+    "disciplines": [
+      "boulder",
+      "sport_lead",
+      "trad_multipitch",
+      "competition"
+    ],
+    "sessionPlacement": "early_fresh",
+    "incompatibleWithCategories": [],
+    "stopCriterion": "Limitar drop-knees forzados si aparece torsión dolorosa en rodilla (Climbing Bible pp. 566-567; Hörst pp. 589-592); mantener secuencia girar->empujar->alcanzar.",
+    "ageRestrictions": {
+      "minAge": 8,
+      "youthForbidden": false
+    },
+    "consensusDomain": "technique_movement",
+    "evidencePriority": "primary",
+    "sourceBookIds": [
+      "book_08_self_coached_climber",
+      "book_01_climbing_bible_technical"
+    ]
+  },
+  {
+    "schemaVersion": 2,
+    "id": "drill_hover_lockoff_control",
+    "name": "Drill de Control Estático: Hover Hand (2-3s) y Ritmo Tortuga",
+    "domain": "climbing",
+    "category": "technique_drill",
+    "energySystem": "technique_skill",
+    "sets": 3,
+    "reps": "3-4 bloques submáximos",
+    "restBetweenSetsSeconds": 180,
+    "intensityPrescription": "RPE 6.5-7/10 con control total sin rebotes",
+    "gripTypes": [
+      "Cazos / Regletas cómodas"
+    ],
+    "durationMinutes": 20,
+    "requiredEquipment": [
+      "boulder_gym"
+    ],
+    "minTier": "intermediate",
+    "minYearsClimbing": 1,
+    "contraindicatedInjuries": [
+      "elbow_tendinopathy"
+    ],
+    "highTendonLoad": false,
+    "progressionRule": "Aumentar pausa sobre la presa de 1s a 3s sin perder tensión de pies.",
+    "coachingCues": [
+      "Detener mano libre 2-3s flotando sobre la siguiente presa antes de agarrarla."
+    ],
+    "citations": [
+      {
+        "sourceId": "book_03_climbing_bible_practical",
+        "chapter": "Ch. 1 & 2: Locking Off & Turtle",
+        "pages": "56-57, 131-134",
+        "rationale": "Pausa 2-3s desarrolla equilibrio y control de centro de gravedad."
+      }
+    ],
+    "disciplines": [
+      "boulder",
+      "sport_lead",
+      "competition"
+    ],
+    "sessionPlacement": "early_fresh",
+    "incompatibleWithCategories": [
+      "power_endurance"
+    ],
+    "stopCriterion": "Cortar si el bloqueo genera dolor en codo o si la pausa de 2-3s deriva en congestión alta que degrada el control.",
+    "ageRestrictions": {
+      "minAge": 12,
+      "youthForbidden": false
+    },
+    "consensusDomain": "technique_movement",
+    "evidencePriority": "primary",
+    "sourceBookIds": [
+      "book_03_climbing_bible_practical"
+    ]
+  },
+  {
+    "schemaVersion": 2,
+    "id": "mental_breath_soft_eyes",
+    "name": "Entrenamiento Mental: Respiración Deliberada y Soft-Eyes",
+    "domain": "prehab_mental",
+    "category": "mental_drill",
+    "energySystem": "mental_practice",
+    "sets": 3,
+    "reps": "3 vías o travesías continuas (5 min c/u)",
+    "restBetweenSetsSeconds": 120,
+    "intensityPrescription": "RPE 4-6/10 enfocando atención en el proceso",
+    "gripTypes": [
+      "Presas cómodas"
+    ],
+    "durationMinutes": 20,
+    "requiredEquipment": [
+      "boulder_gym"
+    ],
+    "minTier": "novice",
+    "minYearsClimbing": 0,
+    "contraindicatedInjuries": [],
+    "highTendonLoad": false,
+    "progressionRule": "Aplicar secuencia ANSWER en cada reposo de proyecto.",
+    "coachingCues": [
+      "Exhalar audiblemente en cada paso; ampliar visión periférica (Soft-Eyes)."
+    ],
+    "citations": [
+      {
+        "sourceId": "book_06_rock_warriors_way",
+        "chapter": "Ch. 2 & 6: Breath & Soft-Eyes",
+        "pages": "146-154, 382-383",
+        "rationale": "Respiración audible y visión periférica reducen miedo ilusorio."
+      },
+      {
+        "sourceId": "book_05_training_for_climbing",
+        "chapter": "Ch. 3: ANSWER Sequence",
+        "pages": "101-102",
+        "rationale": "Protocolo 10s en reposos."
+      }
+    ],
+    "disciplines": [
+      "boulder",
+      "sport_lead",
+      "trad_multipitch",
+      "alpine",
+      "competition"
+    ],
+    "sessionPlacement": "warmup",
+    "incompatibleWithCategories": [],
+    "stopCriterion": "Si aparece respiración torácica/apnea o mueca facial (grimacing), parar en reposo y ejecutar Complete Exhalation antes de seguir.",
+    "ageRestrictions": {
+      "minAge": 10,
+      "youthForbidden": false
+    },
+    "consensusDomain": "mental_fall_practice",
+    "evidencePriority": "primary",
+    "sourceBookIds": [
+      "book_06_rock_warriors_way",
+      "book_05_training_for_climbing"
+    ]
+  },
+  {
+    "schemaVersion": 2,
+    "id": "mental_progressive_falling",
+    "name": "Práctica Progresiva de Caídas y Compromiso en Crux",
+    "domain": "prehab_mental",
+    "category": "mental_drill",
+    "energySystem": "mental_practice",
+    "sets": 3,
+    "reps": "3-5 vuelos controlados (toprope → chapa → +1-2 pasos)",
+    "restBetweenSetsSeconds": 180,
+    "intensityPrescription": "Zona limpia ligeramente desplomada, ≥9m cuerda fuera",
+    "gripTypes": [
+      "Vía equipada segura"
+    ],
+    "durationMinutes": 25,
+    "requiredEquipment": [
+      "lead_wall"
+    ],
+    "minTier": "novice",
+    "minYearsClimbing": 0.5,
+    "contraindicatedInjuries": [],
+    "highTendonLoad": false,
+    "progressionRule": "Repetir varias veces en cada incremento antes de subir más sobre la chapa.",
+    "coachingCues": [
+      "Extremidades semiflexionadas, manos al pecho, nunca agarrar cuerda, paso suave hacia fuera."
+    ],
+    "citations": [
+      {
+        "sourceId": "book_06_rock_warriors_way",
+        "chapter": "Ch. 5: Falling Practice",
+        "pages": "395-402",
+        "rationale": "Progresión en 3 etapas normaliza la caída."
+      },
+      {
+        "sourceId": "book_01_climbing_bible_technical",
+        "chapter": "Ch. 4: Fear of Falling 7-Step Progression",
+        "pages": "362-367",
+        "rationale": "Progresión controlada en muro desplomado con aseguramiento dinámico (soft catch)."
+      }
+    ],
+    "disciplines": [
+      "sport_lead",
+      "trad_multipitch",
+      "competition"
+    ],
+    "sessionPlacement": "early_fresh",
+    "incompatibleWithCategories": [],
+    "stopCriterion": "Abortar inmediatamente ante zona con repisas, <9m de cuerda en el sistema, cuerda fatigada (pausar tras pocas caídas) o sobre-exposición por encima del escalón actual (Rock Warrior pp. 399-403).",
+    "ageRestrictions": {
+      "minAge": 12,
+      "youthForbidden": false,
+      "notes": "Nunca provocar caídas sorpresa ni bromas; progresión estrictamente voluntaria (Climbing Bible p. 365)."
+    },
+    "consensusDomain": "mental_fall_practice",
+    "evidencePriority": "primary",
+    "sourceBookIds": [
+      "book_06_rock_warriors_way",
+      "book_01_climbing_bible_technical",
+      "book_05_training_for_climbing"
+    ]
+  },
+  {
+    "schemaVersion": 2,
+    "id": "pulley_progressive_rehab",
+    "name": "Rehabilitación Progresiva de Polea A2/A4 (Carga Controlada)",
+    "domain": "prehab_mental",
+    "category": "rehab",
+    "energySystem": "rehab",
+    "sets": 4,
+    "reps": "3-4 suspensiones submáximas 10-15s (con descarga pies/polea)",
+    "workSeconds": 12,
+    "restBetweenSetsSeconds": 150,
+    "intensityPrescription": "Carga progresiva sin dolor o ≤2/10 (regleta amplia ≥25mm)",
+    "edgeSizeMm": 28,
+    "gripTypes": [
+      "Mano abierta (prohibido arqueo)"
+    ],
+    "durationMinutes": 20,
+    "requiredEquipment": [
+      "hangboard"
+    ],
+    "minTier": "novice",
+    "minYearsClimbing": 0,
+    "contraindicatedInjuries": [],
+    "highTendonLoad": false,
+    "progressionRule": "Subir carga semanalmente solo si dolor ≤2/10 durante y 24h después.",
+    "coachingCues": [
+      "Aplicar H-taping en polea A2 (circular en A4); la carga dosificada remodela el colágeno."
+    ],
+    "citations": [
+      {
+        "sourceId": "ehiogu_2023",
+        "chapter": "Rehabilitation of Annular Pulleys",
+        "pages": "DOI 10.1249/JSR.0000000000001107",
+        "rationale": "Carga progresiva controlada estimula remodelado de colágeno."
+      },
+      {
+        "sourceId": "schoffl_2007",
+        "chapter": "H-Taping Biomechanics",
+        "pages": "DOI 10.1123/jab.23.1.52",
+        "rationale": "H-tape reduce bowstringing ~16%."
+      },
+      {
+        "sourceId": "book_01_climbing_bible_technical",
+        "chapter": "Ch. 5: Pulley Rupture Rehab & 24h Rule",
+        "pages": "534, 537-543",
+        "rationale": "Carga medida con báscula/Tindeq en open hand, H-taping A2 y control de dolor 24h."
+      },
+      {
+        "sourceId": "book_05_training_for_climbing",
+        "chapter": "Ch. 13: Pulley A2/A4 Rehab Protocol",
+        "pages": "563-567",
+        "rationale": "Esperar 2 semanas sin dolor antes de retornar en vías fáciles con vendaje en H (mantener 6 meses)."
+      }
+    ],
+    "disciplines": [
+      "boulder",
+      "sport_lead",
+      "trad_multipitch",
+      "alpine",
+      "competition"
+    ],
+    "sessionPlacement": "main_strength",
+    "incompatibleWithCategories": [
+      "finger_max",
+      "campus",
+      "power_boulder"
+    ],
+    "stopCriterion": "Detener si el dolor supera 2/10 durante la carga o no regresa a su baseline inicial en <=24h (Climbing Bible pp. 534, 540); consultar médico si hay bowstringing o >=2-3 poleas rotas.",
+    "ageRestrictions": {
+      "minAge": 14,
+      "youthForbidden": false,
+      "notes": "En <18 años descartar primero fractura de placa epifisaria mediante médico/radiografía."
+    },
+    "consensusDomain": "mobility_prehab_rehab",
+    "evidencePriority": "primary",
+    "sourceBookIds": [
+      "book_01_climbing_bible_technical",
+      "book_05_training_for_climbing"
+    ]
+  },
+  {
+    "schemaVersion": 2,
+    "id": "elbow_eccentric_rehab",
+    "name": "Protocolo Excéntrico Lento para Tendinopatía de Codo",
+    "domain": "prehab_mental",
+    "category": "rehab",
+    "energySystem": "rehab",
+    "sets": 3,
+    "reps": "8-12 reps (3-4s subida + 4-6s bajada excéntrica lenta)",
+    "restBetweenSetsSeconds": 120,
+    "intensityPrescription": "Dolor tolerable ≤3/10, progresar hacia 70% 1RM",
+    "gripTypes": [
+      "Mancuerna / Barra pronación-supinación"
+    ],
+    "durationMinutes": 15,
+    "requiredEquipment": [],
+    "minTier": "novice",
+    "minYearsClimbing": 0,
+    "contraindicatedInjuries": [],
+    "highTendonLoad": false,
+    "progressionRule": "3x/semana aumentando carga gradualmente si no empeora rigidez matutina.",
+    "coachingCues": [
+      "Lateral: curl inverso excéntrico 4-6s; Medial: curl muñeca + pronación lenta."
+    ],
+    "citations": [
+      {
+        "sourceId": "book_04_science_of_climbing",
+        "chapter": "Ch. 8: Epicondylitis Protocol",
+        "pages": "217-218",
+        "rationale": "Extensión/pronación con excéntrico 4-6s 3x/semana."
+      },
+      {
+        "sourceId": "book_01_climbing_bible_technical",
+        "chapter": "Ch. 5: Elbow Pain Rehab",
+        "pages": "549-560",
+        "rationale": "Carga tendinosa lenta (6-8s/rep) y gestión de volumen."
+      },
+      {
+        "sourceId": "book_05_training_for_climbing",
+        "chapter": "Ch. 13: Elbow Tendinopathy Rehab",
+        "pages": "579-585",
+        "rationale": "Fase I calma + Fase II Pronator Isolation (medial) / Reverse Wrist Curl excéntrico (lateral) días alternos."
+      }
+    ],
+    "disciplines": [
+      "boulder",
+      "sport_lead",
+      "trad_multipitch",
+      "alpine",
+      "competition"
+    ],
+    "sessionPlacement": "off_day",
+    "incompatibleWithCategories": [
+      "campus",
+      "pull_max"
+    ],
+    "stopCriterion": "Detener si aparece dolor agudo >3/10 o empeoramiento de rigidez matutina a las 24h; no aplicar Armaid ni calor directamente sobre tendón inflamado.",
+    "ageRestrictions": {
+      "minAge": 14,
+      "youthForbidden": false
+    },
+    "consensusDomain": "mobility_prehab_rehab",
+    "evidencePriority": "primary",
+    "sourceBookIds": [
+      "book_04_science_of_climbing",
+      "book_01_climbing_bible_technical",
+      "book_05_training_for_climbing"
+    ]
+  },
+  {
+    "schemaVersion": 2,
+    "id": "assessment_battery",
+    "name": "Batería de Evaluación: Dedos (20mm/14mm), Tracción, Fuerza y Movilidad",
+    "domain": "prehab_mental",
+    "category": "assessment",
+    "energySystem": "max_strength_neural",
+    "sets": 3,
+    "reps": "20mm 7s máx (%PC) + Dominada lastrada 3-5RM + Peso muerto + Test movilidad cadera/hombro",
+    "workSeconds": 7,
+    "restBetweenSetsSeconds": 240,
+    "intensityPrescription": "Progresión submáxima a máxima controlada tras calentamiento completo",
+    "edgeSizeMm": 20,
+    "gripTypes": [
+      "Half crimp"
+    ],
+    "durationMinutes": 40,
+    "requiredEquipment": [
+      "hangboard"
+    ],
+    "minTier": "intermediate",
+    "minYearsClimbing": 1.5,
+    "contraindicatedInjuries": [
+      "pulley_a2_a4",
+      "finger_synovitis",
+      "youth_epiphysis_growth_plate"
+    ],
+    "highTendonLoad": true,
+    "progressionRule": "Repetir cada 6-8 semanas en idénticas condiciones para diagnosticar áreas fuertes y limitantes.",
+    "coachingCues": [
+      "Registrar resultados en la pestaña 'Progreso y 6 Áreas' para actualizar el perfil multidimensional."
+    ],
+    "citations": [
+      {
+        "sourceId": "book_04_science_of_climbing",
+        "chapter": "Ch. 8: Deadhang & Brzycki 1RM",
+        "pages": "123, 133",
+        "rationale": "Benchmarks de fuerza relativa en regleta y estimación 1RM."
+      },
+      {
+        "sourceId": "lopez_rivera_2022",
+        "chapter": "Reliable Edge Depth Testing",
+        "pages": "DOI 10.1016/j.gaitpost.2021.09.200",
+        "rationale": "Estandarización de profundidad de regleta para comparabilidad."
+      }
+    ],
+    "disciplines": [
+      "boulder",
+      "sport_lead",
+      "trad_multipitch",
+      "alpine",
+      "competition"
+    ],
+    "sessionPlacement": "early_fresh",
+    "incompatibleWithCategories": [
+      "campus",
+      "power_endurance"
+    ],
+    "stopCriterion": "Ejecutar únicamente tras calentamiento completo sin lesiones activas; usar fórmula de Brzycki (7-10 reps) en lugar de 1RM real si hay <18 meses de fuerza (Science of Climbing pp. 122, 133).",
+    "ageRestrictions": {
+      "minAge": 16,
+      "youthForbidden": true,
+      "notes": "En <16 años omitir tests máximos lastrados en regleta y sustituir por evaluaciones técnicas/movilidad."
+    },
+    "consensusDomain": "diagnostics_assessment",
+    "evidencePriority": "primary",
+    "sourceBookIds": [
+      "book_04_science_of_climbing",
+      "book_05_training_for_climbing",
+      "book_01_climbing_bible_technical"
+    ]
+  },
+  {
+    "schemaVersion": 2,
+    "id": "long_max_hangs_20s",
+    "name": "Suspensiones Largas Máximas (20s Hipertrofia Funcional)",
+    "domain": "climbing",
+    "category": "finger_max",
+    "energySystem": "max_strength_neural",
+    "sets": 4,
+    "reps": "1 suspensión/serie",
+    "workSeconds": 20,
+    "restBetweenSetsSeconds": 240,
+    "intensityPrescription": "Carga máxima sostenible 20s manteniendo ángulo ±15°",
+    "edgeSizeMm": 20,
+    "gripTypes": [
+      "Half crimp",
+      "Open hand"
+    ],
+    "durationMinutes": 22,
+    "requiredEquipment": [
+      "hangboard"
+    ],
+    "minTier": "intermediate",
+    "minYearsClimbing": 2,
+    "contraindicatedInjuries": [
+      "pulley_a2_a4",
+      "finger_synovitis",
+      "youth_epiphysis_growth_plate"
+    ],
+    "highTendonLoad": true,
+    "progressionRule": "Alternar ciclos de 10s (reclutamiento) con ciclos de 20s (ganancias más duraderas).",
+    "coachingCues": [
+      "Fijar hombros y detener si la mano cede >15°."
+    ],
+    "citations": [
+      {
+        "sourceId": "book_02_beastmaking",
+        "chapter": "Ch. 7 & 17: Long Max Hangs",
+        "pages": "147, 322, 327-328",
+        "rationale": "20s máx 3-5 reps × 3-5 min descanso para ganancias duraderas."
+      }
+    ],
+    "disciplines": [
+      "boulder",
+      "sport_lead",
+      "trad_multipitch",
+      "competition"
+    ],
+    "sessionPlacement": "early_fresh",
+    "incompatibleWithCategories": [
+      "endurance_aerobic",
+      "power_endurance",
+      "campus"
+    ],
+    "stopCriterion": "Soltar de inmediato si los dedos ceden >15° respecto al ángulo objetivo o se desencajan los hombros; evitar antes de escalar duro (Beastmaking p. 322).",
+    "ageRestrictions": {
+      "minAge": 16,
+      "youthForbidden": true,
+      "notes": "Prohibido en <16 años por alta tensión prolongada sobre epífisis y poleas."
+    },
+    "consensusDomain": "finger_strength_grip",
+    "evidencePriority": "alternative",
+    "sourceBookIds": [
+      "book_02_beastmaking"
+    ]
+  },
+  {
+    "schemaVersion": 2,
+    "id": "campus_feet_on_mcclure",
+    "name": "Campus con Pies (Método McClure / Hand Play)",
+    "domain": "climbing",
+    "category": "power_endurance",
+    "energySystem": "anaerobic_lactic_pe",
+    "sets": 5,
+    "reps": "60-120s subiendo y bajando con pies en silla/presa",
+    "workSeconds": 90,
+    "restBetweenSetsSeconds": 150,
+    "intensityPrescription": "RPE 7.5-8.5/10 sin impacto excéntrico de recepción",
+    "edgeSizeMm": 28,
+    "gripTypes": [
+      "Mano abierta / Semiarqueo suave"
+    ],
+    "durationMinutes": 25,
+    "requiredEquipment": [
+      "campus_board"
+    ],
+    "minTier": "intermediate",
+    "minYearsClimbing": 1,
+    "contraindicatedInjuries": [
+      "pulley_a2_a4"
+    ],
+    "highTendonLoad": false,
+    "progressionRule": "Ideal para transición a campus o resistencia específica sin riesgo articular alto.",
+    "coachingCues": [
+      "Mantener ritmo fluido (1-2-1 o 1-2-3-2-1) descargando parte del peso con los pies."
+    ],
+    "citations": [
+      {
+        "sourceId": "book_01_climbing_bible_technical",
+        "chapter": "Ch. 2: The McClure Method",
+        "pages": "307",
+        "rationale": "Campus con pies 60-120s, 5-6 series, 2-3 min descanso."
+      },
+      {
+        "sourceId": "book_05_training_for_climbing",
+        "chapter": "Ch. 8: Campus Hand Play",
+        "pages": "403",
+        "rationale": "Movimientos con pies apoyados 3-5 min controlando congestión."
+      }
+    ],
+    "disciplines": [
+      "sport_lead",
+      "boulder",
+      "trad_multipitch"
+    ],
+    "sessionPlacement": "main_endurance",
+    "incompatibleWithCategories": [
+      "finger_max",
+      "campus"
+    ],
+    "stopCriterion": "Si superas 120s continuos, empeorar pies para volver a la ventana 60-120s (Climbing Bible p. 307); parar ante dolor de dedos/codo.",
+    "ageRestrictions": {
+      "minAge": 14,
+      "youthForbidden": false,
+      "notes": "Opción segura de transición sin impacto excéntrico de recepción."
+    },
+    "consensusDomain": "endurance_pe",
+    "evidencePriority": "alternative",
+    "sourceBookIds": [
+      "book_01_climbing_bible_technical",
+      "book_05_training_for_climbing"
+    ]
+  },
+  {
+    "schemaVersion": 2,
+    "id": "finger_curls_portable",
+    "name": "Curl de Dedos Unilateral con Regleta Portátil",
+    "domain": "climbing",
+    "category": "finger_max",
+    "energySystem": "max_strength_neural",
+    "sets": 3,
+    "reps": "8 curls/mano (mano abierta → semiarqueo)",
+    "restBetweenSetsSeconds": 180,
+    "intensityPrescription": "Carga controlada dejando 1 RIR",
+    "edgeSizeMm": 20,
+    "gripTypes": [
+      "Open hand → Half crimp"
+    ],
+    "durationMinutes": 20,
+    "requiredEquipment": [
+      "weights_rings"
+    ],
+    "minTier": "intermediate",
+    "minYearsClimbing": 1.5,
+    "contraindicatedInjuries": [
+      "pulley_a2_a4",
+      "youth_epiphysis_growth_plate"
+    ],
+    "highTendonLoad": false,
+    "progressionRule": "Ideal cuando no hay multipresa fija o para igualar asimetrías izquierda/derecha.",
+    "coachingCues": [
+      "Controlar el cierre desde extensión distal a semiarqueo sin tirones."
+    ],
+    "citations": [
+      {
+        "sourceId": "book_03_climbing_bible_practical",
+        "chapter": "Ch. 2: Portable Fingerboard Curls",
+        "pages": "160-161",
+        "rationale": "8 curls × 3 series/mano, 3 min descanso, 1 RIR."
+      }
+    ],
+    "disciplines": [
+      "boulder",
+      "sport_lead",
+      "trad_multipitch",
+      "competition"
+    ],
+    "sessionPlacement": "main_strength",
+    "incompatibleWithCategories": [
+      "campus",
+      "finger_pe"
+    ],
+    "stopCriterion": "Empezar con menos carga de la pensada (Practical p. 161); parar a 1 RIR o si hay tirones/molestia en palma o polea.",
+    "ageRestrictions": {
+      "minAge": 16,
+      "youthForbidden": true,
+      "notes": "Alta demanda excéntrica-concéntrica digital; reservar para >=16 años."
+    },
+    "consensusDomain": "finger_strength_grip",
+    "evidencePriority": "alternative",
+    "sourceBookIds": [
+      "book_03_climbing_bible_practical"
+    ]
+  },
+  {
+    "schemaVersion": 2,
+    "id": "nordic_posterior_chain",
+    "name": "Cadena Posterior y Pierna Unilateral (Nordic Curl / Búlgara / Pistol)",
+    "domain": "strength",
+    "category": "general_strength",
+    "energySystem": "max_strength_neural",
+    "sets": 3,
+    "reps": "5-6 Nordic/Razor curl + 6-8/pierna Zancada Búlgara o Pistol",
+    "restBetweenSetsSeconds": 150,
+    "intensityPrescription": "RPE 7.5-8/10 control excéntrico (RIR 2)",
+    "gripTypes": [
+      "Sin agarre / Mancuernas"
+    ],
+    "durationMinutes": 25,
+    "requiredEquipment": [],
+    "minTier": "novice",
+    "minYearsClimbing": 0,
+    "contraindicatedInjuries": [
+      "lower_back_knee_overuse"
+    ],
+    "highTendonLoad": false,
+    "progressionRule": "Fortalece taloneos, isquios y pasos altos protegiendo rodilla (-51% riesgo lesión).",
+    "coachingCues": [
+      "En Nordic/Razor curl, bajar lento manteniendo cadera alineada.",
+      "Complementa perfectamente escalada técnica en placa/talón."
+    ],
+    "citations": [
+      {
+        "sourceId": "book_04_science_of_climbing",
+        "chapter": "Ch. 8: Lower Body & Posterior Chain",
+        "pages": "203-211",
+        "rationale": "Nordic curl reduce 51% lesiones en isquios/rodilla; búlgara y pistol transfieren a pasos altos."
+      }
+    ],
+    "disciplines": [
+      "boulder",
+      "sport_lead",
+      "trad_multipitch",
+      "alpine",
+      "competition"
+    ],
+    "sessionPlacement": "off_day",
+    "incompatibleWithCategories": [],
+    "stopCriterion": "Mantener cadera alineada y RIR 2; cortar si aparece dolor agudo en rodilla, isquios o zona lumbar.",
+    "ageRestrictions": {
+      "minAge": 14,
+      "youthForbidden": false
+    },
+    "consensusDomain": "strength_pull_core",
+    "evidencePriority": "primary",
+    "sourceBookIds": [
+      "book_04_science_of_climbing"
+    ]
+  },
+  {
+    "schemaVersion": 2,
+    "id": "max_strength_alpinism_no_fail",
+    "name": "Fuerza Máxima Funcional Sin Fallo (85-90% 1RM)",
+    "domain": "strength",
+    "category": "general_strength",
+    "energySystem": "max_strength_neural",
+    "sets": 5,
+    "reps": "2-4 reps × 2-4 ejercicios compuestos (Step-up lastrado, Dominada, Sentadilla Overhead)",
+    "restBetweenSetsSeconds": 210,
+    "intensityPrescription": "85-90% 1RM, NUNCA al fallo muscular",
+    "gripTypes": [
+      "Barra / Mancuernas"
+    ],
+    "durationMinutes": 35,
+    "requiredEquipment": [
+      "weights_rings"
+    ],
+    "minTier": "intermediate",
+    "minYearsClimbing": 1,
+    "contraindicatedInjuries": [
+      "elbow_tendinopathy",
+      "lower_back_knee_overuse",
+      "youth_epiphysis_growth_plate"
+    ],
+    "highTendonLoad": false,
+    "progressionRule": "2x/semana durante 8 semanas, luego mantener 1x cada 10-14 días.",
+    "coachingCues": [
+      "Salir del entrenamiento sintiéndose activado, no agotado.",
+      "Maximiza reclutamiento neural sin ganar peso corporal innecesario."
+    ],
+    "citations": [
+      {
+        "sourceId": "book_07_new_alpinism",
+        "chapter": "Ch. 8: Max Strength Period",
+        "pages": "195-197, 267-277",
+        "rationale": "85-90% 1RM, 1-4 reps, 4-6 series, nunca al fallo para evitar hipertrofia innecesaria."
+      }
+    ],
+    "disciplines": [
+      "alpine",
+      "trad_multipitch",
+      "sport_lead",
+      "boulder"
+    ],
+    "sessionPlacement": "off_day",
+    "incompatibleWithCategories": [
+      "endurance_aerobic",
+      "power_endurance"
+    ],
+    "stopCriterion": "NUNCA llegar al fallo muscular (New Alpinism pp. 267-268); terminar sintiéndote vigorizado, no agotado, y detener si decae la velocidad o la técnica lumbar.",
+    "ageRestrictions": {
+      "minAge": 16,
+      "youthForbidden": true,
+      "notes": "85-90% 1RM requiere >=16 años y base previa de fuerza general (Período de Transición)."
+    },
+    "consensusDomain": "strength_pull_core",
+    "evidencePriority": "primary",
+    "sourceBookIds": [
+      "book_07_new_alpinism"
+    ]
+  },
+  {
+    "schemaVersion": 2,
+    "id": "warmup_dynamic_activation_board",
+    "name": "Circuito de Calentamiento y Diagnóstico en Plafón (5-10 Bloques)",
+    "domain": "climbing",
+    "category": "warmup",
+    "energySystem": "technique_skill",
+    "durationMinutes": 25,
+    "sets": 1,
+    "reps": "5-10 bloques fijos progresivos (50% -> ~80% máx)",
+    "restBetweenSetsSeconds": 90,
+    "intensityPrescription": "RPE 3-6/10 progresivo; sirve como chequeo objetivo de frescura diaria",
+    "gripTypes": [
+      "Mano abierta",
+      "Presas grandes",
+      "Semiarqueo progresivo"
+    ],
+    "requiredEquipment": [
+      "system_board"
+    ],
+    "minTier": "intermediate",
+    "minYearsClimbing": 1,
+    "contraindicatedInjuries": [],
+    "highTendonLoad": false,
+    "progressionRule": "Mantener un circuito fijo reproducible; en buen día salen todos al 1.er intento.",
+    "coachingCues": [
+      "Usar los mismos 5-10 bloques fijos en cada sesión de plafón como barómetro de frescura.",
+      "Si caes más veces de lo habitual en el calentamiento, cancelar proyectos al límite y reconvertir a kilometraje.",
+      "Terminar con 2-3 movimientos dinámicos suaves o desplomados si la sesión principal es explosiva."
+    ],
+    "citations": [
+      {
+        "sourceId": "book_02_beastmaking",
+        "chapter": "Ch. 10: Board Warm-Up Circuit",
+        "pages": "209-211, 214-216",
+        "rationale": "Circuito fijo de 5-10 bloques hasta ~80% para calentar y evaluar frescura diaria."
+      },
+      {
+        "sourceId": "book_03_climbing_bible_practical",
+        "chapter": "Ch. 1: Specific Warm-Up Adaptation",
+        "pages": "19-22, 25",
+        "rationale": "Adaptar el final del calentamiento al ángulo y exigencia de la sesión principal."
+      }
+    ],
+    "disciplines": [
+      "boulder",
+      "sport_lead",
+      "competition"
+    ],
+    "sessionPlacement": "warmup",
+    "incompatibleWithCategories": [],
+    "stopCriterion": "Si caes repetidamente en el circuito de calentamiento habitual, abortar sesión máxima y pasar a volumen 50-70% o descansar.",
+    "ageRestrictions": {
+      "minAge": 14,
+      "youthForbidden": false
+    },
+    "consensusDomain": "warmup_activation",
+    "evidencePriority": "primary",
+    "sourceBookIds": [
+      "book_02_beastmaking",
+      "book_03_climbing_bible_practical"
+    ]
+  },
+  {
+    "schemaVersion": 2,
+    "id": "warmup_pap_activation_advanced",
+    "name": "Potenciación Post-Activación (PAP) y Activación Pre-Potencia",
+    "domain": "climbing",
+    "category": "warmup",
+    "energySystem": "alactic_power",
+    "durationMinutes": 12,
+    "sets": 2,
+    "reps": "2-3 reps explosivas (Power Pull-Ups / Jump to Edge) + 1-2 suspensiones breves 3-5s al 85-90%",
+    "workSeconds": 5,
+    "restBetweenSetsSeconds": 180,
+    "intensityPrescription": "Alta intensidad neuromuscular sin fatiga (RPE 7.5-8/10), pausa 4-8 min antes del bloque principal",
+    "gripTypes": [
+      "Half crimp",
+      "Barra / Regleta cómoda >=20mm"
+    ],
+    "requiredEquipment": [
+      "hangboard"
+    ],
+    "minTier": "advanced",
+    "minYearsClimbing": 2,
+    "contraindicatedInjuries": [
+      "pulley_a2_a4",
+      "elbow_tendinopathy",
+      "shoulder_impingement",
+      "youth_epiphysis_growth_plate"
+    ],
+    "highTendonLoad": true,
+    "progressionRule": "Aplicar solo tras calentamiento completo (>100 movs); respetar pausa de 4-8 min para disipar fatiga y maximizar PAP.",
+    "coachingCues": [
+      "Volumen mínimo: busca excitar el sistema nervioso (PAP), nunca fatigar.",
+      "Ideal antes de sesiones de RFD, bloque al límite, campus o pegues clave de proyecto."
+    ],
+    "citations": [
+      {
+        "sourceId": "book_04_science_of_climbing",
+        "chapter": "Ch. 8: Post-Activation Potentiation (PAP)",
+        "pages": "118-119",
+        "rationale": "Activación de alta intensidad y bajísimo volumen previa a sesiones neurales en escaladores avanzados."
+      },
+      {
+        "sourceId": "book_03_climbing_bible_practical",
+        "chapter": "Ch. 1: Warm-Up Activation Drills",
+        "pages": "26-27",
+        "rationale": "Power Pull-Ups, Deadhangs breves, Kick Starts y Jump to Edge como activación final."
+      }
+    ],
+    "disciplines": [
+      "boulder",
+      "sport_lead",
+      "competition"
+    ],
+    "sessionPlacement": "warmup",
+    "incompatibleWithCategories": [
+      "endurance_aerobic"
+    ],
+    "stopCriterion": "Cortar inmediatamente si se percibe fatiga o pérdida de velocidad; nunca exceder 2-3 activaciones.",
+    "ageRestrictions": {
+      "minAge": 16,
+      "youthForbidden": true,
+      "notes": "Reservado a escaladores avanzados adultos tras calentamiento completo."
+    },
+    "consensusDomain": "warmup_activation",
+    "evidencePriority": "alternative",
+    "sourceBookIds": [
+      "book_04_science_of_climbing",
+      "book_03_climbing_bible_practical"
+    ]
+  },
+  {
+    "schemaVersion": 2,
+    "id": "warmup_training_vs_performance_day",
+    "name": "Calentamiento Estructurado de Conciencia Corporal y Rampa (Training vs Performance)",
+    "domain": "climbing",
+    "category": "warmup",
+    "energySystem": "technique_skill",
+    "durationMinutes": 30,
+    "sets": 1,
+    "reps": "1 actividad conciencia corporal + 2 drills movimiento + rampa progresiva de -3 a -1.5 grados",
+    "intensityPrescription": "RPE 3-6/10 progresivo (3-6 vías en Performance Day 5.12+)",
+    "gripTypes": [
+      "Mano abierta",
+      "Variados progresivos"
+    ],
+    "requiredEquipment": [
+      "boulder_gym"
+    ],
+    "minTier": "novice",
+    "minYearsClimbing": 0,
+    "contraindicatedInjuries": [],
+    "highTendonLoad": false,
+    "progressionRule": "En días de rendimiento (roca/proyecto), completar 3-6 vías en rampa sin saltarse pasos para evitar flash pump.",
+    "coachingCues": [
+      "Training Day: 1 actividad de conciencia corporal (ej. Blind/No-Hands) + 2 actividades de movimiento + ARC suave.",
+      "Performance Day: rampa gradual de -3 a -1.5 grados (o -3/-4 V-grados) para prevenir flash pump.",
+      "Si sientes que calentar bien te roba energía, no recortes calentamiento: mejora tu resistencia base."
+    ],
+    "citations": [
+      {
+        "sourceId": "book_08_self_coached_climber",
+        "chapter": "Ch. 13: Warm-Up Protocols",
+        "pages": "320-324, 338",
+        "rationale": "Estructura exacta de calentamiento en Training Day vs Performance Day para evitar flash pump."
+      },
+      {
+        "sourceId": "book_05_training_for_climbing",
+        "chapter": "Ch. 6 & 13: Progressive Warm-Up",
+        "pages": "255-264, 597, 617",
+        "rationale": "Calentamiento dinámico progresivo de 30-60 min en niveles altos previene flash pump y lesiones."
+      }
+    ],
+    "disciplines": [
+      "sport_lead",
+      "boulder",
+      "trad_multipitch",
+      "competition"
+    ],
+    "sessionPlacement": "warmup",
+    "incompatibleWithCategories": [],
+    "stopCriterion": "Asegurar temperatura, flujo sanguíneo local y ausencia de flash pump antes de pasar al bloque principal.",
+    "ageRestrictions": {
+      "minAge": 8,
+      "youthForbidden": false
+    },
+    "consensusDomain": "warmup_activation",
+    "evidencePriority": "alternative",
+    "sourceBookIds": [
+      "book_08_self_coached_climber",
+      "book_05_training_for_climbing"
+    ]
+  },
+  {
+    "schemaVersion": 2,
+    "id": "warmup_youth_playful_base",
+    "name": "Calentamiento Progresivo Infantil y Juvenil (Lúdico 30-35 min)",
+    "domain": "climbing",
+    "category": "warmup",
+    "energySystem": "technique_skill",
+    "durationMinutes": 30,
+    "sets": 1,
+    "reps": "20 min juegos dinámicos en intervalos cortos + 10-15 min escalada fácil/travesías temáticas",
+    "intensityPrescription": "RPE 3-5/10 lúdico, presas grandes y foco técnico único",
+    "gripTypes": [
+      "Presas grandes",
+      "Mano abierta"
+    ],
+    "requiredEquipment": [
+      "boulder_gym"
+    ],
+    "minTier": "novice",
+    "minYearsClimbing": 0,
+    "contraindicatedInjuries": [],
+    "highTendonLoad": false,
+    "progressionRule": "Unificar toda la sesión alrededor de un único foco técnico (ej. pies) evitando especialización prematura.",
+    "coachingCues": [
+      "Alternar intervalos breves de juego dinámico y pausa durante 20 min antes de tocar la pared.",
+      "Incluir juegos de pies y equilibrio (Shark Attack, Floor is Lava, Ninja) en travesías bajas seguras.",
+      "Evitar presas pequeñas, arqueos forzados y competición rígida en prepuberales."
+    ],
+    "citations": [
+      {
+        "sourceId": "book_03_climbing_bible_practical",
+        "chapter": "Ch. 3: Warming Up for Children & Games",
+        "pages": "19, 190-198",
+        "rationale": "Calentamiento total de 30-35 min (>=20 min general) en intervalos cortos con un único foco técnico."
+      },
+      {
+        "sourceId": "book_05_training_for_climbing",
+        "chapter": "Ch. 10: Youth Training",
+        "pages": "481-485",
+        "rationale": "Aprendizaje motor lúdico y variado sin cargas intensivas de dedos."
+      }
+    ],
+    "disciplines": [
+      "boulder",
+      "sport_lead",
+      "competition"
+    ],
+    "sessionPlacement": "warmup",
+    "incompatibleWithCategories": [
+      "campus",
+      "finger_max"
+    ],
+    "stopCriterion": "Detener de inmediato ante cualquier dolor en articulación media del dedo (PIP) o fatiga que degrade el juego.",
+    "ageRestrictions": {
+      "minAge": 6,
+      "youthForbidden": false,
+      "notes": "Diseñado específicamente para niños y jóvenes (6-15 años)."
+    },
+    "consensusDomain": "warmup_activation",
+    "evidencePriority": "primary",
+    "sourceBookIds": [
+      "book_03_climbing_bible_practical",
+      "book_05_training_for_climbing"
+    ]
+  },
+  {
+    "schemaVersion": 2,
+    "id": "horst_max_weight_7_53",
+    "name": "Multipresa Máxima Hörst 7-53 (Fuerza Máx + Resíntesis PCr)",
+    "domain": "climbing",
+    "category": "finger_max",
+    "energySystem": "max_strength_neural",
+    "durationMinutes": 28,
+    "sets": 3,
+    "reps": "3 suspensiones/serie (ciclo exacto 1 min: 7s hang / 53s rest)",
+    "workSeconds": 7,
+    "restBetweenRepsSeconds": 53,
+    "restBetweenSetsSeconds": 300,
+    "intensityPrescription": "Carga de fallo en 10s cortando a los 7s (RPE 9-9.5/10, 2-5 series totales)",
+    "edgeSizeMm": 18,
+    "gripTypes": [
+      "Half crimp",
+      "Open crimp"
+    ],
+    "requiredEquipment": [
+      "hangboard"
+    ],
+    "minTier": "advanced",
+    "minYearsClimbing": 2.5,
+    "contraindicatedInjuries": [
+      "pulley_a2_a4",
+      "finger_synovitis",
+      "youth_epiphysis_growth_plate"
+    ],
+    "highTendonLoad": true,
+    "progressionRule": "Aumentar lastre al superar el margen de 10s; máx. 2 días/semana y nunca en el mismo día que el protocolo 10-Second.",
+    "coachingCues": [
+      "Usar regleta cómoda de 14-20mm (nunca <14mm ni full crimp) y colgar el lastre del anillo ventral del arnés.",
+      "Desenganchar el peso durante los 53s de pausa y los 5 min entre series.",
+      "Entrena simultáneamente reclutamiento aláctico y velocidad aeróbica de resíntesis de fosfocreatina."
+    ],
+    "citations": [
+      {
+        "sourceId": "book_05_training_for_climbing",
+        "chapter": "Ch. 8: Maximum Weight 7-53 Protocol (Table 8.4)",
+        "pages": "362-367",
+        "rationale": "3×(7s:53s) × 2-5 series, 5 min descanso en regleta 14-20mm; nunca combinar mismo día con 10-Second."
+      },
+      {
+        "sourceId": "book_04_science_of_climbing",
+        "chapter": "Ch. 8: Mixed Strength-Endurance Hangs (Hörst)",
+        "pages": "172",
+        "rationale": "Regleta >=14mm con carga de 10s al 9-9.5/10 sin llegar al fallo."
+      }
+    ],
+    "disciplines": [
+      "sport_lead",
+      "boulder",
+      "competition"
+    ],
+    "sessionPlacement": "early_fresh",
+    "incompatibleWithCategories": [
+      "endurance_aerobic",
+      "power_endurance",
+      "finger_pe"
+    ],
+    "stopCriterion": "Nunca bajar de 14mm ni llegar al fallo; cortar si se desencajan hombros, se abren dedos >15° o surge dolor.",
+    "ageRestrictions": {
+      "minAge": 16,
+      "youthForbidden": true,
+      "notes": "Exclusivo avanzados >=16 años tras ciclos previos de Minimum Edge."
+    },
+    "consensusDomain": "finger_strength_grip",
+    "evidencePriority": "primary",
+    "sourceBookIds": [
+      "book_05_training_for_climbing",
+      "book_04_science_of_climbing"
+    ]
+  },
+  {
+    "schemaVersion": 2,
+    "id": "horst_repeaters_10_5",
+    "name": "Repeaters Intermitentes 10:5 (López-Rivera / Anderson / Hörst)",
+    "domain": "climbing",
+    "category": "finger_pe",
+    "energySystem": "anaerobic_lactic_pe",
+    "durationMinutes": 25,
+    "sets": 4,
+    "reps": "4-6 suspensiones/serie (10s trabajo : 5s microdescanso)",
+    "workSeconds": 10,
+    "restBetweenRepsSeconds": 5,
+    "restBetweenSetsSeconds": 60,
+    "intensityPrescription": "Regleta colgables ~30s máx; llegar cerca del fallo solo en última rep de última serie",
+    "edgeSizeMm": 18,
+    "gripTypes": [
+      "Half crimp",
+      "Open hand"
+    ],
+    "requiredEquipment": [
+      "hangboard"
+    ],
+    "minTier": "intermediate",
+    "minYearsClimbing": 1.5,
+    "contraindicatedInjuries": [
+      "pulley_a2_a4",
+      "youth_epiphysis_growth_plate"
+    ],
+    "highTendonLoad": true,
+    "progressionRule": "Progresar de 3×4 a 5×5 (López-Rivera) o niveles Hörst (10:30 -> 10:20 -> 10:10 -> 10:5) antes de añadir +4-5 kg; alternar half crimp y open hand.",
+    "coachingCues": [
+      "Los 5s de microdescanso replican el tiempo real de movimiento/chapaje y la ventana de reoxigenación.",
+      "No encadenar 4 sem MaxHangs + 4 sem IntHangs sin descarga intermedia (mejora nula +1% vs +45% puro).",
+      "Alternar half crimp y open hand entre series manteniendo hombros activos (pecho fuera)."
+    ],
+    "citations": [
+      {
+        "sourceId": "book_04_science_of_climbing",
+        "chapter": "Ch. 8: Intermittent Hangs (López-Rivera & Anderson)",
+        "pages": "170-172",
+        "rationale": "3-5×4-5 reps de 10s:5s con 1 min entre series (+45% tiempo al fallo en 11mm en 8 semanas)."
+      },
+      {
+        "sourceId": "book_05_training_for_climbing",
+        "chapter": "Ch. 8: Short-Duration Repeaters (Table 8.6)",
+        "pages": "387-388",
+        "rationale": "Progresión 4 niveles hasta 10s:5s × 6 reps × 3-5 series, 1 min pausa."
+      },
+      {
+        "sourceId": "lopez_rivera_2019",
+        "chapter": "Comparison of Three Hangboard Programs",
+        "pages": "PMID 30988852 | DOI 10.2478/hukin-2018-0057",
+        "rationale": "Evidencia controlada en escaladores deportivos de 10s:5s."
+      }
+    ],
+    "disciplines": [
+      "sport_lead",
+      "trad_multipitch",
+      "competition"
+    ],
+    "sessionPlacement": "main_endurance",
+    "incompatibleWithCategories": [
+      "finger_max",
+      "campus"
+    ],
+    "stopCriterion": "Si fallas antes de la última serie, aumentar tamaño de regleta; cortar de inmediato si los hombros se encogen o ceden los dedos.",
+    "ageRestrictions": {
+      "minAge": 16,
+      "youthForbidden": true,
+      "notes": "Requiere base previa de multipresa y >=16 años."
+    },
+    "consensusDomain": "finger_strength_grip",
+    "evidencePriority": "primary",
+    "sourceBookIds": [
+      "book_04_science_of_climbing",
+      "book_05_training_for_climbing"
+    ]
+  },
+  {
+    "schemaVersion": 2,
+    "id": "full_crimp_3stage_prog",
+    "name": "Progresión Controlada de Arqueo Completo en 3 Etapas (Feehally)",
+    "domain": "climbing",
+    "category": "finger_max",
+    "energySystem": "max_strength_neural",
+    "durationMinutes": 20,
+    "sets": 5,
+    "reps": "Etapa 1 colocación posicional -> Etapa 2 tracción 1 mano pies en suelo (10s) -> Etapa 3 suspensión bilateral descargada",
+    "workSeconds": 10,
+    "restBetweenSetsSeconds": 180,
+    "intensityPrescription": "Carga autorregulada progresiva con control visual estricto de ángulo PIP a 90°",
+    "edgeSizeMm": 20,
+    "gripTypes": [
+      "Full crimp (4 dedos a 90° PIP, opcional sin montar pulgar en multipresa)"
+    ],
+    "requiredEquipment": [
+      "hangboard"
+    ],
+    "minTier": "advanced",
+    "minYearsClimbing": 3,
+    "contraindicatedInjuries": [
+      "pulley_a2_a4",
+      "finger_synovitis",
+      "youth_epiphysis_growth_plate"
+    ],
+    "highTendonLoad": true,
+    "progressionRule": "Completar Etapa 1 (colocación natural sin ayuda) -> Etapa 2 (5×10s/mano con pies en suelo) -> Etapa 3 (descarga progresiva hasta peso corporal); fortalecer lumbricales/interóseos antes.",
+    "coachingCues": [
+      "Usar regleta plana o ligeramente positiva (nunca roma) para evitar que los dedos rueden hacia abierto.",
+      "Para no desgarrar la cutícula del índice, entrenar los 4 dedos en ángulo de crimp sin montar el pulgar en multipresa.",
+      "Prerrequisito: trabajo previo/paralelo de lumbricales e interóseos (Cap. 16)."
+    ],
+    "citations": [
+      {
+        "sourceId": "book_02_beastmaking",
+        "chapter": "Ch. 8: Full Crimp Progression (Stages 1-3)",
+        "pages": "129-130, 163-172, 359",
+        "rationale": "Preparación controlada en 3 etapas para tolerar arqueo completo sin depender de movimientos impredecibles en roca."
+      }
+    ],
+    "disciplines": [
+      "boulder",
+      "sport_lead",
+      "competition"
+    ],
+    "sessionPlacement": "early_fresh",
+    "incompatibleWithCategories": [
+      "campus",
+      "endurance_aerobic",
+      "power_endurance"
+    ],
+    "stopCriterion": "Cesar de inmediato si cualquier dedo (incluido meñique) pierde el ángulo de 90° (>±15°) o surge la menor molestia tendinosa.",
+    "ageRestrictions": {
+      "minAge": 18,
+      "youthForbidden": true,
+      "notes": "Estrictamente prohibido en menores de 18 años y en cualquier historial reciente de polea/sinovitis."
+    },
+    "consensusDomain": "finger_strength_grip",
+    "evidencePriority": "alternative",
+    "sourceBookIds": [
+      "book_02_beastmaking"
+    ]
+  },
+  {
+    "schemaVersion": 2,
+    "id": "pinch_block_no_hang",
+    "name": "Levantamiento de Bloque de Pinza y No-Hang Unilateral",
+    "domain": "climbing",
+    "category": "finger_max",
+    "energySystem": "max_strength_neural",
+    "durationMinutes": 20,
+    "sets": 4,
+    "reps": "1 levantamiento isométrico 7-10s por mano (ancho específico de pinza o regleta portátil)",
+    "workSeconds": 10,
+    "restBetweenRepsSeconds": 45,
+    "restBetweenSetsSeconds": 180,
+    "intensityPrescription": "Carga máxima con margen 2-3s (RPE 8.5-9/10), sin compresión de brazos",
+    "edgeSizeMm": 20,
+    "gripTypes": [
+      "Pinch (estrecha arqueada o ancha)",
+      "Half crimp no-hang"
+    ],
+    "requiredEquipment": [
+      "weights_rings"
+    ],
+    "minTier": "intermediate",
+    "minYearsClimbing": 1,
+    "contraindicatedInjuries": [
+      "wrist_strain"
+    ],
+    "highTendonLoad": true,
+    "progressionRule": "Aumentar +1-2 kg cuando ambas manos completen 4-5 series limpias manteniendo ancho y ángulo exacto (±15°).",
+    "coachingCues": [
+      "Aísla el apriete real del pulgar sin poder trampear con compresión corporal o lateral (sidepull).",
+      "Elegir el ancho exacto del bloque según el proyecto (pinzas finas arqueadas transfieren bien al arqueo).",
+      "Entrenar una mano a la vez para evitar colgar cargas excesivas y corregir asimetrías."
+    ],
+    "citations": [
+      {
+        "sourceId": "book_02_beastmaking",
+        "chapter": "Ch. 9: Pinch Blocks & Pinching Specificity",
+        "pages": "176-181",
+        "rationale": "Levantamiento unilateral con pinch block del ancho objetivo bajo regla de especificidad ±15°."
+      },
+      {
+        "sourceId": "book_03_climbing_bible_practical",
+        "chapter": "Ch. 2: Portable Fingerboard Lifts",
+        "pages": "160-161",
+        "rationale": "Tracción unilateral con tabla portátil y pesas para control fino de carga."
+      }
+    ],
+    "disciplines": [
+      "boulder",
+      "sport_lead",
+      "competition",
+      "trad_multipitch"
+    ],
+    "sessionPlacement": "early_fresh",
+    "incompatibleWithCategories": [
+      "endurance_aerobic",
+      "power_endurance"
+    ],
+    "stopCriterion": "Soltar si el pulgar/dedos pierden posición articular (>±15°) o aparece dolor en muñeca o base del pulgar.",
+    "ageRestrictions": {
+      "minAge": 14,
+      "youthForbidden": false,
+      "notes": "Excelente alternativa de carga dosificable sin estrés de hombro; en jóvenes usar cargas moderadas."
+    },
+    "consensusDomain": "finger_strength_grip",
+    "evidencePriority": "primary",
+    "sourceBookIds": [
+      "book_02_beastmaking",
+      "book_03_climbing_bible_practical"
+    ]
+  },
+  {
+    "schemaVersion": 2,
+    "id": "rfd_one_arm_levernier",
+    "name": "Suspensiones a Un Brazo para RFD200ms (Levernier & Laffaye)",
+    "domain": "climbing",
+    "category": "finger_max",
+    "energySystem": "alactic_power",
+    "durationMinutes": 22,
+    "sets": 2,
+    "reps": "6 suspensiones/serie (1×open + 2×half crimp por brazo, bloqueo 120°)",
+    "workSeconds": 5,
+    "restBetweenRepsSeconds": 60,
+    "restBetweenSetsSeconds": 180,
+    "intensityPrescription": "Regleta 6-25mm sostenible 6s al fallo; colgar 4-6s aplicando tensión explosiva desde el primer instante",
+    "edgeSizeMm": 14,
+    "gripTypes": [
+      "Open hand",
+      "Half crimp"
+    ],
+    "requiredEquipment": [
+      "hangboard"
+    ],
+    "minTier": "elite",
+    "minYearsClimbing": 4,
+    "contraindicatedInjuries": [
+      "pulley_a2_a4",
+      "shoulder_impingement",
+      "elbow_tendinopathy",
+      "finger_synovitis",
+      "youth_epiphysis_growth_plate"
+    ],
+    "highTendonLoad": true,
+    "progressionRule": "Ciclo de 4 semanas a 3 sesiones/semana (+27.5% a +32% en RFD200ms); ajustar regleta entre 6-25mm para mantener umbral de 6s.",
+    "coachingCues": [
+      "Orden por serie: 1× open-hand izq → 2× half-crimp izq → 1× open-hand der → 2× half-crimp der.",
+      "Mantener bloqueo estable del codo a 120° y escápula fija en todo momento.",
+      "Mejora específicamente la tasa de desarrollo de fuerza inicial (primeros 100-200 ms), no fuerza máxima absoluta."
+    ],
+    "citations": [
+      {
+        "sourceId": "book_04_science_of_climbing",
+        "chapter": "Ch. 8: One-Arm Hangs for RFD200ms (Levernier & Laffaye 2019)",
+        "pages": "94, 138-139",
+        "rationale": "2 series × 6 suspensiones de 4-6s (3 min descanso, 3x/sem × 4 sem) logran +32% open-hand y +27.5% half-crimp en RFD200ms."
+      }
+    ],
+    "disciplines": [
+      "boulder",
+      "competition",
+      "sport_lead"
+    ],
+    "sessionPlacement": "early_fresh",
+    "incompatibleWithCategories": [
+      "endurance_aerobic",
+      "power_endurance",
+      "campus",
+      "finger_pe"
+    ],
+    "stopCriterion": "Nunca superar el límite de 6s ni llegar al fallo; suspender ante cualquier pérdida de estabilidad de hombro o molestia en polea/codo.",
+    "ageRestrictions": {
+      "minAge": 18,
+      "youthForbidden": true,
+      "notes": "Protocolo validado en élite adulta (>F8b); prohibido en menores de 18 años."
+    },
+    "consensusDomain": "finger_strength_grip",
+    "evidencePriority": "alternative",
+    "sourceBookIds": [
+      "book_04_science_of_climbing"
+    ]
+  },
+  {
+    "schemaVersion": 2,
+    "id": "hit_max_strength_wall",
+    "name": "Hipergravedad Aislada (HIT System — Fuerza Máxima 6 Agarres)",
+    "domain": "climbing",
+    "category": "finger_max",
+    "energySystem": "max_strength_neural",
+    "durationMinutes": 35,
+    "sets": 2,
+    "reps": "10 movs (<15s) × 6 agarres en orden: Pinch, 3rd Team, 2nd Team, 1st Team, Half Crimp, Open Hand",
+    "workSeconds": 14,
+    "restBetweenSetsSeconds": 150,
+    "intensityPrescription": "RPE 9/10 en muro desplomado 45-55° con cinturón/chaleco lastrado (~8-15 movs sin parar)",
+    "gripTypes": [
+      "Pinch",
+      "Bidedos (3rd/2nd/1st team)",
+      "Half crimp",
+      "Open hand"
+    ],
+    "requiredEquipment": [
+      "system_board",
+      "weights_rings"
+    ],
+    "minTier": "advanced",
+    "minYearsClimbing": 2.5,
+    "contraindicatedInjuries": [
+      "pulley_a2_a4",
+      "finger_synovitis",
+      "elbow_tendinopathy",
+      "youth_epiphysis_growth_plate"
+    ],
+    "highTendonLoad": true,
+    "progressionRule": "Empezar con 1 serie/agarre -> subir a 2-3 series; aumentar lastre al superar 10 movs fáciles en <15s. Ciclar 2-3 sem (4-6 sesiones).",
+    "coachingCues": [
+      "Empezar siempre por los agarres más débiles (Pinch y bidedos externos) y acabar por Half Crimp y Open Hand.",
+      "No magnesiar ni parar a mitad de serie; nunca superar 15s (pasaría a anaeróbico láctico).",
+      "Bajarse voluntariamente antes de sufrir una caída descontrolada con lastre; usar vendaje Figure-8 si molesta la piel."
+    ],
+    "citations": [
+      {
+        "sourceId": "book_05_training_for_climbing",
+        "chapter": "Ch. 8: HIT Maximum-Strength Protocol (Table 8.5)",
+        "pages": "365, 367-369, 394-395",
+        "rationale": "6 agarres en orden fijo con lastre para ~10 movs (<15s) y 2-3 min de descanso."
+      }
+    ],
+    "disciplines": [
+      "boulder",
+      "sport_lead",
+      "competition"
+    ],
+    "sessionPlacement": "early_fresh",
+    "incompatibleWithCategories": [
+      "campus",
+      "endurance_aerobic",
+      "power_endurance"
+    ],
+    "stopCriterion": "Nunca superar 15s por serie ni arriesgar caída descontrolada con lastre; detener ante dolor en bidedos o poleas.",
+    "ageRestrictions": {
+      "minAge": 18,
+      "youthForbidden": true,
+      "notes": "Hipergravedad avanzada prohibida en <18 años (Hörst pp. 491, 594)."
+    },
+    "consensusDomain": "finger_strength_grip",
+    "evidencePriority": "alternative",
+    "sourceBookIds": [
+      "book_05_training_for_climbing"
+    ]
+  },
+  {
+    "schemaVersion": 2,
+    "id": "short_hard_hangs_5s",
+    "name": "Suspensiones Ultra-Cortas Máximas (3-5s Reclutamiento Neural)",
+    "domain": "climbing",
+    "category": "finger_max",
+    "energySystem": "alactic_power",
+    "durationMinutes": 22,
+    "sets": 5,
+    "reps": "1 suspensión máxima de 3-5s por serie",
+    "workSeconds": 5,
+    "restBetweenSetsSeconds": 180,
+    "intensityPrescription": "Carga máxima sostenible 5-6s (RPE 9-9.5/10), muy baja fatiga metabólica",
+    "edgeSizeMm": 18,
+    "gripTypes": [
+      "Half crimp",
+      "Open hand"
+    ],
+    "requiredEquipment": [
+      "hangboard"
+    ],
+    "minTier": "advanced",
+    "minYearsClimbing": 2.5,
+    "contraindicatedInjuries": [
+      "pulley_a2_a4",
+      "finger_synovitis",
+      "skin_overuse",
+      "youth_epiphysis_growth_plate"
+    ],
+    "highTendonLoad": true,
+    "progressionRule": "Si aguantas >5s cómodamente, añadir lastre o empeorar regleta; ideal en bloques de pico o antes de escalar (3 series de chequeo).",
+    "coachingCues": [
+      "Tensión neural máxima en 3-5s; permite mantener alta intensidad incluso en tapering (2 sem pre-proyecto).",
+      "Baja fatiga residual: 3 series breves tras calentar pueden preceder a una sesión de escalada."
+    ],
+    "citations": [
+      {
+        "sourceId": "book_03_climbing_bible_practical",
+        "chapter": "Ch. 2: Short and Hard Deadhangs",
+        "pages": "157-158",
+        "rationale": "Umbral de progresión de 5s para fuerza máxima pura de reclutamiento."
+      },
+      {
+        "sourceId": "book_02_beastmaking",
+        "chapter": "Ch. 7 & 17: Short Max Hangs",
+        "pages": "145-147, 322, 327",
+        "rationale": "Suspensiones breves máximas con baja fatiga residual compatibles con escalada posterior."
+      }
+    ],
+    "disciplines": [
+      "boulder",
+      "sport_lead",
+      "competition"
+    ],
+    "sessionPlacement": "early_fresh",
+    "incompatibleWithCategories": [
+      "endurance_aerobic",
+      "power_endurance"
+    ],
+    "stopCriterion": "Soltar si se abre la mano >15° o cae el rendimiento frente a sesiones previas (señal de fatiga SNC).",
+    "ageRestrictions": {
+      "minAge": 16,
+      "youthForbidden": true,
+      "notes": "Carga pico máxima prohibida en <16 años."
+    },
+    "consensusDomain": "finger_strength_grip",
+    "evidencePriority": "alternative",
+    "sourceBookIds": [
+      "book_03_climbing_bible_practical",
+      "book_02_beastmaking"
+    ]
+  },
+  {
+    "schemaVersion": 2,
+    "id": "campus_bumps_vl20",
+    "name": "Campus Board: Bumps y Switch Hands (Fuerza de Contacto VL20)",
+    "domain": "climbing",
+    "category": "campus",
+    "energySystem": "alactic_power",
+    "durationMinutes": 25,
+    "sets": 5,
+    "reps": "3-4 bumps rápidos/lado o 10-12 switch hands (<6s) sin saltar listones",
+    "workSeconds": 6,
+    "restBetweenSetsSeconds": 180,
+    "intensityPrescription": "Máxima velocidad intencional (corte estricto VL20 al perder 15-20% velocidad)",
+    "edgeSizeMm": 25,
+    "gripTypes": [
+      "Open crimp",
+      "Open hand"
+    ],
+    "requiredEquipment": [
+      "campus_board"
+    ],
+    "minTier": "advanced",
+    "minYearsClimbing": 2,
+    "contraindicatedInjuries": [
+      "pulley_a2_a4",
+      "elbow_tendinopathy",
+      "shoulder_impingement",
+      "finger_synovitis",
+      "wrist_strain",
+      "skin_overuse",
+      "youth_epiphysis_growth_plate"
+    ],
+    "highTendonLoad": true,
+    "progressionRule": "Progresar reduciendo tamaño de listón (no saltando listones para fuerza de contacto); descansar 7-10 min tras campus antes de escalar.",
+    "coachingCues": [
+      "Lanzar en el punto de velocidad cero (manos a altura de hombros) sin bloquear arriba con brazo estirado.",
+      "Cortar la serie inmediatamente al caer 15-20% la velocidad (VL20).",
+      "Solo al inicio de sesión tras >=30 min de calentamiento y <10% del tiempo semanal."
+    ],
+    "citations": [
+      {
+        "sourceId": "book_04_science_of_climbing",
+        "chapter": "Ch. 8: Campus Progression (Bumps & VL20)",
+        "pages": "140-155",
+        "rationale": "Bumps como primer escalón de aprendizaje RFD en campus; corte VL20 y 7-10 min pausa post-campus."
+      },
+      {
+        "sourceId": "book_05_training_for_climbing",
+        "chapter": "Ch. 8: Campus Bumps & Switch Hands",
+        "pages": "378-383",
+        "rationale": "3-4 bumps/lado o 10-12 switch hands (~5s) con 2-3 min descanso."
+      }
+    ],
+    "disciplines": [
+      "boulder",
+      "sport_lead",
+      "competition"
+    ],
+    "sessionPlacement": "early_fresh",
+    "incompatibleWithCategories": [
+      "endurance_aerobic",
+      "power_endurance",
+      "finger_pe"
+    ],
+    "stopCriterion": "Cortar inmediatamente al perder 15-20% de velocidad, reajustar dedos o notar cualquier molestia en dedos/codos/hombros.",
+    "ageRestrictions": {
+      "minAge": 16,
+      "youthForbidden": true,
+      "notes": "Prohibido en <16-18 años y >50 años; requiere >=2 años y >=10 dominadas."
+    },
+    "consensusDomain": "power_campus_board",
+    "evidencePriority": "primary",
+    "sourceBookIds": [
+      "book_04_science_of_climbing",
+      "book_05_training_for_climbing"
+    ]
+  },
+  {
+    "schemaVersion": 2,
+    "id": "weighted_deadpoints_ballistic",
+    "name": "Potencia Balística: Lanzamientos Lastrados y Weighted Deadpoints",
+    "domain": "climbing",
+    "category": "campus",
+    "energySystem": "alactic_power",
+    "durationMinutes": 25,
+    "sets": 4,
+    "reps": "3-5 reps por brazo (deadpoints lastrados) o 3-5 lanzamientos bilaterales con chaleco/tobillos",
+    "workSeconds": 8,
+    "restBetweenSetsSeconds": 210,
+    "intensityPrescription": "Chaleco lastrado (o 0.5-5 kg/tobillo en plafón) ajustado para 3-5 reps máximas explosivas",
+    "edgeSizeMm": 28,
+    "gripTypes": [
+      "Open hand",
+      "Half crimp en listón cómodo"
+    ],
+    "requiredEquipment": [
+      "campus_board",
+      "weights_rings"
+    ],
+    "minTier": "advanced",
+    "minYearsClimbing": 3,
+    "contraindicatedInjuries": [
+      "pulley_a2_a4",
+      "elbow_tendinopathy",
+      "shoulder_impingement",
+      "wrist_strain",
+      "youth_epiphysis_growth_plate"
+    ],
+    "highTendonLoad": true,
+    "progressionRule": "Al lograr 6 reps limpias por brazo, añadir peso al chaleco en lugar de alargar distancia; añadir peso solo si mantiene velocidad/RFD.",
+    "coachingCues": [
+      "Desde deadhang activo, traccionar lo más rápido posible y lanzar una mano al listón más alto alcanzable.",
+      "Variante en plafón (Feehally): lastres de 0.5 a 5 kg en tobillos para potenciar tensión dinámica y salto.",
+      "Nunca atrapar con brazo totalmente recto ni hombro relajado."
+    ],
+    "citations": [
+      {
+        "sourceId": "book_08_self_coached_climber",
+        "chapter": "Ch. 10: Activity 48 Ballistic Throws & Weighted Deadpoints",
+        "pages": "279",
+        "rationale": "3-5 reps con chaleco lastrado a máxima explosividad; subir peso al completar 6 reps."
+      },
+      {
+        "sourceId": "book_02_beastmaking",
+        "chapter": "Ch. 10: Weighted / Ankle Weights Board Session",
+        "pages": "207-209, 214, 324",
+        "rationale": "Lastre progresivo de 0.5 a 5 kg por pierna en plafón para potencia específica."
+      }
+    ],
+    "disciplines": [
+      "boulder",
+      "competition",
+      "sport_lead"
+    ],
+    "sessionPlacement": "early_fresh",
+    "incompatibleWithCategories": [
+      "endurance_aerobic",
+      "power_endurance",
+      "finger_pe"
+    ],
+    "stopCriterion": "Terminar la serie en cuanto caiga la velocidad de lanzamiento o no se alcance el listón objetivo dentro de 3-5 reps.",
+    "ageRestrictions": {
+      "minAge": 18,
+      "youthForbidden": true,
+      "notes": "Potencia balística con lastre estrictamente reservada a adultos avanzados (>=18 años)."
+    },
+    "consensusDomain": "power_campus_board",
+    "evidencePriority": "alternative",
+    "sourceBookIds": [
+      "book_08_self_coached_climber",
+      "book_02_beastmaking"
+    ]
+  },
+  {
+    "schemaVersion": 2,
+    "id": "threshold_bouldering_recruitment",
+    "name": "Threshold Bouldering (Reclutamiento Neural Máximo 1-3 Movs)",
+    "domain": "climbing",
+    "category": "power_boulder",
+    "energySystem": "max_strength_neural",
+    "durationMinutes": 45,
+    "sets": 3,
+    "reps": "3 problemas muy distintos (+2/+3 grados V sobre máx), pasos aislados de 1-3 movs (10-30s)",
+    "workSeconds": 20,
+    "restBetweenSetsSeconds": 240,
+    "intensityPrescription": "86-100% máx (progresos de milímetros, cero pump, máx. 40-50 min totales)",
+    "gripTypes": [
+      "Variados: 3 ángulos/presas distintas"
+    ],
+    "requiredEquipment": [
+      "boulder_gym"
+    ],
+    "minTier": "intermediate",
+    "minYearsClimbing": 2,
+    "contraindicatedInjuries": [
+      "pulley_a2_a4",
+      "youth_epiphysis_growth_plate"
+    ],
+    "highTendonLoad": true,
+    "progressionRule": "Si un paso es imposible, usar ayuda en costillas (rib lift) o pies extra e ir retirándolos gradualmente hasta sacarlo limpio.",
+    "coachingCues": [
+      "Elegir 3 bloques totalmente distintos en tipo de presa, inclinación y exigencia técnica.",
+      "Descansar >=3-4 min entre pegues; si respondes 'sí' a estar listo, descansar 1-2 min extra (Practical p. 106).",
+      "Límite estricto de 40-50 min aunque no sientas cansancio general."
+    ],
+    "citations": [
+      {
+        "sourceId": "book_08_self_coached_climber",
+        "chapter": "Ch. 10: Activity 44 Threshold Bouldering",
+        "pages": "276-277, 280",
+        "rationale": "Mejor ejercicio de reclutamiento: 3 bloques +2/+3 V sobre máx, 1-3 movs, tope estricto 40-50 min."
+      },
+      {
+        "sourceId": "book_03_climbing_bible_practical",
+        "chapter": "Ch. 2: On the Limit",
+        "pages": "106, 138-139",
+        "rationale": "Descanso >=4 min y bloques preparados al límite exacto."
+      }
+    ],
+    "disciplines": [
+      "boulder",
+      "sport_lead",
+      "competition"
+    ],
+    "sessionPlacement": "early_fresh",
+    "incompatibleWithCategories": [
+      "endurance_aerobic",
+      "power_endurance"
+    ],
+    "stopCriterion": "Cortar inmediatamente al cumplir 40-50 min o al percibir la más mínima caída de fuerza/potencia o dolor digital.",
+    "ageRestrictions": {
+      "minAge": 16,
+      "youthForbidden": true,
+      "notes": "Cargas de 86-100% sobre 1-3 movimientos exigen tendones maduros."
+    },
+    "consensusDomain": "power_campus_board",
+    "evidencePriority": "primary",
+    "sourceBookIds": [
+      "book_08_self_coached_climber",
+      "book_03_climbing_bible_practical"
+    ]
+  },
+  {
+    "schemaVersion": 2,
+    "id": "system_wall_hypertrophy_recruitment",
+    "name": "System Wall Simétrico (Hipertrofia y Reclutamiento Multi-Agarre)",
+    "domain": "climbing",
+    "category": "power_boulder",
+    "energySystem": "max_strength_neural",
+    "durationMinutes": 40,
+    "sets": 9,
+    "reps": "3 series × 3 agarres débiles (Hipertrofia: 12-16 movs; Reclutamiento: 1-2 reps/brazo; variante lock-off 3-6s)",
+    "restBetweenSetsSeconds": 180,
+    "intensityPrescription": "Ajustado por presa/ángulo/chaleco (NUNCA superar 12 series totales por sesión)",
+    "gripTypes": [
+      "Romos rectos",
+      "Regletas laterales",
+      "Pinzas anguladas",
+      "Invertidos"
+    ],
+    "requiredEquipment": [
+      "system_board"
+    ],
+    "minTier": "intermediate",
+    "minYearsClimbing": 2,
+    "contraindicatedInjuries": [
+      "pulley_a2_a4"
+    ],
+    "highTendonLoad": true,
+    "progressionRule": "Al completar 3×16 movs (hipertrofia) o 3 reps/brazo (reclutamiento), reducir presa, subir ángulo o añadir chaleco.",
+    "coachingCues": [
+      "Trabajar en espejo ambos lados manteniendo exactamente la misma posición relativa del pie.",
+      "Límite estricto anti-lesión: NUNCA superar 12 series totales en una sesión (Self-Coached Climber p. 274).",
+      "Variante lock-off (3-6s por alcance) transfiere directamente al control de presas desconocidas en on-sight."
+    ],
+    "citations": [
+      {
+        "sourceId": "book_08_self_coached_climber",
+        "chapter": "Ch. 10: Activities 43 & 46 System Wall",
+        "pages": "274, 278",
+        "rationale": "Fuerza isométrica específica por tipo y orientación de presa con tope estricto de <=12 series/sesión."
+      },
+      {
+        "sourceId": "book_05_training_for_climbing",
+        "chapter": "Ch. 8: System Wall Repeaters (Table 8.9)",
+        "pages": "392-396",
+        "rationale": "4-6 secuencias temáticas simétricas izquierda/derecha con 3 min de descanso."
+      }
+    ],
+    "disciplines": [
+      "boulder",
+      "sport_lead",
+      "competition"
+    ],
+    "sessionPlacement": "main_strength",
+    "incompatibleWithCategories": [
+      "campus",
+      "endurance_aerobic"
+    ],
+    "stopCriterion": "Detener estrictamente al alcanzar <=12 series totales o si aparece pérdida de explosividad o molestia digital.",
+    "ageRestrictions": {
+      "minAge": 15,
+      "youthForbidden": false,
+      "notes": "En jóvenes usar solo peso corporal sin chaleco lastrado ni micro-regletas."
+    },
+    "consensusDomain": "power_campus_board",
+    "evidencePriority": "primary",
+    "sourceBookIds": [
+      "book_08_self_coached_climber",
+      "book_05_training_for_climbing"
+    ]
+  },
+  {
+    "schemaVersion": 2,
+    "id": "complex_training_pap_reactive",
+    "name": "Complex Training (Fuerza Máxima + Potencia Reactiva Acoplada)",
+    "domain": "climbing",
+    "category": "campus",
+    "energySystem": "alactic_power",
+    "durationMinutes": 30,
+    "sets": 4,
+    "reps": "1 serie Fuerza Máx (<12-15s) -> pausa mínima -> 1 serie Reactiva (<10s)",
+    "workSeconds": 10,
+    "restBetweenRepsSeconds": 30,
+    "restBetweenSetsSeconds": 240,
+    "intensityPrescription": "RPE 9-9.5/10 acoplado (ej. Bloque límite -> One-Arm Lunging, o Max-Weight -> Campus Laddering)",
+    "edgeSizeMm": 20,
+    "gripTypes": [
+      "Half crimp",
+      "Open hand"
+    ],
+    "requiredEquipment": [
+      "hangboard",
+      "campus_board"
+    ],
+    "minTier": "advanced",
+    "minYearsClimbing": 3,
+    "contraindicatedInjuries": [
+      "pulley_a2_a4",
+      "elbow_tendinopathy",
+      "shoulder_impingement",
+      "finger_synovitis",
+      "youth_epiphysis_growth_plate"
+    ],
+    "highTendonLoad": true,
+    "progressionRule": "Progresar del Complejo 1 (Bloque límite + One-Arm Lunging) al Complejo 4 (élite: Max-Weight + Double Dynos); máx. 1 vez cada 3-4 días.",
+    "coachingCues": [
+      "Orden estricto e inalterable: Fuerza Máxima PRIMERO -> Potencia Reactiva SEGUNDO (Hörst p. 384; Science of Climbing p. 231).",
+      "Descanso completo de 3-5 min entre complejos; máximo 4-6 complejos (hasta 8 solo en élite)."
+    ],
+    "citations": [
+      {
+        "sourceId": "book_05_training_for_climbing",
+        "chapter": "Ch. 8: Complex Training",
+        "pages": "384-385",
+        "rationale": "4 niveles de complejos acoplados (máx. 1x cada 3-4 días) para potenciar RFD."
+      },
+      {
+        "sourceId": "book_04_science_of_climbing",
+        "chapter": "Ch. 9: Strength -> Power Ordering",
+        "pages": "231",
+        "rationale": "Fuerza máxima antes de potencia/RFD solo sin fatiga limitante."
+      }
+    ],
+    "disciplines": [
+      "boulder",
+      "competition",
+      "sport_lead"
+    ],
+    "sessionPlacement": "early_fresh",
+    "incompatibleWithCategories": [
+      "endurance_aerobic",
+      "power_endurance",
+      "finger_pe"
+    ],
+    "stopCriterion": "Cortar al primer indicio de fatiga técnica, pérdida de velocidad reactiva o molestia tendinosa/articular.",
+    "ageRestrictions": {
+      "minAge": 18,
+      "youthForbidden": true,
+      "notes": "Estrés mecánico + dinámico extremo: prohibido en <18 años y >50 años."
+    },
+    "consensusDomain": "power_campus_board",
+    "evidencePriority": "alternative",
+    "sourceBookIds": [
+      "book_05_training_for_climbing",
+      "book_04_science_of_climbing"
+    ]
+  },
+  {
+    "schemaVersion": 2,
+    "id": "one_arm_lunging_feet_on",
+    "name": "Lanzamientos Reactivos a Un Brazo con Pies (One-Arm Lunging / Jump Start)",
+    "domain": "climbing",
+    "category": "power_boulder",
+    "energySystem": "alactic_power",
+    "durationMinutes": 20,
+    "sets": 3,
+    "reps": "6-12 movimientos rápidos/mano (<=10s) en 2 cazos redondeados con pies apoyados",
+    "workSeconds": 10,
+    "restBetweenSetsSeconds": 150,
+    "intensityPrescription": "Carga sub-peso corporal (pies apoyados), máxima velocidad reactiva controlada",
+    "gripTypes": [
+      "Open hand en cazos redondeados"
+    ],
+    "requiredEquipment": [
+      "boulder_gym"
+    ],
+    "minTier": "intermediate",
+    "minYearsClimbing": 1.5,
+    "contraindicatedInjuries": [
+      "shoulder_impingement",
+      "elbow_tendinopathy"
+    ],
+    "highTendonLoad": false,
+    "progressionRule": "Dominar 3 series limpias por mano antes de progresar a campus sin pies tras varios meses.",
+    "coachingCues": [
+      "Usar 2 cazos grandes redondeados separados 25-45 cm con pies en presas bajas.",
+      "Atrapar la presa inferior con codo semiflexionado y escápula fija ('pecho fuera'), nunca a brazo recto.",
+      "Puente ideal entre escalada normal y campus board con menor riesgo lesivo."
+    ],
+    "citations": [
+      {
+        "sourceId": "book_05_training_for_climbing",
+        "chapter": "Ch. 8: One-Arm Lunging (Feet-On)",
+        "pages": "372-377",
+        "rationale": "6-12 movs en <=10s × 2-3 series/mano como fuerza de contacto introductoria."
+      },
+      {
+        "sourceId": "book_03_climbing_bible_practical",
+        "chapter": "Ch. 2: Power — Jump Start & Three Points Off",
+        "pages": "141-145",
+        "rationale": "Progresión segura de potencia dinámica con pies apoyados."
+      }
+    ],
+    "disciplines": [
+      "boulder",
+      "sport_lead",
+      "competition"
+    ],
+    "sessionPlacement": "early_fresh",
+    "incompatibleWithCategories": [
+      "endurance_aerobic",
+      "power_endurance"
+    ],
+    "stopCriterion": "Detener antes de generar fatiga alta o si se pierde la semiflexión de codo/estabilidad escapular al recepcionar.",
+    "ageRestrictions": {
+      "minAge": 14,
+      "youthForbidden": false
+    },
+    "consensusDomain": "power_campus_board",
+    "evidencePriority": "primary",
+    "sourceBookIds": [
+      "book_05_training_for_climbing",
+      "book_03_climbing_bible_practical"
+    ]
+  },
+  {
+    "schemaVersion": 2,
+    "id": "footless_bouldering_topup",
+    "name": "Bloque Sin Pies / Escalera Desplomada (Footless Strength Top-Up)",
+    "domain": "climbing",
+    "category": "power_boulder",
+    "energySystem": "alactic_power",
+    "durationMinutes": 30,
+    "sets": 4,
+    "reps": "4-6 bloques cortos sin pies en cazos/presas grandes o 5-6 dynos en escalera 10°",
+    "restBetweenSetsSeconds": 180,
+    "intensityPrescription": "RPE 8-9/10 explosivo controlado (sesiones suplementarias <=1h, nunca sustituir escalada con pies)",
+    "gripTypes": [
+      "Presas grandes / Cazos / Peldaños redondos"
+    ],
+    "requiredEquipment": [
+      "boulder_gym"
+    ],
+    "minTier": "advanced",
+    "minYearsClimbing": 2,
+    "contraindicatedInjuries": [
+      "elbow_tendinopathy",
+      "shoulder_impingement",
+      "pulley_a2_a4"
+    ],
+    "highTendonLoad": true,
+    "progressionRule": "Prerrequisito obligatorio: >=10 dominadas estrictas (Beastmaking p. 242); nunca superar 1 hora de sesión sin pies.",
+    "coachingCues": [
+      "Aterrizar siempre con codos ligeramente flexionados (evitar péndulo lesivo a brazos estirados).",
+      "Variante segura para dedos (House & Johnston): escalera desplomada 10° con peldaños redondos.",
+      "Usar puntualmente como 'top-up' de fuerza de tracción, sin descuidar técnica de pies."
+    ],
+    "citations": [
+      {
+        "sourceId": "book_02_beastmaking",
+        "chapter": "Ch. 12: Footless Bouldering",
+        "pages": "238-245",
+        "rationale": "Prerrequisito >=10 dominadas y tope <=1h como suplemento puntual."
+      },
+      {
+        "sourceId": "book_01_climbing_bible_technical",
+        "chapter": "Ch. 2: Going Footless",
+        "pages": "252",
+        "rationale": "Evitar aterrizajes con brazos completamente extendidos."
+      },
+      {
+        "sourceId": "book_07_new_alpinism",
+        "chapter": "Ch. 8: Upper-Body Power Ladder Dynos",
+        "pages": "275-276",
+        "rationale": "3-5×5-6 dynos en escalera 10° con peldaños redondos descarga poleas."
+      }
+    ],
+    "disciplines": [
+      "boulder",
+      "sport_lead",
+      "alpine"
+    ],
+    "sessionPlacement": "main_strength",
+    "incompatibleWithCategories": [
+      "campus",
+      "endurance_aerobic"
+    ],
+    "stopCriterion": "Cortar si los lanzamientos dejan de ser controlados, se estiran brazos en recepción o se acerca a 1h total.",
+    "ageRestrictions": {
+      "minAge": 16,
+      "youthForbidden": true,
+      "notes": "Requiere >=10 dominadas y madurez articular."
+    },
+    "consensusDomain": "power_campus_board",
+    "evidencePriority": "alternative",
+    "sourceBookIds": [
+      "book_02_beastmaking",
+      "book_01_climbing_bible_technical",
+      "book_07_new_alpinism"
+    ]
+  },
+  {
+    "schemaVersion": 2,
+    "id": "boulder_6x8_low_anaerobic",
+    "name": "6×8 de Resistencia Anaeróbica Prolongada (On-Sight Stamina)",
+    "domain": "climbing",
+    "category": "power_endurance",
+    "energySystem": "anaerobic_lactic_pe",
+    "durationMinutes": 45,
+    "sets": 6,
+    "reps": "8 bloques conocidos seguidos sin pausa/serie (48 bloques totales)",
+    "workSeconds": 240,
+    "restBetweenRepsSeconds": 0,
+    "restBetweenSetsSeconds": 240,
+    "intensityPrescription": "4-5 grados V bajo máx redpoint (RPE 8-9/10), descanso 1:1 (3-6 min) entre series",
+    "gripTypes": [
+      "Variados conocidos sin pasos aleatorios"
+    ],
+    "requiredEquipment": [
+      "boulder_gym"
+    ],
+    "minTier": "advanced",
+    "minYearsClimbing": 2,
+    "contraindicatedInjuries": [
+      "pulley_a2_a4"
+    ],
+    "highTendonLoad": false,
+    "progressionRule": "Prerrequisito: recuperarse completamente de un 4×4 bien hecho en 30 min; ajustar grados para terminar apenas la 6ª serie sin caer.",
+    "coachingCues": [
+      "Mientras el 4×4 prepara vías cortas y duras, el 6×8 construye resistencia anaeróbica larga para on-sight.",
+      "Compañero y cronómetro obligatorios para mantener descanso exacto 1:1.",
+      "Máximo 2 sesiones anaeróbicas/semana y respetar 1-3 días de recuperación."
+    ],
+    "citations": [
+      {
+        "sourceId": "book_08_self_coached_climber",
+        "chapter": "Ch. 9: Activity 37 The 6x8",
+        "pages": "254, 260",
+        "rationale": "6 series × 8 bloques (-4/-5 V bajo máx), descanso 1:1 (3-6 min); prerrequisito recuperar 4×4 en 30 min."
+      }
+    ],
+    "disciplines": [
+      "sport_lead",
+      "trad_multipitch",
+      "competition"
+    ],
+    "sessionPlacement": "main_endurance",
+    "incompatibleWithCategories": [
+      "finger_max",
+      "campus"
+    ],
+    "stopCriterion": "Caer repetidamente antes de la 5ª-6ª serie indica grado excesivo; reducir dificultad de inmediato.",
+    "ageRestrictions": {
+      "minAge": 15,
+      "youthForbidden": false,
+      "notes": "Requiere alta condición anaeróbica previa (no usar en novatos 5.9-5.10)."
+    },
+    "consensusDomain": "endurance_pe",
+    "evidencePriority": "alternative",
+    "sourceBookIds": [
+      "book_08_self_coached_climber"
+    ]
+  },
+  {
+    "schemaVersion": 2,
+    "id": "boulder_pyramids_1_2_4_8",
+    "name": "Pirámide de Stamina 1-2-4-8 (15 Bloques / Plateau Buster)",
+    "domain": "climbing",
+    "category": "endurance_aerobic",
+    "energySystem": "aerobic_cap",
+    "durationMinutes": 60,
+    "sets": 1,
+    "reps": "15 bloques conocidos: 4×(máx-3) -> 2×(máx-2) -> 1×(máx-1) -> 1×máx -> bajada simétrica",
+    "restBetweenSetsSeconds": 180,
+    "intensityPrescription": "Recuperación completa >=2-3 min entre bloques (SIN pump), fatiga global alta",
+    "gripTypes": [
+      "Variados conocidos (<=3 intentos)"
+    ],
+    "requiredEquipment": [
+      "boulder_gym"
+    ],
+    "minTier": "intermediate",
+    "minYearsClimbing": 1,
+    "contraindicatedInjuries": [],
+    "highTendonLoad": false,
+    "progressionRule": "Al completar los 15 bloques sin pump, subir 1 grado toda la pirámide; excelente rompedor de mesetas.",
+    "coachingCues": [
+      "Orden exacto de 7 peldaños: 4×(máx-3) → 2×(máx-2) → 1×(máx-1) → 1×máx → 1×(máx-1) → 2×(máx-2) → 4×(máx-3).",
+      "Forzarse a descansar >=2-3 min entre problemas para NO desarrollar pump.",
+      "Entrena la stamina real para dar 4-5 pegues sólidos de redpoint en un día de roca."
+    ],
+    "citations": [
+      {
+        "sourceId": "book_08_self_coached_climber",
+        "chapter": "Ch. 9: Activity 38 Bouldering Pyramids (Stamina)",
+        "pages": "260-264",
+        "rationale": "Pirámide simétrica 1-2-4-8 (15 bloques) con recuperación completa como plateau buster."
+      }
+    ],
+    "disciplines": [
+      "boulder",
+      "sport_lead",
+      "competition"
+    ],
+    "sessionPlacement": "main_endurance",
+    "incompatibleWithCategories": [
+      "campus"
+    ],
+    "stopCriterion": "Aparición de pump acumulado indica descansos insuficientes; ampliar pausa a >=3 min.",
+    "ageRestrictions": {
+      "minAge": 12,
+      "youthForbidden": false
+    },
+    "consensusDomain": "endurance_pe",
+    "evidencePriority": "primary",
+    "sourceBookIds": [
+      "book_08_self_coached_climber"
+    ]
+  },
+  {
+    "schemaVersion": 2,
+    "id": "cir_vir_endurance_stamina",
+    "name": "Repeticiones de Intensidad Continua y Variable (CIRs y VIRs)",
+    "domain": "climbing",
+    "category": "endurance_aerobic",
+    "energySystem": "aerobic_cap",
+    "durationMinutes": 55,
+    "sets": 1,
+    "reps": "10-15 vías o bloques a grado constante (CIR) o pirámide 15 bloques (VIR) sin pump",
+    "restBetweenSetsSeconds": 210,
+    "intensityPrescription": "Grado máximo escalable sin sufrir pump (en bloque ~-2 grados V, 1-3 intentos); fatiga notable en reps 8-11",
+    "gripTypes": [
+      "Gran variedad de presas y estilos"
+    ],
+    "requiredEquipment": [
+      "boulder_gym"
+    ],
+    "minTier": "intermediate",
+    "minYearsClimbing": 1,
+    "contraindicatedInjuries": [],
+    "highTendonLoad": false,
+    "progressionRule": "Empezar con 8-10 reps -> progresar a 15 -> usar VIR mezclando grado actual y superior antes de saltar al siguiente grado CIR.",
+    "coachingCues": [
+      "Descansar 2-5 min obligatorios entre cada bloque o largo para impedir cualquier aparición de pump.",
+      "Muy fatigante a nivel sistémico aunque no haya ardor local: planificar >=2 días de recuperación en CIR de bloque.",
+      "Combinado con ARC produce ganancias rápidas de resistencia local y confianza bajo fatiga."
+    ],
+    "citations": [
+      {
+        "sourceId": "book_08_self_coached_climber",
+        "chapter": "Ch. 9 & 10: Activities 39-41 CIRs & VIRs",
+        "pages": "264, 271-272",
+        "rationale": "10-15 repeticiones sin pump para elevar base de fuerza-stamina y transicionar de grado."
+      }
+    ],
+    "disciplines": [
+      "sport_lead",
+      "boulder",
+      "trad_multipitch"
+    ],
+    "sessionPlacement": "main_endurance",
+    "incompatibleWithCategories": [
+      "campus"
+    ],
+    "stopCriterion": "Si aparece pump acumulado o deterioro técnico claro, aumentar descanso o bajar grado inmediatamente.",
+    "ageRestrictions": {
+      "minAge": 12,
+      "youthForbidden": false
+    },
+    "consensusDomain": "endurance_pe",
+    "evidencePriority": "primary",
+    "sourceBookIds": [
+      "book_08_self_coached_climber"
+    ]
+  },
+  {
+    "schemaVersion": 2,
+    "id": "bfr_kaatsu_climbing",
+    "name": "Entrenamiento con Restricción de Flujo Sanguíneo (BFR / KAATSU)",
+    "domain": "climbing",
+    "category": "power_endurance",
+    "energySystem": "anaerobic_lactic_pe",
+    "durationMinutes": 20,
+    "sets": 4,
+    "reps": "3-5 series de >=15 movs en presas grandes con banda BFR (>120 mmHg, tope 10-15 min totales)",
+    "workSeconds": 90,
+    "restBetweenSetsSeconds": 45,
+    "intensityPrescription": "Carga baja-moderada (20-40%) al fallo muscular local; 30-60s descanso manteniendo BFR puesto",
+    "gripTypes": [
+      "Presas grandes y cómodas (prohibido regletas pequeñas)"
+    ],
+    "requiredEquipment": [
+      "boulder_gym"
+    ],
+    "minTier": "advanced",
+    "minYearsClimbing": 2,
+    "contraindicatedInjuries": [
+      "pulley_a2_a4"
+    ],
+    "highTendonLoad": false,
+    "progressionRule": "Progresar de 3 a 5 series dentro de <=15 min totales de oclusión (2-3x/sem); variante en reposo (7 días × 4×5 min) útil en semanas de viaje sin escalar.",
+    "coachingCues": [
+      "Usar EXCLUSIVAMENTE en presas grandes/cómodas; prohibido en personas con riesgo cardiovascular aumentado.",
+      "Estimula VEGF, óxido nítrico, densidad capilar e hipertrofia sarcoplásmica con mínima carga tendinosa.",
+      "No superar nunca 10-15 minutos totales de oclusión continua."
+    ],
+    "citations": [
+      {
+        "sourceId": "book_04_science_of_climbing",
+        "chapter": "Ch. 8: Blood Flow Restriction (BFR / KAATSU)",
+        "pages": "163-166",
+        "rationale": "3-5 series >=15 movs al 20-40% con 30-60s pausa y tope 10-15 min; variante pasiva 7d×4×5 min en parones."
+      }
+    ],
+    "disciplines": [
+      "sport_lead",
+      "boulder"
+    ],
+    "sessionPlacement": "main_endurance",
+    "incompatibleWithCategories": [
+      "finger_max",
+      "campus"
+    ],
+    "stopCriterion": "Soltar banda de inmediato al cumplir 10-15 min totales o ante entumecimiento anormal, mareo o dolor tendinoso.",
+    "ageRestrictions": {
+      "minAge": 18,
+      "youthForbidden": true,
+      "notes": "Solo adultos sanos sin factores de riesgo cardiovascular (Science of Climbing p. 166)."
+    },
+    "consensusDomain": "endurance_pe",
+    "evidencePriority": "alternative",
+    "sourceBookIds": [
+      "book_04_science_of_climbing"
+    ]
+  },
+  {
+    "schemaVersion": 2,
+    "id": "active_wall_rest_intervals",
+    "name": "Intervalos de Alta Intensidad con Recuperación Activa en Pared",
+    "domain": "climbing",
+    "category": "power_endurance",
+    "energySystem": "anaerobic_lactic_pe",
+    "durationMinutes": 35,
+    "sets": 3,
+    "reps": "Circuito continuo: travesía suave (1-3 min) intercalada con bloques cortos duros (4-10 movs) + reposo activo en pared",
+    "workSeconds": 480,
+    "restBetweenSetsSeconds": 300,
+    "intensityPrescription": "Bloques alta intensidad SIN llegar a oclusión total; recuperación activa escalando suave y alternando manos 3-10s",
+    "gripTypes": [
+      "Variados + cantos buenos (>=3 falanges) para reposo activo"
+    ],
+    "requiredEquipment": [
+      "boulder_gym"
+    ],
+    "minTier": "intermediate",
+    "minYearsClimbing": 1.5,
+    "contraindicatedInjuries": [],
+    "highTendonLoad": false,
+    "progressionRule": "Progresar reposo activo en 3 fases: vertical -> escalar desplome y reposar vertical -> escalar y reposar en desplome.",
+    "coachingCues": [
+      "Evitar siempre la oclusión total ('punto de no retorno'): detenerse al notar congestión ligera, mucho antes del fallo.",
+      "En cada reposo activo, soltar 1 mano mínimo 3-10s (4-5 cambios) con respiración profunda (sacudir brazos no acelera el lavado).",
+      "Alternativa fisiológicamente superior al 4×4 tradicional con reposo pasivo sentado en colchoneta."
+    ],
+    "citations": [
+      {
+        "sourceId": "book_04_science_of_climbing",
+        "chapter": "Ch. 8: High-Intensity Intervals with Active Wall Recovery",
+        "pages": "166-169",
+        "rationale": "Recuperación activa en pared reduce lactato y aumenta altura escalada frente a reposo pasivo (Valenzuela 2015)."
+      }
+    ],
+    "disciplines": [
+      "sport_lead",
+      "trad_multipitch",
+      "competition"
+    ],
+    "sessionPlacement": "main_endurance",
+    "incompatibleWithCategories": [
+      "finger_max",
+      "campus"
+    ],
+    "stopCriterion": "Nunca llegar a oclusión vascular total (incapacidad de cerrar dedos); bajar intensidad si la congestión impide lavar en la travesía.",
+    "ageRestrictions": {
+      "minAge": 14,
+      "youthForbidden": false
+    },
+    "consensusDomain": "endurance_pe",
+    "evidencePriority": "primary",
+    "sourceBookIds": [
+      "book_04_science_of_climbing"
+    ]
+  },
+  {
+    "schemaVersion": 2,
+    "id": "water_jug_carries_me",
+    "name": "Water Jug Carries / Ascensos Lastrados (Resistencia Muscular de Piernas)",
+    "domain": "strength",
+    "category": "aerobic_general",
+    "energySystem": "aerobic_cap",
+    "durationMinutes": 60,
+    "sets": 1,
+    "reps": "Ascenso continuo >=300m desnivel (o cajón 30 cm) con botas y mochila 10-25% PC",
+    "workSeconds": 2700,
+    "intensityPrescription": "Tope Zona 1 nasal (luego ocasional Z3 tras 6 sem); limitante = fatiga muscular de piernas, NO aire",
+    "gripTypes": [
+      "Sin agarre"
+    ],
+    "requiredEquipment": [
+      "outdoor_rock"
+    ],
+    "minTier": "intermediate",
+    "minYearsClimbing": 1,
+    "contraindicatedInjuries": [
+      "lower_back_knee_overuse"
+    ],
+    "highTendonLoad": false,
+    "progressionRule": "10-12 sem tras Max Strength (terminando 2 sem antes del objetivo); empezar al 10% PC y 50% desnivel objetivo hasta 25% PC y 100% desnivel; >=72h recuperación.",
+    "coachingCues": [
+      "Usar botas de montaña y VACIAR SIEMPRE el agua en la cima antes de bajar para proteger las rodillas.",
+      "Si te falta el aire antes de fatigarse las piernas, añadir peso o elegir pendiente más empinada.",
+      "Si mejoras 2 semanas y luego te estancas/empeoras, bajar inmediatamente de 2x/sem a 1x/sem."
+    ],
+    "citations": [
+      {
+        "sourceId": "book_07_new_alpinism",
+        "chapter": "Ch. 8: Muscular Endurance — Water Jug Carries",
+        "pages": "278-286",
+        "rationale": "Protocolo ME de piernas 1-2x/sem con >=72h recuperación, botas y vaciado de peso en cumbre."
+      }
+    ],
+    "disciplines": [
+      "alpine",
+      "trad_multipitch"
+    ],
+    "sessionPlacement": "off_day",
+    "incompatibleWithCategories": [
+      "general_strength",
+      "power_boulder"
+    ],
+    "stopCriterion": "Bajar a 1x/sem si aparece estancamiento tras 2 semanas; prohibido descender cargado o usar Stairmaster.",
+    "ageRestrictions": {
+      "minAge": 16,
+      "youthForbidden": true,
+      "notes": "Carga ortopédica alta; reservar para adultos tras completar fase de Fuerza Máxima."
+    },
+    "consensusDomain": "endurance_pe",
+    "evidencePriority": "primary",
+    "sourceBookIds": [
+      "book_07_new_alpinism"
+    ]
+  },
+  {
+    "schemaVersion": 2,
+    "id": "hill_sprints_leg_power",
+    "name": "Hill Sprints Cuesta Arriba (<=10s Potencia y Fuerza de Piernas)",
+    "domain": "strength",
+    "category": "aerobic_general",
+    "energySystem": "alactic_power",
+    "durationMinutes": 30,
+    "sets": 3,
+    "reps": "4-7 sprints máximos de 8-10s en pendiente 10-50% (salida cada 2 min)",
+    "workSeconds": 8,
+    "restBetweenRepsSeconds": 112,
+    "restBetweenSetsSeconds": 300,
+    "intensityPrescription": "Explosividad máxima absoluta sin superar nunca 10s (ATP-CP puro)",
+    "gripTypes": [
+      "Sin agarre"
+    ],
+    "requiredEquipment": [],
+    "minTier": "intermediate",
+    "minYearsClimbing": 0.5,
+    "contraindicatedInjuries": [
+      "lower_back_knee_overuse"
+    ],
+    "highTendonLoad": false,
+    "progressionRule": "Progresión 12 sem: 3×4 (2x/sem) -> 2×6 -> 2×7 -> 3×5 -> 3×6 -> 3×7 (1x/sem); mantenimiento 1x cada 14 días.",
+    "coachingCues": [
+      "Terreno firme en pendiente >=10% (ideal 20-50% o escaleras empinadas); bajar caminando.",
+      "NUNCA superar 10 segundos por sprint: por encima se convierte en resistencia anaeróbica.",
+      "Excelente alternativa outdoor de potencia de tren inferior compatible con esquí de travesía y alpinismo."
+    ],
+    "citations": [
+      {
+        "sourceId": "book_07_new_alpinism",
+        "chapter": "Ch. 8: Hill Sprint Training",
+        "pages": "271-275",
+        "rationale": "Sprints 8-10s en pendiente 10-50%, salida cada 2 min, 5 min entre series; nunca >10s."
+      }
+    ],
+    "disciplines": [
+      "alpine",
+      "trad_multipitch",
+      "sport_lead",
+      "boulder"
+    ],
+    "sessionPlacement": "off_day",
+    "incompatibleWithCategories": [
+      "general_strength"
+    ],
+    "stopCriterion": "Detener la serie inmediatamente en cuanto notes caer la potencia de empuje o ante molestia en rodilla/isquios.",
+    "ageRestrictions": {
+      "minAge": 14,
+      "youthForbidden": false
+    },
+    "consensusDomain": "endurance_pe",
+    "evidencePriority": "alternative",
+    "sourceBookIds": [
+      "book_07_new_alpinism"
+    ]
+  },
+  {
+    "schemaVersion": 2,
+    "id": "drill_inward_arcs_dynos",
+    "name": "Drill Dinámico: Arcos Internos, Deadpoints y Coordinación (Dynos)",
+    "domain": "climbing",
+    "category": "technique_drill",
+    "energySystem": "technique_skill",
+    "durationMinutes": 25,
+    "sets": 4,
+    "reps": "4-6 lanzamientos controlados (Wall Bars -> Inward Arcs -> Deadpoints / 2-Hand Dynos)",
+    "restBetweenSetsSeconds": 120,
+    "intensityPrescription": "RPE 5-7/10 en presas cómodas; foco en trayectoria hacia la pared y punto muerto",
+    "gripTypes": [
+      "Cazos",
+      "Presas positivas cómodas"
+    ],
+    "requiredEquipment": [
+      "boulder_gym"
+    ],
+    "minTier": "novice",
+    "minYearsClimbing": 0.5,
+    "contraindicatedInjuries": [
+      "shoulder_impingement"
+    ],
+    "highTendonLoad": false,
+    "progressionRule": "Dominar arco interno hacia la pared (evitar arco externo en C) antes de ampliar distancia o pasar a pasos de coordinación/doble clutch.",
+    "coachingCues": [
+      "Generar un arco interno llevando caderas hacia arriba y dentro de la pared (nunca lanzarse hacia fuera en 'C').",
+      "Abrir caderas de frente (fronting) en cruces dinámicos con pérdida de pies en desplome para evitar rotación incontrolada.",
+      "Cazar la presa en el instante de ingravidez (deadpoint) absorbiendo con brazos activos."
+    ],
+    "citations": [
+      {
+        "sourceId": "book_08_self_coached_climber",
+        "chapter": "Ch. 5: Activities 28-31 Inward Arcs & Dynos",
+        "pages": "194-200",
+        "rationale": "Trayectorias en arco interno hacia la pared y coordinación de cadera/columna en dinámicos."
+      },
+      {
+        "sourceId": "book_03_climbing_bible_practical",
+        "chapter": "Ch. 1: Dynamics & Coordination Tricks",
+        "pages": "76-87, 92-93",
+        "rationale": "Progresión desde Wall Bars y Down-and-Up hasta Dynos, Arching y Double Clutch."
+      }
+    ],
+    "disciplines": [
+      "boulder",
+      "sport_lead",
+      "competition"
+    ],
+    "sessionPlacement": "early_fresh",
+    "incompatibleWithCategories": [
+      "power_endurance"
+    ],
+    "stopCriterion": "Cortar si la fatiga provoca recepciones descontroladas con brazos totalmente extendidos o golpes bruscos en dedos.",
+    "ageRestrictions": {
+      "minAge": 8,
+      "youthForbidden": false
+    },
+    "consensusDomain": "technique_movement",
+    "evidencePriority": "primary",
+    "sourceBookIds": [
+      "book_08_self_coached_climber",
+      "book_03_climbing_bible_practical"
+    ]
+  },
+  {
+    "schemaVersion": 2,
+    "id": "drill_redpoint_onsight_tactics",
+    "name": "Práctica Táctica: Lectura de Vía, Redpoint y On-Sight",
+    "domain": "climbing",
+    "category": "technique_drill",
+    "energySystem": "technique_skill",
+    "durationMinutes": 35,
+    "sets": 3,
+    "reps": "3-4 vías/bloques nuevos leyendo desde el suelo (On-Sight) o dividiendo secciones de más dura a fácil (Redpoint)",
+    "restBetweenSetsSeconds": 240,
+    "intensityPrescription": "RPE 6-8/10 con lectura completa obligatoria desde el suelo antes de despegar",
+    "gripTypes": [
+      "Todos los estilos del objetivo"
+    ],
+    "requiredEquipment": [
+      "lead_wall"
+    ],
+    "minTier": "novice",
+    "minYearsClimbing": 0.5,
+    "contraindicatedInjuries": [],
+    "highTendonLoad": false,
+    "progressionRule": "En redpoint pasar de ensayos a pegue real solo cuando puedas repasar mentalmente toda la vía desde el suelo sin huecos ni errores (Self-Coached p. 338).",
+    "coachingCues": [
+      "On-Sight: leer desde el suelo buscando marcas, reposos y plan B; en reposos foco amplio y en acción foco estrecho.",
+      "Redpoint: dividir por secciones empezando por la más dura, asignar tempo por tramo y no descuidar secciones fáciles.",
+      "Tras caer, evaluar objetivamente beta/tempo antes de asumir falta de fuerza y aplicar regla 3 positivos por 1 negativo."
+    ],
+    "citations": [
+      {
+        "sourceId": "book_01_climbing_bible_technical",
+        "chapter": "Ch. 1 & 4: Reading Routes, Redpoint & On-Sight Tactics",
+        "pages": "185-186, 429-465",
+        "rationale": "Protocolos tácticos de lectura, división por secciones, asignación de tempo y estrategia on-sight/flash."
+      },
+      {
+        "sourceId": "book_08_self_coached_climber",
+        "chapter": "Interlude & Ch. 13: Redpoint & On-Sight Protocol",
+        "pages": "217-220, 338",
+        "rationale": "Test de memorización sin huecos desde el suelo antes de pasar a pegues de redpoint."
+      }
+    ],
+    "disciplines": [
+      "sport_lead",
+      "boulder",
+      "trad_multipitch",
+      "competition"
+    ],
+    "sessionPlacement": "early_fresh",
+    "incompatibleWithCategories": [],
+    "stopCriterion": "Respetar 20-30 min de descanso en pegues reales de redpoint límite; evitar asediar >15-20 pegues olvidando volumen on-sight.",
+    "ageRestrictions": {
+      "minAge": 8,
+      "youthForbidden": false
+    },
+    "consensusDomain": "technique_movement",
+    "evidencePriority": "primary",
+    "sourceBookIds": [
+      "book_01_climbing_bible_technical",
+      "book_08_self_coached_climber"
+    ]
+  },
+  {
+    "schemaVersion": 2,
+    "id": "drill_footwork_precision_edging",
+    "name": "Precisión Avanzada de Pies (Look Up-Down, Chips Only, High Steps)",
+    "domain": "climbing",
+    "category": "technique_drill",
+    "energySystem": "technique_skill",
+    "durationMinutes": 25,
+    "sets": 4,
+    "reps": "4 bloques/travesías: Look Up-Down + Use the Tip + Chips Only / High Steps",
+    "restBetweenSetsSeconds": 90,
+    "intensityPrescription": "RPE 4-6/10 en placa o vertical con pies de gato en buen estado",
+    "gripTypes": [
+      "Presas cómodas de mano",
+      "Pies pequeños / adherencia"
+    ],
+    "requiredEquipment": [
+      "boulder_gym"
+    ],
+    "minTier": "novice",
+    "minYearsClimbing": 0,
+    "contraindicatedInjuries": [],
+    "highTendonLoad": false,
+    "progressionRule": "Si olvidas mirar el pie hasta fijarlo en Look Up-Down, deshacer el paso y repetir (Practical p. 32); progresar a desplome suave.",
+    "coachingCues": [
+      "Usar siempre la punta del pie (Use the Tip) para poder pivotar sin reajustes; mantener talón bajo en adherencias (Smearing).",
+      "No trabajar precisión de pies con pies de gato desgastados (impide construir confianza en apoyos mínimos).",
+      "En High Steps, abrir cadera y cargar el peso sobre el pie alto antes de extender la pierna."
+    ],
+    "citations": [
+      {
+        "sourceId": "book_03_climbing_bible_practical",
+        "chapter": "Ch. 1: Footwork Drills",
+        "pages": "30-44",
+        "rationale": "Look Up-Down, High Steps, Chips Only, Use the Tip y prueba diagnóstica de talón bajo en smearing."
+      },
+      {
+        "sourceId": "book_01_climbing_bible_technical",
+        "chapter": "Ch. 1: Footwork & Climbing Shoes",
+        "pages": "63-76",
+        "rationale": "Selección de calzado, carga activa de pies y economía energética."
+      }
+    ],
+    "disciplines": [
+      "boulder",
+      "sport_lead",
+      "trad_multipitch",
+      "alpine",
+      "competition"
+    ],
+    "sessionPlacement": "early_fresh",
+    "incompatibleWithCategories": [
+      "power_endurance"
+    ],
+    "stopCriterion": "Finalizar el bloque si el cansancio provoca arrastres de pies o descuido visual al colocar.",
+    "ageRestrictions": {
+      "minAge": 6,
+      "youthForbidden": false
+    },
+    "consensusDomain": "technique_movement",
+    "evidencePriority": "primary",
+    "sourceBookIds": [
+      "book_03_climbing_bible_practical",
+      "book_01_climbing_bible_technical"
+    ]
+  },
+  {
+    "schemaVersion": 2,
+    "id": "drill_find_rest_clipping_efficiency",
+    "name": "Eficiencia en Vía: Encontrar Reposos, Ritmo y Chapaje Fluido",
+    "domain": "climbing",
+    "category": "technique_drill",
+    "energySystem": "technique_skill",
+    "durationMinutes": 25,
+    "sets": 3,
+    "reps": "3 vías submáximas deteniéndose 20-30s en reposos reales (brazo recto open hand) + chapajes desde postura estable",
+    "restBetweenSetsSeconds": 180,
+    "intensityPrescription": "RPE 5-6.5/10 (2 grados bajo máx) con respiración calma",
+    "gripTypes": [
+      "Open hand en reposos",
+      "Variados"
+    ],
+    "requiredEquipment": [
+      "lead_wall"
+    ],
+    "minTier": "novice",
+    "minYearsClimbing": 0.5,
+    "contraindicatedInjuries": [],
+    "highTendonLoad": false,
+    "progressionRule": "Validar reposo colgando 20-30s cómodo en open hand con brazo estirado (Practical p. 60) y chapar sin subir la cuerda por encima de la cabeza innecesariamente.",
+    "coachingCues": [
+      "Escalar, chapar y reposar colgando del esqueleto con brazo recto (y escápula activa) para evitar bombear bíceps.",
+      "Practicar chapajes rápidos con ambas manos desde la altura de cadera/pecho sin buscar posturas forzadas.",
+      "Mantener ritmo fluido entre reposos alternando velocidad en tramos físicos y calma en reposos."
+    ],
+    "citations": [
+      {
+        "sourceId": "book_03_climbing_bible_practical",
+        "chapter": "Ch. 1: Find the Rest",
+        "pages": "59-60",
+        "rationale": "Test de calidad de reposo: 20-30s en brazo estirado open hand respirando en calma."
+      },
+      {
+        "sourceId": "book_01_climbing_bible_technical",
+        "chapter": "Ch. 1: Clipping the Rope",
+        "pages": "180-184",
+        "rationale": "Mecánica segura y económica de chapaje sin sobreesfuerzo."
+      }
+    ],
+    "disciplines": [
+      "sport_lead",
+      "trad_multipitch",
+      "competition"
+    ],
+    "sessionPlacement": "early_fresh",
+    "incompatibleWithCategories": [],
+    "stopCriterion": "Si los bíceps se bombean antes que los antebrazos o aparece apnea al chapar, bajar intensidad para automatizar la postura.",
+    "ageRestrictions": {
+      "minAge": 10,
+      "youthForbidden": false
+    },
+    "consensusDomain": "technique_movement",
+    "evidencePriority": "alternative",
+    "sourceBookIds": [
+      "book_03_climbing_bible_practical",
+      "book_01_climbing_bible_technical"
+    ]
+  },
+  {
+    "schemaVersion": 2,
+    "id": "climbers_back_postural_correction",
+    "name": "Corrección de Espalda del Escalador (Inhibir Hipertónicos -> Fortalecer Inhibidos)",
+    "domain": "strength",
+    "category": "antagonist_prehab",
+    "energySystem": "antagonist_prehab",
+    "durationMinutes": 25,
+    "sets": 3,
+    "reps": "Paso 1 Foam roll hipertónicos (dorsal/pectoral/psoas) -> Paso 2 Plancha <=15s, Glute Bridge, Kneeling Superman, Face Pull, RDL, Modified Razor Curl",
+    "restBetweenSetsSeconds": 90,
+    "intensityPrescription": "Submáximo compensatorio con alineación escapular y pélvica neutra (RPE 6-7/10)",
+    "gripTypes": [
+      "Polea / Banda / Suelo"
+    ],
+    "requiredEquipment": [],
+    "minTier": "novice",
+    "minYearsClimbing": 0,
+    "contraindicatedInjuries": [],
+    "highTendonLoad": false,
+    "progressionRule": "Respetar siempre el orden (1º liberar hipertónicos -> 2º fortalecer inhibidos); añadir PNF en días sin escalada.",
+    "coachingCues": [
+      "Desmentir mito: el pectoral mayor NO es antagonista del dorsal (ambos son rotadores internos).",
+      "Orden obligatorio: primero relajar los 10 hipertónicos (dorsal, pectoral, iliopsoas...) y después activar los 11 inhibidos.",
+      "Añadir Modified Cobra Pose y Scapular Shrugs (Feehally) para extensión torácica y serrato anterior."
+    ],
+    "citations": [
+      {
+        "sourceId": "book_04_science_of_climbing",
+        "chapter": "Ch. 8: Climber's Back / Sway-Back Correction",
+        "pages": "58-60, 215-217",
+        "rationale": "Protocolo 2 pasos (10 hipertónicos vs 11 inhibidos) + 6 ejercicios correctivos esenciales."
+      },
+      {
+        "sourceId": "book_02_beastmaking",
+        "chapter": "Ch. 16: Modified Cobra & Scapular Shrugs",
+        "pages": "312-318",
+        "rationale": "Movilidad torácica y control escapular para contrarrestar cifosis dorsal."
+      }
+    ],
+    "disciplines": [
+      "boulder",
+      "sport_lead",
+      "trad_multipitch",
+      "alpine",
+      "competition"
+    ],
+    "sessionPlacement": "cooldown",
+    "incompatibleWithCategories": [],
+    "stopCriterion": "Nunca fortalecer inhibidos sin liberar hipertónicos antes; en kneeling superman mantener pelvis estable (test pelota de tenis lumbar).",
+    "ageRestrictions": {
+      "minAge": 12,
+      "youthForbidden": false
+    },
+    "consensusDomain": "strength_pull_core",
+    "evidencePriority": "primary",
+    "sourceBookIds": [
+      "book_04_science_of_climbing",
+      "book_02_beastmaking"
+    ]
+  },
+  {
+    "schemaVersion": 2,
+    "id": "front_lever_progression_ladder",
+    "name": "Progresión Estructurada de Front Lever (5 Peldaños × 15s)",
+    "domain": "strength",
+    "category": "core",
+    "energySystem": "max_strength_neural",
+    "durationMinutes": 18,
+    "sets": 4,
+    "reps": "1 aguante isométrico 5-15s por serie (Quarter -> Half -> Tuck -> One-Leg -> Full)",
+    "workSeconds": 10,
+    "restBetweenSetsSeconds": 150,
+    "intensityPrescription": "RPE 8-8.5/10 con brazos rectos, escápulas activas y pelvis neutra",
+    "gripTypes": [
+      "Barra",
+      "Anillas"
+    ],
+    "requiredEquipment": [
+      "weights_rings"
+    ],
+    "minTier": "intermediate",
+    "minYearsClimbing": 1,
+    "contraindicatedInjuries": [
+      "shoulder_impingement",
+      "elbow_tendinopathy"
+    ],
+    "highTendonLoad": false,
+    "progressionRule": "Subir al siguiente peldaño únicamente al sostener 15 segundos limpios y horizontales en la posición actual (Practical p. 184).",
+    "coachingCues": [
+      "Escalera exacta de 5 peldaños: Quarter front → Half front → Tucked front → One-legged front → Full front.",
+      "Mantener brazos totalmente extendidos, depresión escapular y torso paralelo al suelo sin hundir la cadera.",
+      "Avanzados: progresar a Front Lever Pull-Ups manteniendo cuerpo recto."
+    ],
+    "citations": [
+      {
+        "sourceId": "book_03_climbing_bible_practical",
+        "chapter": "Ch. 2: Front Lever & Front Lever Pull-Up",
+        "pages": "184-186",
+        "rationale": "Umbral exacto de 15s para avanzar entre los 5 peldaños de Front Lever."
+      },
+      {
+        "sourceId": "book_01_climbing_bible_technical",
+        "chapter": "Ch. 2: Front Lever 3-Phase Progression",
+        "pages": "275-279",
+        "rationale": "2-3x/sem para transferencia directa a techos y tensión corporal."
+      },
+      {
+        "sourceId": "book_04_science_of_climbing",
+        "chapter": "Ch. 8: Safe Hanging Core",
+        "pages": "195-196",
+        "rationale": "Core anti-extensión seguro sin compresión discal de crunches."
+      }
+    ],
+    "disciplines": [
+      "boulder",
+      "sport_lead",
+      "competition"
+    ],
+    "sessionPlacement": "main_strength",
+    "incompatibleWithCategories": [
+      "endurance_aerobic"
+    ],
+    "stopCriterion": "Cortar el aguante en cuanto caiga la cadera por debajo de la horizontal o se flexionen los codos.",
+    "ageRestrictions": {
+      "minAge": 14,
+      "youthForbidden": false
+    },
+    "consensusDomain": "strength_pull_core",
+    "evidencePriority": "primary",
+    "sourceBookIds": [
+      "book_03_climbing_bible_practical",
+      "book_01_climbing_bible_technical",
+      "book_04_science_of_climbing"
+    ]
+  },
+  {
+    "schemaVersion": 2,
+    "id": "scotts_killer_core",
+    "name": "Scott's Killer Core Routine (Circuito 10 Ejercicios con Respiración)",
+    "domain": "strength",
+    "category": "core",
+    "energySystem": "max_strength_neural",
+    "durationMinutes": 25,
+    "sets": 2,
+    "reps": "1-3 vueltas al circuito de 10 ejercicios (Strict Sit-Up neutro, Dog, Wipers, Two-Point, Kayaker, Super Push-Up, Hanging Leg Raise, Bridge, L-Sit, Side Plank)",
+    "restBetweenRepsSeconds": 30,
+    "restBetweenSetsSeconds": 180,
+    "intensityPrescription": "Calidad técnica absoluta hasta fallo técnico estricto (30s entre ejercicios)",
+    "gripTypes": [
+      "Suelo",
+      "Barra"
+    ],
+    "requiredEquipment": [],
+    "minTier": "novice",
+    "minYearsClimbing": 0,
+    "contraindicatedInjuries": [],
+    "highTendonLoad": false,
+    "progressionRule": "1 circuito sirve como calentamiento de fuerza; 2-3 circuitos como bloque independiente (2x/sem en Base, 1x cada 2 sem en mantenimiento). Añadir chaleco/mancuerna cuando resulte fácil.",
+    "coachingCues": [
+      "PROHIBIDO aguantar la respiración: entrenar la respiración continua bajo máxima tensión del core.",
+      "Cortar cada ejercicio inmediatamente ante el primer temblor o pérdida de postura neutra.",
+      "En Strict Sit-Ups mantener columna neutra sin flexión cervical/lumbar agresiva."
+    ],
+    "citations": [
+      {
+        "sourceId": "book_07_new_alpinism",
+        "chapter": "Ch. 7: Scott's Killer Core Routine",
+        "pages": "229-245",
+        "rationale": "Circuito de 10 ejercicios (30s entre ejercicios), 1 vuelta en calentamiento o 2-3 vueltas dedicadas."
+      }
+    ],
+    "disciplines": [
+      "alpine",
+      "trad_multipitch",
+      "sport_lead",
+      "boulder"
+    ],
+    "sessionPlacement": "cooldown",
+    "incompatibleWithCategories": [],
+    "stopCriterion": "Terminar la serie en cuanto aparezca temblor, apnea o degradación técnica de la columna.",
+    "ageRestrictions": {
+      "minAge": 12,
+      "youthForbidden": false
+    },
+    "consensusDomain": "strength_pull_core",
+    "evidencePriority": "alternative",
+    "sourceBookIds": [
+      "book_07_new_alpinism"
+    ]
+  },
+  {
+    "schemaVersion": 2,
+    "id": "wall_core_tension_drills",
+    "name": "Core Específico en Pared Desplomada (>45°: Tic-Tac, Diagonal, Pies Romos)",
+    "domain": "climbing",
+    "category": "core",
+    "energySystem": "technique_skill",
+    "durationMinutes": 20,
+    "sets": 4,
+    "reps": "4-6 repeticiones/ejercicio (Tic-Tac, Diagonal, Feet on the Wall) en desplome >=45°",
+    "restBetweenSetsSeconds": 120,
+    "intensityPrescription": "RPE 7-8.5/10 manteniendo pies pegados a presas romas con manos cómodas",
+    "gripTypes": [
+      "Cazos / Presas cómodas en desplome"
+    ],
+    "requiredEquipment": [
+      "boulder_gym"
+    ],
+    "minTier": "intermediate",
+    "minYearsClimbing": 1,
+    "contraindicatedInjuries": [],
+    "highTendonLoad": false,
+    "progressionRule": "Avanzar reduciendo calidad de pies (más romos/alejados) antes de empeorar manos; sirve también para diagnosticar si falla el core o los dedos (Beastmaking p. 266).",
+    "coachingCues": [
+      "Tic-Tac y Diagonal: mover un pie de presa a presa en desplome manteniendo máxima tensión sin que el cuerpo oscile.",
+      "Test diagnóstico: si mantienes los pies con cazos pero los pierdes con regletas malas, tu limitante son dedos, no core.",
+      "Mayor transferencia directa a escalada que abdominales en el suelo."
+    ],
+    "citations": [
+      {
+        "sourceId": "book_01_climbing_bible_technical",
+        "chapter": "Ch. 2: Core on the Wall (Tic-Tac & Diagonal)",
+        "pages": "264-269",
+        "rationale": "Tensión específica pies-core en muro desplomado 2-3x/sem."
+      },
+      {
+        "sourceId": "book_02_beastmaking",
+        "chapter": "Ch. 14: Wall-Based Core & Diagnosis",
+        "pages": "266-273, 278",
+        "rationale": "Escalar desplome >45° con pies romos supera a ejercicios de suelo y diagnostica core vs dedos."
+      },
+      {
+        "sourceId": "book_03_climbing_bible_practical",
+        "chapter": "Ch. 2: Feet on the Wall",
+        "pages": "119-120",
+        "rationale": "Prohibido perder pies en pasos extensos de desplome."
+      }
+    ],
+    "disciplines": [
+      "boulder",
+      "sport_lead",
+      "competition"
+    ],
+    "sessionPlacement": "main_strength",
+    "incompatibleWithCategories": [
+      "power_endurance"
+    ],
+    "stopCriterion": "Cortar si la fatiga de antebrazo/manos limita antes que la tensión corporal.",
+    "ageRestrictions": {
+      "minAge": 12,
+      "youthForbidden": false
+    },
+    "consensusDomain": "strength_pull_core",
+    "evidencePriority": "primary",
+    "sourceBookIds": [
+      "book_01_climbing_bible_technical",
+      "book_02_beastmaking",
+      "book_03_climbing_bible_practical"
+    ]
+  },
+  {
+    "schemaVersion": 2,
+    "id": "feehally_10_daily_stretches",
+    "name": "Rutina Diaria de los 10 Estiramientos de Escalada (Feehally)",
+    "domain": "mobility",
+    "category": "mobility_flexibility",
+    "energySystem": "antagonist_prehab",
+    "durationMinutes": 15,
+    "sets": 3,
+    "reps": "10 estiramientos (Flexores, Extensores, Cat-Cow, Torsión supina, Roadkill, Squat profundo, Isquios, High Steps, Gemelos, Frog -> Box Splits)",
+    "workSeconds": 30,
+    "restBetweenSetsSeconds": 20,
+    "intensityPrescription": "Tensión levemente incómoda sin dolor (>=30s o 10 respiraciones lentas × 3 series)",
+    "gripTypes": [
+      "Sin agarre"
+    ],
+    "requiredEquipment": [],
+    "minTier": "novice",
+    "minYearsClimbing": 0,
+    "contraindicatedInjuries": [],
+    "highTendonLoad": false,
+    "progressionRule": "Constante todo el año (>=10 min/día, sin requerir días de descanso); progresar #10 de Frog Pose a Box Splits y aplicar la nueva amplitud escalando.",
+    "coachingCues": [
+      "Nunca realizar #1/#2 (estático largo de antebrazo) justo antes de escalar: reservar para post-sesión o noche.",
+      "En #6 Squat mantener talones en el suelo y espalda erguida empujando rodillas hacia fuera con codos.",
+      "La flexibilidad pasiva solo se vuelve movilidad útil si se aplica conscientemente en la pared."
+    ],
+    "citations": [
+      {
+        "sourceId": "book_02_beastmaking",
+        "chapter": "Ch. 15: The 10 Recommended Stretches",
+        "pages": "283-297, 326",
+        "rationale": "Rutina diaria de >=10 min (>=30s × 3 series) cubriendo antebrazos, columna, cadera, isquios y tobillos."
+      }
+    ],
+    "disciplines": [
+      "boulder",
+      "sport_lead",
+      "trad_multipitch",
+      "alpine",
+      "competition"
+    ],
+    "sessionPlacement": "cooldown",
+    "incompatibleWithCategories": [
+      "warmup"
+    ],
+    "stopCriterion": "Mantener sensación de tensión suave-moderada; detener ante dolor articular punzante.",
+    "ageRestrictions": {
+      "minAge": 6,
+      "youthForbidden": false
+    },
+    "consensusDomain": "mobility_prehab_rehab",
+    "evidencePriority": "primary",
+    "sourceBookIds": [
+      "book_02_beastmaking"
+    ]
+  },
+  {
+    "schemaVersion": 2,
+    "id": "lower_back_knee_prehab",
+    "name": "Estabilidad Lumbar Neutra y Prehab de Rodilla (Heel Hook / Drop-Knee)",
+    "domain": "prehab_mental",
+    "category": "rehab",
+    "energySystem": "rehab",
+    "durationMinutes": 20,
+    "sets": 3,
+    "reps": "Plancha neutra 12-15s + Glute Bridge + Kneeling Superman + Sentadilla controlada (con alza 2cm si butt wink) + Zancada controlada",
+    "workSeconds": 15,
+    "restBetweenSetsSeconds": 90,
+    "intensityPrescription": "Control motor sin dolor (<=2/10), columna neutra y alineación rodilla-pie",
+    "gripTypes": [
+      "Sin agarre"
+    ],
+    "requiredEquipment": [],
+    "minTier": "novice",
+    "minYearsClimbing": 0,
+    "contraindicatedInjuries": [],
+    "highTendonLoad": false,
+    "progressionRule": "Consolidar estabilidad lumbar y fuerza básica de rodilla antes de reintroducir drop-knees, taloneos intensos o Nordic/Razor curls.",
+    "coachingCues": [
+      "Evitar crunches, Russian twists e hiperextensiones lumbares (compresión y cizalla discal).",
+      "En sentadilla dejar que las rodillas avancen sobre punteras con talones apoyados; usar alza de 2 cm si hay butt wink antes de 90°.",
+      "Calentar piernas igual que dedos y limitar el número diario de heel hooks/drop-knees en entrenamiento."
+    ],
+    "citations": [
+      {
+        "sourceId": "book_04_science_of_climbing",
+        "chapter": "Ch. 8: Safe Core & Knee/Squat Mechanics",
+        "pages": "188-198, 203-211",
+        "rationale": "Pelvis neutra, alza 2 cm ante butt wink y prevención de sobrecarga discal y rotuliana/isquiotibial."
+      },
+      {
+        "sourceId": "book_01_climbing_bible_technical",
+        "chapter": "Ch. 5: Deep Squats & Knee Prevention",
+        "pages": "496, 566-567",
+        "rationale": "Fortalecer musculatura periarticular de rodilla para tolerar heel hooks, twisting y rockovers."
+      },
+      {
+        "sourceId": "book_05_training_for_climbing",
+        "chapter": "Ch. 13: Knee Meniscus Prevention",
+        "pages": "589-592",
+        "rationale": "Controlar rotaciones forzadas en drop-knee y aterrizajes en bloque."
+      }
+    ],
+    "disciplines": [
+      "boulder",
+      "sport_lead",
+      "trad_multipitch",
+      "alpine",
+      "competition"
+    ],
+    "sessionPlacement": "off_day",
+    "incompatibleWithCategories": [],
+    "stopCriterion": "Detener inmediatamente ante bloqueo/chasquido de rodilla, derrame o dolor lumbar >2/10 o irradiado.",
+    "ageRestrictions": {
+      "minAge": 10,
+      "youthForbidden": false
+    },
+    "consensusDomain": "mobility_prehab_rehab",
+    "evidencePriority": "primary",
+    "sourceBookIds": [
+      "book_04_science_of_climbing",
+      "book_01_climbing_bible_technical",
+      "book_05_training_for_climbing"
+    ]
+  },
+  {
+    "schemaVersion": 2,
+    "id": "mental_thinkbox_playbox_routines",
+    "name": "Concentración Thinkbox/Playbox, Zoom Atencional y Regulación de Estrés",
+    "domain": "prehab_mental",
+    "category": "mental_drill",
+    "energySystem": "mental_practice",
+    "durationMinutes": 20,
+    "sets": 3,
+    "reps": "Aplicar rutina pre-pegue (2-3 acciones) + separación Thinkbox (suelo/reposo) -> Playbox (acción) + 5-6 respiraciones de regulación",
+    "restBetweenSetsSeconds": 180,
+    "intensityPrescription": "Integrado en pegues de entrenamiento y proyecto (RPE 5-8/10)",
+    "gripTypes": [
+      "Cualquier vía o bloque"
+    ],
+    "requiredEquipment": [
+      "boulder_gym"
+    ],
+    "minTier": "novice",
+    "minYearsClimbing": 0,
+    "contraindicatedInjuries": [],
+    "highTendonLoad": false,
+    "progressionRule": "Entrenar en sesiones ordinarias para automatizar el cambio de foco bajo presión; diseñar siempre un Plan B para la rutina.",
+    "coachingCues": [
+      "Thinkbox (suelo/reposo): analizar beta y plan. Al despegar, abandonar el Thinkbox -> Playbox ('Execute, don't think!').",
+      "Control de zoom: mantener zoom out (fluidez) la mayor parte de la vía y hacer zoom in solo en pasos críticos con plan de salida.",
+      "Bajar estrés (placa/técnica): 5-6 exhalaciones lentas por nariz; subir activación (bloque explosivo): respiraciones cortas y activación muscular."
+    ],
+    "citations": [
+      {
+        "sourceId": "book_01_climbing_bible_technical",
+        "chapter": "Ch. 4: Thinkbox/Playbox, Routines & Arousal Control",
+        "pages": "371-389",
+        "rationale": "Separación estricta pensar vs ejecutar, cámara zoom in/out y regulación respiratoria del nivel de activación."
+      }
+    ],
+    "disciplines": [
+      "sport_lead",
+      "boulder",
+      "trad_multipitch",
+      "competition"
+    ],
+    "sessionPlacement": "early_fresh",
+    "incompatibleWithCategories": [],
+    "stopCriterion": "Si detectas análisis de errores o foco en el resultado en plena pared, parar en reposo, respirar y volver a 1 tarea externa simple.",
+    "ageRestrictions": {
+      "minAge": 10,
+      "youthForbidden": false
+    },
+    "consensusDomain": "mental_fall_practice",
+    "evidencePriority": "primary",
+    "sourceBookIds": [
+      "book_01_climbing_bible_technical"
+    ]
+  },
+  {
+    "schemaVersion": 2,
+    "id": "mental_visualization_dual_mode",
+    "name": "Visualización Disociada (3ª Persona) y Asociada (1ª Persona)",
+    "domain": "prehab_mental",
+    "category": "mental_drill",
+    "energySystem": "mental_practice",
+    "durationMinutes": 15,
+    "sets": 2,
+    "reps": "Ensayo mental completo hasta el top (15 min/día o antes de cada pegue + inmediato tras cada caída)",
+    "restBetweenSetsSeconds": 60,
+    "intensityPrescription": "Baja fatiga física; máxima nitidez sensorial (gestualización / miming en suelo)",
+    "gripTypes": [
+      "Sin agarre / Pie de vía"
+    ],
+    "requiredEquipment": [],
+    "minTier": "novice",
+    "minYearsClimbing": 0,
+    "contraindicatedInjuries": [],
+    "highTendonLoad": false,
+    "progressionRule": "Progresar: tarea simple 3ª persona -> vía conocida 3ª persona -> 1ª persona multisensorial con 'congestión buena' -> planes alternativos on-sight.",
+    "coachingCues": [
+      "REGLA CRÍTICA: usar SIEMPRE visualización disociada (3ª persona) para analizar errores o peligros (nunca asociada, que amplifica el miedo).",
+      "Usar visualización asociada (1ª persona) para técnica, redpoint y flash, sintiendo tacto, respiración y fluidez.",
+      "Tras caer en un proyecto, visualizar inmediatamente desde el suelo superando ese punto hasta el top."
+    ],
+    "citations": [
+      {
+        "sourceId": "book_01_climbing_bible_technical",
+        "chapter": "Ch. 4: Visualisation & Making a Map",
+        "pages": "390-401",
+        "rationale": "Alternancia estricta 3ª persona (errores/peligro/on-sight) vs 1ª persona (redpoint/técnica) y mapa de vía."
+      },
+      {
+        "sourceId": "book_05_training_for_climbing",
+        "chapter": "Ch. 3: Visualization Training",
+        "pages": "103-110",
+        "rationale": "Evitar visualización asociada negativa que preprograma el fracaso."
+      },
+      {
+        "sourceId": "book_06_rock_warriors_way",
+        "chapter": "Appendix: Visualization & Imaging the Process",
+        "pages": "371-372, 391-392",
+        "rationale": "Grabar coreografías de proceso antes de entrar en zona de riesgo."
+      }
+    ],
+    "disciplines": [
+      "sport_lead",
+      "boulder",
+      "trad_multipitch",
+      "alpine",
+      "competition"
+    ],
+    "sessionPlacement": "warmup",
+    "incompatibleWithCategories": [],
+    "stopCriterion": "Si la película mental se corta en el crux o aparecen imágenes de caída negativa, reiniciar y completar la secuencia con éxito.",
+    "ageRestrictions": {
+      "minAge": 10,
+      "youthForbidden": false
+    },
+    "consensusDomain": "mental_fall_practice",
+    "evidencePriority": "primary",
+    "sourceBookIds": [
+      "book_01_climbing_bible_technical",
+      "book_05_training_for_climbing",
+      "book_06_rock_warriors_way"
+    ]
+  },
+  {
+    "schemaVersion": 2,
+    "id": "mental_appropriate_risk_abc",
+    "name": "Evaluación Objetiva del Riesgo A-B-C (Appropriate Risk Assessment)",
+    "domain": "prehab_mental",
+    "category": "mental_drill",
+    "energySystem": "mental_practice",
+    "durationMinutes": 20,
+    "sets": 3,
+    "reps": "1 ciclo completo A-B-C en suelo/reposo antes de cada sección comprometida de primero",
+    "restBetweenSetsSeconds": 180,
+    "intensityPrescription": "Vía de primero (deportiva o trad) con reposo cómodo previo al tramo de decisión",
+    "gripTypes": [
+      "Vía de primero equipada o trad"
+    ],
+    "requiredEquipment": [
+      "lead_wall"
+    ],
+    "minTier": "novice",
+    "minYearsClimbing": 0.5,
+    "contraindicatedInjuries": [],
+    "highTendonLoad": false,
+    "progressionRule": "Asumir únicamente saltos incrementales sobre tu experiencia previa; si la brecha es grande, retirarse conscientemente y hacer Falling Practice.",
+    "coachingCues": [
+      "Asumir siempre que caer es posible (PROHIBIDO preguntarse '¿caeré o no?').",
+      "Paso A (Consecuencia): distancia entre seguros, alineación, repisas, péndulo, cuerda y asegurador (HAVE A SAFE FLIGHT).",
+      "Paso B (Experiencia): comparar con caídas previas y valorar si la diferencia es solo incremental.",
+      "Paso C (Decisión): elegir explícitamente SÍ comprometerse o NO (retirarse sin culpa en zonas no-fall / R / X)."
+    ],
+    "citations": [
+      {
+        "sourceId": "book_06_rock_warriors_way",
+        "chapter": "Ch. 5 & App.: Appropriate Risk Assessment & HAVE A SAFE FLIGHT",
+        "pages": "265-267, 274-275, 395-398",
+        "rationale": "Cuestionario objetivo A-B-C para distinguir riesgo apropiado incremental de zona no-fall inaceptable."
+      }
+    ],
+    "disciplines": [
+      "sport_lead",
+      "trad_multipitch",
+      "alpine"
+    ],
+    "sessionPlacement": "early_fresh",
+    "incompatibleWithCategories": [],
+    "stopCriterion": "ABORTAR y bajarse conscientemente si la consecuencia de caída implica lesión/muerte (R/X, repisa) o está muy fuera de tu experiencia previa.",
+    "ageRestrictions": {
+      "minAge": 14,
+      "youthForbidden": false
+    },
+    "consensusDomain": "mental_fall_practice",
+    "evidencePriority": "primary",
+    "sourceBookIds": [
+      "book_06_rock_warriors_way"
+    ]
+  },
+  {
+    "schemaVersion": 2,
+    "id": "mental_rock_warrior_7_steps",
+    "name": "Protocolo Maestro Rock Warrior en 7 Pasos (Preparation -> Transition -> Action)",
+    "domain": "prehab_mental",
+    "category": "mental_drill",
+    "energySystem": "mental_practice",
+    "durationMinutes": 30,
+    "sets": 3,
+    "reps": "1 secuencia completa de 7 pasos por cada 'unidad de riesgo' (Observe -> Center -> Accept -> Focus -> Commit -> Trust -> Attention)",
+    "restBetweenSetsSeconds": 240,
+    "intensityPrescription": "Vía desafiante con incertidumbre real (redpoint, on-sight o trad)",
+    "gripTypes": [
+      "Vía de primero"
+    ],
+    "requiredEquipment": [
+      "lead_wall"
+    ],
+    "minTier": "intermediate",
+    "minYearsClimbing": 1,
+    "contraindicatedInjuries": [],
+    "highTendonLoad": false,
+    "progressionRule": "Practicar primero en vías con reposos amplios antes de automatizar el checklist compacto de 7 pasos en vías al límite.",
+    "coachingCues": [
+      "PREPARACIÓN (pensar en reposo): 1. Observe (Witness) → 2. Center (exhalar, soltar cara, caderas cerca) → 3. Accept (mirar arriba/abajo consecuencias) → 4. Focus (posibilidades).",
+      "TRANSICIÓN (compuerta): 5. Commit — ruptura abrupta ('no salgas antes de estar listo, pero cuando salgas, ¡sal!').",
+      "ACCIÓN (hacer sin pensar): 6. Trust (respiración y movimiento continuo sin debatir con comfort thoughts) → 7. Attention (presencia y confort en el caos)."
+    ],
+    "citations": [
+      {
+        "sourceId": "book_06_rock_warriors_way",
+        "chapter": "Ch. 7 & App.: Putting It All Together (7-Step Approach)",
+        "pages": "284-285, 414-419",
+        "rationale": "Integración operativa de las 3 fases y 7 procesos por unidad de riesgo en escalada al límite."
+      }
+    ],
+    "disciplines": [
+      "sport_lead",
+      "trad_multipitch",
+      "alpine",
+      "competition"
+    ],
+    "sessionPlacement": "early_fresh",
+    "incompatibleWithCategories": [],
+    "stopCriterion": "En el paso 5 (Commit), si no puedes aceptar plenamente ambos resultados (superar o caer), NO salir y retirarse conscientemente.",
+    "ageRestrictions": {
+      "minAge": 14,
+      "youthForbidden": false
+    },
+    "consensusDomain": "mental_fall_practice",
+    "evidencePriority": "primary",
+    "sourceBookIds": [
+      "book_06_rock_warriors_way"
+    ]
+  }
+]

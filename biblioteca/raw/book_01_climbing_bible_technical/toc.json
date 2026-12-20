@@ -1,0 +1,795 @@
+{
+  "book_id": "book_01_climbing_bible_technical",
+  "source_file": "01_The_Climbing_Bible_Technical.pdf",
+  "total_pages": 693,
+  "metadata": {
+    "format": "PDF 1.4",
+    "title": "The Climbing Bible",
+    "author": "Unknown",
+    "subject": "",
+    "keywords": "",
+    "creator": "ScribdMpubToEpubConverter",
+    "producer": "ScribdMpubToEpubConverter",
+    "creationDate": "D:20261111123409+00'00'",
+    "modDate": "D:20261111123409+00'00'",
+    "trapped": "",
+    "encryption": null
+  },
+  "toc": [
+    {
+      "level": 1,
+      "title": "Cover Page",
+      "page": 1
+    },
+    {
+      "level": 1,
+      "title": "Cover",
+      "page": 2
+    },
+    {
+      "level": 1,
+      "title": "Titlepage",
+      "page": 4
+    },
+    {
+      "level": 1,
+      "title": "About the Author",
+      "page": 6
+    },
+    {
+      "level": 1,
+      "title": "Copyright",
+      "page": 8
+    },
+    {
+      "level": 1,
+      "title": "Contents",
+      "page": 15
+    },
+    {
+      "level": 1,
+      "title": "The Game, Foreword by Jo Nesbø",
+      "page": 32
+    },
+    {
+      "level": 1,
+      "title": "How to read this book",
+      "page": 37
+    },
+    {
+      "level": 1,
+      "title": "What can history teach us?",
+      "page": 40
+    },
+    {
+      "level": 1,
+      "title": "Play and training",
+      "page": 41
+    },
+    {
+      "level": 1,
+      "title": "Chapter 1 Technique",
+      "page": 44
+    },
+    {
+      "level": 1,
+      "title": "Grip positions",
+      "page": 47
+    },
+    {
+      "level": 1,
+      "title": "Open hand",
+      "page": 49
+    },
+    {
+      "level": 1,
+      "title": "Pinch",
+      "page": 53
+    },
+    {
+      "level": 1,
+      "title": "Half crimp",
+      "page": 55
+    },
+    {
+      "level": 1,
+      "title": "Crimp",
+      "page": 57
+    },
+    {
+      "level": 1,
+      "title": "Varying grips",
+      "page": 61
+    },
+    {
+      "level": 1,
+      "title": "Footwork",
+      "page": 63
+    },
+    {
+      "level": 1,
+      "title": "Edging",
+      "page": 68
+    },
+    {
+      "level": 1,
+      "title": "Smearing",
+      "page": 70
+    },
+    {
+      "level": 1,
+      "title": "Volumes and large footholds",
+      "page": 72
+    },
+    {
+      "level": 1,
+      "title": "Climbing shoes",
+      "page": 73
+    },
+    {
+      "level": 1,
+      "title": "The fundamentals",
+      "page": 77
+    },
+    {
+      "level": 1,
+      "title": "Balance and weight distribution",
+      "page": 80
+    },
+    {
+      "level": 1,
+      "title": "Direction of force and tension",
+      "page": 86
+    },
+    {
+      "level": 1,
+      "title": "Static and dynamic climbing style",
+      "page": 91
+    },
+    {
+      "level": 1,
+      "title": "Specific techniques",
+      "page": 98
+    },
+    {
+      "level": 1,
+      "title": "Fronting",
+      "page": 99
+    },
+    {
+      "level": 1,
+      "title": "Twisting",
+      "page": 103
+    },
+    {
+      "level": 1,
+      "title": "Flagging",
+      "page": 108
+    },
+    {
+      "level": 1,
+      "title": "Sidepulls, gastons and underclings",
+      "page": 111
+    },
+    {
+      "level": 1,
+      "title": "Layback",
+      "page": 115
+    },
+    {
+      "level": 1,
+      "title": "Louis’ School of Jamming",
+      "page": 117
+    },
+    {
+      "level": 1,
+      "title": "Climbing on slopers",
+      "page": 125
+    },
+    {
+      "level": 1,
+      "title": "Stemming",
+      "page": 130
+    },
+    {
+      "level": 1,
+      "title": "Manteling",
+      "page": 131
+    },
+    {
+      "level": 1,
+      "title": "Heel hook",
+      "page": 136
+    },
+    {
+      "level": 1,
+      "title": "Toe hook",
+      "page": 140
+    },
+    {
+      "level": 1,
+      "title": "Dyno",
+      "page": 144
+    },
+    {
+      "level": 1,
+      "title": "Pogo",
+      "page": 147
+    },
+    {
+      "level": 1,
+      "title": "Flick, clutch and modern bouldering moves",
+      "page": 149
+    },
+    {
+      "level": 1,
+      "title": "Wall angles and technique",
+      "page": 153
+    },
+    {
+      "level": 1,
+      "title": "Slabs",
+      "page": 155
+    },
+    {
+      "level": 1,
+      "title": "Vertical climbing",
+      "page": 157
+    },
+    {
+      "level": 1,
+      "title": "Overhangs",
+      "page": 160
+    },
+    {
+      "level": 1,
+      "title": "Roofs",
+      "page": 164
+    },
+    {
+      "level": 1,
+      "title": "Technique training",
+      "page": 167
+    },
+    {
+      "level": 1,
+      "title": "Stages of developing technique",
+      "page": 170
+    },
+    {
+      "level": 1,
+      "title": "Lead vs bouldering",
+      "page": 175
+    },
+    {
+      "level": 1,
+      "title": "Clipping the rope",
+      "page": 180
+    },
+    {
+      "level": 1,
+      "title": "Reading routes and boulder problems",
+      "page": 185
+    },
+    {
+      "level": 1,
+      "title": "Set your own routes and boulder problems",
+      "page": 188
+    },
+    {
+      "level": 1,
+      "title": "Indoors vs outdoors",
+      "page": 196
+    },
+    {
+      "level": 1,
+      "title": "Beta or not?",
+      "page": 199
+    },
+    {
+      "level": 1,
+      "title": "Chapter 2 Physical Training",
+      "page": 203
+    },
+    {
+      "level": 1,
+      "title": "The climbing body",
+      "page": 206
+    },
+    {
+      "level": 1,
+      "title": "Strength",
+      "page": 209
+    },
+    {
+      "level": 1,
+      "title": "Finger strength",
+      "page": 211
+    },
+    {
+      "level": 1,
+      "title": "Deadhangs",
+      "page": 214
+    },
+    {
+      "level": 1,
+      "title": "Deadhang training methods",
+      "page": 221
+    },
+    {
+      "level": 1,
+      "title": "Interview with Eva López",
+      "page": 229
+    },
+    {
+      "level": 1,
+      "title": "Arm and upper body strength",
+      "page": 238
+    },
+    {
+      "level": 1,
+      "title": "Pull-ups",
+      "page": 240
+    },
+    {
+      "level": 1,
+      "title": "Lock-offs",
+      "page": 242
+    },
+    {
+      "level": 1,
+      "title": "Combining finger, arm and upper body strength",
+      "page": 244
+    },
+    {
+      "level": 1,
+      "title": "Bouldering",
+      "page": 246
+    },
+    {
+      "level": 1,
+      "title": "Going footless",
+      "page": 252
+    },
+    {
+      "level": 1,
+      "title": "The campus board",
+      "page": 253
+    },
+    {
+      "level": 1,
+      "title": "Core training",
+      "page": 264
+    },
+    {
+      "level": 1,
+      "title": "Foot placement",
+      "page": 266
+    },
+    {
+      "level": 1,
+      "title": "Hanging exercises",
+      "page": 270
+    },
+    {
+      "level": 1,
+      "title": "Front lever",
+      "page": 275
+    },
+    {
+      "level": 1,
+      "title": "Strength training terms",
+      "page": 281
+    },
+    {
+      "level": 1,
+      "title": "ENDURANCE",
+      "page": 287
+    },
+    {
+      "level": 1,
+      "title": "Mental aspects",
+      "page": 289
+    },
+    {
+      "level": 1,
+      "title": "Physical aspects",
+      "page": 292
+    },
+    {
+      "level": 1,
+      "title": "Endurance training",
+      "page": 296
+    },
+    {
+      "level": 1,
+      "title": "Power endurance training",
+      "page": 304
+    },
+    {
+      "level": 1,
+      "title": "Differing performance factors between boulderers and lead climbers",
+      "page": 316
+    },
+    {
+      "level": 1,
+      "title": "MOBILITY",
+      "page": 319
+    },
+    {
+      "level": 1,
+      "title": "Hips",
+      "page": 324
+    },
+    {
+      "level": 1,
+      "title": "Shoulders and upper back",
+      "page": 333
+    },
+    {
+      "level": 1,
+      "title": "Chapter 3 Mental Training",
+      "page": 342
+    },
+    {
+      "level": 1,
+      "title": "Motivation and setting goals",
+      "page": 344
+    },
+    {
+      "level": 1,
+      "title": "Adversity",
+      "page": 352
+    },
+    {
+      "level": 1,
+      "title": "Confidence and inner dialogue",
+      "page": 354
+    },
+    {
+      "level": 1,
+      "title": "Try, fail and fail better!",
+      "page": 358
+    },
+    {
+      "level": 1,
+      "title": "Dare to try",
+      "page": 360
+    },
+    {
+      "level": 1,
+      "title": "Fear of falling",
+      "page": 362
+    },
+    {
+      "level": 1,
+      "title": "Fear of failing",
+      "page": 369
+    },
+    {
+      "level": 1,
+      "title": "Concentration and focus",
+      "page": 371
+    },
+    {
+      "level": 1,
+      "title": "Routines and rituals",
+      "page": 379
+    },
+    {
+      "level": 1,
+      "title": "Stress level and control",
+      "page": 384
+    },
+    {
+      "level": 1,
+      "title": "Visualisation",
+      "page": 390
+    },
+    {
+      "level": 1,
+      "title": "Making a map",
+      "page": 401
+    },
+    {
+      "level": 1,
+      "title": "Chapter 4 Tactics",
+      "page": 403
+    },
+    {
+      "level": 1,
+      "title": "When should I climb?",
+      "page": 406
+    },
+    {
+      "level": 1,
+      "title": "Friction",
+      "page": 408
+    },
+    {
+      "level": 1,
+      "title": "Who should I climb with?",
+      "page": 418
+    },
+    {
+      "level": 1,
+      "title": "How many attempts can I have?",
+      "page": 421
+    },
+    {
+      "level": 1,
+      "title": "Skincare",
+      "page": 423
+    },
+    {
+      "level": 1,
+      "title": "How do I prepare mentally?",
+      "page": 429
+    },
+    {
+      "level": 1,
+      "title": "How do I climb the route and the different sections?",
+      "page": 433
+    },
+    {
+      "level": 1,
+      "title": "How to redpoint a route",
+      "page": 435
+    },
+    {
+      "level": 1,
+      "title": "A Climber’s Story: Magnus vs Neanderthal",
+      "page": 446
+    },
+    {
+      "level": 1,
+      "title": "How to redpoint a boulder problem",
+      "page": 451
+    },
+    {
+      "level": 1,
+      "title": "A Climber’s Story: Stian vs Eurofighter",
+      "page": 455
+    },
+    {
+      "level": 1,
+      "title": "How to on-sight a route",
+      "page": 462
+    },
+    {
+      "level": 1,
+      "title": "How to flash a route or a boulder problem",
+      "page": 464
+    },
+    {
+      "level": 1,
+      "title": "Competition strategies",
+      "page": 466
+    },
+    {
+      "level": 1,
+      "title": "Lead competitions",
+      "page": 467
+    },
+    {
+      "level": 1,
+      "title": "Bouldering competitions",
+      "page": 470
+    },
+    {
+      "level": 1,
+      "title": "Tactical preparations",
+      "page": 473
+    },
+    {
+      "level": 1,
+      "title": "Competition plans",
+      "page": 474
+    },
+    {
+      "level": 1,
+      "title": "Dealing with stress",
+      "page": 475
+    },
+    {
+      "level": 1,
+      "title": "Binoculars, pen and paper",
+      "page": 476
+    },
+    {
+      "level": 1,
+      "title": "Chapter 5 General Training and Injury Prevention",
+      "page": 478
+    },
+    {
+      "level": 1,
+      "title": "General strength training",
+      "page": 481
+    },
+    {
+      "level": 1,
+      "title": "Body weight exercises",
+      "page": 484
+    },
+    {
+      "level": 1,
+      "title": "Suspension training",
+      "page": 503
+    },
+    {
+      "level": 1,
+      "title": "Weight training",
+      "page": 507
+    },
+    {
+      "level": 1,
+      "title": "Load management",
+      "page": 516
+    },
+    {
+      "level": 1,
+      "title": "When the damage is done",
+      "page": 520
+    },
+    {
+      "level": 1,
+      "title": "Acute injuries",
+      "page": 521
+    },
+    {
+      "level": 1,
+      "title": "Chronic injuries",
+      "page": 523
+    },
+    {
+      "level": 1,
+      "title": "What is pain?",
+      "page": 527
+    },
+    {
+      "level": 1,
+      "title": "Pain and injury",
+      "page": 531
+    },
+    {
+      "level": 1,
+      "title": "Pain, sensitisation and loading",
+      "page": 533
+    },
+    {
+      "level": 1,
+      "title": "Common injuries and ailments",
+      "page": 536
+    },
+    {
+      "level": 1,
+      "title": "Finger injuries",
+      "page": 537
+    },
+    {
+      "level": 1,
+      "title": "Joint pain",
+      "page": 548
+    },
+    {
+      "level": 1,
+      "title": "Elbow pain",
+      "page": 551
+    },
+    {
+      "level": 1,
+      "title": "Shoulder pain",
+      "page": 561
+    },
+    {
+      "level": 1,
+      "title": "Knee injuries",
+      "page": 566
+    },
+    {
+      "level": 1,
+      "title": "Young climbers and their risk of injury",
+      "page": 568
+    },
+    {
+      "level": 1,
+      "title": "A Climber’s Story: A climber’s worst nightmare",
+      "page": 574
+    },
+    {
+      "level": 1,
+      "title": "Chapter 6 Training Plans",
+      "page": 588
+    },
+    {
+      "level": 1,
+      "title": "Periodisation",
+      "page": 594
+    },
+    {
+      "level": 1,
+      "title": "Peaking",
+      "page": 597
+    },
+    {
+      "level": 1,
+      "title": "Training plans",
+      "page": 600
+    },
+    {
+      "level": 1,
+      "title": "Goals, requirements and capacity",
+      "page": 601
+    },
+    {
+      "level": 1,
+      "title": "Long-term plans",
+      "page": 610
+    },
+    {
+      "level": 1,
+      "title": "Periodic plans",
+      "page": 612
+    },
+    {
+      "level": 1,
+      "title": "Short-term plans",
+      "page": 614
+    },
+    {
+      "level": 1,
+      "title": "Interview with Tom Randall",
+      "page": 618
+    },
+    {
+      "level": 1,
+      "title": "Session plans",
+      "page": 629
+    },
+    {
+      "level": 1,
+      "title": "Total load",
+      "page": 633
+    },
+    {
+      "level": 1,
+      "title": "How to maintain your level when things are hectic",
+      "page": 642
+    },
+    {
+      "level": 1,
+      "title": "A Climber’s Story: Climbing during and after pregnancy",
+      "page": 644
+    },
+    {
+      "level": 1,
+      "title": "The joy of climbing",
+      "page": 652
+    },
+    {
+      "level": 1,
+      "title": "The ten commandments of climbing",
+      "page": 664
+    },
+    {
+      "level": 1,
+      "title": "Epilogue",
+      "page": 666
+    },
+    {
+      "level": 1,
+      "title": "Grades",
+      "page": 670
+    },
+    {
+      "level": 1,
+      "title": "Glossary",
+      "page": 672
+    },
+    {
+      "level": 1,
+      "title": "Read more",
+      "page": 690
+    }
+  ]
+}

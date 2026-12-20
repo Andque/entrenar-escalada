@@ -1,0 +1,824 @@
+{
+  "biblioteca/ejercicios.json": {
+    "mtime": 1796169637.2201452,
+    "seen": 1796199242.0105398,
+    "ast_hash": "12174144858d3b3f73fda2b04df4f459",
+    "semantic_hash": "12174144858d3b3f73fda2b04df4f459"
+  },
+  "biblioteca/fuentes.json": {
+    "mtime": 1795956746.9912865,
+    "seen": 1796199242.0105467,
+    "ast_hash": "cd332aa4da9b25063f7d8ad4f10b5477",
+    "semantic_hash": "cd332aa4da9b25063f7d8ad4f10b5477"
+  },
+  "biblioteca/protocolos.json": {
+    "mtime": 1795806803.8547287,
+    "seen": 1796199242.01055,
+    "ast_hash": "7ed049b9cff3e9390ae9f67aa25c9d83",
+    "semantic_hash": "7ed049b9cff3e9390ae9f67aa25c9d83"
+  },
+  "biblioteca/raw/book_01_climbing_bible_technical/summary.json": {
+    "mtime": 1795806502.4865332,
+    "seen": 1796199242.0105522,
+    "ast_hash": "5faf3b52c88a2c2a86ff7f83c5016e7f",
+    "semantic_hash": "5faf3b52c88a2c2a86ff7f83c5016e7f"
+  },
+  "biblioteca/raw/book_01_climbing_bible_technical/toc.json": {
+    "mtime": 1795806502.1264875,
+    "seen": 1796199242.010554,
+    "ast_hash": "beb92715fade38fed4403cd55ad3e2b9",
+    "semantic_hash": "beb92715fade38fed4403cd55ad3e2b9"
+  },
+  "biblioteca/raw/book_02_beastmaking/summary.json": {
+    "mtime": 1795806502.7493653,
+    "seen": 1796199242.0105557,
+    "ast_hash": "29c04b2a6ae3cd47bce173e6c5da75ca",
+    "semantic_hash": "29c04b2a6ae3cd47bce173e6c5da75ca"
+  },
+  "biblioteca/raw/book_02_beastmaking/toc.json": {
+    "mtime": 1795806502.5017538,
+    "seen": 1796199242.0105572,
+    "ast_hash": "c5c4e53eb90197a208e10c815bd52ab7",
+    "semantic_hash": "c5c4e53eb90197a208e10c815bd52ab7"
+  },
+  "biblioteca/raw/book_03_climbing_bible_practical/summary.json": {
+    "mtime": 1795806502.941027,
+    "seen": 1796199242.010559,
+    "ast_hash": "49c201c11e6a5cffc39bd0a51235e649",
+    "semantic_hash": "49c201c11e6a5cffc39bd0a51235e649"
+  },
+  "biblioteca/raw/book_03_climbing_bible_practical/toc.json": {
+    "mtime": 1795806502.7618697,
+    "seen": 1796199242.0105605,
+    "ast_hash": "9456719b73733be8a770a3b6bfb0f73f",
+    "semantic_hash": "9456719b73733be8a770a3b6bfb0f73f"
+  },
+  "biblioteca/raw/book_04_science_of_climbing/summary.json": {
+    "mtime": 1795806503.2664597,
+    "seen": 1796199242.010562,
+    "ast_hash": "1dec7a4b0761f443fe87374054146d9a",
+    "semantic_hash": "1dec7a4b0761f443fe87374054146d9a"
+  },
+  "biblioteca/raw/book_04_science_of_climbing/toc.json": {
+    "mtime": 1795806502.9560182,
+    "seen": 1796199242.0105636,
+    "ast_hash": "73bde037e64ae0995e564ff41653f430",
+    "semantic_hash": "73bde037e64ae0995e564ff41653f430"
+  },
+  "biblioteca/raw/book_05_training_for_climbing/summary.json": {
+    "mtime": 1795806503.910472,
+    "seen": 1796199242.0105655,
+    "ast_hash": "2e0de5c1d3842b4c1cf7cf9b9b5f30de",
+    "semantic_hash": "2e0de5c1d3842b4c1cf7cf9b9b5f30de"
+  },
+  "biblioteca/raw/book_05_training_for_climbing/toc.json": {
+    "mtime": 1795806503.2837443,
+    "seen": 1796199242.0105672,
+    "ast_hash": "332315f150c91fae5dd1c7d6c3befb74",
+    "semantic_hash": "332315f150c91fae5dd1c7d6c3befb74"
+  },
+  "biblioteca/raw/book_06_rock_warriors_way/summary.json": {
+    "mtime": 1795806504.1704996,
+    "seen": 1796199242.0105689,
+    "ast_hash": "6a98e463e965608739862e38547658d4",
+    "semantic_hash": "6a98e463e965608739862e38547658d4"
+  },
+  "biblioteca/raw/book_06_rock_warriors_way/toc.json": {
+    "mtime": 1795806503.920763,
+    "seen": 1796199242.0105705,
+    "ast_hash": "d75a466030ad6fc27d38afdb4f2e8570",
+    "semantic_hash": "d75a466030ad6fc27d38afdb4f2e8570"
+  },
+  "biblioteca/raw/book_07_new_alpinism/summary.json": {
+    "mtime": 1795806505.0545216,
+    "seen": 1796199242.010572,
+    "ast_hash": "ca513ad80659325ce4725c109fc402d2",
+    "semantic_hash": "ca513ad80659325ce4725c109fc402d2"
+  },
+  "biblioteca/raw/book_07_new_alpinism/toc.json": {
+    "mtime": 1795806504.1871839,
+    "seen": 1796199242.0105734,
+    "ast_hash": "7065a46bfbdff5e90e92be22f123ee37",
+    "semantic_hash": "7065a46bfbdff5e90e92be22f123ee37"
+  },
+  "biblioteca/raw/book_08_self_coached_climber/summary.json": {
+    "mtime": 1795806505.6073668,
+    "seen": 1796199242.010575,
+    "ast_hash": "373fa338c55deda88224e6bbd415c0fa",
+    "semantic_hash": "373fa338c55deda88224e6bbd415c0fa"
+  },
+  "biblioteca/raw/book_08_self_coached_climber/toc.json": {
+    "mtime": 1795806505.0655313,
+    "seen": 1796199242.0105767,
+    "ast_hash": "a39b20b5044be85e21b558f9328c7d5f",
+    "semantic_hash": "a39b20b5044be85e21b558f9328c7d5f"
+  },
+  "biblioteca/raw/index.json": {
+    "mtime": 1795806505.6143732,
+    "seen": 1796199242.0105782,
+    "ast_hash": "a5ed8620df348caad659d3f40fdd98bf",
+    "semantic_hash": "a5ed8620df348caad659d3f40fdd98bf"
+  },
+  "biblioteca/reglas_lesiones.json": {
+    "mtime": 1795806775.4133322,
+    "seen": 1796199242.0105798,
+    "ast_hash": "eab2ff6aabeb4d98eb3999e03aecd7ac",
+    "semantic_hash": "eab2ff6aabeb4d98eb3999e03aecd7ac"
+  },
+  "biblioteca/taxonomia_ejercicios.json": {
+    "mtime": 1795956748.1932478,
+    "seen": 1796199242.0105813,
+    "ast_hash": "10511c8b41933204287f815b6c3e3d17",
+    "semantic_hash": "10511c8b41933204287f815b6c3e3d17"
+  },
+  "dashboard/package.json": {
+    "mtime": 1795806522.4128995,
+    "seen": 1796199242.0105834,
+    "ast_hash": "fe4b1f26075451957611bebaca5287d8",
+    "semantic_hash": "fe4b1f26075451957611bebaca5287d8"
+  },
+  "dashboard/server/__tests__/api.e2e.test.ts": {
+    "mtime": 1795811131.8950765,
+    "seen": 1796199242.0105848,
+    "ast_hash": "2503536b698e1b8f50070111a39e7622",
+    "semantic_hash": "2503536b698e1b8f50070111a39e7622"
+  },
+  "dashboard/server/__tests__/system.test.ts": {
+    "mtime": 1795806897.8252616,
+    "seen": 1796199242.0105863,
+    "ast_hash": "adbeb98cf8d969798a79b8a1014ed693",
+    "semantic_hash": "adbeb98cf8d969798a79b8a1014ed693"
+  },
+  "dashboard/server/analytics.ts": {
+    "mtime": 1795811025.3459709,
+    "seen": 1796199242.010588,
+    "ast_hash": "e8867eb9111877b12ed4bdc417d2edcd",
+    "semantic_hash": "e8867eb9111877b12ed4bdc417d2edcd"
+  },
+  "dashboard/server/buildUserPlan.ts": {
+    "mtime": 1795811841.7186763,
+    "seen": 1796199242.0105894,
+    "ast_hash": "f2a6584c7161cf719581d48295e7e5d3",
+    "semantic_hash": "f2a6584c7161cf719581d48295e7e5d3"
+  },
+  "dashboard/server/exporter.ts": {
+    "mtime": 1795811005.6262953,
+    "seen": 1796199242.010591,
+    "ast_hash": "82ff3a69754233b678b2836aefb24617",
+    "semantic_hash": "82ff3a69754233b678b2836aefb24617"
+  },
+  "dashboard/server/grades.ts": {
+    "mtime": 1795806805.5956025,
+    "seen": 1796199242.0105925,
+    "ast_hash": "b972e6f860f7fa3cd8aa38b1b436bc81",
+    "semantic_hash": "b972e6f860f7fa3cd8aa38b1b436bc81"
+  },
+  "dashboard/server/index.ts": {
+    "mtime": 1795811030.0905848,
+    "seen": 1796199242.010594,
+    "ast_hash": "158066e55f42fa1099447c82bcf2f455",
+    "semantic_hash": "158066e55f42fa1099447c82bcf2f455"
+  },
+  "dashboard/server/initTraining.ts": {
+    "mtime": 1795811031.1189246,
+    "seen": 1796199242.0105953,
+    "ast_hash": "6f036829df4e7f20465e1a82b2aa6f8e",
+    "semantic_hash": "6f036829df4e7f20465e1a82b2aa6f8e"
+  },
+  "dashboard/server/planDraft.ts": {
+    "mtime": 1795811028.080791,
+    "seen": 1796199242.0105968,
+    "ast_hash": "4c2eb699a56c3bbe1fecfe678831cd8f",
+    "semantic_hash": "4c2eb699a56c3bbe1fecfe678831cd8f"
+  },
+  "dashboard/server/storage.ts": {
+    "mtime": 1795811003.004792,
+    "seen": 1796199242.0105984,
+    "ast_hash": "0d1e8e7660480a19511fb75eb38eae4d",
+    "semantic_hash": "0d1e8e7660480a19511fb75eb38eae4d"
+  },
+  "dashboard/server/types.ts": {
+    "mtime": 1795810999.3383489,
+    "seen": 1796199242.0106,
+    "ast_hash": "76c93226bbd778a578c6ac1234cf3b98",
+    "semantic_hash": "76c93226bbd778a578c6ac1234cf3b98"
+  },
+  "dashboard/src/App.tsx": {
+    "mtime": 1795811072.2953775,
+    "seen": 1796199242.0106015,
+    "ast_hash": "9427cd62e69dc52b9b250035d77f0558",
+    "semantic_hash": "9427cd62e69dc52b9b250035d77f0558"
+  },
+  "dashboard/src/api.ts": {
+    "mtime": 1795811043.864614,
+    "seen": 1796199242.010603,
+    "ast_hash": "22160129417f363f83f17eb52e19e8bc",
+    "semantic_hash": "22160129417f363f83f17eb52e19e8bc"
+  },
+  "dashboard/src/components/LibraryView.tsx": {
+    "mtime": 1795811113.9118326,
+    "seen": 1796199242.0106046,
+    "ast_hash": "bdf34e1a1afd9d0e2d83288d670603ef",
+    "semantic_hash": "bdf34e1a1afd9d0e2d83288d670603ef"
+  },
+  "dashboard/src/components/LogView.tsx": {
+    "mtime": 1795806956.555308,
+    "seen": 1796199242.010606,
+    "ast_hash": "fca2d42c3e6a59cbdb8d1f70408b8aa6",
+    "semantic_hash": "fca2d42c3e6a59cbdb8d1f70408b8aa6"
+  },
+  "dashboard/src/components/PlanView.tsx": {
+    "mtime": 1795811071.5720284,
+    "seen": 1796199242.0106077,
+    "ast_hash": "e5a608370e201e0bdd1952bcb0a4de41",
+    "semantic_hash": "e5a608370e201e0bdd1952bcb0a4de41"
+  },
+  "dashboard/src/components/ProfileView.tsx": {
+    "mtime": 1795807001.762224,
+    "seen": 1796199242.010609,
+    "ast_hash": "5cae78c6686c9094dabab9f0a531d18d",
+    "semantic_hash": "5cae78c6686c9094dabab9f0a531d18d"
+  },
+  "dashboard/src/components/ProgressAreasView.tsx": {
+    "mtime": 1795811113.128188,
+    "seen": 1796199242.0106103,
+    "ast_hash": "916590af831e0f18f5cede31d1b0cd6b",
+    "semantic_hash": "916590af831e0f18f5cede31d1b0cd6b"
+  },
+  "dashboard/src/components/SessionDrawer.tsx": {
+    "mtime": 1795811068.5314586,
+    "seen": 1796199242.010612,
+    "ast_hash": "f318287c2abd0717786cb5a70d117706",
+    "semantic_hash": "f318287c2abd0717786cb5a70d117706"
+  },
+  "dashboard/src/index.css": {
+    "mtime": 1795806566.5878413,
+    "seen": 1796199242.0106134,
+    "ast_hash": "81abb87f85de0dfd78996cbe112bb20f",
+    "semantic_hash": "81abb87f85de0dfd78996cbe112bb20f"
+  },
+  "dashboard/src/main.tsx": {
+    "mtime": 1795807004.2970746,
+    "seen": 1796199242.0106153,
+    "ast_hash": "0d4ad233b883d9976933e81cbca2efd9",
+    "semantic_hash": "0d4ad233b883d9976933e81cbca2efd9"
+  },
+  "dashboard/tsconfig.json": {
+    "mtime": 1795806550.5392733,
+    "seen": 1796199242.0106168,
+    "ast_hash": "9213a8313a0b067d857d133d79689fb4",
+    "semantic_hash": "9213a8313a0b067d857d133d79689fb4"
+  },
+  "dashboard/vite.config.ts": {
+    "mtime": 1795806565.2181568,
+    "seen": 1796199242.0106184,
+    "ast_hash": "c2d8ca7a40f6960285ede81a8b4d397f",
+    "semantic_hash": "c2d8ca7a40f6960285ede81a8b4d397f"
+  },
+  "mobile-app/android/app/build.gradle": {
+    "mtime": 1795972428.749577,
+    "seen": 1796199242.0106199,
+    "ast_hash": "47ae16e3a63813a7d06c5eb034e23710",
+    "semantic_hash": "47ae16e3a63813a7d06c5eb034e23710"
+  },
+  "mobile-app/android/app/capacitor.build.gradle": {
+    "mtime": 1796169748.954852,
+    "seen": 1796199242.010621,
+    "ast_hash": "bda236b73522e96f139ad7962ea7f7aa",
+    "semantic_hash": "bda236b73522e96f139ad7962ea7f7aa"
+  },
+  "mobile-app/android/app/src/androidTest/java/com/getcapacitor/myapp/ExampleInstrumentedTest.java": {
+    "mtime": 1795635126.0,
+    "seen": 1796199242.0106313,
+    "ast_hash": "fbaf7cc870c663eb52dcf218531c439d",
+    "semantic_hash": "fbaf7cc870c663eb52dcf218531c439d"
+  },
+  "mobile-app/android/app/src/main/java/com/entrenarescalada/atlas/MainActivity.java": {
+    "mtime": 1795972428.747886,
+    "seen": 1796199242.010633,
+    "ast_hash": "136b02a3ef05fff99b5961fc7b82af57",
+    "semantic_hash": "136b02a3ef05fff99b5961fc7b82af57"
+  },
+  "mobile-app/android/app/src/test/java/com/getcapacitor/myapp/ExampleUnitTest.java": {
+    "mtime": 1795635126.0,
+    "seen": 1796199242.0106344,
+    "ast_hash": "e91b4501c14da821682fa5c26a16d616",
+    "semantic_hash": "e91b4501c14da821682fa5c26a16d616"
+  },
+  "mobile-app/android/build.gradle": {
+    "mtime": 1795635126.0,
+    "seen": 1796199242.0106359,
+    "ast_hash": "e5f1d2316416cc59540e87130ff0bf75",
+    "semantic_hash": "e5f1d2316416cc59540e87130ff0bf75"
+  },
+  "mobile-app/android/capacitor.settings.gradle": {
+    "mtime": 1796169748.954852,
+    "seen": 1796199242.0106373,
+    "ast_hash": "f323d3cf0d1b2282c8791e60045c7ca3",
+    "semantic_hash": "f323d3cf0d1b2282c8791e60045c7ca3"
+  },
+  "mobile-app/android/gradlew": {
+    "mtime": 1795635126.0,
+    "seen": 1796199242.010639,
+    "ast_hash": "0f777a49c656b3aba9ed0634916e8b4c",
+    "semantic_hash": "0f777a49c656b3aba9ed0634916e8b4c"
+  },
+  "mobile-app/android/settings.gradle": {
+    "mtime": 1795635126.0,
+    "seen": 1796199242.0106401,
+    "ast_hash": "f6cd925b3f859e23c3d819fe2459e0e4",
+    "semantic_hash": "f6cd925b3f859e23c3d819fe2459e0e4"
+  },
+  "mobile-app/android/variables.gradle": {
+    "mtime": 1795635126.0,
+    "seen": 1796199242.0106418,
+    "ast_hash": "d1e86fb0649ce4226bfb023e806aa6d8",
+    "semantic_hash": "d1e86fb0649ce4226bfb023e806aa6d8"
+  },
+  "mobile-app/capacitor.config.json": {
+    "mtime": 1795972412.364204,
+    "seen": 1796199242.0106435,
+    "ast_hash": "2de739f334b8b5c2bc2d2cc420c3d9b0",
+    "semantic_hash": "2de739f334b8b5c2bc2d2cc420c3d9b0"
+  },
+  "mobile-app/package.json": {
+    "mtime": 1795972668.661937,
+    "seen": 1796199242.0106452,
+    "ast_hash": "1472a25c2a5455eb95e3efe68d6a8fbf",
+    "semantic_hash": "1472a25c2a5455eb95e3efe68d6a8fbf"
+  },
+  "mobile-app/scripts/sync-biblioteca.mjs": {
+    "mtime": 1795971044.9945214,
+    "seen": 1796199242.0106466,
+    "ast_hash": "95f021dd1833fd9311d1de06dffe7ed5",
+    "semantic_hash": "95f021dd1833fd9311d1de06dffe7ed5"
+  },
+  "mobile-app/src/App.tsx": {
+    "mtime": 1796168321.0048277,
+    "seen": 1796199242.010648,
+    "ast_hash": "fd6277ff882cd8050651488b3465b716",
+    "semantic_hash": "fd6277ff882cd8050651488b3465b716"
+  },
+  "mobile-app/src/__tests__/phase10_biomechanics_audit.test.ts": {
+    "mtime": 1796169698.0651875,
+    "seen": 1796199242.01065,
+    "ast_hash": "889507f0f55f45d67a57e9cbd8b744d2",
+    "semantic_hash": "889507f0f55f45d67a57e9cbd8b744d2"
+  },
+  "mobile-app/src/__tests__/phase2.test.ts": {
+    "mtime": 1795971240.849569,
+    "seen": 1796199242.0106514,
+    "ast_hash": "9039a4cc98fb4f20a961f04b198742a7",
+    "semantic_hash": "9039a4cc98fb4f20a961f04b198742a7"
+  },
+  "mobile-app/src/__tests__/phase3.test.ts": {
+    "mtime": 1795972082.7774591,
+    "seen": 1796199242.0106528,
+    "ast_hash": "cf44b71c5451d485eda022e892810e0c",
+    "semantic_hash": "cf44b71c5451d485eda022e892810e0c"
+  },
+  "mobile-app/src/__tests__/phase4_ux_timer.test.ts": {
+    "mtime": 1795973897.549714,
+    "seen": 1796199242.0106544,
+    "ast_hash": "d54be50e55c83cd372d1bf36d710911f",
+    "semantic_hash": "d54be50e55c83cd372d1bf36d710911f"
+  },
+  "mobile-app/src/__tests__/phase5_audit.test.ts": {
+    "mtime": 1795974418.9611645,
+    "seen": 1796199242.010656,
+    "ast_hash": "7193708edf0d76d8817e8efe926e91c2",
+    "semantic_hash": "7193708edf0d76d8817e8efe926e91c2"
+  },
+  "mobile-app/src/__tests__/phase6_catalog_audit.test.ts": {
+    "mtime": 1795988316.0542142,
+    "seen": 1796199242.0106575,
+    "ast_hash": "79e5514db40d80e8eebf3ac57d5aa3fa",
+    "semantic_hash": "79e5514db40d80e8eebf3ac57d5aa3fa"
+  },
+  "mobile-app/src/__tests__/phase7_ux_guidance.test.ts": {
+    "mtime": 1796165638.672354,
+    "seen": 1796199242.010659,
+    "ast_hash": "9a0958f65cbdc0709e5a88dd1ca07609",
+    "semantic_hash": "9a0958f65cbdc0709e5a88dd1ca07609"
+  },
+  "mobile-app/src/__tests__/phase8_crimpd_structure.test.ts": {
+    "mtime": 1796166980.5471008,
+    "seen": 1796199242.0106604,
+    "ast_hash": "5d9065f7383440971632bff9ae4a0b47",
+    "semantic_hash": "5d9065f7383440971632bff9ae4a0b47"
+  },
+  "mobile-app/src/__tests__/phase9_crimpd_routines.test.ts": {
+    "mtime": 1796168320.0785618,
+    "seen": 1796199242.0106618,
+    "ast_hash": "c80b618813dd7d8304a2f5a313b7ea81",
+    "semantic_hash": "c80b618813dd7d8304a2f5a313b7ea81"
+  },
+  "mobile-app/src/components/BodyMapSvg.tsx": {
+    "mtime": 1796166758.8972015,
+    "seen": 1796199242.0106635,
+    "ast_hash": "8e8effa2e9e4733782a080d8c5359a5d",
+    "semantic_hash": "8e8effa2e9e4733782a080d8c5359a5d"
+  },
+  "mobile-app/src/components/CatalogView.tsx": {
+    "mtime": 1796168698.6216612,
+    "seen": 1796199242.010665,
+    "ast_hash": "fe9612ab3f986f8f1a429ce1bd18f06f",
+    "semantic_hash": "fe9612ab3f986f8f1a429ce1bd18f06f"
+  },
+  "mobile-app/src/components/ExerciseDetailModal.tsx": {
+    "mtime": 1796168063.2417572,
+    "seen": 1796199242.0106661,
+    "ast_hash": "c51477607b3191afc3345775b4457718",
+    "semantic_hash": "c51477607b3191afc3345775b4457718"
+  },
+  "mobile-app/src/components/ExerciseDiagram.tsx": {
+    "mtime": 1795988302.4877145,
+    "seen": 1796199242.0106678,
+    "ast_hash": "3fe48406e1e4771f771b430af0e3f63e",
+    "semantic_hash": "3fe48406e1e4771f771b430af0e3f63e"
+  },
+  "mobile-app/src/components/GuideView.tsx": {
+    "mtime": 1796166898.9092715,
+    "seen": 1796199242.0106692,
+    "ast_hash": "3b5ab659bcae23b5270875d7716fcaf1",
+    "semantic_hash": "3b5ab659bcae23b5270875d7716fcaf1"
+  },
+  "mobile-app/src/components/LogbookView.tsx": {
+    "mtime": 1796166285.5624511,
+    "seen": 1796199242.010671,
+    "ast_hash": "ec25bbca8ff21f530ce92f687ce9bb2b",
+    "semantic_hash": "ec25bbca8ff21f530ce92f687ce9bb2b"
+  },
+  "mobile-app/src/components/MarksDrawer.tsx": {
+    "mtime": 1796165465.1291542,
+    "seen": 1796199242.0106723,
+    "ast_hash": "421b72787647ac52225de9d207354f0d",
+    "semantic_hash": "421b72787647ac52225de9d207354f0d"
+  },
+  "mobile-app/src/components/QuickTimerDrawer.tsx": {
+    "mtime": 1796166407.79348,
+    "seen": 1796199242.010674,
+    "ast_hash": "76b9ed16cc4f416465163aed780e6793",
+    "semantic_hash": "76b9ed16cc4f416465163aed780e6793"
+  },
+  "mobile-app/src/components/RoutineDetailModal.tsx": {
+    "mtime": 1796168321.9242208,
+    "seen": 1796199242.0106754,
+    "ast_hash": "bcbb8f25ce43ca1a9d8d63a48f434d9b",
+    "semantic_hash": "bcbb8f25ce43ca1a9d8d63a48f434d9b"
+  },
+  "mobile-app/src/components/SessionView.tsx": {
+    "mtime": 1796166961.1678102,
+    "seen": 1796199242.010677,
+    "ast_hash": "63d39bc4f835a48a04ac65c7e17beae9",
+    "semantic_hash": "63d39bc4f835a48a04ac65c7e17beae9"
+  },
+  "mobile-app/src/components/WorkoutLogModal.tsx": {
+    "mtime": 1796166284.7329457,
+    "seen": 1796199242.0106783,
+    "ast_hash": "3b34ca4d255e0ce9ca775b6fc497b50f",
+    "semantic_hash": "3b34ca4d255e0ce9ca775b6fc497b50f"
+  },
+  "mobile-app/src/data/generated/benchmarks.json": {
+    "mtime": 1795811852.7708852,
+    "seen": 1796199242.01068,
+    "ast_hash": "4754303f5e7fc1e865d8006817ed9187",
+    "semantic_hash": "4754303f5e7fc1e865d8006817ed9187"
+  },
+  "mobile-app/src/data/generated/ejercicios.json": {
+    "mtime": 1796169637.2201452,
+    "seen": 1796199242.0106816,
+    "ast_hash": "12174144858d3b3f73fda2b04df4f459",
+    "semantic_hash": "12174144858d3b3f73fda2b04df4f459"
+  },
+  "mobile-app/src/data/generated/fuentes.json": {
+    "mtime": 1795956746.9912865,
+    "seen": 1796199242.0106828,
+    "ast_hash": "cd332aa4da9b25063f7d8ad4f10b5477",
+    "semantic_hash": "cd332aa4da9b25063f7d8ad4f10b5477"
+  },
+  "mobile-app/src/data/generated/profile.json": {
+    "mtime": 1795811852.7683628,
+    "seen": 1796199242.0106847,
+    "ast_hash": "3bbc5814ff9d8b1f0fc366263d5b2a20",
+    "semantic_hash": "3bbc5814ff9d8b1f0fc366263d5b2a20"
+  },
+  "mobile-app/src/data/generated/reglas_lesiones.json": {
+    "mtime": 1795806775.4133322,
+    "seen": 1796199242.0106862,
+    "ast_hash": "eab2ff6aabeb4d98eb3999e03aecd7ac",
+    "semantic_hash": "eab2ff6aabeb4d98eb3999e03aecd7ac"
+  },
+  "mobile-app/src/data/generated/taxonomia_ejercicios.json": {
+    "mtime": 1795956748.1932478,
+    "seen": 1796199242.0106876,
+    "ast_hash": "10511c8b41933204287f815b6c3e3d17",
+    "semantic_hash": "10511c8b41933204287f815b6c3e3d17"
+  },
+  "mobile-app/src/index.css": {
+    "mtime": 1795971044.0068848,
+    "seen": 1796199242.01069,
+    "ast_hash": "ee497d613236ea9b2cfc5322e575e25d",
+    "semantic_hash": "ee497d613236ea9b2cfc5322e575e25d"
+  },
+  "mobile-app/src/lib/audioHaptics.ts": {
+    "mtime": 1795972377.7869592,
+    "seen": 1796199242.0106916,
+    "ast_hash": "49c8e6c267ea964c7b55410ff173842b",
+    "semantic_hash": "49c8e6c267ea964c7b55410ff173842b"
+  },
+  "mobile-app/src/lib/crimpdLibrary.ts": {
+    "mtime": 1796169722.6371994,
+    "seen": 1796199242.010693,
+    "ast_hash": "79604c31456c6f7fb73878293cd83eab",
+    "semantic_hash": "79604c31456c6f7fb73878293cd83eab"
+  },
+  "mobile-app/src/lib/displayHelpers.ts": {
+    "mtime": 1796165431.9227908,
+    "seen": 1796199242.0106947,
+    "ast_hash": "35742247457da075078e117dc19c0e9b",
+    "semantic_hash": "35742247457da075078e117dc19c0e9b"
+  },
+  "mobile-app/src/lib/exerciseGuidance.ts": {
+    "mtime": 1796169507.4271264,
+    "seen": 1796199242.0106962,
+    "ast_hash": "dcc0728d5fb29e386ebadc3c0edc5d11",
+    "semantic_hash": "dcc0728d5fb29e386ebadc3c0edc5d11"
+  },
+  "mobile-app/src/lib/loadCalculator.ts": {
+    "mtime": 1796169508.5158105,
+    "seen": 1796199242.0106978,
+    "ast_hash": "8d2f34813a087d4549fce0ca57e6353a",
+    "semantic_hash": "8d2f34813a087d4549fce0ca57e6353a"
+  },
+  "mobile-app/src/lib/logbookEngine.ts": {
+    "mtime": 1796166207.6091459,
+    "seen": 1796199242.010699,
+    "ast_hash": "84b847ae4bb217ef42b20d0f2a0e55b1",
+    "semantic_hash": "84b847ae4bb217ef42b20d0f2a0e55b1"
+  },
+  "mobile-app/src/lib/planEngine.ts": {
+    "mtime": 1795974309.7306418,
+    "seen": 1796199242.0107007,
+    "ast_hash": "e09b92eec1b8d37ccc61def953646fdf",
+    "semantic_hash": "e09b92eec1b8d37ccc61def953646fdf"
+  },
+  "mobile-app/src/lib/routineAssistant.ts": {
+    "mtime": 1796166897.508423,
+    "seen": 1796199242.0107021,
+    "ast_hash": "a9901f84f1e6ec419ae76bd02ce63422",
+    "semantic_hash": "a9901f84f1e6ec419ae76bd02ce63422"
+  },
+  "mobile-app/src/lib/timerEngine.ts": {
+    "mtime": 1795973756.1201704,
+    "seen": 1796199242.0107036,
+    "ast_hash": "e2ffd33e530151ace4a8d687ee7e748e",
+    "semantic_hash": "e2ffd33e530151ace4a8d687ee7e748e"
+  },
+  "mobile-app/src/main.tsx": {
+    "mtime": 1795972381.426395,
+    "seen": 1796199242.0107052,
+    "ast_hash": "b5b6bba1949d465a831787e7ba9fcc7c",
+    "semantic_hash": "b5b6bba1949d465a831787e7ba9fcc7c"
+  },
+  "mobile-app/src/types.ts": {
+    "mtime": 1796166205.7005868,
+    "seen": 1796199242.0107067,
+    "ast_hash": "e2ec8a5181569966db39a97d11a42627",
+    "semantic_hash": "e2ec8a5181569966db39a97d11a42627"
+  },
+  "mobile-app/tsconfig.json": {
+    "mtime": 1795971041.4502637,
+    "seen": 1796199242.0107083,
+    "ast_hash": "48d2c4742c5c8db78fd7d1d296454dba",
+    "semantic_hash": "48d2c4742c5c8db78fd7d1d296454dba"
+  },
+  "mobile-app/vite.config.ts": {
+    "mtime": 1795972377.0602696,
+    "seen": 1796199242.0107098,
+    "ast_hash": "7bf4d20f550bd599aab75c3aa2ca3048",
+    "semantic_hash": "7bf4d20f550bd599aab75c3aa2ca3048"
+  },
+  "package.json": {
+    "mtime": 1795972669.6160972,
+    "seen": 1796199242.0107112,
+    "ast_hash": "1687019846f33a5fce807215932abc1d",
+    "semantic_hash": "1687019846f33a5fce807215932abc1d"
+  },
+  "scripts/ejercicios_data/01_gym_pull.mjs": {
+    "mtime": 1795988007.3605397,
+    "seen": 1796199242.0107129,
+    "ast_hash": "6901428ffcca6567cfe0f74a5724d7db",
+    "semantic_hash": "6901428ffcca6567cfe0f74a5724d7db"
+  },
+  "scripts/ejercicios_data/02_gym_push_antagonist.mjs": {
+    "mtime": 1795974248.890524,
+    "seen": 1796199242.0107143,
+    "ast_hash": "f2ba087e55e8fcfdd1345389eb939f19",
+    "semantic_hash": "f2ba087e55e8fcfdd1345389eb939f19"
+  },
+  "scripts/ejercicios_data/03_gym_legs_posterior.mjs": {
+    "mtime": 1795988008.1632612,
+    "seen": 1796199242.010716,
+    "ast_hash": "81c217d2e27c8b7cda88057ea81fe9d2",
+    "semantic_hash": "81c217d2e27c8b7cda88057ea81fe9d2"
+  },
+  "scripts/ejercicios_data/04_core_tension.mjs": {
+    "mtime": 1795988009.4642966,
+    "seen": 1796199242.0107172,
+    "ast_hash": "e68beee3e029ad92ae6d570a38cd6c74",
+    "semantic_hash": "e68beee3e029ad92ae6d570a38cd6c74"
+  },
+  "scripts/ejercicios_data/05_finger_strength.mjs": {
+    "mtime": 1795988010.5012746,
+    "seen": 1796199242.0107188,
+    "ast_hash": "deff9bf6aceff602763dc55cabe0fc75",
+    "semantic_hash": "deff9bf6aceff602763dc55cabe0fc75"
+  },
+  "scripts/ejercicios_data/06_power_rfd.mjs": {
+    "mtime": 1795988011.601696,
+    "seen": 1796199242.0107205,
+    "ast_hash": "b4079a50ca164e42b6cbc665ccb891f0",
+    "semantic_hash": "b4079a50ca164e42b6cbc665ccb891f0"
+  },
+  "scripts/ejercicios_data/07_endurance.mjs": {
+    "mtime": 1795960221.9545825,
+    "seen": 1796199242.0107217,
+    "ast_hash": "7b6d535fe5993f0334613cc9a4c6ad2a",
+    "semantic_hash": "7b6d535fe5993f0334613cc9a4c6ad2a"
+  },
+  "scripts/ejercicios_data/08a_footwork.mjs": {
+    "mtime": 1795988015.9544797,
+    "seen": 1796199242.0107236,
+    "ast_hash": "990717bd1b51a0b75657bac1b98d683e",
+    "semantic_hash": "990717bd1b51a0b75657bac1b98d683e"
+  },
+  "scripts/ejercicios_data/08b_movement_mental.mjs": {
+    "mtime": 1795969778.3476472,
+    "seen": 1796199242.010725,
+    "ast_hash": "80239f196795a14a435c7763006713f3",
+    "semantic_hash": "80239f196795a14a435c7763006713f3"
+  },
+  "scripts/ejercicios_data/09a_mobility_pnf.mjs": {
+    "mtime": 1795988017.291742,
+    "seen": 1796199242.0107265,
+    "ast_hash": "9d438879f8ee39b58ff0abbc90b7f256",
+    "semantic_hash": "9d438879f8ee39b58ff0abbc90b7f256"
+  },
+  "scripts/ejercicios_data/09b_prehab_rehab.mjs": {
+    "mtime": 1795988025.8734217,
+    "seen": 1796199242.010728,
+    "ast_hash": "96216b76c612466861e0fa9a971b5b95",
+    "semantic_hash": "96216b76c612466861e0fa9a971b5b95"
+  },
+  "scripts/ejercicios_data/enrichment_01_04.mjs": {
+    "mtime": 1795988101.9804296,
+    "seen": 1796199242.0107296,
+    "ast_hash": "3527ab0fdf66b95d63a88c6af7222dfc",
+    "semantic_hash": "3527ab0fdf66b95d63a88c6af7222dfc"
+  },
+  "scripts/ejercicios_data/enrichment_05_07.mjs": {
+    "mtime": 1795988228.4154582,
+    "seen": 1796199242.010731,
+    "ast_hash": "36005737543e8f9b30e8769fd7b709a5",
+    "semantic_hash": "36005737543e8f9b30e8769fd7b709a5"
+  },
+  "scripts/ejercicios_data/enrichment_08_09.mjs": {
+    "mtime": 1795988254.580936,
+    "seen": 1796199242.0107322,
+    "ast_hash": "e8e8ed9f43837ed8ab5ce21b7064a7d2",
+    "semantic_hash": "e8e8ed9f43837ed8ab5ce21b7064a7d2"
+  },
+  "scripts/ejercicios_data/helpers.mjs": {
+    "mtime": 1795987986.5095394,
+    "seen": 1796199242.0107338,
+    "ast_hash": "0213f533b955206da42adce38496b7a2",
+    "semantic_hash": "0213f533b955206da42adce38496b7a2"
+  },
+  "scripts/ejercicios_data/muscles_map.mjs": {
+    "mtime": 1795971014.9741678,
+    "seen": 1796199242.0107355,
+    "ast_hash": "eee537e2e7764f97c8580c6ece0da402",
+    "semantic_hash": "eee537e2e7764f97c8580c6ece0da402"
+  },
+  "scripts/extraer_libros.py": {
+    "mtime": 1795806484.4572701,
+    "seen": 1796199242.0107372,
+    "ast_hash": "21a569f6b2e3da6b31c8ae270e1f85a1",
+    "semantic_hash": "21a569f6b2e3da6b31c8ae270e1f85a1"
+  },
+  "scripts/generar_ejercicios.mjs": {
+    "mtime": 1795988237.0478506,
+    "seen": 1796199242.0107386,
+    "ast_hash": "6f686808c8a9d5c91f18680ab0bfa046",
+    "semantic_hash": "6f686808c8a9d5c91f18680ab0bfa046"
+  },
+  "scripts/validar_ejercicios.mjs": {
+    "mtime": 1795988242.390504,
+    "seen": 1796199242.0107403,
+    "ast_hash": "fc53dcc6904cad5df845278643f77ee9",
+    "semantic_hash": "fc53dcc6904cad5df845278643f77ee9"
+  },
+  "training/benchmarks.json": {
+    "mtime": 1795811852.7708852,
+    "seen": 1796199242.0107417,
+    "ast_hash": "4754303f5e7fc1e865d8006817ed9187",
+    "semantic_hash": "4754303f5e7fc1e865d8006817ed9187"
+  },
+  "training/logs.json": {
+    "mtime": 1795811852.7718885,
+    "seen": 1796199242.0107434,
+    "ast_hash": "d751713988987e9331980363e24189ce",
+    "semantic_hash": "d751713988987e9331980363e24189ce"
+  },
+  "training/plan.json": {
+    "mtime": 1795811852.8053806,
+    "seen": 1796199242.0107446,
+    "ast_hash": "e050bb190a4e8e87fb473204ee2b0245",
+    "semantic_hash": "e050bb190a4e8e87fb473204ee2b0245"
+  },
+  "training/profile.json": {
+    "mtime": 1795811852.7683628,
+    "seen": 1796199242.010746,
+    "ast_hash": "3bbc5814ff9d8b1f0fc366263d5b2a20",
+    "semantic_hash": "3bbc5814ff9d8b1f0fc366263d5b2a20"
+  },
+  ".agent/rules/climbing-coach.md": {
+    "mtime": 1795806549.9888997,
+    "seen": 1796199242.0107477,
+    "ast_hash": "dfda80476f0172d1b5eb382249ff6431",
+    "semantic_hash": "dfda80476f0172d1b5eb382249ff6431"
+  },
+  "biblioteca/GUIA_LECTURA.md": {
+    "mtime": 1795811044.505498,
+    "seen": 1796199242.010749,
+    "ast_hash": "eb3a6953855417bcb0e5c8d905799f11",
+    "semantic_hash": "eb3a6953855417bcb0e5c8d905799f11"
+  },
+  "biblioteca/libros/book_01_climbing_bible_technical.md": {
+    "mtime": 1795806667.4376607,
+    "seen": 1796199242.0107508,
+    "ast_hash": "5ab6e90f83d75ae5d43de9be5663d4d5",
+    "semantic_hash": "5ab6e90f83d75ae5d43de9be5663d4d5"
+  },
+  "biblioteca/libros/book_02_beastmaking.md": {
+    "mtime": 1795806642.6787143,
+    "seen": 1796199242.0107522,
+    "ast_hash": "392db66ab60b1b1b9e8ce861f2042303",
+    "semantic_hash": "392db66ab60b1b1b9e8ce861f2042303"
+  },
+  "biblioteca/libros/book_03_climbing_bible_practical.md": {
+    "mtime": 1795806668.2605486,
+    "seen": 1796199242.0107539,
+    "ast_hash": "2262cfc8c39cc1d35c33e96a0d386bc5",
+    "semantic_hash": "2262cfc8c39cc1d35c33e96a0d386bc5"
+  },
+  "biblioteca/libros/book_04_science_of_climbing.md": {
+    "mtime": 1795806643.5783014,
+    "seen": 1796199242.0107553,
+    "ast_hash": "d466b56b102ccebd26c23ce2cff01bef",
+    "semantic_hash": "d466b56b102ccebd26c23ce2cff01bef"
+  },
+  "biblioteca/libros/book_05_training_for_climbing.md": {
+    "mtime": 1795806686.3449461,
+    "seen": 1796199242.010757,
+    "ast_hash": "493728fef1f1ed77d1baeef654534e47",
+    "semantic_hash": "493728fef1f1ed77d1baeef654534e47"
+  },
+  "biblioteca/libros/book_06_rock_warriors_way.md": {
+    "mtime": 1795806668.8649042,
+    "seen": 1796199242.0107584,
+    "ast_hash": "9a126fb0e36306947e95583122f7c51e",
+    "semantic_hash": "9a126fb0e36306947e95583122f7c51e"
+  },
+  "biblioteca/libros/book_07_new_alpinism.md": {
+    "mtime": 1795806687.2521102,
+    "seen": 1796199242.0107596,
+    "ast_hash": "cbdfc534eb094ccda7e6a369af60559e",
+    "semantic_hash": "cbdfc534eb094ccda7e6a369af60559e"
+  },
+  "biblioteca/libros/book_08_self_coached_climber.md": {
+    "mtime": 1795806669.581398,
+    "seen": 1796199242.0107615,
+    "ast_hash": "92ccd4b46b7fa5c0226ab04fbc482e26",
+    "semantic_hash": "92ccd4b46b7fa5c0226ab04fbc482e26"
+  },
+  "dashboard/index.html": {
+    "mtime": 1795806565.8554375,
+    "seen": 1796199242.010763,
+    "ast_hash": "8f2582777aad8ccde7d42c965660ef6e",
+    "semantic_hash": "8f2582777aad8ccde7d42c965660ef6e"
+  },
+  "mobile-app/index.html": {
+    "mtime": 1795971042.992741,
+    "seen": 1796199242.0107646,
+    "ast_hash": "a0c8b87726aa3d1cbe0e38b33e48be92",
+    "semantic_hash": "a0c8b87726aa3d1cbe0e38b33e48be92"
+  },
+  "training/plan.md": {
+    "mtime": 1795811852.8076735,
+    "seen": 1796199242.010766,
+    "ast_hash": "4e380260afde7dcc0becb1d71a727026",
+    "semantic_hash": "4e380260afde7dcc0becb1d71a727026"
+  }
+}

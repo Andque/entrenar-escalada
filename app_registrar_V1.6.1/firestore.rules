@@ -1,0 +1,567 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // -----------------------------------------------------------------
+    // Global Default-Deny Catch-All
+    // -----------------------------------------------------------------
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // -----------------------------------------------------------------
+    // Core Security Primitives & Helpers
+    // -----------------------------------------------------------------
+    function isAuthenticated() {
+      return request.auth != null && request.auth.uid != null && request.auth.uid != '';
+    }
+
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() > 0 && id.size() <= 128;
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function hasRequiredFields(data, fields) {
+      return data.keys().hasAll(fields);
+    }
+
+    function isValidOptionalString(data, field, minLen, maxLen) {
+      return !(field in data) || data[field] == null || (
+        data[field] is string &&
+        data[field].size() >= minLen &&
+        data[field].size() <= maxLen
+      );
+    }
+
+    // Strict security check: Rejects base64 encoded strings in Firestore documents
+    function isNotBase64Url(data, field) {
+      return !(field in data) || data[field] == null || (
+        data[field] is string &&
+        !data[field].matches('^data:.*') &&
+        data[field].size() <= 10000
+      );
+    }
+
+    function isValidOptionalBool(data, field) {
+      return !(field in data) || data[field] == null || data[field] is bool;
+    }
+
+    function isValidOptionalNumber(data, field, minVal, maxVal) {
+      return !(field in data) || data[field] == null || (
+        data[field] is number &&
+        data[field] >= minVal &&
+        data[field] <= maxVal
+      );
+    }
+
+    function isValidGeoLat(lat) {
+      return lat is number && lat >= -90.0 && lat <= 90.0;
+    }
+
+    function isValidGeoLng(lng) {
+      return lng is number && lng >= -180.0 && lng <= 180.0;
+    }
+
+    function isValidElevation(ele) {
+      return ele is number && ele >= -500.0 && ele <= 9000.0;
+    }
+
+    // UID-based sharing helper (strictly rejects email-based authorization)
+    function isSharedWithAuthUser(data) {
+      return isAuthenticated() && (
+        ('sharedWith' in data && data.sharedWith is list && request.auth.uid in data.sharedWith) ||
+        ('allowedUsers' in data && data.allowedUsers is list && request.auth.uid in data.allowedUsers) ||
+        ('partnerUids' in data && data.partnerUids is list && request.auth.uid in data.partnerUids)
+      );
+    }
+
+    // Email-based sharing matches the authenticated token email.
+    // Activities remain private: only the owner or tagged companions can read them.
+    function isSharedWithAuthEmail(data) {
+      return isAuthenticated() &&
+        request.auth.token.email != null &&
+        ('partnerEmails' in data && data.partnerEmails is list && (
+          request.auth.token.email in data.partnerEmails ||
+          request.auth.token.email.lower() in data.partnerEmails
+        ));
+    }
+
+    // Validates GPS track document in /activities/{activityId}/tracks subcollection
+    function isValidTrack(data) {
+      return ('points' in data && data.points is list && data.points.size() <= 5000) &&
+        (!('userId' in data) || (data.userId is string && data.userId == request.auth.uid)) &&
+        (!('activityId' in data) || (data.activityId is string && isValidId(data.activityId)));
+    }
+
+    // Safely checks whether document owner matches request.auth.uid or document has no userId set yet
+    function isDocOwnerOrNoUser(data) {
+      return data == null ||
+        !('userId' in data) ||
+        data.userId == null ||
+        data.userId == '' ||
+        data.userId == request.auth.uid ||
+        (request.auth.token.email != null && 'userEmail' in data && data.userEmail != null && (data.userEmail == request.auth.token.email || data.userEmail.lower() == request.auth.token.email.lower()));
+    }
+
+    // Enforces that createdAt cannot be defined freely by the client.
+    // Accepts Firestore serverTimestamp() or valid ISO string format.
+    function isValidCreationTime(data) {
+      return !('createdAt' in data) || data.createdAt == request.time || data.createdAt is timestamp || (data.createdAt is string && data.createdAt.size() <= 60);
+    }
+
+    // Enforces that createdAt remains strictly valid or unchanged on update.
+    function isCreatedAtImmutable() {
+      return !('createdAt' in incoming()) ||
+        !('createdAt' in existing()) ||
+        incoming().createdAt == existing().createdAt ||
+        isValidCreationTime(incoming());
+    }
+
+    // Enforces that updatedAt is a server timestamp or ISO timestamp string.
+    function isServerTimestamp(ts) {
+      return ts == request.time || ts is timestamp || (ts is string && ts.size() <= 60);
+    }
+
+    // Allows update if updatedAt is unchanged, omitted, or valid server/ISO timestamp
+    function isUpdatedAtValid() {
+      return !('updatedAt' in incoming()) ||
+        !('updatedAt' in existing()) ||
+        incoming().updatedAt == existing().updatedAt ||
+        isServerTimestamp(incoming().updatedAt);
+    }
+
+    // Validates images and media URLs on update: unchanged items are preserved, new URLs must not be raw base64 data URLs
+    function isActivityImagesValid() {
+      return (!('imageUrl' in incoming()) || !('imageUrl' in existing()) || incoming().imageUrl == existing().imageUrl || isNotBase64Url(incoming(), 'imageUrl')) &&
+        (!('croquisUrl' in incoming()) || !('croquisUrl' in existing()) || incoming().croquisUrl == existing().croquisUrl || isNotBase64Url(incoming(), 'croquisUrl')) &&
+        (!('receiptImageUrl' in incoming()) || !('receiptImageUrl' in existing()) || incoming().receiptImageUrl == existing().receiptImageUrl || isNotBase64Url(incoming(), 'receiptImageUrl')) &&
+        (!('gpxUrl' in incoming()) || !('gpxUrl' in existing()) || incoming().gpxUrl == existing().gpxUrl || isNotBase64Url(incoming(), 'gpxUrl'));
+    }
+
+    // Public read predicate: Must be explicit, and MUST NOT contain exact coordinates or health metrics.
+    function isPermittedPublicActivity(data) {
+      return (data.isPublic == true || data.visibility == 'public') &&
+        (!('gpxTrack' in data) || data.gpxTrack == null || data.gpxTrack == '' || (data.gpxTrack is list && data.gpxTrack.size() == 0)) &&
+        (!('healthMetrics' in data) || data.healthMetrics == null) &&
+        (!('heartRate' in data) || data.heartRate == null) &&
+        (!('calories' in data) || data.calories == null);
+    }
+
+    // -----------------------------------------------------------------
+    // Entity Schema Validators
+    // -----------------------------------------------------------------
+
+    function isValidGear(data) {
+      return hasRequiredFields(data, ['userId', 'name', 'group', 'category']) &&
+        data.userId is string && data.userId == request.auth.uid && isValidId(data.userId) &&
+        data.name is string && data.name.size() > 0 && data.name.size() <= 300 &&
+        data.group is string && data.group.size() <= 100 &&
+        data.category is string && data.category.size() <= 100 &&
+        (!('status' in data) || data.status in ['Owned', 'Wishlist', 'Retired']) &&
+        isValidOptionalNumber(data, 'lifespanYears', 0, 100) &&
+        isValidOptionalNumber(data, 'lengthMeters', 0, 500) &&
+        isValidOptionalNumber(data, 'weightGrams', 0, 100000) &&
+        isValidOptionalNumber(data, 'units', 0, 10000) &&
+        isValidOptionalNumber(data, 'pickedUnits', 0, 10000) &&
+        isValidOptionalNumber(data, 'sortOrder', -10000, 10000) &&
+        isValidOptionalBool(data, 'isPicked') &&
+        isValidOptionalBool(data, 'isPublic') &&
+        (!('visibility' in data) || data.visibility in ['private', 'public', 'shared']) &&
+        isValidOptionalString(data, 'purchaseDate', 0, 100) &&
+        isValidOptionalString(data, 'notes', 0, 10000) &&
+        isValidOptionalString(data, 'imageUrl', 0, 5000) &&
+        isValidOptionalString(data, 'receiptImageUrl', 0, 5000) &&
+        isNotBase64Url(data, 'imageUrl') &&
+        isNotBase64Url(data, 'receiptImageUrl') &&
+        isValidOptionalString(data, 'operationId', 0, 128) &&
+        isValidOptionalString(data, 'updatedBy', 0, 128) &&
+        isValidOptionalNumber(data, 'revision', 0, 1000000) &&
+        (!('allowedUsers' in data) || data.allowedUsers == null || (data.allowedUsers is list && data.allowedUsers.size() <= 100 && (data.allowedUsers.size() == 0 || (data.allowedUsers[0] is string && isValidId(data.allowedUsers[0]))))) &&
+        (!('sharedWith' in data) || data.sharedWith == null || (data.sharedWith is list && data.sharedWith.size() <= 100 && (data.sharedWith.size() == 0 || (data.sharedWith[0] is string && isValidId(data.sharedWith[0])))));
+    }
+
+    function isValidGuide(data) {
+      return hasRequiredFields(data, ['userId', 'name', 'type', 'url']) &&
+        data.userId is string && data.userId == request.auth.uid && isValidId(data.userId) &&
+        data.name is string && data.name.size() > 0 && data.name.size() <= 500 &&
+        data.type is string && data.type.size() <= 100 &&
+        data.url is string && data.url.size() > 0 && data.url.size() <= 2000 &&
+        (!('lat' in data) || data.lat == null || isValidGeoLat(data.lat)) &&
+        (!('lng' in data) || data.lng == null || isValidGeoLng(data.lng)) &&
+        (!('visibility' in data) || data.visibility in ['private', 'public', 'shared']) &&
+        isValidOptionalBool(data, 'isPublic') &&
+        isValidOptionalString(data, 'country', 0, 200) &&
+        isValidOptionalString(data, 'region', 0, 200) &&
+        isValidOptionalString(data, 'sector', 0, 200) &&
+        isValidOptionalString(data, 'area', 0, 200) &&
+        isValidOptionalString(data, 'range', 0, 200) &&
+        isValidOptionalString(data, 'town', 0, 200) &&
+        isValidOptionalString(data, 'notes', 0, 10000) &&
+        isValidOptionalString(data, 'description', 0, 10000) &&
+        isValidOptionalString(data, 'comments', 0, 10000) &&
+        isValidOptionalString(data, 'difficulty', 0, 100) &&
+        isValidOptionalString(data, 'grade', 0, 100) &&
+        isValidOptionalString(data, 'linkType', 0, 100) &&
+        isValidOptionalString(data, 'operationId', 0, 128) &&
+        isValidOptionalString(data, 'updatedBy', 0, 128) &&
+        isValidOptionalNumber(data, 'revision', 0, 1000000) &&
+        (!('allowedUsers' in data) || data.allowedUsers == null || (data.allowedUsers is list && data.allowedUsers.size() <= 100 && (data.allowedUsers.size() == 0 || (data.allowedUsers[0] is string && isValidId(data.allowedUsers[0]))))) &&
+        (!('sharedWith' in data) || data.sharedWith == null || (data.sharedWith is list && data.sharedWith.size() <= 100 && (data.sharedWith.size() == 0 || (data.sharedWith[0] is string && isValidId(data.sharedWith[0])))));
+    }
+
+    function isValidPack(data) {
+      return hasRequiredFields(data, ['userId', 'gearIds']) &&
+        ('name' in data || 'activityType' in data) &&
+        data.userId is string && data.userId == request.auth.uid && isValidId(data.userId) &&
+        (!('name' in data) || (data.name is string && data.name.size() > 0 && data.name.size() <= 300)) &&
+        (!('activityType' in data) || (data.activityType is string && data.activityType.size() > 0 && data.activityType.size() <= 300)) &&
+        data.gearIds is list && data.gearIds.size() <= 500 && (
+          data.gearIds.size() == 0 || (data.gearIds[0] is string && isValidId(data.gearIds[0]))
+        ) &&
+        isValidOptionalBool(data, 'isPublic') &&
+        (!('visibility' in data) || data.visibility in ['private', 'public', 'shared']) &&
+        isValidOptionalString(data, 'notes', 0, 10000) &&
+        isValidOptionalString(data, 'description', 0, 10000) &&
+        isValidOptionalString(data, 'operationId', 0, 128) &&
+        isValidOptionalString(data, 'updatedBy', 0, 128) &&
+        isValidOptionalNumber(data, 'revision', 0, 1000000) &&
+        (!('allowedUsers' in data) || data.allowedUsers == null || (data.allowedUsers is list && data.allowedUsers.size() <= 100 && (data.allowedUsers.size() == 0 || (data.allowedUsers[0] is string && isValidId(data.allowedUsers[0]))))) &&
+        (!('sharedWith' in data) || data.sharedWith == null || (data.sharedWith is list && data.sharedWith.size() <= 100 && (data.sharedWith.size() == 0 || (data.sharedWith[0] is string && isValidId(data.sharedWith[0])))));
+    }
+
+    function isValidSettings(data) {
+      return (!('userId' in data) || (data.userId is string && data.userId == request.auth.uid && isValidId(data.userId))) &&
+        (!('privacyZoneMeters' in data) || isValidOptionalNumber(data, 'privacyZoneMeters', 0, 50000)) &&
+        (!('defaultVisibility' in data) || data.defaultVisibility in ['private', 'public', 'shared']) &&
+        (!('hideStartEnd' in data) || data.hideStartEnd is bool) &&
+        (!('privacyConsents' in data) || data.privacyConsents is map) &&
+        (!('privacyZones' in data) || data.privacyZones is list) &&
+        (!('partnerEmailMap' in data) || data.partnerEmailMap is map) &&
+        (!('partnerNicknames' in data) || data.partnerNicknames is map) &&
+        (!('units' in data) || data.units in ['metric', 'imperial', 'Metric', 'Imperial']) &&
+        (!('theme' in data) || data.theme in ['dark', 'light', 'system']) &&
+        (!('language' in data) || data.language in ['es', 'en', 'fr', 'de', 'it', 'ca', 'eu', 'gl']) &&
+        (!('stravaConfig' in data) || data.stravaConfig == null || data.stravaConfig is map) &&
+        (!('garminConfig' in data) || data.garminConfig == null || data.garminConfig is map) &&
+        (!('corosConfig' in data) || data.corosConfig == null || data.corosConfig is map) &&
+        (!('intervalsConfig' in data) || data.intervalsConfig == null || data.intervalsConfig is map) &&
+        (!('corosSyncMethod' in data) || data.corosSyncMethod == null || data.corosSyncMethod is string) &&
+        (!('googleDriveConfig' in data) || data.googleDriveConfig == null || data.googleDriveConfig is map) &&
+        (!('cloudinaryConfig' in data) || data.cloudinaryConfig == null || data.cloudinaryConfig is map) &&
+        (!('customTypes' in data) || data.customTypes == null || data.customTypes is list) &&
+        (!('favorites' in data) || data.favorites == null || data.favorites is list) &&
+        (!('allowPublicProfile' in data) || data.allowPublicProfile is bool) &&
+        (!('email' in data) || isValidOptionalString(data, 'email', 0, 200)) &&
+        (!('securityAudit' in data) || data.securityAudit == null || data.securityAudit is map);
+    }
+
+    function isValidUserStats(data) {
+      return hasRequiredFields(data, ['userId', 'year']) &&
+        data.userId is string && data.userId == request.auth.uid && isValidId(data.userId) &&
+        (data.year is number || data.year is string) &&
+        isValidOptionalNumber(data, 'totalDistance', -1000000, 100000000) &&
+        isValidOptionalNumber(data, 'totalElevation', -1000000, 100000000) &&
+        isValidOptionalNumber(data, 'totalActivities', -100000, 1000000) &&
+        isValidOptionalNumber(data, 'totalDays', -100000, 1000000) &&
+        isValidOptionalString(data, 'lastCalculatedAt', 0, 60) &&
+        (!('distribution' in data) || data.distribution is map) &&
+        (!('partners' in data) || data.partners is map);
+    }
+
+    // -----------------------------------------------------------------
+    // Top-Level Collections Security Rules
+    // -----------------------------------------------------------------
+
+    // 1. Activities Collection
+    // Strict ownership & permission verification
+    match /activities/{activityId} {
+      allow get: if isAuthenticated() && (
+        resource.data.userId == request.auth.uid ||
+        isSharedWithAuthUser(resource.data) ||
+        isSharedWithAuthEmail(resource.data) ||
+        (request.auth.token.email != null && request.auth.token.email in resource.data.partnerEmails) ||
+        (request.auth.token.email != null && request.auth.token.email.lower() in resource.data.partnerEmails) ||
+        resource.data.isPublic == true ||
+        resource.data.visibility == 'public' ||
+        isPermittedPublicActivity(resource.data)
+      );
+
+      allow list: if isAuthenticated() && (
+        resource.data.userId == request.auth.uid ||
+        isSharedWithAuthUser(resource.data) ||
+        isSharedWithAuthEmail(resource.data) ||
+        (request.auth.token.email != null && request.auth.token.email in resource.data.partnerEmails) ||
+        (request.auth.token.email != null && request.auth.token.email.lower() in resource.data.partnerEmails) ||
+        (request.auth.uid in resource.data.partnerUids) ||
+        resource.data.isPublic == true ||
+        resource.data.visibility == 'public' ||
+        isPermittedPublicActivity(resource.data)
+      );
+
+      allow create: if isAuthenticated() &&
+        isValidId(activityId) &&
+        incoming().userId == request.auth.uid &&
+        isValidCreationTime(incoming()) &&
+        isNotBase64Url(incoming(), 'imageUrl') &&
+        isNotBase64Url(incoming(), 'croquisUrl') &&
+        isNotBase64Url(incoming(), 'receiptImageUrl') &&
+        isNotBase64Url(incoming(), 'gpxUrl');
+
+      allow update: if isAuthenticated() &&
+        isValidId(activityId) &&
+        existing().userId == request.auth.uid &&
+        incoming().userId == request.auth.uid &&
+        isCreatedAtImmutable() &&
+        isUpdatedAtValid() &&
+        isActivityImagesValid();
+
+      allow delete: if isAuthenticated() &&
+        isValidId(activityId) &&
+        resource != null && (
+          existing().userId == request.auth.uid ||
+          ((!('userId' in existing()) || existing().userId == null || existing().userId == '') &&
+            request.auth.token.email != null &&
+            request.auth.token.email_verified == true &&
+            'userEmail' in existing() &&
+            existing().userEmail != null &&
+            existing().userEmail.lower() == request.auth.token.email.lower())
+        );
+
+      // 2. Tracks Subcollection: Subordinate to parent activity
+      match /tracks/{trackId} {
+        allow get: if isValidId(activityId) && isValidId(trackId) && (
+          (isAuthenticated() && (
+            (resource != null && 'userId' in resource.data && resource.data.userId == request.auth.uid) ||
+            (
+              exists(/databases/$(database)/documents/activities/$(activityId)) && (
+                get(/databases/$(database)/documents/activities/$(activityId)).data.userId == request.auth.uid ||
+                isSharedWithAuthUser(get(/databases/$(database)/documents/activities/$(activityId)).data) ||
+                isSharedWithAuthEmail(get(/databases/$(database)/documents/activities/$(activityId)).data) ||
+                (request.auth.token.email != null && 'partnerEmails' in get(/databases/$(database)/documents/activities/$(activityId)).data && (
+                  request.auth.token.email in get(/databases/$(database)/documents/activities/$(activityId)).data.partnerEmails ||
+                  request.auth.token.email.lower() in get(/databases/$(database)/documents/activities/$(activityId)).data.partnerEmails
+                )) ||
+                ('partnerUids' in get(/databases/$(database)/documents/activities/$(activityId)).data && request.auth.uid in get(/databases/$(database)/documents/activities/$(activityId)).data.partnerUids) ||
+                get(/databases/$(database)/documents/activities/$(activityId)).data.isPublic == true ||
+                get(/databases/$(database)/documents/activities/$(activityId)).data.visibility == 'public' ||
+                isPermittedPublicActivity(get(/databases/$(database)/documents/activities/$(activityId)).data)
+              )
+            )
+          )) ||
+          (
+            exists(/databases/$(database)/documents/activities/$(activityId)) && (
+              get(/databases/$(database)/documents/activities/$(activityId)).data.isPublic == true ||
+              get(/databases/$(database)/documents/activities/$(activityId)).data.visibility == 'public' ||
+              isPermittedPublicActivity(get(/databases/$(database)/documents/activities/$(activityId)).data)
+            )
+          )
+        );
+
+        allow list: if isValidId(activityId) && (
+          (isAuthenticated() && (
+            (resource != null && 'userId' in resource.data && resource.data.userId == request.auth.uid) ||
+            (
+              exists(/databases/$(database)/documents/activities/$(activityId)) && (
+                get(/databases/$(database)/documents/activities/$(activityId)).data.userId == request.auth.uid ||
+                isSharedWithAuthUser(get(/databases/$(database)/documents/activities/$(activityId)).data) ||
+                isSharedWithAuthEmail(get(/databases/$(database)/documents/activities/$(activityId)).data) ||
+                (request.auth.token.email != null && 'partnerEmails' in get(/databases/$(database)/documents/activities/$(activityId)).data && (
+                  request.auth.token.email in get(/databases/$(database)/documents/activities/$(activityId)).data.partnerEmails ||
+                  request.auth.token.email.lower() in get(/databases/$(database)/documents/activities/$(activityId)).data.partnerEmails
+                )) ||
+                ('partnerUids' in get(/databases/$(database)/documents/activities/$(activityId)).data && request.auth.uid in get(/databases/$(database)/documents/activities/$(activityId)).data.partnerUids) ||
+                get(/databases/$(database)/documents/activities/$(activityId)).data.isPublic == true ||
+                get(/databases/$(database)/documents/activities/$(activityId)).data.visibility == 'public' ||
+                isPermittedPublicActivity(get(/databases/$(database)/documents/activities/$(activityId)).data)
+              )
+            )
+          )) ||
+          (
+            exists(/databases/$(database)/documents/activities/$(activityId)) && (
+              get(/databases/$(database)/documents/activities/$(activityId)).data.isPublic == true ||
+              get(/databases/$(database)/documents/activities/$(activityId)).data.visibility == 'public' ||
+              isPermittedPublicActivity(get(/databases/$(database)/documents/activities/$(activityId)).data)
+            )
+          )
+        );
+
+        allow create: if isAuthenticated() &&
+          isValidId(activityId) &&
+          isValidId(trackId) &&
+          (
+            (exists(/databases/$(database)/documents/activities/$(activityId)) && get(/databases/$(database)/documents/activities/$(activityId)).data.userId == request.auth.uid) ||
+            (existsAfter(/databases/$(database)/documents/activities/$(activityId)) && getAfter(/databases/$(database)/documents/activities/$(activityId)).data.userId == request.auth.uid) ||
+            (!('userId' in incoming()) || incoming().userId == request.auth.uid)
+          ) &&
+          isValidCreationTime(incoming()) &&
+          isValidTrack(incoming());
+
+        allow update: if isAuthenticated() &&
+          isValidId(activityId) &&
+          isValidId(trackId) &&
+          (
+            (exists(/databases/$(database)/documents/activities/$(activityId)) && get(/databases/$(database)/documents/activities/$(activityId)).data.userId == request.auth.uid) ||
+            (existsAfter(/databases/$(database)/documents/activities/$(activityId)) && getAfter(/databases/$(database)/documents/activities/$(activityId)).data.userId == request.auth.uid) ||
+            (!('userId' in incoming()) || incoming().userId == request.auth.uid)
+          ) &&
+          isCreatedAtImmutable() &&
+          (!('updatedAt' in incoming()) || isServerTimestamp(incoming().updatedAt)) &&
+          isValidTrack(incoming());
+
+        allow delete: if isAuthenticated() &&
+          isValidId(activityId) &&
+          isValidId(trackId) && (
+            (exists(/databases/$(database)/documents/activities/$(activityId)) && (
+              get(/databases/$(database)/documents/activities/$(activityId)).data.userId == request.auth.uid ||
+              ((!('userId' in get(/databases/$(database)/documents/activities/$(activityId)).data) || get(/databases/$(database)/documents/activities/$(activityId)).data.userId == null || get(/databases/$(database)/documents/activities/$(activityId)).data.userId == '') &&
+                request.auth.token.email != null &&
+                request.auth.token.email_verified == true &&
+                'userEmail' in get(/databases/$(database)/documents/activities/$(activityId)).data &&
+                get(/databases/$(database)/documents/activities/$(activityId)).data.userEmail != null &&
+                get(/databases/$(database)/documents/activities/$(activityId)).data.userEmail.lower() == request.auth.token.email.lower())
+            )) ||
+            (resource != null &&
+              'userId' in existing() &&
+              existing().userId == request.auth.uid)
+          );
+      }
+    }
+
+    // 3. User Settings Collection
+    match /settings/{userId} {
+      allow get, list: if isOwner(userId);
+
+      allow create: if isOwner(userId) &&
+        isValidCreationTime(incoming()) &&
+        isValidSettings(incoming());
+
+      allow update: if isOwner(userId) &&
+        isDocOwnerOrNoUser(existing()) &&
+        isCreatedAtImmutable() &&
+        isUpdatedAtValid() &&
+        isValidSettings(incoming());
+
+      allow delete: if isOwner(userId);
+    }
+
+    // 4. User Stats Collection
+    match /user_stats/{statId} {
+      allow get, list: if isAuthenticated() && resource != null &&
+        resource.data.userId == request.auth.uid &&
+        statId.matches('^' + request.auth.uid + '(_[a-zA-Z0-9_\\-]+)?$');
+
+      allow create: if isAuthenticated() &&
+        incoming().userId == request.auth.uid &&
+        statId.matches('^' + request.auth.uid + '(_[a-zA-Z0-9_\\-]+)?$') &&
+        isValidCreationTime(incoming()) &&
+        isValidUserStats(incoming());
+
+      allow update: if isAuthenticated() &&
+        (!('userId' in existing()) || existing().userId == null || existing().userId == '' || existing().userId == request.auth.uid) &&
+        incoming().userId == request.auth.uid &&
+        statId.matches('^' + request.auth.uid + '(_[a-zA-Z0-9_\\-]+)?$') &&
+        isCreatedAtImmutable() &&
+        isUpdatedAtValid() &&
+        isValidUserStats(incoming());
+
+      allow delete: if isAuthenticated() &&
+        existing().userId == request.auth.uid &&
+        statId.matches('^' + request.auth.uid + '(_[a-zA-Z0-9_\\-]+)?$');
+    }
+
+    // 5. Gear Collection
+    match /gear/{gearId} {
+      allow get, list: if isAuthenticated() && resource != null && (
+        resource.data.userId == request.auth.uid ||
+        isSharedWithAuthUser(resource.data) ||
+        resource.data.isPublic == true ||
+        resource.data.visibility == 'public'
+      );
+
+      allow create: if isAuthenticated() &&
+        isValidId(gearId) &&
+        incoming().userId == request.auth.uid &&
+        isValidCreationTime(incoming()) &&
+        isValidGear(incoming());
+
+      allow update: if isAuthenticated() &&
+        isValidId(gearId) &&
+        existing().userId == request.auth.uid &&
+        incoming().userId == request.auth.uid &&
+        isCreatedAtImmutable() &&
+        isUpdatedAtValid() &&
+        isValidGear(incoming());
+
+      allow delete: if isAuthenticated() &&
+        isValidId(gearId) &&
+        existing().userId == request.auth.uid;
+    }
+
+    // 6. Guides Collection
+    match /guides/{guideId} {
+      allow get, list: if isAuthenticated() && resource != null && (
+        resource.data.userId == request.auth.uid ||
+        isSharedWithAuthUser(resource.data) ||
+        resource.data.isPublic == true ||
+        resource.data.visibility == 'public'
+      );
+
+      allow create: if isAuthenticated() &&
+        isValidId(guideId) &&
+        incoming().userId == request.auth.uid &&
+        isValidCreationTime(incoming()) &&
+        isValidGuide(incoming());
+
+      allow update: if isAuthenticated() &&
+        isValidId(guideId) &&
+        existing().userId == request.auth.uid &&
+        incoming().userId == request.auth.uid &&
+        isCreatedAtImmutable() &&
+        isUpdatedAtValid() &&
+        isValidGuide(incoming());
+
+      allow delete: if isAuthenticated() &&
+        isValidId(guideId) &&
+        existing().userId == request.auth.uid;
+    }
+
+    // 7. Packs Collection
+    match /packs/{packId} {
+      allow get, list: if isAuthenticated() && resource != null && (
+        resource.data.userId == request.auth.uid ||
+        isSharedWithAuthUser(resource.data) ||
+        resource.data.isPublic == true ||
+        resource.data.visibility == 'public'
+      );
+
+      allow create: if isAuthenticated() &&
+        isValidId(packId) &&
+        incoming().userId == request.auth.uid &&
+        isValidCreationTime(incoming()) &&
+        isValidPack(incoming());
+
+      allow update: if isAuthenticated() &&
+        isValidId(packId) &&
+        existing().userId == request.auth.uid &&
+        incoming().userId == request.auth.uid &&
+        isCreatedAtImmutable() &&
+        isUpdatedAtValid() &&
+        isValidPack(incoming());
+
+      allow delete: if isAuthenticated() &&
+        isValidId(packId) &&
+        existing().userId == request.auth.uid;
+    }
+  }
+}

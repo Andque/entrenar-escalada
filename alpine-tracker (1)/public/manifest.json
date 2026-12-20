@@ -1,0 +1,15 @@
+{
+  "name": "SummitLog - Mountain & Outdoor Tracker",
+  "short_name": "SummitLog",
+  "description": "A comprehensive activity logger for climbing, mountaineering, and outdoor sports with map integration and statistics.",
+  "start_url": "/",
+  "id": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#1B4989",
+  "theme_color": "#1B4989",
+  "lang": "es",
+  "dir": "ltr",
+  "scope": "/",
+  "categories": ["sports", "fitness", "health", "navigation"]
+}

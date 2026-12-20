@@ -1,0 +1,18 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Alpine Tracker</string>
+    <string name="title_activity_main">Alpine Tracker</string>
+    <string name="package_name">com.alpinetracker.app</string>
+    <string name="custom_url_scheme">com.alpinetracker.app</string>
+    <string name="server_client_id">491308593467-3k8ogv1ntlkpio56j01l4196867tigns.apps.googleusercontent.com</string>
+    <string name="privacy_policy_url">https://alpinetracker.app/privacy-policy</string>
+    <string name="account_deletion_url">https://alpinetracker.app/delete-account</string>
+    <string name="app_description">Registro de actividades de montaña, escalada, senderismo, esquí y deportes outdoor con GPS, mapas topográficos y perfiles de elevación.</string>
+    <string name="app_version">1.6.4</string>
+    <string name="developer_name">Alpine Tracker Team</string>
+    <!-- Location permission rationales (Google Play Policy compliance) -->
+    <string name="location_fine_rationale">Alpine Tracker requiere acceso a la ubicación precisa para trazar y registrar la ruta GPS en actividades de montaña (alpinismo, escalada, senderismo, esquí), calcular distancia y desnivel, y mostrar la posición en el mapa topográfico.</string>
+    <string name="location_coarse_rationale">Alpine Tracker utiliza la ubicación aproximada como alternativa para ubicar la zona montañosa general y consultar las condiciones meteorológicas regionales.</string>
+    <string name="health_connect_rationale">Alpine Tracker se sincroniza con Health Connect únicamente cuando solicitas importar o exportar tus sesiones deportivas, frecuencia cardíaca o elevación acumulada hacia o desde tus dispositivos de fitness.</string>
+</resources>
+

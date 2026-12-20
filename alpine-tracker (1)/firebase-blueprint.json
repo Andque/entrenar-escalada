@@ -1,0 +1,193 @@
+{
+  "entities": {
+    "Activity": {
+      "title": "Activity",
+      "description": "A mountain activity, either logged or planned.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "The UID of the user who owns this activity." },
+        "name": { "type": "string", "description": "The name of the route or activity." },
+        "date": { "type": "string", "description": "The date of the activity." },
+        "endDate": { "type": "string", "description": "The end date of the activity." },
+        "type": { "type": "string", "enum": ["Alpine", "Climb", "Hike", "Bouldering", "Ski", "Other", "TrailRunning", "MTB", "ViaFerrata", "Snowshoe", "IceClimbing", "Mountaineering"] },
+        "status": { "type": "string", "enum": ["Logged", "Planned"] },
+        "partners": { "type": "string" },
+        "ropePartners": { "type": "string" },
+        "partnerUids": { "type": "array", "items": { "type": "string" } },
+        "comment": { "type": "string" },
+        "comments": { "type": "string" },
+        "climbingStyles": { "type": "array", "items": { "type": "string" } },
+        "imageUrl": { "type": "string" },
+        "croquisUrl": { "type": "string" },
+        "referenceUrl": { "type": "string" },
+        "gearIds": { "type": "array", "items": { "type": "string" } },
+        "gpxTrack": { "type": "array", "items": { "type": "object" } },
+        "isMatada": { "type": "boolean" },
+        "matadaName": { "type": "string" },
+        "isPublic": { "type": "boolean" },
+        "visibility": { "type": "string", "enum": ["private", "public", "shared"] },
+        "allowedUsers": { "type": "array", "items": { "type": "string" } },
+        "sharedWith": { "type": "array", "items": { "type": "string" } },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "name", "type", "status"]
+    },
+    "Track": {
+      "title": "Track",
+      "description": "GPX coordinates and elevation points subordinate to an activity.",
+      "type": "object",
+      "properties": {
+        "points": { "type": "array", "items": { "type": "object" } },
+        "userId": { "type": "string" },
+        "activityId": { "type": "string" },
+        "totalDistance": { "type": "number" },
+        "totalElevation": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["points"]
+    },
+    "Settings": {
+      "title": "Settings",
+      "description": "Private user preferences and configuration.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "units": { "type": "string", "enum": ["metric", "imperial"] },
+        "theme": { "type": "string", "enum": ["dark", "light", "system"] },
+        "privacyZoneMeters": { "type": "number" },
+        "defaultVisibility": { "type": "string", "enum": ["private", "public", "shared"] },
+        "stravaConfig": { "type": "object" },
+        "garminConfig": { "type": "object" },
+        "corosConfig": { "type": "object" },
+        "intervalsConfig": { "type": "object" },
+        "corosSyncMethod": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      }
+    },
+    "UserStats": {
+      "title": "UserStats",
+      "description": "Aggregated user statistics per year.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "year": { "type": "number" },
+        "totalDistance": { "type": "number" },
+        "totalElevation": { "type": "number" },
+        "totalActivities": { "type": "number" },
+        "distribution": { "type": "object" },
+        "partners": { "type": "object" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "year"]
+    },
+    "Gear": {
+      "title": "Gear",
+      "description": "Climbing equipment and gear items.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "name": { "type": "string" },
+        "group": { "type": "string" },
+        "category": { "type": "string" },
+        "purchaseDate": { "type": "string" },
+        "lifespanYears": { "type": "number" },
+        "lengthMeters": { "type": "number" },
+        "notes": { "type": "string" },
+        "imageUrl": { "type": "string" },
+        "receiptImageUrl": { "type": "string" },
+        "isPicked": { "type": "boolean" },
+        "status": { "type": "string", "enum": ["Owned", "Wishlist", "Retired"] },
+        "sortOrder": { "type": "number" },
+        "units": { "type": "number" },
+        "pickedUnits": { "type": "number" },
+        "isPublic": { "type": "boolean" },
+        "visibility": { "type": "string", "enum": ["private", "public", "shared"] },
+        "allowedUsers": { "type": "array", "items": { "type": "string" } },
+        "sharedWith": { "type": "array", "items": { "type": "string" } },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "name", "group", "category"]
+    },
+    "Guide": {
+      "title": "Guide",
+      "description": "Climbing guides, topos, and links.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "name": { "type": "string" },
+        "type": { "type": "string" },
+        "country": { "type": "string" },
+        "region": { "type": "string" },
+        "sector": { "type": "string" },
+        "area": { "type": "string" },
+        "range": { "type": "string" },
+        "town": { "type": "string" },
+        "url": { "type": "string" },
+        "lat": { "type": "number" },
+        "lng": { "type": "number" },
+        "isPublic": { "type": "boolean" },
+        "visibility": { "type": "string", "enum": ["private", "public", "shared"] },
+        "allowedUsers": { "type": "array", "items": { "type": "string" } },
+        "sharedWith": { "type": "array", "items": { "type": "string" } },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "name", "type", "url"]
+    },
+    "Pack": {
+      "title": "Pack",
+      "description": "Curated gear collections for an activity or trip.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "name": { "type": "string" },
+        "activityType": { "type": "string" },
+        "gearIds": { "type": "array", "items": { "type": "string" } },
+        "notes": { "type": "string" },
+        "description": { "type": "string" },
+        "isPublic": { "type": "boolean" },
+        "visibility": { "type": "string", "enum": ["private", "public", "shared"] },
+        "allowedUsers": { "type": "array", "items": { "type": "string" } },
+        "sharedWith": { "type": "array", "items": { "type": "string" } },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "gearIds"]
+    }
+  },
+  "firestore": {
+    "/activities/{activityId}": {
+      "schema": "Activity",
+      "description": "User activities (private by default, owner-only write)."
+    },
+    "/activities/{activityId}/tracks/{trackId}": {
+      "schema": "Track",
+      "description": "GPX coordinates strictly owned by activity owner. Pre-existing activity required."
+    },
+    "/settings/{userId}": {
+      "schema": "Settings",
+      "description": "User private configuration, strictly owner-only."
+    },
+    "/user_stats/{statId}": {
+      "schema": "UserStats",
+      "description": "User statistics protected against prefix tampering."
+    },
+    "/gear/{gearId}": {
+      "schema": "Gear",
+      "description": "User climbing equipment, private by default."
+    },
+    "/guides/{guideId}": {
+      "schema": "Guide",
+      "description": "User guides and links, private by default."
+    },
+    "/packs/{packId}": {
+      "schema": "Pack",
+      "description": "User packs, private by default."
+    }
+  }
+}

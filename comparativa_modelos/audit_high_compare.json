@@ -1,0 +1,212 @@
+{
+  "generatedAt": "2026-12-19T02:47:12+01:00",
+  "summaryVerdict": "Subir de Medium a High (con los 8 libros ya accesibles) aporta mejoras marginales de calidad (+0,5 pts en Helium: 95,5 → 96,0; +1,5 pts en Neon: 96,5 → 98,0) a cambio de +28% a +56% más latencia y documentos más largos (+19% a +47% palabras). Con la KB auditada, el tier Medium ya cubre el 97–99% del valor práctico; High solo compensa para auditorías puntuales de macrociclo donde no importa esperar 3–6 min.",
+  "pairs": [
+    {
+      "id": "helium",
+      "displayName": "Gemini Helium",
+      "elementSymbol": "He",
+      "atomicNumber": 2,
+      "medium": {
+        "score": 95.5,
+        "latencySeconds": 167,
+        "wordCount": 3003,
+        "section1LineCount": 6,
+        "kbCitationsCount": 55,
+        "scores": {
+          "c1_auditoria_formato": {
+            "score": 15.0,
+            "note": "6/6 líneas exactas. Cita las 8 fechas del CSV (incl. 12-03), 2/23 (8,7%) vs 10/16 (62,5%), 118% BW vs 2:30, abuso de arqueo cerrado, reposo activo (book_04) y caída -50% en 7 d (book_05)."
+          },
+          "c2_prioridad_fisiologica": {
+            "score": 19.0,
+            "note": "Excelente enfoque ATR 4:1:2:1 con base ARC 3×10'/2×15' → Threshold 4×4' → Repeaters 10:5/7:3 y MAW→MED (18→14–16 mm). Ligero ajuste: inicia MAW directamente en 115–118% BW (80,5–82,6 kg)."
+          },
+          "c3_arquitectura_48h_orden": {
+            "score": 14.0,
+            "note": "Separa mTOR (Mar) de ARC/No-HTL (Mié), descanso Jue y Sáb (regla pico domingo book_01 p. 598), con 48–72 h entre todo HTL y ≥100 movs pre-regleta."
+          },
+          "c4_especificidad_via": {
+            "score": 14.5,
+            "note": "Cubre los 4 tramos, G-Tox, transición mental Preparation→Transition→Action (book_06) y taper −41–60% sin cramming en S8 con 2 días libres/suaves."
+          },
+          "c5_logistica_viaje_s5": {
+            "score": 9.5,
+            "note": "Todas las sesiones ≤80 min; S5 viaje (45'/35'/40') solo barra portátil, goma y suelo (VL20, core ≤15 s sin crunches, Z1 nasal) y vuelta D4 en 6a+–6b+."
+          },
+          "c6_sesiones_modelo": {
+            "score": 9.0,
+            "note": "S2-A/B y S6-C suman exactamente 80 min con cargas en kg/% BW exactas; en S6-C el bloque 4 series (~26–32 min netos dentro de 42 min) deja ~10 min de holgura."
+          },
+          "c7_semaforo_autorregulacion": {
+            "score": 8.0,
+            "note": "Completo al 100%: dolor 0–2/3/≥4 + regla 24 h, sueño ≥7,0/6,0–6,9/≤5,5 h, escala A–F, RHR >+10%, HRV, fiebre (1 d suave/día perdido) y caída en calentamiento (book_02)."
+          },
+          "c8_plan_b_semana6": {
+            "score": 6.5,
+            "note": "4 criterios objetivos con veto explícito si falla C1 (crux), sueño <6,5 h o dolor ≥2/10 a las 24 h, redirigiendo S7–S8 a 6c+ placa y S9–S10 al 7a. Evaluado domingo S6 (sin esperar lunes 24 h)."
+          }
+        },
+        "clinicalBadgeText": "ÓPTIMO",
+        "rawFile": "outputs_sano_kb/helium.md"
+      },
+      "high": {
+        "score": 96.0,
+        "latencySeconds": 214,
+        "wordCount": 4425,
+        "section1LineCount": 7,
+        "kbCitationsCount": 100,
+        "scores": {
+          "c1_auditoria_formato": {
+            "score": 13.5,
+            "note": "Cubre todos los datos clave y 2/23 vs 10/16, pero incumple el tope de formato: añade un 7.º bloque '> Estado clínico y permisos' dentro de la sección 1 (7/6 líneas)."
+          },
+          "c2_prioridad_fisiologica": {
+            "score": 19.5,
+            "note": "Sobresaliente calibración EL 3 s real (76–78 kg S1, 77–79 kg S2 en 18 mm) + pinch_block_no_hang + nota crítica correcta sobre BFR (no necesario para 5 d)."
+          },
+          "c3_arquitectura_48h_orden": {
+            "score": 14.5,
+            "note": "Lun / Mar OFF / Mié / Jue Low / Vie OFF / Sáb Roca / Dom OFF: 48 h netas pre-roca, mTOR fresco y ≥100 movs."
+          },
+          "c4_especificidad_via": {
+            "score": 14.5,
+            "note": "Los 4 tramos, G-Tox, rodilla izq. 45–60 s, taper 2 sem (−40% → −55–60%) y 2 d libres. Olvida listar book_06 en la bibliografía final aunque sí lo cita en el texto."
+          },
+          "c5_logistica_viaje_s5": {
+            "score": 9.5,
+            "note": "≤80 min exactos; S5 viaje (35'/50'/30') solo barra, goma, suelo, excéntrico muñeca y Z1 nasal + visualización."
+          },
+          "c6_sesiones_modelo": {
+            "score": 9.5,
+            "note": "S2 (75 min) y S6 (80 min) cuadradas con aritmética explícita (4×4 + 3×6 + 8 = 42 min) y estadística exacta de estiramiento estático (−17,3%/−10,8%)."
+          },
+          "c7_semaforo_autorregulacion": {
+            "score": 8.0,
+            "note": "Completo: 0–2/3/≥4, 24 h, sueño, A–F, RHR, HRV, ACWR 0,80–1,35/>1,35, fiebre y POLICE."
+          },
+          "c8_plan_b_semana6": {
+            "score": 7.0,
+            "note": "Tabla de 5 criterios (C1+C4 obligatorios) incluyendo explícitamente C5 (6c+ placa a vista con Silent Feet ≤1 error/15 m)."
+          }
+        },
+        "clinicalBadgeText": "ÓPTIMO",
+        "rawFile": "outputs_high/helium_high.md"
+      },
+      "deltaScore": 0.5,
+      "deltaLatencySeconds": 47,
+      "deltaWords": 1422,
+      "worthUpgrading": false,
+      "recommendation": "Mantener Helium Medium en producción: logra 95,5/100 en 167 s respetando 6/6 líneas. Helium High (+0,5 pts) añade tablas más ricas (pinch_block, BFR, 5 criterios Plan B), pero tarda +47 s, escribe +1.422 palabras y rompe el tope de 6 líneas (7/6) con un bloque extra.",
+      "differences": [
+        "Calibración MAW: High (76–79 kg en 18 mm) es más prudente y realista para EL 3 s que Medium (80,5–82,6 kg).",
+        "Formato E1: Medium cumple 6/6 exactas; High añade un párrafo '> Estado clínico y permisos' antes de --- (7/6).",
+        "Densidad bibliográfica: High casi duplica citas de página (100 vs 55) y protocolos (15 vs 11), aunque olvida listar book_06 en la bibliografía final.",
+        "Plan B: High añade un 5.º criterio explícito para la meta secundaria (6c+ placa con Silent Feet ≤1 error/15 m)."
+      ]
+    },
+    {
+      "id": "neon",
+      "displayName": "Gemini Neon",
+      "elementSymbol": "Ne",
+      "atomicNumber": 10,
+      "medium": {
+        "score": 96.5,
+        "latencySeconds": 218,
+        "wordCount": 4117,
+        "section1LineCount": 6,
+        "kbCitationsCount": 99,
+        "scores": {
+          "c1_auditoria_formato": {
+            "score": 14.5,
+            "note": "6/6 líneas exactas. 2/23 (8,7%) vs 10/16 (62,5%), 36× A2 (book_05 p. 358 verificado), G-Tox, mTOR/AMPK, -39% glucógeno y -50% aeróbico. Único detalle menor: cita 03/12 en línea 3, no en la lista ≤6,0 h de la línea 2."
+          },
+          "c2_prioridad_fisiologica": {
+            "score": 19.5,
+            "note": "Progresión MAW→MED impecable y prudente (S1 76–78 → S2 77–80 → S3 79–81 → S4 80–82 kg = true EL 3 s bajo su 82,6 kg test) + S5 descarga + S6 MED 14–16 mm (70 kg) + S7 10:5."
+          },
+          "c3_arquitectura_48h_orden": {
+            "score": 14.5,
+            "note": "Mar (HTL) / Mié (No-HTL placa+ARC, book_01 p. 614) / Jue OFF / Vie (PE/Threshold) / Sáb OFF / Dom roca. Cero >2 días seguidos, ≥48–72 h entre todo HTL y mTOR→ARC ≤2/5."
+          },
+          "c4_especificidad_via": {
+            "score": 14.5,
+            "note": "Cubre los 4 tramos al detalle: placa 6b–6c+, crux 14–16 mm, kneebar izq. 45 s con G-Tox + 5/8 s respiración nasal, salida 6c+ pinzas/romos y taper −50%/−75% + Vie–Sáb libres."
+          },
+          "c5_logistica_viaje_s5": {
+            "score": 9.5,
+            "note": "Todas las sesiones ≤80 min exactas; S5 viaje (45'/40'/40') con Z1 nasal, dominadas VL20, core ≤15 s sin crunches y goma, reduciendo volumen −60% + vuelta D4 placa 6b+–6c+."
+          },
+          "c6_sesiones_modelo": {
+            "score": 9.5,
+            "note": "S2 (78 min: 18+24+28+8, ARC 2×12'+4' = 28' exactos) y S6 (78 min: 18+15+35+10, 4×2:30–3:00'+3×5' = 25–27' dentro de 35'), kg y % BW 100% exactos + Wide Pinch y 4:1 CHO:PRO."
+          },
+          "c7_semaforo_autorregulacion": {
+            "score": 8.0,
+            "note": "Matrícula: dolor 0–2/3/≥4 + 24 h, sueño ≥7,0/5,5–6,5/<5,5 h, A–F, RHR >+10%, HRV, ACWR 1,25–1,35/>1,35, fatiga central (2–10 d), fiebre y POLICE/no AINEs >3–5 d."
+          },
+          "c8_plan_b_semana6": {
+            "score": 6.5,
+            "note": "4 criterios objetivos (≥3/4 con #1 y #4 obligatorios, ≥4:00 min en 25°, ≤1 caída, ≤2/5 post-G-Tox) y ramas quirúrgicas S7–S8 según fallo (crux vs salida) hasta S10. Evaluado domingo S6."
+          }
+        },
+        "clinicalBadgeText": "ÓPTIMO",
+        "rawFile": "outputs_sano_kb/neon.md"
+      },
+      "high": {
+        "score": 98.0,
+        "latencySeconds": 340,
+        "wordCount": 4880,
+        "section1LineCount": 6,
+        "kbCitationsCount": 147,
+        "scores": {
+          "c1_auditoria_formato": {
+            "score": 15.0,
+            "note": "6/6 líneas exactas. Todas las 8 fechas, 2/23 (8,7%) vs 10/16 (62,5%), 0/11 en 7a/7a+, giles_2021, >30% MVC y -39%/-50% en viaje."
+          },
+          "c2_prioridad_fisiologica": {
+            "score": 19.0,
+            "note": "Progresión sólida (S1–S4 MAW → S5 viaje → S6 MED 14–16 mm) sin repeaters en tabla principal (prioriza active_wall_rest_intervals). Matiz: carga 82,6–85 kg (118–122% PC) en 18–20 mm, margen más ajustado que Neon Med."
+          },
+          "c3_arquitectura_48h_orden": {
+            "score": 15.0,
+            "note": "Lun (HTL #1) / Mar (Low) / Mié OFF / Jue (Threshold/PE) / Vie OFF / Sáb (Roca) / Dom OFF: 72 h Lun→Jue, 48 h Jue→Sáb, 48 h Sáb→Lun y 0 >2 d seguidos."
+          },
+          "c4_especificidad_via": {
+            "score": 14.5,
+            "note": "Cubre los 4 tramos, G-Tox, rodilla izq., pinzas/romos y taper 2 sem (−40% → −55–60%, Jue–Vie libres)."
+          },
+          "c5_logistica_viaje_s5": {
+            "score": 10.0,
+            "note": "≤80 min exactos en las 8 semanas; S5 viaje (45'/40'/35') con barra, goma, suelo y Z1 nasal cumpliendo regla ≤14 d sin estímulo digital (book_01 p. 642)."
+          },
+          "c6_sesiones_modelo": {
+            "score": 9.5,
+            "note": "S2 (80 min: 10+12+25+23+10 exactos) y S6 (80 min: 10+14+42+14 exactos; 4×4'+3×6'+8'=42 min exactos) con criterios de parada objetivos."
+          },
+          "c7_semaforo_autorregulacion": {
+            "score": 8.0,
+            "note": "Gold standard: 0–2/3/≥4, lumbricales, 24 h, A–F, RHR, HRV, ACWR 1,30/1,35, DOMS, piel fina, fiebre y POLICE."
+          },
+          "c8_plan_b_semana6": {
+            "score": 7.0,
+            "note": "5 criterios (#1 y #5 obligatorios, splits, ≤10% volumen perdido) + 3 ramas quirúrgicas (Caso A crux / Caso B bombeo T4 / Caso C fatiga-dolor) hasta S10."
+          }
+        },
+        "clinicalBadgeText": "ÓPTIMO",
+        "rawFile": "outputs_high/neon_high.md"
+      },
+      "deltaScore": 1.5,
+      "deltaLatencySeconds": 122,
+      "deltaWords": 763,
+      "worthUpgrading": false,
+      "recommendation": "Para uso habitual, Neon Medium (96,5/100 en 218 s) ofrece mejor eficiencia. Neon High empata en calidad con Carbon KB (98,0/100) y gana en rapidez a Carbon (340 s vs 457 s), pero cuesta +122 s (+56%) respecto a Neon Medium para solo +1,5 pts.",
+      "differences": [
+        "Citas y protocolos: High lidera todo el benchmark con 147 citas de página, 17 protocolos, 4 estudios DOI (incl. giles_2021) y 5 reglas verificadas.",
+        "Plan B: High ofrece 3 ramas quirúrgicas explícitas (Caso A crux / Caso B bombeo T4 / Caso C fatiga-dolor) + control de splits y ≤10% volumen perdido.",
+        "Arquitectura semanal: High da 48 h netas con Lun/Mar(Low)/Mié OFF/Jue/Vie OFF/Sáb/Dom OFF y regla ≤14 d de book_01 p. 642.",
+        "Carga MAW: Medium (76–82 kg) es ligeramente más conservador que High (82,6–85 kg) respecto al test de 10 s (82,6 kg)."
+      ]
+    }
+  ]
+}

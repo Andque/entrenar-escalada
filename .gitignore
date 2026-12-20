@@ -1,0 +1,53 @@
+# Python environments & caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+
+# Node.js & web builds
+node_modules/
+dist/
+dev-dist/
+build/
+coverage/
+.vite/
+*.tsbuildinfo
+
+# Nested empty git repo (separate remote)
+Ejercicios_escalada_app/
+
+# Temporary & scratch files
+tmp/
+*.log
+.DS_Store
+Thumbs.db
+
+# Compiled binaries & archives
+*.apk
+*.aab
+*.ipa
+alpine-tracker (1).zip
+
+# Secrets & local environment files
+.env
+.env.*
+!.env.example
+*.jks
+*.keystore
+*.p12
+*.key
+keystore.properties
+key.properties
+release-keystore.jks
+google-services.json
+service-account*.json
+
+# Android / Gradle build outputs & caches
+**/android/.gradle/
+**/android/build/
+**/android/app/build/
+**/android/captures/
+**/android/local.properties
+**/android/.idea/

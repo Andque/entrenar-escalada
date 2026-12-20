@@ -1,0 +1,820 @@
+{
+  "schemaVersion": 2,
+  "description": "Batería diagnóstica de 5 ejes (26 tests y benchmarks reales) extraída estrictamente de los 8 manuales técnicos auditados (book_01 a book_08).",
+  "axes": [
+    "fingers",
+    "pull_strength",
+    "endurance_pyramid",
+    "mobility_core",
+    "mental_tactics"
+  ],
+  "tests": [
+    {
+      "id": "hang_14mm_bw_lopez",
+      "name": "Suspensión en regleta de 14 mm con peso corporal (López-Rivera)",
+      "axis": "fingers",
+      "testType": "hang_14mm_bw_seconds",
+      "whatItMeasures": "Nivel general de fuerza-resistencia y fuerza máxima relativa de dedos al peso corporal.",
+      "protocol": "Tras calentamiento progresivo completo (>=100 movimientos), colgar con peso corporal en regleta de 14 mm (half crimp u open hand, hombros activos y retraídos) el máximo tiempo posible manteniendo forma estricta sin que los dedos se abran >15°.",
+      "unit": "seconds",
+      "thresholds": {
+        "novice": "0-30 s (Nivel Bajo)",
+        "intermediate": "30-50 s (Nivel Medio)",
+        "advanced": "50+ s (Nivel Alto)",
+        "elite": "50+ s (Nivel Alto; evaluar además con lastre en 10-18 mm)"
+      },
+      "bottleneckIfLow": "Déficit de fuerza base de dedos; priorizar escalada en muros <30° con presas más pequeñas y progresión de suspensiones base antes de MAW/MED.",
+      "ageOrInjuryRestrictions": "Prohibido con lesión activa de polea A2/A4, sinovitis PIP o dolor >=3/10. Precaución en <16 años (evitar fallo máximo).",
+      "citations": [
+        {
+          "sourceId": "book_04_science_of_climbing",
+          "pages": "123",
+          "note": "Clasificación López-Rivera (2014d): 0-30 s Bajo, 30-50 s Medio, 50+ s Alto."
+        },
+        {
+          "sourceId": "book_02_beastmaking",
+          "pages": "105, 130-131",
+          "note": "Regla de fallo técnico: detener si los dedos se abren >15°."
+        }
+      ]
+    },
+    {
+      "id": "max_hang_weighted_5_10s",
+      "name": "Suspensión máxima lastrada en regleta estándar (10–20 mm, 5–10 s)",
+      "axis": "fingers",
+      "testType": "max_hang_20mm_7s_pct_bw",
+      "whatItMeasures": "Fuerza máxima absoluta y relativa (%PC) de flexores de dedos (sistema anaeróbico aláctico ATP-PCr).",
+      "protocol": "Tras calentamiento progresivo hasta aproximaciones submáximas, colgar con lastre colgado del anillo ventral del arnés en half crimp (sin pulgar montado) u open hand durante 5 s (test 10 mm Hörst / 15 mm Ozimek) o 10 s con margen EL 3 s en 14-20 mm (MAW Eva López), descansando >=3 min entre intentos.",
+      "unit": "%PC",
+      "thresholds": {
+        "novice": "No apto para test lastrado máximo (<2 años o <35 s en 20 mm)",
+        "intermediate": "Referencia progresión MAW en 18 mm (10 s con 3 s margen); baremo %PC exacto no especificado",
+        "advanced": "F7c+/8a referencia estudio Ozimek (3 s en 15 mm); F8a+ gana +10% tras 4 sem MAW -> 4 sem MED",
+        "elite": ">=133% PC (+33% añadido) durante 5 s en 10 mm (Hörst); +14% más lastre que avanzados en 3 s / 15 mm (Ozimek); ref. Ned 2 brazos +60 kg"
+      },
+      "bottleneckIfLow": "Cuello de botella en fuerza máxima de dedos; aplicar ciclo 4 sem MAW (18 mm) -> 2 sem descanso -> 4 sem MED si cumple prerrequisitos.",
+      "ageOrInjuryRestrictions": "PROHIBIDO en <16 años, <2 años de entrenamiento sistemático, fuerza media/baja (<35 s en 20 mm o <10 s en 10 mm) y lesión activa de polea/codo/hombro. Prohibido full crimp en el test.",
+      "citations": [
+        {
+          "sourceId": "book_05_training_for_climbing",
+          "pages": "351",
+          "note": "Finger Strength Test (10 mm, 5 s): élite >=+33% PC añadido."
+        },
+        {
+          "sourceId": "book_04_science_of_climbing",
+          "pages": "93-94, 124-126",
+          "note": "Ozimek (2017) +14% élite vs avanzados en 3 s/15 mm; prerrequisitos MAW/MED."
+        },
+        {
+          "sourceId": "book_01_climbing_bible_technical",
+          "pages": "229-232",
+          "note": "Estudio Eva López (15 mm, F8a+): +10% con MAW->MED vs +2% MED->MAW."
+        },
+        {
+          "sourceId": "book_02_beastmaking",
+          "pages": "54, 131, 335-354",
+          "note": "Benchmarks de élite en BM2000 (1 brazo +15 a +29 kg; 2 brazos Ned +60 kg)."
+        }
+      ]
+    },
+    {
+      "id": "maw_med_prereq_screen",
+      "name": "Cribado de aptitud para multipresa intensa (MAW / MED)",
+      "axis": "fingers",
+      "testType": null,
+      "whatItMeasures": "Tolerancia tisular y base mínima de agarre antes de introducir protocolos intensivos de multipresa lastrada o regleta mínima.",
+      "protocol": "Evaluar 4 criterios de exclusión de López-Rivera: (1) edad cronológica, (2) años de entrenamiento sistemático 2-3 ses/sem, (3) tiempo máximo en 24 mm, 20 mm y 10 mm con peso corporal, y (4) base en barra/3 falanges (Hörst).",
+      "unit": "pass_fail",
+      "thresholds": {
+        "pass": ">=16 años, >=2 años entrenando 2-3 ses/sem, y superar nivel medio (>=35 s en 20 mm y >=10 s en 10 mm)",
+        "fail": "<16 años, <2 años de entrenamiento sistemático, o fuerza media/baja (>15 s en 24 mm pero <35 s en 20 mm y <10 s en 10 mm)",
+        "novice_baseline_target": "Alcanzar 1-2 min colgado en barra o 1m30s en presa de 3 falanges (>=24 mm) antes de protocolos intensos"
+      },
+      "bottleneckIfLow": "Inmadurez tendinosa o falta de base de agarre; construir fuerza escalando, colgando en barra (1-2 min) o en Hang On (>30 s en presas grandes) antes de MAW/MED.",
+      "ageOrInjuryRestrictions": "No evaluar en 10 mm con dolor articular/polea o en menores de 16 años.",
+      "citations": [
+        {
+          "sourceId": "book_04_science_of_climbing",
+          "pages": "122, 126-127, 242-243",
+          "note": "Criterios de exclusión López-Rivera (2011) y base de barra 1-2 min / 3 falanges 1m30s (Hörst)."
+        },
+        {
+          "sourceId": "book_01_climbing_bible_technical",
+          "pages": "221-222",
+          "note": "Hang On >30 s como ciclo previo obligatorio antes de Strength/Max Hangs."
+        }
+      ]
+    },
+    {
+      "id": "finger_intermittent_repeaters_test",
+      "name": "Test intermitente de dedos (10:3 / 5:5 / 7:3) y recuperación en fase de suelta",
+      "axis": "fingers",
+      "testType": "repeater_7_3_sets",
+      "whatItMeasures": "Capacidad de reoxigenación y resíntesis de PCr en la fase de suelta (release phase) y fuerza-resistencia local de dedos.",
+      "protocol": "Opción A (book_01): elegir regleta donde aguantes >=15 s y colgar 10 s trabajo : 3 s descanso hasta fallo técnico, contrastando con test continuo en la misma regleta. Opción B (book_05): 5 s trabajo : 5 s descanso en 10 mm hasta no completar 5 s. Opción C (book_01/book_02/book_04): calibrar regleta ~30 s máx y contabilizar series completadas de 7:3 x 6-7 reps (o 10:5 x 4-5).",
+      "unit": "sets_or_cycles",
+      "thresholds": {
+        "novice": "Completar 3-5 series de repeaters cortos Nivel 1 (10:30) o calibrar regleta >=30 s máx",
+        "intermediate": "Completar 3-5 series de 10:5 (López-Rivera) o 1-3 series/agarre de 7:3 x 6 (Feehally)",
+        "advanced": "Completar 7-14 series de 7:3 x 7 (book_01) o 9x6 (Anderson); referencia seguimiento intraindividual",
+        "elite": "Seguimiento longitudinal en regleta 10 mm (5:5) o 7:3 lastrado (ref. Megos: 4x7:3 x 6 series BM middle edge)"
+      },
+      "bottleneckIfLow": "Déficit en reoxigenación local durante la fase de suelta; priorizar repeaters 10:5 (López-Rivera), reposo activo en pared (3-10 s) y capacidad aeróbica local.",
+      "ageOrInjuryRestrictions": "Prohibido en lesión activa de polea/tendón flexor o <16 años. No combinar 7:3 de alto volumen (7-14 series) con escalada el mismo día.",
+      "citations": [
+        {
+          "sourceId": "book_01_climbing_bible_technical",
+          "pages": "294, 308-310",
+          "note": "Test intermitente 10:3 vs continuo y protocolo 7:3 x 7 x 7-14 series."
+        },
+        {
+          "sourceId": "book_04_science_of_climbing",
+          "pages": "170-172",
+          "note": "Regleta inicial ~30 s máx; protocolo López-Rivera 10:5 (+45% en 11 mm) y Anderson 7:3."
+        },
+        {
+          "sourceId": "book_05_training_for_climbing",
+          "pages": "351, 388",
+          "note": "Finger Endurance Test #1 (5:5 en 10 mm) y Table 8.6 Repeaters."
+        },
+        {
+          "sourceId": "book_02_beastmaking",
+          "pages": "143-144, 347-348",
+          "note": "Repeaters 7:3 x 6 y referencia Alex Megos."
+        }
+      ]
+    },
+    {
+      "id": "finger_continuous_20mm_endurance",
+      "name": "Test continuo de resistencia anaeróbica de dedos en 20 mm (Zlagboard / 11 mm)",
+      "axis": "fingers",
+      "testType": "hang_20mm_continuous_seconds",
+      "whatItMeasures": "Capacidad anaeróbica láctica local de los flexores de dedos (20 s a >2 min).",
+      "protocol": "Tras calentamiento extenso superando fase de flash pump, realizar suspensión continua máxima en regleta de 20 mm (half crimp u open hand; permitido flexionar brazos al final). Realizar 2 intentos con >=15 min de descanso entre ellos (variante avanzada López-Rivera: 11 mm sin lastre).",
+      "unit": "seconds",
+      "thresholds": {
+        "novice": "<45 s",
+        "intermediate": "~45 s (mediana / intermedio sólido)",
+        "advanced": "60-90 s (nivel 5.13)",
+        "elite": ">90 s (nivel 5.14); >120 s clase mundial (récord citado 2016: 164 s / 2:44)"
+      },
+      "bottleneckIfLow": "Déficit de capacidad anaeróbica láctica de antebrazo; prescribir bloque breve (2-3 sem) de fuerza-resistencia (4x4, repeaters, HIT SE) una vez consolidada la base aeróbica.",
+      "ageOrInjuryRestrictions": "Evitar en lesión activa de polea/codo/hombro o fatiga alta previa. Respetar >=15 min entre los 2 intentos.",
+      "citations": [
+        {
+          "sourceId": "book_05_training_for_climbing",
+          "pages": "351-352",
+          "note": "Finger Endurance Test #2 (20 mm continuo): ~45 s, 60-90 s (5.13), >90 s (5.14), >2 min clase mundial."
+        },
+        {
+          "sourceId": "book_04_science_of_climbing",
+          "pages": "124, 170-171",
+          "note": "Variante al fallo en 11 mm sin lastre (López-Rivera, 2014d, 2019)."
+        }
+      ]
+    },
+    {
+      "id": "finger_clinical_triage_and_1arm_prereq",
+      "name": "Test clínico diferencial de dedos (Báscula/Tindeq, Flexor 3 vs 4, Lumbricales) y Prerrequisito 1 Brazo",
+      "axis": "fingers",
+      "testType": null,
+      "whatItMeasures": "Tolerancia tisular en rehabilitación de polea, diferenciación clínica flexor vs polea vs lumbrical, y aptitud de hombro/brazo para multipresa a 1 brazo.",
+      "protocol": "(1) Báscula/Tindeq: de pie sobre báscula descargando PC en multipresa o tirando en Tindeq para cuantificar kg sin síntomas. (2) Flexor diferencial: comparar carga en 3 dedos open hand distal vs 4 dedos half crimp. (3) Lumbricales: palpar firmemente entre metacarpianos en palma. (4) Prerrequisito 1 brazo: bloquear a 1 brazo en barra/cazo la misma duración prevista para la suspensión.",
+      "unit": "pass_fail_or_kg",
+      "thresholds": {
+        "pass_pulley_load": "Kg tolerados sin dolor que supere baseline a las 24 h (regla 0-10 / 24 h)",
+        "positive_flexor_strain": "Duele con 3 dedos en open hand distal y NO duele con 4 dedos en half crimp",
+        "positive_lumbrical_trigger": "Puntos dolorosos/sensibles entre metacarpianos (descarta falsa lesión de polea)",
+        "pass_one_arm_prereq": "Bloqueo a 1 brazo en barra durante la misma duración que la suspensión prevista sin fallo de hombro/brazo"
+      },
+      "bottleneckIfLow": "Si falla bloqueo 1 brazo -> entrenar a 2 brazos hasta ganar estabilidad escapular/brazo. Si da positivo en lumbricales -> masaje + ball squeezes/finger slides. Si flexor positivo -> escalar fácil en half crimp 4 dedos.",
+      "ageOrInjuryRestrictions": "En sospecha de rotura >=2-3 poleas o bowstringing, NO testar carga: derivar a médico/ecografía.",
+      "citations": [
+        {
+          "sourceId": "book_01_climbing_bible_technical",
+          "pages": "534, 540, 544",
+          "note": "Test báscula/Tindeq, regla 24 h y test diferencial distensión tendón flexor."
+        },
+        {
+          "sourceId": "book_02_beastmaking",
+          "pages": "71, 105, 150-151, 302",
+          "note": "Palpación lumbricales y prerrequisito obligatorio de bloqueo 1 brazo."
+        }
+      ]
+    },
+    {
+      "id": "weighted_pullup_1rm_5rm_brzycki",
+      "name": "Dominada lastrada 1RM / 5RM o Estimación Brzycki (7–10 reps)",
+      "axis": "pull_strength",
+      "testType": "weighted_pullup_pct_bw",
+      "whatItMeasures": "Fuerza máxima absoluta y relativa (%PC) de tracción de tren superior (dorsal, flexores de codo, cintura escapular).",
+      "protocol": "Opción A (avanzados >=18 meses fuerza): 1RM o 5RM en anillo ventral subiendo en incrementos controlados (5RM ≈ 85% 1RM; 3RM ≈ 90% 1RM). Opción B (segura, 99% precisión): test de 7-10 reps máximas con fórmula Brzycki: 1RM = (PC + lastre) / (1.0278 - 0.0278 * reps).",
+      "unit": "%PC",
+      "thresholds": {
+        "novice": "<100% PC (si <1 dominada: usar método excéntrico, no bandas)",
+        "intermediate": "100-130% PC (desbloquea 4x4 >=85% 1RM al superar 3x12 PC)",
+        "advanced": ">=133% PC para 5 reps (prerrequisito Double Dynos); +50% PC varias reps o +65% PC (1-3 reps) prerrequisito 1 brazo",
+        "elite": "Avanzados/élite suelen superar +100 lb (+45 kg) en 1RM; 1-6 dominadas a 1 brazo (ref. Cap. 18 book_02)"
+      },
+      "bottleneckIfLow": "Déficit de fuerza máxima de tracción; ejecutar bloques de 5-6 semanas de dominadas lastradas VBT/VL20 (80-90% 1RM, 3-5 reps sin fallo) o excéntricas si <1 rep.",
+      "ageOrInjuryRestrictions": "Prohibido testar 1-3RM si <18 meses consecutivos entrenando fuerza. Prohibido con tendinopatía activa de codo o pinzamiento de hombro (evitar agarre supino y muy ancho).",
+      "citations": [
+        {
+          "sourceId": "book_04_science_of_climbing",
+          "pages": "122, 133-135, 224",
+          "note": "Fórmula Brzycki (PC+lastre, 7-10 reps), mínimo 18 meses para 1-3RM y +65% PC (1-3 reps) para 1 brazo."
+        },
+        {
+          "sourceId": "book_05_training_for_climbing",
+          "pages": "383, 411, 425",
+          "note": "Pull-Muscle Max-Strength Tests #1/#2, 5 reps +33% PC para Double Dynos, +50% PC para 1 brazo."
+        },
+        {
+          "sourceId": "book_03_climbing_bible_practical",
+          "pages": "172",
+          "note": "Umbral 3x12 dominadas regulares desbloquea Weighted Pull-Ups 4x4 (>85% 1RM)."
+        },
+        {
+          "sourceId": "book_07_new_alpinism",
+          "pages": "271",
+          "note": "Estimación segura sin 1RM: 5RM ≈ 85% 1RM y 3RM ≈ 90% 1RM."
+        }
+      ]
+    },
+    {
+      "id": "pullup_vbt_mpv_profile",
+      "name": "Perfil Velocidad-Carga (VBT / MPV) en Dominadas",
+      "axis": "pull_strength",
+      "testType": null,
+      "whatItMeasures": "Intensidad relativa exacta (%1RM), estado de frescura neural diaria y umbral de corte VL20 sin necesidad de testar 1RM al fallo.",
+      "protocol": "Medir la Velocidad Propulsiva Media (MPV, m/s) de la fase concéntrica a máxima intención explosiva en dominadas (Muñoz-López et al., 2017; r^2 = 0.96-0.99). Cortar la serie si la MPV cae 15-20% respecto a la 1.ª rep, y terminar el ejercicio si la 1.ª rep de una nueva serie empieza 15-20% más lenta que la MPV inicial de la sesión.",
+      "unit": "m/s",
+      "thresholds": {
+        "load_50_to_65_pct_1rm": "50%: 1.11 m/s | 55%: 1.02 m/s | 60%: 0.93 m/s | 65%: 0.84 m/s",
+        "load_70_to_85_pct_1rm": "70%: 0.75 m/s | 75%: 0.66 m/s | 80%: 0.57 m/s | 85%: 0.48 m/s",
+        "load_90_to_100_pct_1rm": "90%: 0.39 m/s | 95%: 0.30 m/s | 100%: 0.21 m/s",
+        "stop_threshold": "Caída de MPV de 15-20% (VL20) intra-serie o entre primeras reps"
+      },
+      "bottleneckIfLow": "MPV menor a la esperada para una carga dada indica fatiga acumulada o pérdida de potencia/RFD; bajar carga externa ese día o priorizar trabajo explosivo sin fallo.",
+      "ageOrInjuryRestrictions": "Requiere técnica estricta y hombro sano (retracción escapular activa, sin dominadas superlentas ni agarre supino con pinzamiento).",
+      "citations": [
+        {
+          "sourceId": "book_04_science_of_climbing",
+          "pages": "31, 128-130, 155",
+          "note": "Tabla completa MPV 50-100% 1RM (Muñoz-López 2017) y criterio de corte VL20 (15-20%)."
+        }
+      ]
+    },
+    {
+      "id": "pullup_strict_max_and_campus_prereq",
+      "name": "Test de Dominadas Estrictas Máximas y Prerrequisito de Campus",
+      "axis": "pull_strength",
+      "testType": "max_bw_pullups",
+      "whatItMeasures": "Resistencia/base de tracción y umbral mínimo de seguridad para iniciar entrenamiento sin pies y campus board.",
+      "protocol": "Tras calentamiento completo, realizar 1 serie máxima de dominadas estrictas desde brazos casi rectos (escápula activa, sin encoger hombros) hasta barbilla sobre barra, con fase excéntrica controlada (sin saltar abajo).",
+      "unit": "reps",
+      "thresholds": {
+        "novice": "<5 reps (prohibido campus en muro y footless)",
+        "intermediate": "5-9 reps (habilita campus muro básico en book_03, pero <10 bloquea footless/campus en book_02; >=8 pasa a lastradas en book_05)",
+        "advanced": "10-19 reps (>=10 habilita footless/campus en book_02; 10 en yemas ≈ fuerza para 5.12a; >=tantas como listones del campus en book_04)",
+        "elite": ">=20 reps PC (prerrequisito alternativo de dominada a 1 brazo en book_04; >25 reps en 60 s = Excellent en Alpine Combine)"
+      },
+      "bottleneckIfLow": "Falta de fuerza base de tracción para soportar campus o desplomes largos; progresar en dominadas estrictas (evitando bandas elásticas) y desplomes >30° con buenas presas.",
+      "ageOrInjuryRestrictions": "Prohibido en tendinopatía activa de codo o lesión aguda de hombro. En <16-18 años, superar 10 dominadas NO levanta la prohibición de campus board.",
+      "citations": [
+        {
+          "sourceId": "book_02_beastmaking",
+          "pages": "242, 254",
+          "note": ">=10 dominadas estrictas prerrequisito de footless/campus; controlar excéntrica."
+        },
+        {
+          "sourceId": "book_03_climbing_bible_practical",
+          "pages": "122, 172",
+          "note": ">=5 dominadas mínimo campus muro; 3x12 desbloquea Weighted Pull-Ups."
+        },
+        {
+          "sourceId": "book_04_science_of_climbing",
+          "pages": "134, 140",
+          "note": "20 dominadas PC para 1 brazo; al menos tantas dominadas como listones para campus."
+        },
+        {
+          "sourceId": "book_05_training_for_climbing",
+          "pages": "60, 411, 413",
+          "note": "Pull-Muscle Strength-Endurance Test; 10 en yemas ≈ 5.12a; >=8 pasar a lastradas."
+        }
+      ]
+    },
+    {
+      "id": "deadlift_1rm_posterior_chain",
+      "name": "Test y Progresión de Peso Muerto con Barra (Barbell Deadlift)",
+      "axis": "pull_strength",
+      "testType": "deadlift_pct_bw",
+      "whatItMeasures": "Fuerza neural máxima de cadena posterior, rigidez de core total y potencia de triple extensión sin hipertrofia indeseada.",
+      "protocol": "Con técnica validada (pies paralelos < ancho hombros, barra sobre mediopié a 1.5\" de tibias, pausa 1 s en suelo sin rebotar), estimar 1RM mediante 3-5RM o Brzycki (7-10 reps) y entrenar según Table 6.1: Warm-up 6 reps @ 50-60%, Set 1 5 reps @ 70%, Set 2 4 reps @ 80%, Set 3 2-3 reps @ 85-90% 1RM (3-5 min descanso).",
+      "unit": "%PC",
+      "thresholds": {
+        "novice": "Dominar técnica con Sumo Deadlift mancuerna/kettlebell 15-30 lb antes de barra pesada",
+        "intermediate": "Progresión controlada con espalda neutra (complementar con Squat desde 40% hasta tope 100% PC)",
+        "advanced": "Cargas neurales 85-90% 1RM (2-3 reps sin fallo) con cinturón lumbar cerca del 1RM; baremo %PC exacto de Deadlift no especificado en los manuales",
+        "elite": "Mantenimiento neural máx. 2x/sem sin comprometer ratio fuerza-peso"
+      },
+      "bottleneckIfLow": "Débil transferencia de fuerza pies-manos en desplomes y dinámicos; incorporar Deadlift máx. 2x/sem en días sin escalada o tras bloque de técnica.",
+      "ageOrInjuryRestrictions": "PROHIBIDO con problema lumbar activo. Nunca >2x/sem. Prohibido testar 1-3RM con <18 meses de fuerza previa. Detener al mínimo redondeo lumbar.",
+      "citations": [
+        {
+          "sourceId": "book_05_training_for_climbing",
+          "pages": "328-334",
+          "note": "Protocolo Table 6.1 Barbell Deadlift (50-90% 1RM, máx 2x/sem) y Squat techo 100% PC."
+        },
+        {
+          "sourceId": "book_04_science_of_climbing",
+          "pages": "122, 133",
+          "note": "Brzycki 7-10 reps y mínimo 18 meses para 1-3RM."
+        },
+        {
+          "sourceId": "book_07_new_alpinism",
+          "pages": "271",
+          "note": "5RM ≈ 85% 1RM y 3RM ≈ 90% 1RM."
+        }
+      ]
+    },
+    {
+      "id": "pull_power_campus_and_rope",
+      "name": "Batería de Potencia Explosiva de Tracción (Campus 1-3-5-7, Alcance 3 Palmadas y Cuerda 20 ft)",
+      "axis": "pull_strength",
+      "testType": null,
+      "whatItMeasures": "Potencia explosiva de tracción (Strength x Speed), fuerza de contacto dinámica y aptitud para Double Dynos.",
+      "protocol": "Test #1 (Cuerda): tiempo en trepar cuerda 20 pies (1.5\" grosor) sin pies (~6-12 brazadas). Test #2 (Campus): tiempo en subir 1-3-5-7 en listones grandes hasta juntar en #7. Test #3 (Alcance): alcance máximo sin pies desde listón inferior (3 palmadas mano dominante sin agarrar con brazo estirado).",
+      "unit": "seconds_or_cm",
+      "thresholds": {
+        "novice": "No apto (<2 años o <5.11/V5)",
+        "intermediate": "Seguimiento longitudinal intraindividual en tiempo (s) y altura (cm) una vez cumplidos prerrequisitos de campus",
+        "advanced": "Subir y bajar 1-3-5-7-7-5-3-1 con facilidad = prerrequisito obligatorio para Campus Double Dynos",
+        "elite": "Ref. Jerry Moffatt: bloqueo 1-5-8 en regletas pequeñas; Adam Ondra: >=3 min descanso para potencia pura"
+      },
+      "bottleneckIfLow": "Déficit de potencia/velocidad de tracción; introducir bloques breves de potencia (Campus Laddering, Clap Pull-Ups, Big-Move Boulders) cortando al caer velocidad.",
+      "ageOrInjuryRestrictions": "PROHIBIDO en <16-18 años, >50 años (campus dinámico), <2 años experiencia, <10 dominadas o lesiones recientes de dedo/codo/hombro.",
+      "citations": [
+        {
+          "sourceId": "book_05_training_for_climbing",
+          "pages": "380, 383, 411",
+          "note": "Pull-Muscle Power Tests #1, #2 y #3; criterio 1-3-5-7-7-5-3-1 para Double Dynos."
+        },
+        {
+          "sourceId": "book_02_beastmaking",
+          "pages": "339-341",
+          "note": "Referencias Ondra (>=3 min descanso) y Moffatt (1-5-8)."
+        },
+        {
+          "sourceId": "book_03_climbing_bible_practical",
+          "pages": "149, 173, 177",
+          "note": "Control de pérdida de velocidad en Go Fast / Jerks / Clap Pull-Ups."
+        }
+      ]
+    },
+    {
+      "id": "alpine_combine_60s_strength_endurance",
+      "name": "Alpine Combine — Batería de Fuerza/Core 60 s (House & Johnston)",
+      "axis": "pull_strength",
+      "testType": null,
+      "whatItMeasures": "Fuerza general funcional y resistencia muscular de tren superior, piernas y tronco para alpinismo y multipitch.",
+      "protocol": "Registrar el máximo número de repeticiones estrictas completadas en 60 s para cada ejercicio: Dips, Pull-ups, Push-ups, Box jumps y Sit-ups (sustituir Sit-ups por Hanging Leg Raises o Front Lever si hay antecedente lumbar según book_04).",
+      "unit": "reps_in_60s",
+      "thresholds": {
+        "poor": "Dips <10 | Pull-ups <15 | Push-ups <15 | Box jumps <30 | Sit-ups <30",
+        "good": "Dips 10-30 | Pull-ups 15-25 | Push-ups 15-40 | Box jumps 30-45 | Sit-ups 30-50",
+        "excellent": "Dips >30 | Pull-ups >25 | Push-ups >40 | Box jumps >45 | Sit-ups >50"
+      },
+      "bottleneckIfLow": "Eslabón débil en fuerza general/resistencia muscular; prolongar Período de Transición (4-8 sem) y Fuerza Máxima (85-90% sin fallo) antes de pasar a ME o Específico.",
+      "ageOrInjuryRestrictions": "En Dips nunca bajar de 90° de flexión de codo (book_05 p. 302). Evitar Sit-ups con historial de hernia o dolor lumbar (book_04 p. 188).",
+      "citations": [
+        {
+          "sourceId": "book_07_new_alpinism",
+          "pages": "211-212",
+          "note": "Tabla oficial Alpine Combine (PNG p. 212) con rangos Poor / Good / Excellent."
+        },
+        {
+          "sourceId": "book_04_science_of_climbing",
+          "pages": "188-191",
+          "note": "Advertencia biomecánica contra sit-ups/crunches por compresión discal."
+        },
+        {
+          "sourceId": "book_05_training_for_climbing",
+          "pages": "302",
+          "note": "Límite de 90° de flexión de codo en Dips."
+        }
+      ]
+    },
+    {
+      "id": "max_boulder_vs_route_equivalence",
+      "name": "Test de Fuerza/Potencia Máxima en Bloque vs. Equivalencia de Vía",
+      "axis": "endurance_pyramid",
+      "testType": "max_boulder_grade",
+      "whatItMeasures": "Relación entre la fuerza/potencia de paso aislado (grado máximo consistente de bloque) y el rendimiento en vías deportivas.",
+      "protocol": "Determinar el grado máximo consistente de bloque (encadenable en ~12 intentos) de las pirámides de los últimos 12 meses y compararlo con la tabla de equivalencia Vía -> Paso de bloque más duro (book_08 pp. 297, 316).",
+      "unit": "grade_v_or_font",
+      "thresholds": {
+        "novice": "5.10a-5.10d -> VB-V1 (Font 3-5)",
+        "intermediate": "5.11a-5.11d -> V1-V3 | 5.12a-5.12d -> V3-V5",
+        "advanced": "5.13a -> V5-V6 | 5.13d -> V8-V9",
+        "elite": "5.14a/b -> V9-V11 | 5.14c -> V8-V12"
+      },
+      "bottleneckIfLow": "Si bloque máx. es inferior al rango exigido por la vía objetivo -> cuello de botella en fuerza/potencia (priorizar Threshold Bouldering, board y dedos). Si bloque máx. es muy superior a la vía máx. -> cuello de botella en resistencia.",
+      "ageOrInjuryRestrictions": "En novatos, no forzar bloques >V1-V2 sin base de tendones ni pirámide inferior completa (book_08 pp. 212, 242).",
+      "citations": [
+        {
+          "sourceId": "book_08_self_coached_climber",
+          "pages": "295-297, 316",
+          "note": "Tabla de equivalencia Vía -> Bloque (p. 297) y Performance Guidelines (p. 316)."
+        }
+      ]
+    },
+    {
+      "id": "four_pyramids_1_2_4_8_audit",
+      "name": "Auditoría de las 4 Pirámides de Rendimiento 1-2-4-8 (Últimos 12 Meses)",
+      "axis": "endurance_pyramid",
+      "testType": "max_route_grade",
+      "whatItMeasures": "Consolidación real de grado, base de experiencia, brecha interior vs. exterior y sesgos ocultos de estilo/presa/continuidad.",
+      "protocol": "Registrar todos los encadenamientos de los últimos 12 meses en 4 pirámides separadas (vías interior, vías exterior, bloque interior, bloque exterior; estructura 1 en pico, 2 en pico-1, 4 en pico-2, 8 en pico-3) anotando grado, intentos redpoint, ángulo, tipo de presa, longitud y continuidad.",
+      "unit": "pyramid_shape_and_grade",
+      "thresholds": {
+        "steep_or_gapped": "Forma 1-1-2-3 o huecos 1-0-2-8 -> falta base sólida; NO subir grado, completar peldaño de 8 vías primero",
+        "flat_high_attempts": "Pirámide plana con >8-10 intentos/vía -> estancamiento (plateau); atacar debilidades ocultas",
+        "flat_low_attempts": "Pirámide plana con <10 intentos/vía -> listo para subir grado base (+1 subgrado / 7-10 sem)",
+        "indoor_outdoor_gap": "Exterior muy inferior a interior -> aumentar días en roca y adaptar presas/ángulos indoor"
+      },
+      "bottleneckIfLow": "Pirámide empinada/hueca delata falta de volumen y técnica; patrones repetidos (ej. solo vías con reposos) delatan debilidad en el opuesto (resistencia continua).",
+      "ageOrInjuryRestrictions": "Ninguna restricción física; herramienta observacional universal.",
+      "citations": [
+        {
+          "sourceId": "book_08_self_coached_climber",
+          "pages": "291-293, 302-309",
+          "note": "Protocolo completo de 4 pirámides 1-2-4-8 e interpretación diagnóstica."
+        },
+        {
+          "sourceId": "book_01_climbing_bible_technical",
+          "pages": "346-348, 670-671",
+          "note": "Validación de consolidación mediante pirámide y tabla de conversión de grados."
+        }
+      ]
+    },
+    {
+      "id": "aerobic_continuous_20min_climb",
+      "name": "Test de Resistencia Aeróbica Local (20 min Continuos sin Tocar Suelo)",
+      "axis": "endurance_pyramid",
+      "testType": "continuous_20min_route_grade",
+      "whatItMeasures": "Umbral anaeróbico local del antebrazo y capacidad aeróbica específica de escalada (capilarización / oxidación local).",
+      "protocol": "Con autobelay o asegurador paciente, escalar subiendo y destrepando una vía vertical o ligeramente desplomada durante 20 min continuos sin tocar el suelo, manteniendo ligerísimo ardor en antebrazos (<=2/5 congestión, 10-25% MVC) sin cruzar el umbral anaeróbico. Hallar el grado máximo completable.",
+      "unit": "grade_gap_below_max_route",
+      "thresholds": {
+        "weakness": "Brecha >2.5 grados numéricos (>10 subgrados) bajo la cima de la pirámide de vías",
+        "balanced": "Brecha ≈2.5 grados numéricos (ej. cima 5.13a -> continuo 5.10c; Performance Guidelines: 5.11a->5.9-, 5.12a->5.10a-c, 5.13a->5.11b/c, 5.14a->5.12b-c)",
+        "strength": "Brecha <2.5 grados numéricos",
+        "duration_tiers_book_04": "Volumen continuo objetivo (10-25% MVC): Principiante 8-12 min | Intermedio 15-30 min | Avanzado >40 min | Muy avanzado >=60 min"
+      },
+      "bottleneckIfLow": "Debilidad aeróbica local; prescribir ARC (20-45 min, <=2/5 pump), reposo activo en pared (3-10 s) y progresar a Threshold Intervals (RPE 7-8.5).",
+      "ageOrInjuryRestrictions": "Apto para todos los niveles sanos; reducir inclinación/presas si hay molestia de codo o polea en recuperación.",
+      "citations": [
+        {
+          "sourceId": "book_08_self_coached_climber",
+          "pages": "297-298, 316",
+          "note": "Test continuo 20 min, regla de brecha 2.5 grados y tabla Performance Guidelines."
+        },
+        {
+          "sourceId": "book_04_science_of_climbing",
+          "pages": "161-163",
+          "note": "Zonas %MVC (10-25%), congestión 1-2/5 y volúmenes por nivel."
+        }
+      ]
+    },
+    {
+      "id": "anaerobic_4x4_homogeneous_test",
+      "name": "Test de Resistencia Anaeróbica (4x4 Homogéneo)",
+      "axis": "endurance_pyramid",
+      "testType": "four_by_four_boulder_grade",
+      "whatItMeasures": "Capacidad anaeróbica láctica / fuerza-resistencia (power endurance) específica en muro de bloque.",
+      "protocol": "Ejecutar un 4x4 usando 4 bloques distintos del mismo grado V (~30 s por bloque, 4 ascensos seguidos, descansos estrictos según protocolo) hasta hallar el grado máximo donde se completan apenas los 16 bloques sin fallar por congestión extrema.",
+      "unit": "v_grade_gap_below_max_boulder",
+      "thresholds": {
+        "weakness": "Grado completado < (Bloque máximo consistente - 4 grados V)",
+        "balanced": "3 a 4 grados V por debajo del bloque máximo consistente (ej. V6 -> 4x4 en V2-V3; Guidelines: 5.12a->V0-V2, 5.13a->V2-V4, 5.14a->V5-V8)",
+        "strength": "Grado completado > (Bloque máximo consistente - 3 grados V)"
+      },
+      "bottleneckIfLow": "Debilidad anaeróbica (power endurance); prescribir bloque corto (2-3 sem) de 4x4, Roped Laps o Repeaters (<=2-3x/sem, seguido de día de descanso).",
+      "ageOrInjuryRestrictions": "No aplicar en niveles 5.9-5.10 antes de construir base aeróbica (book_08 p. 330). Evitar con lesión activa de polea o codo.",
+      "citations": [
+        {
+          "sourceId": "book_08_self_coached_climber",
+          "pages": "298, 316, 330",
+          "note": "Test 4x4 homogéneo (máx - 3 a 4 V), Performance Guidelines y restricción en 5.9/5.10."
+        },
+        {
+          "sourceId": "book_05_training_for_climbing",
+          "pages": "390-392",
+          "note": "Protocolo cronometrado Bouldering 4x4s (Table 8.8, 3-5 grados V bajo máx)."
+        }
+      ]
+    },
+    {
+      "id": "aet_nasal_ant_and_max_hr_test",
+      "name": "Tests Cardiorrespiratorios de Base: Max HR, Umbral Aeróbico (AeT Nasal), Umbral Anaeróbico (AnT) y VO2max",
+      "axis": "endurance_pyramid",
+      "testType": "aet_nasal_hr_bpm",
+      "whatItMeasures": "Techo de Zona 1 (AeT), Síndrome de Deficiencia Aeróbica (ADS), Umbral Anaeróbico (AnT) y suficiencia cardiovascular (VO2max).",
+      "protocol": "(1) Max HR (descarta 220-edad): 15 min calentamiento -> 2 min carrera cuesta 6-10% (últimos 20 s al agotamiento, ±5 bpm). (2) AeT: progresar ritmo respirando SOLO por la nariz hasta que la respiración nasal se vuelva ruidosa/forzada (o lactato >2 mmol/L). (3) AnT: ritmo máximo sostenible 30-60 min con break-away breathing. (4) Opcional laboratorio: prueba de esfuerzo VO2max.",
+      "unit": "bpm_and_pct_gap",
+      "thresholds": {
+        "ads_detected": "Disnea/boca abierta o salto a Z2-Z3 caminando/trotando suave, o ritmo AeT a >10% del ritmo AnT",
+        "balanced_aerobic": "Ritmo AeT dentro del <=10% del ritmo AnT; VO2max >= 54.8 ± 5 ml/kg/min (superarlo no mejora escalada deportiva)",
+        "elite": "AeT >70-75% FC máx (hasta 85% muy entrenados) y a <=5% de AnT; AnT 92-94% FC máx"
+      },
+      "bottleneckIfLow": "Si ADS presente -> dedicar >75% del volumen aeróbico a Z1 estricta nasal y PROHIBIR Z4 hasta reducir brecha AeT-AnT <=10%. Si escalador deportivo sano con VO2max <54.8 -> bloque HIIT 4-12 sem.",
+      "ageOrInjuryRestrictions": "Realizar test Max HR solo estando 100% sano, descansado y sin contraindicación cardiovascular.",
+      "citations": [
+        {
+          "sourceId": "book_07_new_alpinism",
+          "pages": "65-73, 166-167, 542-543",
+          "note": "Tests de Max HR, AeT nasal, AnT, diagnóstico ADS y brecha <=10% (<=5% élite)."
+        },
+        {
+          "sourceId": "book_04_science_of_climbing",
+          "pages": "218-220",
+          "note": "Benchmark VO2max 54.8 ± 5 ml/kg/min (Billat et al., 1995)."
+        }
+      ]
+    },
+    {
+      "id": "alpine_combine_1000ft_climb",
+      "name": "Alpine Combine — Subida / Box Step de 1,000 ft (305 m) con Mochila 20% PC",
+      "axis": "endurance_pyramid",
+      "testType": "alpine_1000ft_step_minutes",
+      "whatItMeasures": "Capacidad aeróbica weight-bearing y resistencia muscular (ME) de tren inferior para alpinismo y grandes aproximaciones.",
+      "protocol": "Ascenso cronometrado de 1,000 ft (305 m) en terreno empinado clase 2-3 o en cajón de altura ~75% de la tibia (8-12\") llevando botas de montaña y mochila al 20% PC (mín. 20 lb). En cajón: ambos pies arriba = 1 paso. PROHIBIDO usar Stairmaster.",
+      "unit": "minutes",
+      "thresholds": {
+        "poor": "40-60+ min",
+        "good": "20-40 min",
+        "excellent": "<20 min (meta élite citada: 1,000 m en 30 min corriendo cuesta arriba)"
+      },
+      "bottleneckIfLow": "Déficit de capacidad aeróbica y ME de piernas; completar >=12 semanas de Base Z1 con progresión de lastre (10% -> máx 30% PC) y conversión a Water Jug Carries.",
+      "ageOrInjuryRestrictions": "En montaña o test con mochila pesada, vaciar peso antes de bajar para proteger rodillas (book_07 p. 278).",
+      "citations": [
+        {
+          "sourceId": "book_07_new_alpinism",
+          "pages": "211-214, 278, 506",
+          "note": "Protocolo Alpine Combine 1,000 ft (PNG p. 212), prohibición de Stairmaster y protección de rodillas."
+        }
+      ]
+    },
+    {
+      "id": "front_lever_and_wall_tension_test",
+      "name": "Test de Progresión de Front Lever y Diagnóstico Core vs. Dedos",
+      "axis": "mobility_core",
+      "testType": "front_lever_seconds",
+      "whatItMeasures": "Fuerza específica de tensión corporal en suspensión (dorsal, abdomen, cadena anterior/posterior) y diferenciación entre fallo de core vs. fallo de dedos.",
+      "protocol": "(1) Front Lever: mantener posición horizontal estricta en el peldaño actual (Quarter -> Half -> Tucked -> One-legged -> Full). (2) Diagnóstico pared (book_02): escalar desplome con pies romos comparando cazos buenos vs. presas malas. (3) Estabilidad lumbar (book_04): Kneeling Superman con pelota de tenis en lumbar.",
+      "unit": "seconds",
+      "thresholds": {
+        "progression_threshold": ">=15 s limpios en la progresión actual desbloquea el siguiente nivel de Front Lever",
+        "core_bottleneck_wall": "Pierde los pies en desplome INCLUSO con presas de mano buenas (cazos) -> limitante real de core/tensión",
+        "finger_bottleneck_wall": "Mantiene los pies en cazos pero los pierde en presas malas -> limitante es fuerza de dedos, NO core"
+      },
+      "bottleneckIfLow": "Si falla en cazos o no sostiene progresión básica -> entrenar core específico en muro (>45°, No Cut Loose, Feet Off) y barra (Front Lever, Hanging Leg Raises, Ab Roll-outs), descartando abdominales en suelo.",
+      "ageOrInjuryRestrictions": "Detener Ab Roll-outs o Front Lever si aparece dolor lumbar (acortar rango y usar retroversión pélvica, book_04 p. 192).",
+      "citations": [
+        {
+          "sourceId": "book_03_climbing_bible_practical",
+          "pages": "184",
+          "note": "Umbral de 15 s para avanzar los 5 peldaños de Front Lever."
+        },
+        {
+          "sourceId": "book_02_beastmaking",
+          "pages": "266-267",
+          "note": "Test diferencial Core vs. Fuerza de Dedos en desplome."
+        },
+        {
+          "sourceId": "book_04_science_of_climbing",
+          "pages": "192-196",
+          "note": "Kneeling Superman con pelota de tenis y seguridad lumbar en ab roll-outs."
+        }
+      ]
+    },
+    {
+      "id": "hip_deep_squat_and_hamstring_mobility",
+      "name": "Test de Movilidad de Cadera, Tobillo e Isquiotibiales (Sentadilla Profunda + Wipers)",
+      "axis": "mobility_core",
+      "testType": "hip_mobility_score_1_5",
+      "whatItMeasures": "Dorsiflexión de tobillo, flexión/abducción de cadera (pies altos, rockover, fronting) y longitud activa de isquiotibiales.",
+      "protocol": "(1) Sentadilla profunda sin peso manteniendo talones pegados al suelo, espalda neutra y pecho erguido (verificar tibia 30-35°, rodillas ~7 cm H / ~9 cm M por delante de punteras y ausencia de butt wink antes de 90°). (2) Windscreen Wipers en barra intentando mantener piernas totalmente rectas a 90°.",
+      "unit": "score_1_5_or_pass_fail",
+      "thresholds": {
+        "pass": "Sentadilla profunda completa con talones en suelo, sin butt wink antes de 90° y piernas rectas a 90° en Wipers (equivalente 4-5/5)",
+        "fail": "Levanta talones, aparece butt wink antes de 90° o no puede extender rodillas en Wipers (equivalente 1-2/5)"
+      },
+      "bottleneckIfLow": "Rigidez de cadera/tobillo/isquios que separa la cadera del muro; aplicar rutina diaria >=10 min de estiramientos (Cap. 15 book_02), movilidad dinámica pre-sesión (Cossack squats) y alza 2 cm en sentadilla con carga si hay butt wink.",
+      "ageOrInjuryRestrictions": "Nunca forzar dolor articular en rodilla o cadera; nunca hacer estiramiento estático >8 s justo antes de escalar al límite.",
+      "citations": [
+        {
+          "sourceId": "book_02_beastmaking",
+          "pages": "276, 292",
+          "note": "Test de sentadilla profunda y diagnóstico de isquiotibiales en Windscreen Wipers."
+        },
+        {
+          "sourceId": "book_04_science_of_climbing",
+          "pages": "48, 51, 198",
+          "note": "Ángulos exactos de sentadilla (30-35°, 7/9 cm) y regla del alza de 2 cm por butt wink."
+        },
+        {
+          "sourceId": "book_01_climbing_bible_technical",
+          "pages": "324-332",
+          "note": "Protocolos Lotus, Splits y Cossack Squat para movilidad de cadera."
+        }
+      ]
+    },
+    {
+      "id": "shoulder_thoracic_supine_floor_test",
+      "name": "Test Supino de Hombro y Columna Torácica + Evaluación Espalda del Escalador (Sway-Back)",
+      "axis": "mobility_core",
+      "testType": "shoulder_mobility_score_1_5",
+      "whatItMeasures": "Flexión completa de hombro sobre cabeza, extensión torácica y desequilibrio postural (hipercifosis dorsal / cadenas GDS).",
+      "protocol": "(1) Tumbarse boca arriba (supino) y dejar caer ambos brazos estirados atrás hacia el suelo controlando la zona lumbar. (2) Inspeccionar postura global buscando signos de climber's back / sway-back (hombros adelantados/rotación interna, hipercifosis, hiperlordosis lumbar).",
+      "unit": "score_1_5_or_pass_fail",
+      "thresholds": {
+        "pass": "Ambas manos tocan el suelo detrás de la cabeza con brazos rectos SIN arquear la zona lumbar (equivalente 4-5/5)",
+        "fail": "Las manos no llegan al suelo o se despega/arquea la zona lumbar para compensar (equivalente 1-2/5)"
+      },
+      "bottleneckIfLow": "Restricción torácica/hombro y riesgo de pinzamiento subacromial; 1.º relajar/inhibir 10 hipertónicos (SMR/PNF en días libres, Modified Cobra Pose) -> 2.º fortalecer 11 inhibidos (Face Pull, TRX I/Y/T, Hanging Shrugs).",
+      "ageOrInjuryRestrictions": "Si aparece dolor agudo en hombro al elevar brazos, detener test y evaluar pinzamiento/SLAP (book_05 p. 588).",
+      "citations": [
+        {
+          "sourceId": "book_01_climbing_bible_technical",
+          "pages": "334",
+          "note": "Test supino de movilidad de hombro y columna torácica."
+        },
+        {
+          "sourceId": "book_04_science_of_climbing",
+          "pages": "78-79, 215-217, 223-224",
+          "note": "Diagnóstico de sway-back / cadenas GDS y secuencia inhibir 10 hipertónicos -> fortalecer 11 inhibidos."
+        },
+        {
+          "sourceId": "book_02_beastmaking",
+          "pages": "316-318",
+          "note": "Modified Cobra Pose, Hanging/Press-Up Shrugs y TRX I/Y/T."
+        }
+      ]
+    },
+    {
+      "id": "body_composition_and_pinch_test",
+      "name": "Evaluación de Composición Corporal (% Grasa y Pliegue Supra-ilíaco)",
+      "axis": "mobility_core",
+      "testType": null,
+      "whatItMeasures": "Ratio fuerza-peso y margen saludable de composición corporal en escaladores adultos.",
+      "protocol": "Medición antropométrica/clínica de % grasa corporal o prueba práctica de pellizco (pinch test) sobre el pliegue supra-ilíaco justo encima de la cadera.",
+      "unit": "percent_fat_or_inches",
+      "thresholds": {
+        "overweight_flag": "Pliegue supra-ilíaco >=1 pulgada",
+        "slight_excess": "Pliegue 0.5-1 pulgada",
+        "initial_target": "12% Hombres / 15% Mujeres (pliegue <0.5 pulgada)",
+        "advanced_elite_reference": "Hörst meta avanzada: 6-8% H / 10-12% M. Couceiro (book_04): H Élite 8.8±2.6%, H Avanz 9.9±4%, M 19.26±3.5%. Mínimo saludable: NO bajar de ~4% H / ~9% M."
+      },
+      "bottleneckIfLow": "Si exceso real en adulto sano -> optimizar nutrición/control de insulina + SIT (NO cardio continuo largo ni crash dieting). Si por debajo del mínimo saludable -> riesgo de déficit energético/amenorrea/lesión.",
+      "ageOrInjuryRestrictions": "ESTRICTAMENTE PROHIBIDO promover pérdida de peso o déficit calórico en menores de 18 años o personas con riesgo de trastorno alimentario / tríada de la atleta (book_01 pp. 206-207, 568-570; book_05 p. 491).",
+      "citations": [
+        {
+          "sourceId": "book_05_training_for_climbing",
+          "pages": "335-336, 491",
+          "note": "Metas % grasa, pliegue supra-ilíaco y mínimos saludables."
+        },
+        {
+          "sourceId": "book_04_science_of_climbing",
+          "pages": "220-222, 224",
+          "note": "Referencias Couceiro (2010) y prioridad nutricional/SIT sobre cardio continuo."
+        },
+        {
+          "sourceId": "book_01_climbing_bible_technical",
+          "pages": "206-207, 568-570",
+          "note": "Principio 'climb with the body you've got' y prohibición en jóvenes."
+        }
+      ]
+    },
+    {
+      "id": "rww_7_questions_attention_and_fear_audit",
+      "name": "Cuestionario de 7 Preguntas (Rock Warrior's Way) + Test Somático de Respiración y Miedo",
+      "axis": "mental_tactics",
+      "testType": null,
+      "whatItMeasures": "Calidad de la atención, presencia de Ego/Power Leaks, apnea, miedo ilusorio (phantom fear), conductas controladoras y compromiso en el crux.",
+      "protocol": "(1) Responder sí/no a las 7 preguntas del autor al escalar al límite (frustración, apnea, rechazo a caer, obsesión por imposibles, compromiso tibio, resistencia/agarrar cintas, prisa/destino). (2) Test de mano en pecho/abdomen durante 1 min para evaluar respiración diafragmática vs torácica. (3) Auditar las 8 señales de Being Controlling y diferenciar Survival Fear vs Phantom Fear.",
+      "unit": "yes_count_0_to_7",
+      "thresholds": {
+        "optimal": "0 respuestas 'sí', respiración abdominal fluida y evaluación objetiva de riesgo en 3 partes",
+        "bottleneck_detected": ">=1 respuesta 'sí' señala directamente el capítulo/proceso prioritario a entrenar (Observe, Center, Accept, Focus, Commit, Trust, Attention)"
+      },
+      "bottleneckIfLow": "Fuga masiva de energía mental y física en pared; integrar Deliberate Breathing, Soft-Eyes, Falling Practice (3 etapas), evaluación de riesgo 3 partes y ciclo Preparation -> Transition -> Action.",
+      "ageOrInjuryRestrictions": "En práctica de caídas: prohibido zonas con repisas, <30 pies de cuerda en el sistema o rutas R/X (zona no-fall).",
+      "citations": [
+        {
+          "sourceId": "book_06_rock_warriors_way",
+          "pages": "51-53, 151-153, 195-197, 324, 398-403",
+          "note": "Cuestionario 7 preguntas, test respiración pecho/abdomen, Survival vs Phantom Fear y 8 señales Being Controlling."
+        }
+      ]
+    },
+    {
+      "id": "horst_30_item_self_assessment",
+      "name": "Self-Assessment Test de 30 Ítems — Tríada Mental / Técnica / Física (Hörst)",
+      "axis": "mental_tactics",
+      "testType": "horst_self_assessment_mental",
+      "additionalTestTypes": [
+        "horst_self_assessment_technique",
+        "horst_self_assessment_physical"
+      ],
+      "whatItMeasures": "Balance relativo entre los 3 pilares del rendimiento (Mental, Técnica/Táctica y Físico) y detección de las 5-6 debilidades más urgentes.",
+      "protocol": "Puntuar los 30 ítems de 0 (almost always) a 5 (never) y sumar en Table 2.1 las 3 columnas: Mental (1,4,7,10,13,16,19,22,25,28), Technique & Tactics (2,5,8,11,14,17,20,23,26,29) y Physical (3,6,9,12,15,18,21,24,27,30). Repetir al menos 1x/año o tras estancamiento.",
+      "unit": "points_0_to_50_per_pillar",
+      "thresholds": {
+        "balanced": "Los 3 pilares están a <=5 puntos entre sí (máx. 50 pts/pilar)",
+        "limiter_pillar": "Pilar con >5 puntos por debajo de los otros = limitante estructural principal",
+        "priority_weakness_item": "Todo ítem puntuado <=3 marca debilidad concreta (atacar los 5-6 más bajos primero)"
+      },
+      "bottleneckIfLow": "Dirigir el próximo mesociclo al pilar con menor puntuación y atacar los 5-6 ítems <=3 aplicando las prescripciones directas de Appendix C.",
+      "ageOrInjuryRestrictions": "Ninguna restricción física; aplicable a cualquier escalador.",
+      "citations": [
+        {
+          "sourceId": "book_05_training_for_climbing",
+          "pages": "62-67, 75, 612-618",
+          "note": "Self-Assessment Test 30 ítems, Table 2.1 (umbral <=5 pts) y recetas directas en Appendix C."
+        }
+      ]
+    },
+    {
+      "id": "technical_skills_video_and_peer_audit",
+      "name": "Auditoría Técnica Integral (12 Técnicas + Encuesta Compañeros + Vídeo + Equilibrio Sidepull)",
+      "axis": "mental_tactics",
+      "testType": null,
+      "whatItMeasures": "Dominio técnico real (fase autónoma vs controlada), sesgos gestuales ocultos, calidad de equilibrio y eficiencia en reposos.",
+      "protocol": "(1) Evaluar las 12 técnicas de Table 4.1 (book_05: Excellent/Good/So-So/Poor). (2) Aplicar encuesta de 8 preguntas a compañeros y contrastar con auto-encuesta (book_08). (3) Grabar un bloque/vía donde se falla y revisar fotograma a fotograma (equilibrio, iniciación, timing). (4) Pruebas prácticas: Sidepull Exercise (book_01 p. 84) y reposo open hand brazo estirado 20-30 s (book_03 p. 60).",
+      "unit": "qualitative_matrix",
+      "thresholds": {
+        "pass": "Técnicas en Good/Excellent, equilibrio estable/offset dominado, mantiene reposo 20-30 s respirando en calma y sin deterioro técnico precoz en vídeo",
+        "bottleneck_detected": "Cualquier técnica en So-So/Poor, tipos de presa/gestos evitados según compañeros o reajustes frecuentes de pies en vídeo"
+      },
+      "bottleneckIfLow": "Asignar 2 sesiones/semana de práctica técnica deliberada fresca (20-45 min en terreno -2/-3 grados) con drills específicos de book_03 y book_08.",
+      "ageOrInjuryRestrictions": "Ninguna; realizar siempre fresco (nunca tras fatiga física alta).",
+      "citations": [
+        {
+          "sourceId": "book_05_training_for_climbing",
+          "pages": "148, 177-178",
+          "note": "Table 4.1 Score Your Technical Ability (12 técnicas)."
+        },
+        {
+          "sourceId": "book_08_self_coached_climber",
+          "pages": "293-294, 309, 344-345",
+          "note": "Encuesta de 8 preguntas a compañeros y análisis de vídeo fotograma a fotograma."
+        },
+        {
+          "sourceId": "book_01_climbing_bible_technical",
+          "pages": "84, 168, 601-604",
+          "note": "Sidepull Exercise y matriz semáforo técnica/física/mental."
+        },
+        {
+          "sourceId": "book_03_climbing_bible_practical",
+          "pages": "41, 60",
+          "note": "Test de adherencia smearing y test de calidad de reposo 20-30 s."
+        }
+      ]
+    },
+    {
+      "id": "emotional_profile_and_daily_readiness_check",
+      "name": "Evaluación Emocional (5 Mejores vs. 5 Peores) + Monitorización Diaria de Frescura (A–F, RHR/HRV y Circuito Plafón)",
+      "axis": "mental_tactics",
+      "testType": null,
+      "whatItMeasures": "Estado emocional óptimo de rendimiento y detección diaria de fatiga autonómica/neuromuscular antes de cargar al límite.",
+      "protocol": "(1) Perfil emocional (book_08): auditar 5 mejores vs. 5 peores escaladas (excitación 1-10, miedo 1-10, seguridad 1-10, autodiálogo, calentamiento). (2) Monitorización diaria (book_07): registrar RHR matinal, HRV ortostático (5 min) y calificación A-F de cada sesión. (3) Chequeo en sala (book_02): circuito fijo de 5-10 bloques hasta ~80% máx en el calentamiento.",
+      "unit": "grade_A_to_F_and_bpm",
+      "thresholds": {
+        "ready": "Calificación A/B, RHR estable (<=+10%), HRV estable, circuito de calentamiento completado al 1.er intento (0-1 caída)",
+        "warning_fatigue": ">2 C seguidas o C+D en 2 días; RHR >+10% durante 2+ días; caída HRV; caer más veces de lo habitual en el circuito de calentamiento",
+        "critical_overtraining": "Calificaciones D/F persistentes, fatiga parasimpática profunda (FC baja anómala, insomnio, irritabilidad, amenorrea)"
+      },
+      "bottleneckIfLow": "Si alerta diaria -> cancelar bloque límite y reconvertir a kilometraje (50-70%) o descanso. Si patrón emocional saboteador -> replicar ritual/calentamiento de las 5 mejores escaladas.",
+      "ageOrInjuryRestrictions": "Ninguna; obligatorio en todo escalador que entrena >=3 días/semana.",
+      "citations": [
+        {
+          "sourceId": "book_07_new_alpinism",
+          "pages": "94-96, 106-107, 222",
+          "note": "Escala A-F (>2 C o C+D), alarma RHR >10% 2+ días y HRV ortostático."
+        },
+        {
+          "sourceId": "book_02_beastmaking",
+          "pages": "93, 115-118, 210, 216",
+          "note": "Chequeo diario de frescura en circuito fijo de plafón y multipresa."
+        },
+        {
+          "sourceId": "book_08_self_coached_climber",
+          "pages": "294-295, 310-311",
+          "note": "Evaluación emocional de las 5 mejores vs. 5 peores escaladas."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,224 @@
+% Cuatro propuestas de CV deportivo para PROTAL / FMM.
+% Elige la que más te guste y sustituye los campos entre corchetes.
+% Fotos: sube los archivos de imagen a Overleaf con los nombres indicados.
+% Compilador recomendado: pdfLaTeX.
+\documentclass[10pt,a4paper,landscape]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-nodecimaldot]{babel}
+\usepackage[a4paper,landscape,margin=1.15cm,top=1.05cm,bottom=1.05cm]{geometry}
+\usepackage{graphicx,xcolor,tabularx,array,enumitem,tcolorbox,titlesec,fancyhdr,hyperref,ifthen,microtype}
+\definecolor{Noche}{HTML}{142A36}
+\definecolor{Montana}{HTML}{24566A}
+\definecolor{Hielo}{HTML}{DCECF0}
+\definecolor{Mostaza}{HTML}{FFD43B}
+\definecolor{AmarilloClaro}{HTML}{FFF5C7}
+\definecolor{Naranja}{HTML}{F2A541}
+\definecolor{Gris}{HTML}{687176}
+\definecolor{Papel}{HTML}{F4F5F5}
+\definecolor{Verde}{HTML}{355C4B}
+\definecolor{Salvia}{HTML}{E8F0E9}
+\definecolor{Carbon}{HTML}{202528}
+\hypersetup{colorlinks=true,urlcolor=Montana,linkcolor=Montana}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2pt}
+\setlist[itemize]{leftmargin=1em,itemsep=1pt,topsep=2pt}
+\renewcommand{\arraystretch}{1.13}
+\pagestyle{empty}
+
+% ── CONTENIDO EDITABLE ──────────────────────────────────────────────────
+\newcommand{\NombreCompleto}{[Nombre y apellidos]}
+\newcommand{\Campo}[1]{\textcolor{Gris}{\scriptsize\sffamily #1}}
+\newcommand{\Valor}[1]{{\bfseries #1}}
+\newcommand{\Dato}[2]{\shortstack[l]{\Campo{#1}\\[-1pt]\Valor{#2}}}
+\newcommand{\FotoAct}[2]{%
+ \IfFileExists{#1}{\includegraphics[width=\linewidth,height=#2,keepaspectratio]{#1}}{%
+  \fcolorbox{Hielo}{Papel}{\parbox[c][#2][c]{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{\centering\scriptsize\sffamily\color{Gris}AÑADE FOTO}}}}
+\newcommand{\MuestraDatos}{%
+ \begin{tabularx}{\linewidth}{@{}X X X@{}}
+ \Dato{Nombre y apellidos}{\NombreCompleto} & \Dato{DNI}{[DNI]} & \Dato{Fecha de nacimiento}{[DD/MM/AAAA]}\\
+ \Dato{Móvil}{[Número]} & \Dato{Móvil de emergencia}{[Número]} & \Dato{Residencia habitual}{[Localidad, provincia]}\\
+ \Dato{Licencia FMM}{[Tipo y temporada]} & \Dato{Club}{[Club]} & \Dato{Carnet de conducir}{[Sí / No]}\\
+ \multicolumn{3}{@{}l}{\Dato{Estudios}{[Estudios actuales o titulación]}}
+ \end{tabularx}}
+
+% Categorías y textos de muestra; cada ficha tiene su propia foto de actividad.
+\newcommand{\Actividades}[1]{%
+ #1{Escalada deportiva}{foto-deportiva.jpg}{[Vía destacable]}{[Zona · fecha]}{[Grado asentado y máximo]}%
+ #1{Pared semiequipada / desequipada}{foto-pared-clasica.jpg}{[Vía de varios largos]}{[Pared · fecha]}{[Grado · largos · protección]}%
+ #1{Pared equipada}{foto-pared-equipada.jpg}{[Vía equipada]}{[Pared · fecha]}{[Grado · largos]}%
+ #1{Escalada en hielo / mixto}{foto-hielo.jpg}{[Cascada o itinerario]}{[Lugar · fecha]}{[Grado · condiciones]}%
+ #1{Alpinismo}{foto-alpinismo.jpg}{[Cumbre o ruta]}{[Macizo · fecha]}{[Dificultad · época]}%
+ #1{Esquí alpino / travesía}{foto-esqui.jpg}{[Ruta o actividad]}{[Lugar · fecha]}{[Desnivel · dificultad]}%
+ #1{Otras actividades}{foto-otras.jpg}{[Travesía / deporte]}{[Lugar · fecha]}{[Duración · distancia]}}
+\newcommand{\ActividadesIzquierda}[1]{%
+ #1{Escalada deportiva}{foto-deportiva.jpg}{[Vía destacable]}{[Zona · fecha]}{[Grado asentado y máximo]}%
+ #1{Pared semiequipada / desequipada}{foto-pared-clasica.jpg}{[Vía de varios largos]}{[Pared · fecha]}{[Grado · largos · protección]}%
+ #1{Alpinismo}{foto-alpinismo.jpg}{[Cumbre o ruta]}{[Macizo · fecha]}{[Dificultad · época]}%
+ #1{Esquí alpino / travesía}{foto-esqui.jpg}{[Ruta o actividad]}{[Lugar · fecha]}{[Desnivel · dificultad]}}
+\newcommand{\ActividadesDerecha}[1]{%
+ #1{Pared equipada}{foto-pared-equipada.jpg}{[Vía equipada]}{[Pared · fecha]}{[Grado · largos]}%
+ #1{Escalada en hielo / mixto}{foto-hielo.jpg}{[Cascada o itinerario]}{[Lugar · fecha]}{[Grado · condiciones]}%
+ #1{Otras actividades}{foto-otras.jpg}{[Travesía / deporte]}{[Lugar · fecha]}{[Duración · distancia]}}
+\newcommand{\FichaAmarilla}[5]{%
+ \begin{tcolorbox}[colback=white,colframe=Hielo,boxrule=.5pt,arc=0mm,left=1.5mm,right=1.5mm,top=1mm,bottom=1mm]
+  \begin{minipage}[c]{.64\linewidth}
+   {\scriptsize\bfseries\sffamily\color{Naranja}#1}\\[-1pt]
+   {\bfseries #3}\\[-1pt]{\scriptsize\color{Gris}#4}\\[-1pt]{\scriptsize #5}
+  \end{minipage}\hfill
+  \begin{minipage}[c]{.29\linewidth}\centering\FotoAct{#2}{1.45cm}\end{minipage}
+ \end{tcolorbox}}
+\newcommand{\Pie}{\vfill{\scriptsize\sffamily\color{Gris}CURRÍCULUM DEPORTIVO · CANDIDATURA PROTAL · FMM}}
+
+\begin{document}
+
+% ═══════════════════════ DISEÑO 1 ═══════════════════════════════════════
+% Inspiración directa en la referencia: amarillo, gris, titular potente,
+% dos columnas y fotografías integradas en la experiencia.
+\begin{tcolorbox}[colback=Mostaza,colframe=Mostaza,boxrule=0pt,arc=0mm,left=4mm,right=4mm,top=3mm,bottom=3mm]
+ {\Huge\bfseries\sffamily HOLA, SOY}\\[-3pt]
+ {\LARGE\bfseries\sffamily\color{Noche}\NombreCompleto}\\[-2pt]
+ {\small\sffamily CURRÍCULUM DEPORTIVO · PROTAL}
+\end{tcolorbox}
+\vspace{2mm}
+\begin{tcolorbox}[colback=Papel,colframe=Papel,boxrule=0pt,arc=0mm,left=3mm,right=3mm,top=2mm,bottom=1mm]
+ \MuestraDatos
+\end{tcolorbox}
+\vspace{1mm}
+\begin{minipage}[t]{.485\linewidth}
+ {\Large\bfseries\sffamily\color{Naranja}ACTIVIDADES}\\[-2pt]\color{Mostaza}\rule{\linewidth}{1.4pt}
+ \ActividadesIzquierda{\FichaAmarilla}
+\end{minipage}\hfill
+\begin{minipage}[t]{.485\linewidth}
+ \ActividadesDerecha{\FichaAmarilla}
+ {\Large\bfseries\sffamily\color{Naranja}OTRAS AFICIONES}\\[-2pt]\color{Mostaza}\rule{\linewidth}{1.4pt}
+ [Aficiones y deportes complementarios]\\[3mm]
+ {\bfseries\sffamily\color{Naranja}ESCALADA DEPORTIVA}\\
+ Zonas habituales: [zonas]\\ Grado asentado: [grado]\\ Máximo ensayado/encadenado: [vía y grado]
+ \vspace{3mm}
+
+ {\small\color{Gris}\textit{Una foto por categoría. Cambia los nombres de archivo por los de tus imágenes.}}
+\end{minipage}
+\Pie
+
+\newpage
+% ═══════════════════════ DISEÑO 2 ═══════════════════════════════════════
+% Propuesta con banda lateral oscura y fichas limpias en dos columnas.
+\noindent
+\begin{minipage}[t]{.295\linewidth}
+ \begin{tcolorbox}[colback=Noche,colframe=Noche,boxrule=0pt,arc=1mm,left=3mm,right=3mm,top=3mm,bottom=3mm,height=18cm]
+  {\Large\bfseries\sffamily\color{white}\NombreCompleto}\\[2mm]
+  {\small\sffamily\color{Naranja}CURRÍCULUM DEPORTIVO}\\[4mm]
+  {\large\bfseries\sffamily\color{Hielo}DATOS}\\[2mm]
+  {\small\color{white}
+   \Dato{DNI}{[DNI]}\par\vspace{2mm}
+   \Dato{Nacimiento}{[DD/MM/AAAA]}\par\vspace{2mm}
+   \Dato{Móvil}{[Número]}\par\vspace{2mm}
+   \Dato{Emergencias}{[Número]}\par\vspace{2mm}
+   \Dato{Residencia}{[Localidad]}\par\vspace{2mm}
+   \Dato{Licencia FMM}{[Tipo / temporada]}\par\vspace{2mm}
+   \Dato{Club}{[Club]}\par\vspace{2mm}
+   \Dato{Carnet}{[Sí / No]}\par\vspace{2mm}
+   \Dato{Estudios}{[Estudios]}}
+  \vfill
+  {\small\sffamily\color{Hielo}OTRAS AFICIONES}\\[1mm]
+  {\small\color{white}[Aficiones y deportes complementarios]}
+ \end{tcolorbox}
+\end{minipage}\hfill
+\begin{minipage}[t]{.685\linewidth}
+ {\Huge\bfseries\sffamily\color{Noche}TRAYECTORIA}\\[-2pt]
+ {\small\sffamily\color{Gris}Experiencia en montaña · Selección de actividades}
+ \vspace{2mm}
+ \newcommand{\FichaAzul}[5]{%
+  \begin{tcolorbox}[colback=Hielo!50,colframe=Hielo,boxrule=0pt,arc=1mm,left=1.5mm,right=1.5mm,top=1mm,bottom=1mm]
+   \begin{minipage}[c]{.27\linewidth}\centering\FotoAct{#2}{1.55cm}\end{minipage}\hfill
+   \begin{minipage}[c]{.68\linewidth}
+    {\scriptsize\bfseries\sffamily\color{Montana}#1}\\[-1pt]
+    {\bfseries #3}\\[-1pt]{\scriptsize\color{Gris}#4}\\[-1pt]{\scriptsize #5}
+   \end{minipage}
+  \end{tcolorbox}}
+ \begin{minipage}[t]{.49\linewidth}
+  \ActividadesIzquierda{\FichaAzul}
+ \end{minipage}\hfill
+ \begin{minipage}[t]{.49\linewidth}
+  \ActividadesDerecha{\FichaAzul}
+  {\scriptsize\color{Gris}Deportiva: zonas [zonas] · asentado [grado] · máximo [vía/grado].}
+ \end{minipage}
+\end{minipage}
+\Pie
+
+\newpage
+% ═══════════════════════ DISEÑO 3 ═══════════════════════════════════════
+% Propuesta tipo ficha editorial: barra verde, datos en bloque y actividad
+% en filas horizontales con miniatura a la izquierda.
+\begin{tcolorbox}[colback=Verde,colframe=Verde,boxrule=0pt,arc=1mm,left=4mm,right=4mm,top=3mm,bottom=3mm]
+ {\small\sffamily\bfseries\color{Naranja}MONTAÑA · ESCALADA · ALPINISMO}\\[-2pt]
+ {\Huge\bfseries\sffamily\color{white}\NombreCompleto}\\[-2pt]
+ {\small\sffamily\color{Salvia}CURRÍCULUM DEPORTIVO PARA PROTAL}
+\end{tcolorbox}
+\vspace{2mm}
+\begin{tcolorbox}[colback=Salvia,colframe=Salvia,boxrule=0pt,arc=1mm,left=3mm,right=3mm,top=2mm,bottom=2mm]
+ \MuestraDatos
+\end{tcolorbox}
+\vspace{1mm}
+{\large\bfseries\sffamily\color{Verde}ACTIVIDADES DESTACADAS}\hfill{\scriptsize\color{Gris}Una actividad y una foto por categoría}
+\newcommand{\FichaVerde}[5]{%
+ \begin{tcolorbox}[colback=white,colframe=Salvia,boxrule=.7pt,arc=1mm,left=1.5mm,right=1.5mm,top=.7mm,bottom=.7mm]
+  \begin{minipage}[c]{.12\linewidth}\centering\FotoAct{#2}{1.0cm}\end{minipage}\hfill
+  \begin{minipage}[c]{.84\linewidth}
+   {\scriptsize\bfseries\sffamily\color{Verde}#1}\quad{\bfseries #3}\\[-1pt]
+   {\scriptsize\color{Gris}#4\quad·\quad #5}
+  \end{minipage}
+ \end{tcolorbox}}
+\Actividades{\FichaVerde}
+\vspace{1mm}
+\begin{tabularx}{\linewidth}{@{}X X@{}}
+ \textbf{\color{Verde}Escalada deportiva}\\Zonas: [zonas] · asentado: [grado] · máximo: [vía/grado] &
+ \textbf{\color{Verde}Otras aficiones}\newline [Aficiones y deportes complementarios]
+\end{tabularx}
+\Pie
+
+\newpage
+% ═══════════════════════ DISEÑO 4 ═══════════════════════════════════════
+% Propuesta oscura y visual: cabecera carbón, acento naranja y cuadrícula
+% de tarjetas fotográficas para las disciplinas.
+\begin{tcolorbox}[colback=Carbon,colframe=Carbon,boxrule=0pt,arc=0mm,left=4mm,right=4mm,top=4mm,bottom=4mm]
+ {\small\sffamily\bfseries\color{Naranja}PROTAL / FMM \hfill CURRÍCULUM DEPORTIVO}\\[2mm]
+ {\Huge\bfseries\sffamily\color{white}\NombreCompleto}\\[1mm]
+ {\small\sffamily\color{white}[Localidad] \quad·\quad Licencia FMM: [tipo] \quad·\quad Club: [club]}
+\end{tcolorbox}
+\vspace{1mm}
+{\scriptsize
+ \Dato{DNI}{[DNI]}\hfill\Dato{Nacimiento}{[DD/MM/AAAA]}\hfill\Dato{Móvil}{[Número]}\hfill
+ \Dato{Emergencia}{[Número]}\hfill\Dato{Carnet}{[Sí / No]}\\[-2pt]
+ \Dato{Residencia}{[Localidad, provincia]}\hfill\Dato{Estudios}{[Estudios]}}
+\vspace{1mm}
+{\large\bfseries\sffamily\color{Carbon}ACTIVIDADES}\quad{\color{Naranja}\rule{.72\linewidth}{1.5pt}}
+\newcommand{\FichaCarbon}[5]{%
+ \begin{tcolorbox}[colback=Carbon,colframe=Carbon,boxrule=0pt,arc=1mm,left=1.2mm,right=1.2mm,top=1.2mm,bottom=1.2mm]
+  \begin{minipage}[t]{\linewidth}
+   \begin{minipage}[c]{.37\linewidth}\centering\FotoAct{#2}{1.8cm}\end{minipage}\hfill
+   \begin{minipage}[c]{.59\linewidth}
+    {\scriptsize\bfseries\sffamily\color{Naranja}#1}\\[1pt]
+    {\small\bfseries\color{white}#3}\\[-1pt]
+    {\scriptsize\color{Hielo}#4}\\[-1pt]
+    {\scriptsize\color{white}#5}
+   \end{minipage}
+  \end{minipage}
+ \end{tcolorbox}}
+\newcommand{\BloqueCarbon}[5]{\begin{minipage}[t]{.32\linewidth}\FichaCarbon{#1}{#2}{#3}{#4}{#5}\end{minipage}}
+\noindent\BloqueCarbon{Escalada deportiva}{foto-deportiva.jpg}{[Vía destacable]}{[Zona · fecha]}{[Grado asentado y máximo]}\hfill
+\BloqueCarbon{Pared semiequipada / desequipada}{foto-pared-clasica.jpg}{[Vía de varios largos]}{[Pared · fecha]}{[Grado · largos · protección]}\hfill
+\BloqueCarbon{Pared equipada}{foto-pared-equipada.jpg}{[Vía equipada]}{[Pared · fecha]}{[Grado · largos]}\par\vspace{1mm}
+\noindent\BloqueCarbon{Escalada en hielo / mixto}{foto-hielo.jpg}{[Cascada o itinerario]}{[Lugar · fecha]}{[Grado · condiciones]}\hfill
+\BloqueCarbon{Alpinismo}{foto-alpinismo.jpg}{[Cumbre o ruta]}{[Macizo · fecha]}{[Dificultad · época]}\hfill
+\BloqueCarbon{Esquí alpino / travesía}{foto-esqui.jpg}{[Ruta o actividad]}{[Lugar · fecha]}{[Desnivel · dificultad]}\par\vspace{1mm}
+\noindent\BloqueCarbon{Otras actividades}{foto-otras.jpg}{[Travesía / deporte]}{[Lugar · fecha]}{[Duración · distancia]}
+\vspace{1mm}
+\begin{tcolorbox}[colback=Papel,colframe=Papel,boxrule=0pt,arc=0mm,left=2mm,right=2mm,top=1mm,bottom=1mm]
+ \textbf{\color{Naranja}Escalada deportiva} · Zonas: [zonas] · Grado asentado: [grado] · Máximo: [vía y grado]
+ \hfill \textbf{\color{Naranja}Otras aficiones} · [Aficiones y deportes complementarios]
+\end{tcolorbox}
+\begin{center}{\scriptsize\color{Gris}Una foto por categoría · Cambia los archivos foto-*.jpg por tus imágenes.}\end{center}
+\Pie
+\end{document}

@@ -1,0 +1,82 @@
+[
+  {
+    "book_id": "book_01_climbing_bible_technical",
+    "source_file": "01_The_Climbing_Bible_Technical.pdf",
+    "total_pages": 693,
+    "non_empty_pages": 633,
+    "total_chars": 487265,
+    "avg_chars_per_page": 703.1,
+    "toc_entries": 155,
+    "likely_scanned": false
+  },
+  {
+    "book_id": "book_02_beastmaking",
+    "source_file": "02_Beastmaking (Ned Feehally) (z-library.sk, 1lib.sk, z-lib.sk).pdf",
+    "total_pages": 361,
+    "non_empty_pages": 339,
+    "total_chars": 268894,
+    "avg_chars_per_page": 744.9,
+    "toc_entries": 105,
+    "likely_scanned": false
+  },
+  {
+    "book_id": "book_03_climbing_bible_practical",
+    "source_file": "03_The-Climbing-Bible-Practical-Exercise...-_Z-Library_.pdf",
+    "total_pages": 245,
+    "non_empty_pages": 236,
+    "total_chars": 170430,
+    "avg_chars_per_page": 695.6,
+    "toc_entries": 34,
+    "likely_scanned": false
+  },
+  {
+    "book_id": "book_04_science_of_climbing",
+    "source_file": "04_The-Science-of-Climbing-Training-An-evidence-based-guide-to-improving-your-climbing-performance-_Ser.pdf",
+    "total_pages": 273,
+    "non_empty_pages": 269,
+    "total_chars": 328983,
+    "avg_chars_per_page": 1205.1,
+    "toc_entries": 83,
+    "likely_scanned": false
+  },
+  {
+    "book_id": "book_05_training_for_climbing",
+    "source_file": "05_Training for Climbing (Eric Horst) (z-lib.org) (1)_compressed.pdf",
+    "total_pages": 652,
+    "non_empty_pages": 591,
+    "total_chars": 889075,
+    "avg_chars_per_page": 1363.6,
+    "toc_entries": 24,
+    "likely_scanned": false
+  },
+  {
+    "book_id": "book_06_rock_warriors_way",
+    "source_file": "06_The Rock Warriors Way Mental Training for climbers climbing by Arno IlGNER (z-lib.org).pdf",
+    "total_pages": 439,
+    "non_empty_pages": 436,
+    "total_chars": 336424,
+    "avg_chars_per_page": 766.3,
+    "toc_entries": 0,
+    "likely_scanned": false
+  },
+  {
+    "book_id": "book_07_new_alpinism",
+    "source_file": "07_Training for the New Alpinism_ A Manual for the Climber as -- Steve House & Scott Johnston [House, Steve] -- 2014 -- Patagonia Books -- 80caebe2641fbfefc28051925b71fe51 -- Anna’s Archive (1).pdf",
+    "total_pages": 570,
+    "non_empty_pages": 568,
+    "total_chars": 857639,
+    "avg_chars_per_page": 1504.6,
+    "toc_entries": 164,
+    "likely_scanned": false
+  },
+  {
+    "book_id": "book_08_self_coached_climber",
+    "source_file": "08_Self-Coached Climber The Guide to Movement, Training, Performance (Dan M. Hague, Douglas Hunter) (z-lib.org) (1).pdf",
+    "total_pages": 376,
+    "non_empty_pages": 343,
+    "total_chars": 497808,
+    "avg_chars_per_page": 1324.0,
+    "toc_entries": 20,
+    "likely_scanned": false
+  }
+]

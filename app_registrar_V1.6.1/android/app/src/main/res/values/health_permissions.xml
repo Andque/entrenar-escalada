@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <array name="health_permissions">
+        <item>android.permission.health.READ_EXERCISE</item>
+        <item>android.permission.health.WRITE_EXERCISE</item>
+        <item>android.permission.health.READ_EXERCISE_ROUTES</item>
+        <item>android.permission.health.READ_DISTANCE</item>
+        <item>android.permission.health.WRITE_DISTANCE</item>
+        <item>android.permission.health.READ_ELEVATION_GAINED</item>
+        <item>android.permission.health.WRITE_ELEVATION_GAINED</item>
+        <item>android.permission.health.READ_HEART_RATE</item>
+        <item>android.permission.health.READ_SPEED</item>
+        <item>android.permission.health.READ_STEPS</item>
+    </array>
+</resources>

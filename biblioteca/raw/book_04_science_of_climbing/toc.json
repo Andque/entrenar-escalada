@@ -1,0 +1,435 @@
+{
+  "book_id": "book_04_science_of_climbing",
+  "source_file": "04_The-Science-of-Climbing-Training-An-evidence-based-guide-to-improving-your-climbing-performance-_Ser.pdf",
+  "total_pages": 273,
+  "metadata": {
+    "format": "PDF 1.4",
+    "title": "The Science of Climbing Training",
+    "author": "Sergio Consuegra",
+    "subject": "",
+    "keywords": "",
+    "creator": "calibre (4.99.5) [http://calibre-ebook.com]",
+    "producer": "calibre (4.99.5) [http://calibre-ebook.com]",
+    "creationDate": "D:20261004195900+00'00'",
+    "modDate": "D:20261004195902+00'00'",
+    "trapped": "",
+    "encryption": null
+  },
+  "toc": [
+    {
+      "level": 1,
+      "title": "ABOUT THE AUTHOR",
+      "page": 4
+    },
+    {
+      "level": 1,
+      "title": "CONTENTS",
+      "page": 7
+    },
+    {
+      "level": 1,
+      "title": "INTRODUCTION",
+      "page": 11
+    },
+    {
+      "level": 1,
+      "title": "PART I: UNDERSTANDING TRAINING",
+      "page": 13
+    },
+    {
+      "level": 2,
+      "title": "1: THE PROCESS OF TRAINING",
+      "page": 14
+    },
+    {
+      "level": 3,
+      "title": "DEFINITION",
+      "page": 15
+    },
+    {
+      "level": 3,
+      "title": "INTENSITY AND THRESHOLDS",
+      "page": 17
+    },
+    {
+      "level": 3,
+      "title": "HOMEOSTASIS, GAS AND SUPERCOMPENSATION",
+      "page": 19
+    },
+    {
+      "level": 3,
+      "title": "THE PRINCIPLES OF TRAINING",
+      "page": 21
+    },
+    {
+      "level": 3,
+      "title": "WHAT TO TRAIN",
+      "page": 21
+    },
+    {
+      "level": 2,
+      "title": "2: UNDERSTANDING THE IMPORTANCE OF STRENGTH",
+      "page": 24
+    },
+    {
+      "level": 3,
+      "title": "WHAT IS STRENGTH?",
+      "page": 25
+    },
+    {
+      "level": 3,
+      "title": "TYPES OF MUSCLE CONTRACTION",
+      "page": 27
+    },
+    {
+      "level": 3,
+      "title": "TYPES OF MUSCLE FIBRE AND RECRUITMENT",
+      "page": 28
+    },
+    {
+      "level": 3,
+      "title": "CAUSES OF FATIGUE",
+      "page": 29
+    },
+    {
+      "level": 3,
+      "title": "MUSCLE FAILURE: IS IT REALLY NECESSARY?",
+      "page": 31
+    },
+    {
+      "level": 3,
+      "title": "WAYS TO DEVELOP STRENGTH: HYPERTROPHY AND NEURAL",
+      "page": 32
+    },
+    {
+      "level": 3,
+      "title": "STRENGTH TRAINING FOR INJURY PREVENTION",
+      "page": 34
+    },
+    {
+      "level": 2,
+      "title": "3: UNDERSTANDING AND OPTIMISING MOBILITY",
+      "page": 37
+    },
+    {
+      "level": 3,
+      "title": "WHAT IS MOBILITY? FLEXIBILITY, ELASTICITY AND STIFFNESS",
+      "page": 38
+    },
+    {
+      "level": 3,
+      "title": "ACTIVE VS PASSIVE FLEXIBILITY AND MOBILITY RESERVE",
+      "page": 40
+    },
+    {
+      "level": 3,
+      "title": "MYOTATIC REFLEX AND AUTOGENIC INHIBITION/INVERSE MYOTATIC REFLEX",
+      "page": 41
+    },
+    {
+      "level": 3,
+      "title": "THREAT PERCEPTION AS A LIMITING FACTOR OF ROM",
+      "page": 42
+    },
+    {
+      "level": 3,
+      "title": "BRAIN MAPS, SIMS AND DIMS",
+      "page": 43
+    },
+    {
+      "level": 3,
+      "title": "OPTIONS FOR OPTIMISING MOBILITY",
+      "page": 45
+    },
+    {
+      "level": 2,
+      "title": "4: BRIEF NOTES ON ANATOMY",
+      "page": 56
+    },
+    {
+      "level": 3,
+      "title": "UPPER BODY: PULLING MUSCLES",
+      "page": 57
+    },
+    {
+      "level": 3,
+      "title": "CORE: THE CONNECTING CHAIN",
+      "page": 64
+    },
+    {
+      "level": 3,
+      "title": "LOWER BODY: PUSHING MUSCLES",
+      "page": 68
+    },
+    {
+      "level": 3,
+      "title": "CONNECTIVE TISSUE: TENDONS AND LIGAMENTS",
+      "page": 73
+    },
+    {
+      "level": 2,
+      "title": "5: FASCIA, MUSCLE CHAINS AND BIOTENSEGRITY",
+      "page": 75
+    },
+    {
+      "level": 3,
+      "title": "FASCIAL ANATOMY: SUPERFICIAL FASCIA AND DEEP FASCIA",
+      "page": 75
+    },
+    {
+      "level": 3,
+      "title": "MAIN MUSCLE CHAINS",
+      "page": 78
+    },
+    {
+      "level": 3,
+      "title": "THE BODY AS A BIOTENSEGRITY STRUCTURE",
+      "page": 79
+    },
+    {
+      "level": 2,
+      "title": "6: BIOENERGETICS AND METABOLISM",
+      "page": 81
+    },
+    {
+      "level": 3,
+      "title": "FOCUS: ENERGY PRODUCTION",
+      "page": 81
+    },
+    {
+      "level": 3,
+      "title": "THE ATP–PCr SYSTEM",
+      "page": 82
+    },
+    {
+      "level": 3,
+      "title": "ANAEROBIC GLYCOLYSIS",
+      "page": 82
+    },
+    {
+      "level": 3,
+      "title": "AEROBIC GLYCOLYSIS",
+      "page": 83
+    },
+    {
+      "level": 3,
+      "title": "FAT OXIDATION OR LIPOLYSIS",
+      "page": 84
+    },
+    {
+      "level": 3,
+      "title": "THE ENERGY CONTINUUM",
+      "page": 85
+    },
+    {
+      "level": 2,
+      "title": "7: ANALYSIS OF THE MAIN PHYSIOLOGICAL FACTORS IN CLIMBING PERFORMANCE",
+      "page": 87
+    },
+    {
+      "level": 3,
+      "title": "THE OLD PARADIGM OF PERFORMANCE: INTENSITY AND ENERGY SYSTEMS ACCORDING TO NUMBER OF MOVES",
+      "page": 89
+    },
+    {
+      "level": 3,
+      "title": "NEW FINDINGS ABOUT LIMITING FACTORS IN CLIMBING PERFORMANCE: ROUTES AND BOULDERING",
+      "page": 91
+    },
+    {
+      "level": 1,
+      "title": "PART II: OPTIMISATION OF TRAINING",
+      "page": 101
+    },
+    {
+      "level": 2,
+      "title": "8: WHAT CAN I OPTIMISE IN MY TRAINING SESSIONS?",
+      "page": 102
+    },
+    {
+      "level": 3,
+      "title": "DEFINITION OF TRAINING GOALS",
+      "page": 103
+    },
+    {
+      "level": 3,
+      "title": "GENERAL WARM-UP. JOINT MOBILISATION. COORDINATION-BASED CARDIO. INCREASING ROM. MUSCLE ACTIVATION",
+      "page": 106
+    },
+    {
+      "level": 3,
+      "title": "CORE ACTIVATION",
+      "page": 110
+    },
+    {
+      "level": 3,
+      "title": "SPECIFIC WALL-BASED EXERCISES",
+      "page": 112
+    },
+    {
+      "level": 4,
+      "title": "TRAVERSING. INTRODUCING THE SESSION’S TARGET TECHNIQUE",
+      "page": 112
+    },
+    {
+      "level": 4,
+      "title": "WALL-BASED CORE WORK. RESISTANCE BAND EXERCISES AND BODY TENSION",
+      "page": 113
+    },
+    {
+      "level": 3,
+      "title": "ENHANCING PERFORMANCE: POST-ACTIVATION POTENTIATION",
+      "page": 118
+    },
+    {
+      "level": 3,
+      "title": "CLIMBING-SPECIFIC TRAINING NEEDS",
+      "page": 120
+    },
+    {
+      "level": 4,
+      "title": "MAXIMUM STRENGTH TRAINING",
+      "page": 120
+    },
+    {
+      "level": 3,
+      "title": "MAXIMUM GRIP STRENGTH. DEADHANGS. EVIDENCE AND PROTOCOLS. ADAPTATION FOR DIFFERENT LEVELS OF TRAINING",
+      "page": 123
+    },
+    {
+      "level": 3,
+      "title": "MAXIMUM PULLING STRENGTH. PULL-UPS. VELOCITY-BASED STRENGTH TRAINING. MAXIMUM INTENSITY METHODS AND CALCULATING YOUR RM",
+      "page": 128
+    },
+    {
+      "level": 3,
+      "title": "MAXIMUM ISOMETRIC STRENGTH. LOCK-OFFS",
+      "page": 135
+    },
+    {
+      "level": 3,
+      "title": "RECOVERY TIME DURING AND BETWEEN SESSIONS",
+      "page": 136
+    },
+    {
+      "level": 4,
+      "title": "POWER AND RFD TRAINING",
+      "page": 137
+    },
+    {
+      "level": 3,
+      "title": "CAMPUS BOARD TRAINING",
+      "page": 139
+    },
+    {
+      "level": 3,
+      "title": "RECOVERY TIME DURING AND BETWEEN SESSIONS",
+      "page": 154
+    },
+    {
+      "level": 4,
+      "title": "INTEGRATED STRENGTH, POWER AND RFD TRAINING: BOULDERING",
+      "page": 155
+    },
+    {
+      "level": 4,
+      "title": "ENDURANCE TRAINING",
+      "page": 157
+    },
+    {
+      "level": 3,
+      "title": "PHYSIOLOGICAL EFFECTS OF DIFFERENT INTENSITIES",
+      "page": 158
+    },
+    {
+      "level": 3,
+      "title": "INCREASING FOREARM BLOOD FLOW. CONTINUOUS, LONG-INTERVAL AND INTERMITTENT METHODS. BLOOD FLOW RESTRICTION TRAINING (BFR)",
+      "page": 161
+    },
+    {
+      "level": 3,
+      "title": "IMPROVING RECOVERY. HIGH-INTENSITY INTERVAL METHODS. ACTIVE WALL-BASED RECOVERY. INTERMITTENT DEADHANGS",
+      "page": 166
+    },
+    {
+      "level": 3,
+      "title": "PHYSICAL CONDITIONING FOR CLIMBING",
+      "page": 172
+    },
+    {
+      "level": 4,
+      "title": "STRENGTH TRAINING TO MAXIMISE PERFORMANCE. METHODS AND TECHNIQUES FOR UPPER BODY, CORE AND LOWER BODY EXERCISES",
+      "page": 173
+    },
+    {
+      "level": 4,
+      "title": "STRENGTH TRAINING FOR INJURY PREVENTION",
+      "page": 211
+    },
+    {
+      "level": 4,
+      "title": "CARDIOVASCULAR ENDURANCE TRAINING FOR CLIMBING. BASE ENDURANCE, HIIT, BODY COMPOSITION AND SIT",
+      "page": 218
+    },
+    {
+      "level": 4,
+      "title": "MOBILITY TRAINING FOR CLIMBING",
+      "page": 222
+    },
+    {
+      "level": 1,
+      "title": "PART III: PLANNING YOUR TRAINING",
+      "page": 225
+    },
+    {
+      "level": 2,
+      "title": "9: TRAINING SESSION DESIGN",
+      "page": 226
+    },
+    {
+      "level": 3,
+      "title": "SINGLE-FOCUS SESSIONS. EXAMPLE SESSION",
+      "page": 228
+    },
+    {
+      "level": 3,
+      "title": "CRITERIA FOR PLANNING A MULTI-FOCUS SESSION. TRANSFER AND INTERFERENCE",
+      "page": 231
+    },
+    {
+      "level": 2,
+      "title": "10: PERIODISATION MODELS: IN SEARCH OF OPTIMAL PEAK FORM",
+      "page": 233
+    },
+    {
+      "level": 3,
+      "title": "BASIC CONCEPTS: MACROCYCLE, MESOCYCLE AND MICROCYCLE",
+      "page": 235
+    },
+    {
+      "level": 3,
+      "title": "LINEAR PERIODISATION: TRADITIONAL AND REVERSE. GENERAL AND SPECIFIC PREPARATION PERIOD. COMPETITION AND TAPERING PERIOD. ADVANTAGES AND DISADVANTAGES. EXAMPLE PERIODISATION",
+      "page": 236
+    },
+    {
+      "level": 3,
+      "title": "ATR PERIODISATION. ACCUMULATION, TRANSMUTATION AND REALISATION MESOCYCLES. TYPES AND ORDER OF MICROCYCLES. ADVANTAGES AND DISADVANTAGES. EXAMPLE PERIODISATION",
+      "page": 246
+    },
+    {
+      "level": 2,
+      "title": "11: DETRAINING",
+      "page": 253
+    },
+    {
+      "level": 1,
+      "title": "BIBLIOGRAPHY",
+      "page": 259
+    },
+    {
+      "level": 1,
+      "title": "ACKNOWLEDGEMENTS",
+      "page": 271
+    }
+  ]
+}

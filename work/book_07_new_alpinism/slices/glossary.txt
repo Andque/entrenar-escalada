@@ -1,0 +1,278 @@
+[PAGE 542 | chars=2633 | img=0 | sospechosa=False]
+Glossary
+1RM: See One Rep Max.
+Adenosine Triphosphate: ATP is a molecule that acts as an energy-transfer medium
+within each cell. It is one of the end products of cellular metabolism. These same processes
+for which ATP supplies the energy in turn break the molecule down to its precursors of
+ADP (Adenosine Diphosphate) and AMP (Adenosine Monophosphate) so that the cycle of
+re-synthesis of ATP can begin again. The rate at which ATP can be re-synthesized
+determines the rate of work of which the human organism is capable.
+Aerobic Metabolism: In our usage we are referring to the cellular respiration process that
+takes place within the mitochondrion whereby fuels in the forms of fat, carbohydrate, and
+protein are broken down and combusted in the Krebs cycle to produce ATP. It is the
+primary energy production pathway for endurance events lasting more than about two
+minutes. The by-products are CO2 and ATP.
+Aerobic Threshold: A measure of the intensity of exercise where the production of ATP
+begins to involve significant contribution from glycolysis. At this point blood lactate
+begins to rise above the resting level. The convention is to choose a blood lactate
+concentration of 2mmol/L (millimole per liter) as indicative of the increased glycolysis.
+Another handy marker of the aerobic threshold is the depth and pace of ventilation. When
+your breathing becomes too strong to maintain through your nose, you are at the aerobic
+threshold (AeT). This is a very important physiological marker of intensity for endurance
+athletes, as it marks the upper level of the most important training zone to use in
+developing aerobic capacity, the cornerstone to all endurance activities lasting over two
+minutes. The marker is very trainable and will move higher as measured by both speed of
+movement and heart rate. Top endurance athletes can have an AeT that is within 10 percent
+of their anaerobic threshold.
+Anabolic: The metabolic process of combining smaller molecules into larger ones. The
+synthesis of protein that results in new structures within the body is an example of
+anabolism. Hormones that stimulate the metabolism of protein synthesis are known as
+anabolic steroids. Training has its effect due to the anabolic process stimulated by the
+training bouts themselves.
+Anaerobic Metabolism: Strictly, this means a chemical reaction that takes place without
+oxygen as one of the reactants. In terms of exercise, it refers to the cellular respiration
+process that takes place outside the mitochondrion but within the muscle cell, whereby
+energy is produced to fuel muscle contractions without the use of oxygen. Two types of
+
+[PAGE 543 | chars=2897 | img=0 | sospechosa=False]
+anaerobic metabolism occur. For very short (ten seconds or less) bouts of very high-
+intensity exercise, high-energy phosphate fuels stored in the muscle cell as ATP and
+creatine phosphate (CP) can be used to produce energy for muscle contraction. For longer
+duration, high-intensity exercise glycolysis provides the energy needs. When the
+requirement for power is great enough that not all of it can be met through aerobic
+glycolysis, the shortfall will be made by anaerobic glycolysis. Lactate is produced during
+glycolysis and can be used as a marker of intensity of exercise since it rises in a nonlinear
+relationship with the rate of glycolysis.
+Anaerobic Threshold: The maximum steady state intensity of exercise that can be
+sustained for no more than about thirty minutes. The limit to this intensity of exercise is the
+blood’s increasing acidity, which inhibits energy production. The acidity is a product of
+glycolysis, which fuels high-intensity exercise. Blood lactate concentrations also rise with
+the acidity and can act as a good marker for this level of exertion. Lactate is a metabolic
+substrate that is consumed in aerobic metabolism. The anaerobic threshold is the highest
+intensity where lactate production equals the metabolism of lactate. Because of this, several
+other common names exist for this point: lactate balance point, maximum lactate steady
+state, onset of blood lactate accumulation. The actual existence of such a distinct
+physiological point and how to measure it are debated among exercise scientists, but every
+endurance athlete and coach knows that there exists an intensity above which he goes only
+on borrowed time.
+Biogenesis: The production of new organisms from existing ones. Mitochondria undergo
+biogenesis as the means of increasing both their size and number within the cells.
+Body Weight: The resistance to movement is provided only by your own body weight
+(such as a pull-up or a push-up).
+Breakaway Breathing: The stage of ventilation when both the rate and depth of breathing
+increase to the point where you can only speak in short phrases.
+Carbohydrate: An organic compound made up only of carbon, hydrogen, and oxygen. In
+terms of dietary makeup, the carbohydrate group comprises mainly grains and of starches.
+In general, the more highly processed the food, the higher the carbohydrate content.
+Cardiac Output: The amount of blood being pumped by the heart in one minute. It is the
+product of the stroke volume as measured in liters per beat and the heart rate as measured
+in beats per minute.
+Capillary: The smallest of the body’s blood vessels. The cross section of capillaries is on
+the order of the size of a red blood cell. They transport the blood along with the nutrients
+and oxygen that it carries into intimate contact with the organs and muscles.
+Catabolic: The metabolic process of breaking larger molecules into smaller ones for the
+
+[PAGE 544 | chars=2675 | img=0 | sospechosa=False]
+release of energy. Extensive catabolism of the body’s protein structure can have a
+debilitating effect.
+Catalyst: A substance that increases the rate of a chemical reaction by lowering the
+activation energy required for the reaction to take place. The catalyst is not consumed in
+the reaction.
+Circuit: A strength workout where one completes one set each of several exercises in
+quick succession before returning to the first exercise and repeating the circuit. Can be
+repeated multiple times with various rest periods as needed for different training effects.
+Core: Vernacular for the musculature of the torso. The core is referred to as the critical link
+between the shoulder girdle and the pelvis. All athletic movements involve the core in
+either a static stabilizing role or in a dynamic role of transmitting motion.
+Core Strength: Strengthening of the core musculature in both its static and dynamic roles
+is critical for all athletes. Many exercises exist for core strengthening by either isolating the
+core or by directing forces generated in the limbs through the core to an opposing limb or
+resistance from gravity.
+Creatine Phosphate: Also known as phosphocreatine, abbreviated PCr or CP, this is a
+readily available source of high-energy phosphate in skeletal muscle and the brain. The CP
+reserve is small, lasting only five to eight seconds of an intense effort. The CP can
+anaerobically donate a phosphate group to ADP to form ATP for muscular contraction.
+During periods of low-intensity exercise, excess ATP can be used to re-synthesize CP by
+giving up a phosphate group to the creatine to form CP by a process known as
+phosphorylation. This continual give-and-take mechanism allows CP to replenish and be
+available for repeated bouts of high-intensity work.
+Diuresis: A change in cellular fluid balance that results in an increase in urine production.
+Duration: The length of time of an exercise bout or training session.
+Emotional Intelligence: The ability to identify, assess, and control one’s own emotions,
+and to identify and asses the emotions in others.
+Endurance: The ability to resist fatigue during exercise. For high-intensity exercise,
+endurance is measured in minutes, whereas in low-intensity exercise endurance is
+measured in hours or even days. Duration is inversely proportional to intensity. Proper
+endurance training helps one increase the time to fatigue at a given intensity.
+Enzyme (aerobic and anaerobic): Biological catalysts responsible for the myriad
+chemical reactions that sustain life. As with other catalysts, they speed up the chemical
+reaction by lowering the activation energy of the reactants and are not consumed during the
+
+[PAGE 545 | chars=2524 | img=0 | sospechosa=False]
+reaction. In some cases they speed up the reaction by over a million times.
+Fast Twitch Fiber: A type of muscle fiber that is on the higher power end of the fiber
+spectrum. These fibers contract more rapidly and with greater force than their slow twitch
+relatives. They are larger in cross section, have lower mitochondrial density and lower-
+density capillary beds suffusing them, and rely more heavily on glycolytic metabolism for
+ATP production. They have less endurance than the slow twitch fibers but can be trained
+for more endurance.
+Fat (dietary): A diverse group of chemical compounds that are insoluble in water. Fats can
+be categorized into saturated, unsaturated, and trans fats. The chemical bonds in fat allow it
+to store almost twice the chemical energy per unit of mass than carbohydrates and protein.
+Because of this, fats provide a large reservoir of energy for low- to moderate-intensity
+exercise.
+Frequency: The number of times each week that an exercise routine is completed.
+Functional Adaptation: Changes to the human organism as a result of the recurrent
+systematic stress of training. The adaptations to training fall into two general categories:
+functional, those that relate to the function of the various body systems, and structural,
+those that relate to the body’s structures.
+Glycolysis: The metabolic process that converts glucose (a form of sugar derived from
+carbohydrates) into pyruvate and ATP. In aerobic glycolysis the pyruvate becomes acetyl
+CoA and enters the Krebs cycle. Glycolysis is the primary energy supply for ATP synthesis
+in high-intensity exercise because glycolysis proceeds at a faster rate than the production of
+ATP via the Krebs cycle.
+Hemoglobin: Abbreviated Hb or Hgb, this is the oxygen-carrying molecule in the red
+blood cell.
+Hypertrophy: In strength training, this is the method that induces the fastest rate of muscle
+growth. The increase in muscle volume can be caused by increased sarcoplasmic volume or
+an increase in the contractile proteins.
+Innervate: To supply with nerves.
+Insulin: A hormone central to regulating carbohydrate and fat metabolism in the body.
+Insulin causes cells in the liver, skeletal muscles, and fat tissue to absorb glucose from the
+blood. In the liver and skeletal muscles, glucose is stored as glycogen, and in fat cells it is
+stored as triglycerides.
+Intensity: A measure of the power developed by the human body in exercise. Intensity is a
+measure of the rate of energy consumed by the body. Intensity determines the preferential
+
+[PAGE 546 | chars=2872 | img=0 | sospechosa=False]
+fuel the muscles use. It also determines the kind of adaptations that will be caused by the
+training. Common measures of intensity include heart rate, perceived exertion, blood
+lactate levels, and percentage of VO2 max.
+Krebs Cycle: Also known as the citric acid cycle, it is a multistep metabolic process that
+takes place within a cell’s mitochondria and results in the production of ATP.
+Lactate Balance Point: The point where lactate production is equal to lactate re-
+metabolism. This is considered the point of maximal intensity that can be maintained for a
+long duration of many minutes without a subsequent rise in blood lactate level. Also known
+as the anaerobic threshold (AnT), maximal lactate steady state (MLSS), and onset of blood
+lactate accumulation (OBLA). This metabolic point has a direct relation to the time to
+exhaustion at VO2 max intensity and, as such, bears strongly on the endurance of an
+athlete. It depends largely on the ability of the active muscles to oxidize lactate. Hence, the
+aerobic capacity of the slow twitch muscle fibers, along with the lactate shuttle process, is
+largely responsible for endurance at high-intensity levels of exercise.
+Lactate Threshold: See Lactate Balance Point.
+Lactic Acid: A chemical product of glycolytic metabolism in muscle cells. It is almost
+immediately dissociated into lactate and a hydrogen ion (H+). Lactate then has two main
+pathways available to it whereby it can be used as a fuel: (1) It can be converted to
+pyruvate, which can then enter the Krebs cycle of aerobic metabolism; (2) it can be
+converted to glucose in the liver by the process of gluconeogenesis. The release of the
+hydrogen ions can have the effect of lowering the blood’s pH (or increasing its acidity). If
+this continues without adequate buffering, it results in a burning sensation in the muscles
+and a forced slowing of the pace.
+Lipolysis: The metabolic process of breaking down long chain lipids or fatty acids into
+segments that can enter the Krebs cycle.
+Load (weight): The amount of resistance used. For the transition period, use a load 50–75
+percent of your one rep maximum. For the max strength period, use a load 85-90 percent of
+your one rep maximum, or enough to allow only five reps.
+Local Muscular Endurance: The concept of training relatively small muscle groups for
+endurance without imposing a large load on the cardiovascular system. This effect is
+accomplished by making the muscular load high through added resistance. This causes the
+aerobic capabilities of the high-power muscle fibers, which are responsible for the
+movement, to be the limit on exercise, not the cardiovascular system’s ability to supply
+oxygen to those muscles. The fatigue from this sort of training will be localized to the
+small group of muscles alone.
+Macrocycle: From conventional sports. A period representing one complete cycle of
+
+[PAGE 547 | chars=2721 | img=0 | sospechosa=False]
+training resulting in the preparation for a major event. In climbing, this period will usually
+coincide with an annual cycle of training, hard climbing, and the regeneration/recovery
+necessary before embarking on another annual cycle. It is possible to have two macrocycles
+in one year.
+Maximum Lactate Steady State: See Lactate Balance Point.
+Mesocycle: The intermediate-length periods that make up a macrocycle. In this book, and
+in the climbing context, we limit ourselves to the following mesocycles: Transition (back
+into training), Base (basic conditioning), Specific (climbing oriented), Taper (before a
+major objective), and Recovery (rest and recuperation). Each mesocycle has a unique
+purpose as a preparation for the next phase of training.
+Metabolism: In general this refers to all chemical reactions that occur within an organism.
+In our case we are mainly interested in the energy production necessary to yield ATP
+molecules and produce muscular work.
+Microcycle: Usually a week of training that includes several different training stimuli.
+Mitochondria: The tiny (0.5–1 micrometer) organelles within all animal cells responsible
+for the majority of ATP production. Due to their crucial role in cellular energy production,
+they are often called the powerhouse of the cell. In exercise we are mostly interested in the
+mitochondria in the muscle cells, which undergo adaptation due to training.
+Motor Unit: A group of muscle fibers and the motor nerve that innervates them.
+Muscular Endurance: The ability to do repeated muscular contractions of the same kind
+against a resistance. In many cases (such as the number of consecutive pull-ups or push-ups
+you can do) the muscular endurance is not limited by cardiovascular endurance. However,
+in many athletic undertakings (such as front-pointing up a steep ice face quickly or running
+the 800-meter track race) the limitations of the two systems of cardiovascular and muscular
+endurance are closely linked and interdependent.
+Muscle Fiber: Also known as myocyte or muscle cell, this is an elongated multi-nucleus
+cell in human skeletal muscle tissue.
+Muscle Fiber Conversion: Muscle fibers respond directly to the training stimuli imposed
+upon them. Chronic training of a particular type over many months has the effect of
+changing the muscle’s characteristics and in some cases seems to convert it to either slower
+or faster twitch. Multi-year studies indicate that prolonged endurance training will result in
+improved endurance of the faster twitch fibers within an endurance-trained muscle.
+Negative Energy Balance: Also called calorie deficit. A common condition among
+endurance athletes when the volume of work performed is greater than calorie input. This
+
+[PAGE 548 | chars=2383 | img=0 | sospechosa=False]
+situation is very common on an extended alpine route. It is why alpinists, along with ultra-
+endurance athletes, need to have such a well-developed fat metabolism. The body’s fat
+stores are the only energy resource that can sustain this sort of extended exertion. The
+better trained these energy pathways are the higher power output (faster rates of climbing)
+they will allow.
+One Rep Max: The maximum load you can lift with one repetition of an exercise
+movement.
+Onsight: The ability to climb a route the first time it is viewed. Not using any rehearsal of
+a route or having prior knowledge of the climb. Adds significant difficulty to many climbs
+where prior knowledge or rehearsal can save precious energy.
+Periodize: A structured organization of training used in all modern sports to allow the
+athlete to focus time and energy on one or a few desired training adaptations.
+pH: The measure of the acidity or alkalinity of a substance. Used in chemistry and biology
+to indicate the relative acidity of a compound.
+Power: Equals work divided by the time to complete the work; the rate at which work is
+done. Often confused with energy or work. The crucial differentiating element of power
+from work or energy is the measure of time in the denominator.
+Recovery Time: This is a rest interval between sets of the same exercise or between
+different exercises when using a circuit.
+Redpoint: The successful climbing of a route without weighting any of the pieces of
+protection after rehearsal of part or all of the route.
+Repetition or Rep: One complete exercise movement cycle. One pull-up movement would
+be one rep.
+Set: A group of repetitions. One set can contain from one rep to many, many reps in the
+case of muscular endurance training.
+Slow Twitch Fiber: A class of muscle fibers that have greater endurance then their fast
+twitch neighbors. The slow twitch fibers are endowed with more mitochondria, denser
+capillarization, and higher levels of aerobic enzymes. They are smaller in cross section and
+contract with less force than the fast twitch fibers.
+Strength Reserve: The difference between your maximum strength and the normal level
+of strength needed to do the movements of an activity. A higher strength reserve will
+generally imply greater muscular endurance, but not in extreme cases.
+Strength Training: Any one of several methods of training directed at improving the
+
+[PAGE 549 | chars=1418 | img=0 | sospechosa=False]
+contractile qualities of the muscles.
+Stroke Volume: The volume of blood ejected from the heart with each contraction of the
+cardiac muscle. This is a highly trainable quality. Endurance training leads to an increase in
+stroke volume up to a point that is probably largely determined by one’s genetics.
+Structural Adaptation: The changes to the body’s structures brought about by chronic
+training.
+Supercompensation: That post-training period during which the parameter that was
+trained rises to a new performance capacity than it did before the training occurred.
+Taper: To reduce the training load significantly after a training buildup to allow the body
+to reach a higher level of performance.
+Triglycerides: A type of fat within the blood that facilitates the transfer of energy either to
+or from the adipose fat stores of the body.
+Ventilatory Threshold: A notable shift in breathing depth and rate that indicates a change
+in cellular respiration, and hence metabolism. Useful as a real-time indication of the
+intensity of exercise.
+VO2 Max: The measure of the maximal aerobic power an animal can develop. Measured
+by comparing the rate of inspired and expired oxygen during a multistep exercise test to
+voluntary exhaustion.
+Work: From physics. Work equals force times distance over which the force is applied. An
+example would be that a 50-pound weight lifted 10 feet has had 500-foot pounds of work
+done to it.
+

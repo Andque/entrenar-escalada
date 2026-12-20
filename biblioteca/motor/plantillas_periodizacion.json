@@ -1,0 +1,629 @@
+{
+  "schemaVersion": 2,
+  "description": "Catálogo estructurado y reutilizable de las 8 plantillas maestras de periodización para cualquier perfil de escalador (novato a élite, bloque/deportiva/alpinismo, sano o en rehabilitación, máster >50 + filtro juvenil <16), trazado 100% a los 8 manuales auditados y la literatura científica moderna.",
+  "systemInvariants": {
+    "warmupMinMoves": 100,
+    "forbidStaticStretchOver8sPreSession": true,
+    "intrasessionOrder": "warmup -> early_fresh (technique/neural mTOR) -> main_strength -> main_endurance (metabolic AMPK) -> cooldown",
+    "minHoursBetweenHighTendonLoad": 48,
+    "maxConsecutiveClimbingDays": 2,
+    "maxConsecutiveLacticPeWeeks": 3,
+    "antiDetrainingMaxGapsDays": {
+      "finger_max": 21,
+      "aerobic_endurance": 14,
+      "pull_max_maintenance": 14
+    },
+    "youthUnder16ClinicalFilter": {
+      "appliesTo": ["youth_under_16", "youth_16_18"],
+      "under13Rules": "Cero multipresa, cero campus board, cero full crimp, cero déficit calórico; foco 100% lúdico y motor.",
+      "ages11To15Rules": "Prohibido MAW/MED, multipresa lastrada, campus board, double dynos, hipergravedad y full crimp. Sueño obligatorio 9-10 h/noche. Si aparece dolor/hinchazón PIP -> cese absoluto 2-6 meses + Rx/RMN.",
+      "ages16To18Rules": "Double dynos prohibidos en <18 años; supervisar estirones de crecimiento.",
+      "citations": [
+        { "sourceId": "book_01_climbing_bible_technical", "pages": "58, 219-220, 568-570", "note": "Filtro epifisario y prohibiciones en jóvenes." },
+        { "sourceId": "book_05_training_for_climbing", "pages": "481-492, 574-575, 593-594", "note": "Pautas por edad 6-18 años y sueño 9-10 h." }
+      ]
+    }
+  },
+  "templates": [
+    {
+      "id": "atr_conjugate_80_20",
+      "name": "ATR Conjugado 80/20 (Árbitro por Defecto)",
+      "targetProfile": {
+        "tiers": ["intermediate", "advanced", "elite"],
+        "disciplines": ["sport_lead", "boulder", "competition"],
+        "minYearsClimbing": 2,
+        "injuryStatus": ["healthy", "cleared_history"],
+        "bestFor": "Avanzado/Élite o Intermedio+ con >=2 picos anuales o ventana de 8-12 semanas hacia proyecto multiestilo."
+      },
+      "durationWeeks": { "min": 8, "recommended": 12, "max": 16 },
+      "deloadRhythm": "3:1 o 2:1 (-25% a -40% volumen en semana de descarga)",
+      "taperSpec": {
+        "durationWeeks": 2,
+        "volumeCutPct": "40-60%",
+        "structure": "Sem 1: -40-45% volumen (chispa neural, 0 pesas generales). Sem 2: -55-60% volumen + 2 días de descanso completo pre-pico para regenerar piel."
+      },
+      "mesocycles": [
+        {
+          "phase": "accumulation",
+          "name": "Acumulación (Base Aeróbica + Fuerza Neural MAW + Técnica)",
+          "weeks": "3-4",
+          "conjugateSplit": "80% capacidad aeróbica/técnica/MAW 18-20 mm + 20% mantenimiento potencia/movilidad",
+          "physiologicalFocus": "Capilarización local, hipertrofia neural/tendinosa controlada, fuerza máxima VL20 (RIR 2-3) y eficiencia técnica en fresco.",
+          "protocolIds": [
+            "warmup_progressive_standard",
+            "drill_silent_feet_glue_hands",
+            "max_hang_7_10s",
+            "density_hangs_yielding",
+            "weighted_pullups_max",
+            "arc_aerobic_cap",
+            "mobility_loaded_hip_thoracic",
+            "mental_breath_soft_eyes"
+          ]
+        },
+        {
+          "phase": "transformation_1",
+          "name": "Transformación I (MED + Board/RFD + Pinzas)",
+          "weeks": "3-4",
+          "conjugateSplit": "80% MED 12-14 mm, board límite/RFD y pinza + 20% mantenimiento aeróbico (1x/sem)",
+          "physiologicalFocus": "Transferencia de fuerza máxima a regletas pequeñas (+10% tras MAW), reclutamiento rápido y tensión corporal.",
+          "protocolIds": [
+            "warmup_dynamic_activation_board",
+            "min_edge_hang",
+            "finger_recruitment_pulls_nohang",
+            "finger_pinch_block_strength",
+            "limit_bouldering",
+            "core_climbing_tension",
+            "endurance_active_wall_rests_gtox",
+            "mental_thinkbox_playbox_routines"
+          ]
+        },
+        {
+          "phase": "transformation_2",
+          "name": "Transformación II (PE Específica Anaeróbica)",
+          "weeks": "2",
+          "conjugateSplit": "80% PE específica de vía/bloque (<=2x/sem) + 20% chispa neural corta (no-hang/MAW breve)",
+          "physiologicalFocus": "Tolerancia láctica, expansión W' y enlaces de largos de proyecto sin superar 2-3 semanas consecutivas.",
+          "protocolIds": [
+            "warmup_progressive_standard",
+            "horst_repeaters_10_5",
+            "lead_route_intervals",
+            "boulder_4x4_pe",
+            "endurance_active_wall_rests_gtox",
+            "mental_rock_warrior_7_steps"
+          ]
+        },
+        {
+          "phase": "realization_taper",
+          "name": "Realización y Taper Progresivo",
+          "weeks": "2",
+          "conjugateSplit": "80% intensidad específica corta con reposo amplio + 20% activación neural y mental",
+          "physiologicalFocus": "Supercompensación, frescura del SNC y regeneración total de piel eliminando pesas generales.",
+          "protocolIds": [
+            "warmup_training_vs_performance_day",
+            "finger_recruitment_pulls_nohang",
+            "drill_redpoint_onsight_tactics",
+            "mental_visualization_dual_mode",
+            "mobility_hip_dynamic_static"
+          ]
+        }
+      ],
+      "weeklyArchitecture": {
+        "withoutWeekendRock": "Lun: Escalada/Dedos HTL (early_fresh) -> Mar: Gym VL20 + Core + PNF (0 escalada) -> Mié: DESCANSO TOTAL -> Jue: Escalada/Board o PE (72h post-Lun) -> Vie: DESCANSO -> Sáb: Volumen/Técnica o Roca -> Dom: DESCANSO.",
+        "withWeekendRock": "Lun: Gym VL20 + Prehab + PNF (0 HTL, 24h post-roca) -> Mar: Sesión Pico Fresca HTL/Board/PE (48h post-Dom, 96h pre-Sáb) -> Mié: DESCANSO TOTAL -> Jue: Técnica fresca + ARC/G-Tox + Mental (RPE <=6, 0 HTL) -> Vie: DESCANSO TOTAL -> Sáb-Dom: Roca."
+      },
+      "fourPillarTargets": {
+        "strengthAndFingers": "2x/sem (MAW -> MED -> Recruitment Pulls) + 1-2x/sem tracción/fuerza VL20 (0 pesas en taper).",
+        "techniqueFresh": "15-25 min en slot early_fresh al menos 2x/sem (-2/-3 grados).",
+        "mobilityAndPrehab": "Dinámica pre-sesión (<8 s) + 2x/sem movilidad cargada/estática post o PNF en día sin escalada.",
+        "psychologyAndMental": "1-2 bloques/sem integrados (respiración/soft eyes, Thinkbox/Playbox, visualización dual y caídas progresivas)."
+      },
+      "citations": [
+        { "sourceId": "book_04_science_of_climbing", "pages": "124-130, 237-252", "note": "Periodización ATR por bloques, VL20 y tapering Mujika & Bosquet." },
+        { "sourceId": "book_01_climbing_bible_technical", "pages": "596-599", "note": "Ritmo 3:1/2:1, mantenimiento 80/20 y taper 2 semanas." }
+      ]
+    },
+    {
+      "id": "dup_weekend_rock_zero_warnings",
+      "name": "DUP + Protección Roca Fin de Semana (0 Warnings)",
+      "targetProfile": {
+        "tiers": ["intermediate", "advanced", "elite"],
+        "disciplines": ["sport_lead", "boulder", "trad_multipitch"],
+        "minYearsClimbing": 1.5,
+        "injuryStatus": ["healthy", "cleared_history"],
+        "bestFor": "Temporada continua con salidas habituales de roca Sábado-Domingo (typicalWeekendOutdoor: true) y disponibilidad L-J o L-V."
+      },
+      "durationWeeks": { "min": 6, "recommended": 10, "max": 16 },
+      "deloadRhythm": "3:1 o descarga reactiva ante auditoría 24h post-roca / ACWR >1.35",
+      "taperSpec": {
+        "durationWeeks": 1,
+        "volumeCutPct": "50-60%",
+        "structure": "Mini-pico semanal permanente (Jue suave + Vie descanso); pre-viaje clave aplicar 1 semana de taper (-50% Mar, -75% Jue, 0 pesas)."
+      },
+      "mesocycles": [
+        {
+          "phase": "dup_rolling",
+          "name": "Ondulante Diario (DUP) Protegiendo 48h Pre y Post-Roca",
+          "weeks": "6-12",
+          "conjugateSplit": "80% mantenimiento/progresión específica (Mar pico + Sáb/Dom roca) + 20% fuerza general VL20, técnica, movilidad y mental",
+          "physiologicalFocus": "Maximizar rendimiento en roca cada fin de semana sin disparar WEEKEND_ROCK_MONDAY_HTL ni WEEKEND_ROCK_THURSDAY_HARD.",
+          "protocolIds": [
+            "warmup_progressive_standard",
+            "weighted_pullups_max",
+            "mobility_thoracic_shoulder_pnf",
+            "max_hang_7_10s",
+            "finger_recruitment_pulls_nohang",
+            "lead_route_intervals",
+            "drill_slab_balance_smearing",
+            "arc_aerobic_cap",
+            "endurance_active_wall_rests_gtox",
+            "mental_progressive_falling"
+          ]
+        }
+      ],
+      "weeklyArchitecture": {
+        "withoutWeekendRock": "Adaptar a 3 sesiones espaciadas (Lun HTL -> Mar Gym/PNF -> Mié Descanso -> Jue PE/Técnica -> Sáb Volumen).",
+        "withWeekendRock": "Lun: Gym VL20 (RIR 2-3) + Core + Prehab + PNF (0 HTL, 0 escalada dura; auditoría 24h post-roca) -> Mar: Sesión Pico Fresca (MAW/MED/Board o PE principal, 48h post-Dom y 96h pre-Sáb) -> Mié: DESCANSO TOTAL -> Jue: Técnica fresca + Placa + ARC/sub-CF + Reposos activos G-Tox + Mental (RPE <=6, 0 HTL, 0 PE pesado) -> Vie: DESCANSO TOTAL -> Sáb-Dom: Roca."
+      },
+      "fourPillarTargets": {
+        "strengthAndFingers": "Lun Gym VL20 + Mar Pico Dedos/Board (1x/sem HTL indoor + estímulo roca fin de semana).",
+        "techniqueFresh": "Jue 20-25 min en fresco (placa, pies silenciosos, lectura on-sight).",
+        "mobilityAndPrehab": "Lun PNF/prehab en día sin escalada + Jue movilidad post-sesión.",
+        "psychologyAndMental": "Jue práctica de caídas/respiración/Thinkbox-Playbox aplicada directamente el Sáb-Dom en roca."
+      },
+      "citations": [
+        { "sourceId": "book_05_training_for_climbing", "pages": "454-459, 470, 476", "note": "DUP en temporada de roca y protección de 48 h previas/posteriores." },
+        { "sourceId": "book_01_climbing_bible_technical", "pages": "534, 598", "note": "Auditoría 24 h post-roca y estructura de mini-pico semanal." }
+      ]
+    },
+    {
+      "id": "cycle_4_3_2_1_sport",
+      "name": "Ciclo Clásico 4-3-2-1 para Deportiva (10 semanas)",
+      "targetProfile": {
+        "tiers": ["intermediate", "advanced"],
+        "disciplines": ["sport_lead", "trad_multipitch"],
+        "minYearsClimbing": 1.5,
+        "injuryStatus": ["healthy", "cleared_history"],
+        "bestFor": "Intermedio/Avanzado de escalada deportiva con 10 semanas limpias antes de un viaje o temporada principal."
+      },
+      "durationWeeks": { "min": 10, "recommended": 10, "max": 10 },
+      "deloadRhythm": "Transición natural entre bloques + descarga breve al final de Sem 4 y Sem 7",
+      "taperSpec": {
+        "durationWeeks": 1,
+        "volumeCutPct": "50-75%",
+        "structure": "Taper 1 semana (Sem 10): Día -5 (-50% series), Día -3 (-75% series), Días -2/-1 descanso total."
+      },
+      "mesocycles": [
+        {
+          "phase": "skill_stamina_4w",
+          "name": "Bloque 1 — Skill & Stamina (4 semanas)",
+          "weeks": "4",
+          "conjugateSplit": "80% ARC/Threshold aeróbico y técnica fresca + 20% fuerza general/antagonistas",
+          "physiologicalFocus": "Base capilar y eficiencia técnica (<20% escalada al límite).",
+          "protocolIds": [
+            "warmup_progressive_standard",
+            "drill_silent_feet_glue_hands",
+            "drill_slab_balance_smearing",
+            "arc_aerobic_cap",
+            "endurance_active_wall_rests_gtox",
+            "general_strength_bodyweight_rings",
+            "mobility_loaded_hip_thoracic"
+          ]
+        },
+        {
+          "phase": "strength_power_3w",
+          "name": "Bloque 2 — Fuerza Máxima y Potencia (3 semanas)",
+          "weeks": "3",
+          "conjugateSplit": "80% MAW/Board/Limit Boulder + 20% 1x/sem mantenimiento aeróbico",
+          "physiologicalFocus": "Elevar techo de fuerza de dedos y tracción para abaratar los pasos del proyecto.",
+          "protocolIds": [
+            "warmup_dynamic_activation_board",
+            "max_hang_7_10s",
+            "limit_bouldering",
+            "weighted_pullups_max",
+            "arc_aerobic_cap",
+            "mental_thinkbox_playbox_routines"
+          ]
+        },
+        {
+          "phase": "power_endurance_2w",
+          "name": "Bloque 3 — Potencia-Resistencia Anaeróbica (2 semanas)",
+          "weeks": "2",
+          "conjugateSplit": "80% PE anaeróbica (<=2-3x/sem duro) + 20% 1x/sem ARC y mental",
+          "physiologicalFocus": "Resistencia específica de vía en desplome y gestión del lactato.",
+          "protocolIds": [
+            "warmup_progressive_standard",
+            "horst_repeaters_10_5",
+            "lead_route_intervals",
+            "boulder_4x4_pe",
+            "mental_progressive_falling"
+          ]
+        },
+        {
+          "phase": "taper_1w",
+          "name": "Bloque 4 — Taper de Rendimiento (1 semana)",
+          "weeks": "1",
+          "conjugateSplit": "80% escalada fresca de calidad a bajo volumen + 20% visualización y movilidad",
+          "physiologicalFocus": "Limpieza de fatiga y piel lista para el viaje.",
+          "protocolIds": [
+            "warmup_training_vs_performance_day",
+            "drill_redpoint_onsight_tactics",
+            "mental_visualization_dual_mode",
+            "mobility_hip_dynamic_static"
+          ]
+        }
+      ],
+      "weeklyArchitecture": {
+        "withoutWeekendRock": "3-4 días/sem no consecutivos (>2 días seguidos prohibidos): Lun -> Mié -> Vie (o Lun/Mar gym -> Jue -> Sáb).",
+        "withWeekendRock": "Lun Gym/PNF -> Mar Bloque Principal -> Mié Descanso -> Jue ARC/Técnica suave -> Vie Descanso -> Sáb-Dom Roca."
+      },
+      "fourPillarTargets": {
+        "strengthAndFingers": "Base en B1, pico en B2 (2x/sem HTL), mantenimiento en B3-B4.",
+        "techniqueFresh": "Prioridad máxima en B1 (3x/sem) y mantenimiento táctico en B2-B4.",
+        "mobilityAndPrehab": "2-3x/sem post-sesión o día libre durante las 10 semanas.",
+        "psychologyAndMental": "Respiración en B1, Thinkbox/Playbox en B2, caídas progresivas en B3, visualización en B4."
+      },
+      "citations": [
+        { "sourceId": "book_05_training_for_climbing", "pages": "453, 455-456", "note": "Estructura exacta del ciclo 4-3-2-1 y protocolo de taper en la semana 10." }
+      ]
+    },
+    {
+      "id": "cycle_3_2_1_boulder",
+      "name": "Ciclo 3-2-1 para Bloque / Ventana Corta (6 semanas)",
+      "targetProfile": {
+        "tiers": ["intermediate", "advanced", "elite"],
+        "disciplines": ["boulder", "competition"],
+        "minYearsClimbing": 2,
+        "injuryStatus": ["healthy", "cleared_history"],
+        "bestFor": "Bloquero o ventana corta de 6 semanas entre viajes de bloque."
+      },
+      "durationWeeks": { "min": 6, "recommended": 6, "max": 7 },
+      "deloadRhythm": "Mini-descarga al cierre de Sem 3 antes de pasar a PE/4x4",
+      "taperSpec": {
+        "durationWeeks": 1,
+        "volumeCutPct": "50-60%",
+        "structure": "1 semana de taper (o 2 semanas al ~40% del volumen si viaje mayor de bloque para regenerar piel)."
+      },
+      "mesocycles": [
+        {
+          "phase": "max_strength_power_3w",
+          "name": "Bloque 1 — Fuerza Máxima y Potencia de Bloque (3 semanas)",
+          "weeks": "3",
+          "conjugateSplit": "80% Dedos (MAW/MED/Pinza) + Limit Boulder/Board + 20% core y movilidad",
+          "physiologicalFocus": "Reclutamiento neural máximo, fuerza de pinza y movimientos límite 3-5 pasos.",
+          "protocolIds": [
+            "warmup_dynamic_activation_board",
+            "max_hang_7_10s",
+            "finger_pinch_block_strength",
+            "limit_bouldering",
+            "board_hard_session",
+            "core_climbing_tension",
+            "mobility_loaded_hip_thoracic"
+          ]
+        },
+        {
+          "phase": "pe_boulder_2w",
+          "name": "Bloque 2 — Potencia-Resistencia y Capacidad de Bloque (2 semanas)",
+          "weeks": "2",
+          "conjugateSplit": "80% 4x4 / circuitos de bloque + 20% 1x/sem mantenimiento aeróbico y técnica",
+          "physiologicalFocus": "Soportar sesiones largas de bloque en roca y enlaces de 8-12 movimientos.",
+          "protocolIds": [
+            "warmup_progressive_standard",
+            "drill_inward_arcs_dynos",
+            "boulder_4x4_pe",
+            "boulder_pyramids",
+            "arc_aerobic_cap",
+            "mental_thinkbox_playbox_routines"
+          ]
+        },
+        {
+          "phase": "taper_boulder_1w",
+          "name": "Bloque 3 — Taper y Piel (1 semana)",
+          "weeks": "1",
+          "conjugateSplit": "80% bloques flash/calidad con mucho reposo + 20% activación no-hang y visualización",
+          "physiologicalFocus": "Máxima frescura neural y yemas intactas.",
+          "protocolIds": [
+            "warmup_training_vs_performance_day",
+            "finger_recruitment_pulls_nohang",
+            "mental_visualization_dual_mode",
+            "mobility_hip_dynamic_static"
+          ]
+        }
+      ],
+      "weeklyArchitecture": {
+        "withoutWeekendRock": "Lun: Dedos + Board/Limit -> Mar: Descanso o Movilidad/Core -> Mié: Descanso -> Jue: Limit Boulder/4x4 (72h) -> Sáb: Volumen técnico/Pirámide.",
+        "withWeekendRock": "Lun: Gym VL20 + Core + PNF (0 HTL) -> Mar: Dedos + Board/4x4 -> Mié: Descanso -> Jue: Técnica fresca + Movilidad (RPE <=6, 0 HTL) -> Vie: Descanso -> Sáb-Dom: Bloque en roca."
+      },
+      "fourPillarTargets": {
+        "strengthAndFingers": "Eje central en B1 (2x/sem) con separación >=48-72 h.",
+        "techniqueFresh": "Dinámicos, arcos internos y pies precisos en calentamiento/early_fresh.",
+        "mobilityAndPrehab": "Cadera cargada (Cossack/90-90/Frog) para taloneos/pies altos + prehab hombro.",
+        "psychologyAndMental": "Visualización en 1.ª persona del crux y rutinas Thinkbox/Playbox entre pegues."
+      },
+      "citations": [
+        { "sourceId": "book_05_training_for_climbing", "pages": "456-457", "note": "Ciclo corto 3-2-1 para bloque." },
+        { "sourceId": "book_02_beastmaking", "pages": "61, 231", "note": "Taper de piel en bloque y descanso obligatorio tras 4x4." }
+      ]
+    },
+    {
+      "id": "base_peak_feehally_14_16w",
+      "name": "Base + Peak (Feehally, 14-16 semanas)",
+      "targetProfile": {
+        "tiers": ["intermediate", "advanced", "elite"],
+        "disciplines": ["sport_lead", "trad_multipitch"],
+        "minYearsClimbing": 2,
+        "injuryStatus": ["healthy", "cleared_history"],
+        "bestFor": "Preparación larga de 14-16 semanas para viaje de deportiva de resistencia manteniendo fuerza de dedos y flexibilidad todo el año."
+      },
+      "durationWeeks": { "min": 14, "recommended": 16, "max": 16 },
+      "deloadRhythm": "3:1 durante las 8 sem de Base y 2:1 en Peak",
+      "taperSpec": {
+        "durationWeeks": 2,
+        "volumeCutPct": "60%",
+        "structure": "2 semanas al ~40% del volumen manteniendo intensidad máxima en pocos pegues + regeneración total de piel."
+      },
+      "mesocycles": [
+        {
+          "phase": "base_8w",
+          "name": "Base Aeróbica + Dedos Constantes (8 semanas)",
+          "weeks": "8",
+          "conjugateSplit": "80% Long Endurance/ARC (~2 h/sem) + dedos 1-2x/sem + 20% Short Endurance/Fuerza y flexibilidad diaria >=10 min",
+          "physiologicalFocus": "Construir base aeróbica robusta (sub-CF) y retener/subir fuerza de dedos sin agotamiento láctico.",
+          "protocolIds": [
+            "warmup_progressive_standard",
+            "max_hang_7_10s",
+            "critical_force_test_intervals",
+            "arc_aerobic_cap",
+            "endurance_active_wall_rests_gtox",
+            "weighted_pullups_max",
+            "feehally_10_daily_stretches",
+            "drill_twist_flag_dropknee"
+          ]
+        },
+        {
+          "phase": "peak_6w",
+          "name": "Peak Ultra-Específico al Estilo de la Vía (6 semanas)",
+          "weeks": "6",
+          "conjugateSplit": "80% simulación de vía/desplome + PE específica + 20% dedos mantenimiento y mental",
+          "physiologicalFocus": "Especificidad máxima de agarres, inclinación, reposos activos y gestión mental de encadenamiento.",
+          "protocolIds": [
+            "warmup_progressive_standard",
+            "min_edge_hang",
+            "lead_route_intervals",
+            "active_wall_rest_intervals",
+            "endurance_active_wall_rests_gtox",
+            "drill_redpoint_onsight_tactics",
+            "mental_rock_warrior_7_steps"
+          ]
+        },
+        {
+          "phase": "taper_2w",
+          "name": "Taper 2 Semanas al 40% Volumen",
+          "weeks": "2",
+          "conjugateSplit": "80% intensidad alta a 40% volumen + 20% flexibilidad y visualización",
+          "physiologicalFocus": "Supercompensación total y piel fresca.",
+          "protocolIds": [
+            "warmup_training_vs_performance_day",
+            "finger_recruitment_pulls_nohang",
+            "mental_visualization_dual_mode",
+            "feehally_10_daily_stretches"
+          ]
+        }
+      ],
+      "weeklyArchitecture": {
+        "withoutWeekendRock": "Lun: Dedos + Short/Fuerza -> Mar: Long Endurance/ARC -> Mié: Descanso + Movilidad -> Jue: Dedos/Peak específico -> Vie: Descanso -> Sáb: Volumen vías/Long Endurance.",
+        "withWeekendRock": "Lun: Gym VL20 + Movilidad (0 HTL) -> Mar: Dedos + Peak/PE -> Mié: Descanso -> Jue: Long Endurance/ARC + Reposos G-Tox + Mental (RPE <=6) -> Vie: Descanso -> Sáb-Dom: Roca."
+      },
+      "fourPillarTargets": {
+        "strengthAndFingers": "Constante anual: dedos 1-2x/sem (rotando estímulo solo tras >=10 sesiones reales).",
+        "techniqueFresh": "Drills de economía de movimiento y lectura en cada sesión de Base y Peak.",
+        "mobilityAndPrehab": "Micro-hábito diario >=10 min (feehally_10_daily_stretches) + movilidad cargada 2x/sem.",
+        "psychologyAndMental": "Respiración en reposos en Base; protocolo Rock Warrior 7 pasos y visualización en Peak/Taper."
+      },
+      "citations": [
+        { "sourceId": "book_02_beastmaking", "pages": "59-62, 146, 233, 285", "note": "Estructura Base 8w + Peak 6w + Taper 2w al 40% y flexibilidad diaria." },
+        { "sourceId": "giles_2021", "pages": "DOI 10.1123/ijspp.2020-0637", "note": "Calibración de Fuerza Crítica (CF) para base aeróbica vs W'." }
+      ]
+    },
+    {
+      "id": "rehab_pulley_a2_a4_3phases",
+      "name": "Rehabilitación Polea A2/A4 en 3 Fases (rehab_foundation)",
+      "targetProfile": {
+        "tiers": ["novice", "intermediate", "advanced", "elite"],
+        "disciplines": ["boulder", "sport_lead", "trad_multipitch", "alpine", "competition"],
+        "minYearsClimbing": 0,
+        "injuryStatus": ["active_pulley_a2_a4", "recovering_pulley_a2_a4"],
+        "bestFor": "Lesión activa o recuperación de polea anular A2/A4 sin bowstringing quirúrgico (>=3 poleas rotas requiere derivación médica/cirugía)."
+      },
+      "durationWeeks": { "min": 8, "recommended": 12, "max": 16 },
+      "deloadRhythm": "Regido 100% por regla del dolor <=2/10 y retorno a baseline en <=24 h",
+      "taperSpec": {
+        "durationWeeks": 0,
+        "volumeCutPct": "0%",
+        "structure": "SIN TAPER (prohibido fantasy taper tras rehabilitación). Criterio de alta: 0 dolor en carga específica + regla 24 h (esperar 2 semanas extra si hubo recaídas previas)."
+      },
+      "mesocycles": [
+        {
+          "phase": "rehab_phase_1_protection",
+          "name": "Fase I — Protección y Movilidad Sin Dolor (Semanas 1-4)",
+          "weeks": "1-4",
+          "conjugateSplit": "80% protección (férula Schweizer / H-taping), tendon glides y lumbricales + 20% acondicionamiento sin agarre (core, piernas, aeróbico Z1)",
+          "physiologicalFocus": "Reducir inflamación, proteger la polea, cribado de lumbricales y mantener capacidad aeróbica/core con 0 HTL y 0 escalada dura.",
+          "protocolIds": [
+            "tendon_glides_lumbricals",
+            "aerobic_general_zone1",
+            "core_climbing_tension",
+            "mobility_loaded_hip_thoracic",
+            "shoulder_scapular_prehab",
+            "mental_breath_soft_eyes"
+          ]
+        },
+        {
+          "phase": "rehab_phase_2_isometrics",
+          "name": "Fase II — Isometría Controlada Open-Hand >25 mm (Semanas 4-8)",
+          "weeks": "4-8",
+          "conjugateSplit": "80% carga isométrica medible con báscula/Tindeq en open hand >25 mm + 20% técnica en vertical fácil (0 full crimp)",
+          "physiologicalFocus": "Mecanotransducción controlada para alinear colágeno bajo dolor <=2/10 y retorno a baseline <=24 h.",
+          "protocolIds": [
+            "warmup_progressive_standard",
+            "pulley_progressive_rehab",
+            "tendon_glides_lumbricals",
+            "drill_slab_balance_smearing",
+            "drill_silent_feet_glue_hands",
+            "mobility_hip_dynamic_static"
+          ]
+        },
+        {
+          "phase": "rehab_phase_3_remodeling_return",
+          "name": "Fase III — Remodelado S&C y Retorno Progresivo (Semanas 8-12+)",
+          "weeks": "4-6",
+          "conjugateSplit": "80% progresión 4->3->2 dedos, density hangs suaves y vías fáciles con H-taping + 20% fuerza general y mental",
+          "physiologicalFocus": "Restaurar tolerancia tendinosa completa manteniendo H-taping obligatorio 2-6 meses y VETO TOTAL de full_crimp todo el macrociclo.",
+          "protocolIds": [
+            "warmup_progressive_standard",
+            "pulley_progressive_rehab",
+            "density_hangs_yielding",
+            "arc_aerobic_cap",
+            "weighted_pullups_max",
+            "mental_appropriate_risk_abc"
+          ]
+        }
+      ],
+      "weeklyArchitecture": {
+        "withoutWeekendRock": "3 sesiones/sem alternas (Lun -> Mié -> Vie) dejando >=48 h entre sesiones de carga digital controlada; Mar/Jue movilidad, core o Z1.",
+        "withWeekendRock": "Suspender roca al límite en Fases I-II; en Fase III solo escalada muy fácil en agarre abierto con H-taping y auditoría estricta a las 24 h."
+      },
+      "fourPillarTargets": {
+        "strengthAndFingers": "Carga progresiva medida en kg (báscula/Tindeq) en open hand >25 mm; VETO TOTAL de full_crimp y campus.",
+        "techniqueFresh": "En Fases II-III: placa, pies silenciosos y transferencia de peso para descargar manos.",
+        "mobilityAndPrehab": "H-taping (2-6 meses), lumbricales/tendon glides diarios y movilidad de cadera/hombro.",
+        "psychologyAndMental": "Gestión de la impaciencia, visualización en 3.ª persona y evaluación objetiva de riesgo."
+      },
+      "citations": [
+        { "sourceId": "ehiogu_2023", "pages": "DOI 10.1249/JSR.0000000000001107", "note": "Protocolo clínico de 3 fases S&C y remodelado de colágeno en poleas anulares." },
+        { "sourceId": "book_01_climbing_bible_technical", "pages": "534, 540-544", "note": "Regla 24 h, carga con báscula/Tindeq en >25 mm y H-taping." },
+        { "sourceId": "book_02_beastmaking", "pages": "71, 302", "note": "Diagnóstico diferencial y trabajo de lumbricales." },
+        { "sourceId": "book_05_training_for_climbing", "pages": "563-567", "note": "H-taping 6 meses y espera de 2 sem extra tras 0 dolor." }
+      ]
+    },
+    {
+      "id": "novice_under_1y_foundation",
+      "name": "Novato (<1 año, <=6a+/V3) — Base Técnica y Tendinosa",
+      "targetProfile": {
+        "tiers": ["novice"],
+        "disciplines": ["boulder", "sport_lead", "trad_multipitch"],
+        "minYearsClimbing": 0,
+        "injuryStatus": ["healthy", "cleared_history"],
+        "bestFor": "Principiantes adultos (<1 año de escalada sistemática) o juveniles aplicando el filtro epifisario."
+      },
+      "durationWeeks": { "min": 6, "recommended": 10, "max": 12 },
+      "deloadRhythm": "Varios días seguidos libres cada 3-4 semanas para consolidación tendinosa (book_05 p. 465)",
+      "taperSpec": {
+        "durationWeeks": 0,
+        "volumeCutPct": "0%",
+        "structure": "Sin taper formal; consolidar pirámides 1-2-4-8 y volumen variado sin estrés tendinoso."
+      },
+      "mesocycles": [
+        {
+          "phase": "novice_linear_foundation",
+          "name": "Fundamento Motor, Pirámides y Base General (75/20/5)",
+          "weeks": "8-10",
+          "conjugateSplit": "75% escalada variada y técnica fresca / 20% acondicionamiento general y movilidad / 5% específico suave (0 MAW/MED, 0 campus, 0 full crimp)",
+          "physiologicalFocus": "Adquisición de repertorio motor, adaptación gradual de tendones y base aeróbica ARC.",
+          "protocolIds": [
+            "warmup_progressive_standard",
+            "drill_silent_feet_glue_hands",
+            "drill_straight_arms_press",
+            "drill_twist_flag_dropknee",
+            "drill_slab_balance_smearing",
+            "boulder_pyramids_1_2_4_8",
+            "arc_aerobic_cap",
+            "general_strength_bodyweight_rings",
+            "mobility_loaded_hip_thoracic",
+            "mental_breath_soft_eyes"
+          ]
+        }
+      ],
+      "weeklyArchitecture": {
+        "withoutWeekendRock": "2-3 días/sem con >=48 h entre sesiones (ej. Lun -> Jue, o Lun -> Mié -> Sáb). Nunca días consecutivos de escalada intensa.",
+        "withWeekendRock": "Lun: Descanso -> Mar: Técnica + Pirámide suave -> Mié: Descanso -> Jue: ARC/Movilidad/Fuerza general -> Vie: Descanso -> Sáb o Dom: Roca variada."
+      },
+      "fourPillarTargets": {
+        "strengthAndFingers": "0 multipresa máxima, 0 campus, 0 full crimp; fuerza general básica sin fallo y agarres variados en muro.",
+        "techniqueFresh": "Eje principal (pies silenciosos, brazos rectos, giro/bandera, placa) en cada sesión.",
+        "mobilityAndPrehab": "Movilidad de cadera/torácica y antagonistas/escápula 2x/sem.",
+        "psychologyAndMental": "Respiración deliberada, confianza en top-rope y lectura básica de vía."
+      },
+      "citations": [
+        { "sourceId": "book_05_training_for_climbing", "pages": "464-466", "note": "Reparto 75/20/5 y descansos periódicos para adaptación tendinosa en novatos." },
+        { "sourceId": "book_08_self_coached_climber", "pages": "314, 327-333", "note": "Pirámides 1-2-4-8 y aprendizaje motor en fresco." }
+      ]
+    },
+    {
+      "id": "masters_over_50_longevity",
+      "name": "Máster >50 Años — Rendimiento Sostenible y Longevidad",
+      "targetProfile": {
+        "tiers": ["novice", "intermediate", "advanced", "elite"],
+        "disciplines": ["sport_lead", "boulder", "trad_multipitch", "alpine"],
+        "minYearsClimbing": 1,
+        "injuryStatus": ["healthy", "cleared_history"],
+        "bestFor": "Escaladores >=50 años de cualquier nivel técnico priorizando preservación articular, fuerza neural segura y recuperación ampliada."
+      },
+      "durationWeeks": { "min": 8, "recommended": 12, "max": 16 },
+      "deloadRhythm": "2:1 recomendado; separación estricta >=72 h entre sesiones HTL y 0 días intensos consecutivos",
+      "taperSpec": {
+        "durationWeeks": 2,
+        "volumeCutPct": "45-60%",
+        "structure": "2 semanas reduciendo volumen progresivamente, manteniendo chispa con no-hangs submáximos y descansos amplios."
+      },
+      "mesocycles": [
+        {
+          "phase": "masters_strength_aerobic",
+          "name": "Fuerza Controlada + Aeróbico + Prehab Estructural",
+          "weeks": "6-8",
+          "conjugateSplit": "80% escalada técnica/aeróbica + fuerza controlada (no-hangs/MAW submáximo, VL20 sin fallo) + 20% prehab hombro/cadera 2x/sem y mental",
+          "physiologicalFocus": "Preservar fuerza y masa útil con mínimo estrés articular; calentamiento obligatorio >=30 min; PROHIBIDO campus dinámico, double dynos, bloqueos/dominadas a 1 brazo y búlder extremo repetido.",
+          "protocolIds": [
+            "warmup_progressive_standard",
+            "finger_recruitment_pulls_nohang",
+            "density_hangs_yielding",
+            "weighted_pullups_max",
+            "arc_aerobic_cap",
+            "endurance_active_wall_rests_gtox",
+            "drill_slab_balance_smearing",
+            "shoulder_scapular_prehab",
+            "mobility_loaded_hip_thoracic",
+            "mental_thinkbox_playbox_routines"
+          ]
+        },
+        {
+          "phase": "masters_specific_peak",
+          "name": "Especificidad de Vía y Taper Conservador",
+          "weeks": "4",
+          "conjugateSplit": "80% vías específicas y reposos activos + 20% mantenimiento neural y movilidad",
+          "physiologicalFocus": "Transferencia a roca con 0 movimientos balísticos arriesgados.",
+          "protocolIds": [
+            "warmup_training_vs_performance_day",
+            "lead_route_intervals",
+            "drill_redpoint_onsight_tactics",
+            "mental_visualization_dual_mode",
+            "mobility_hip_dynamic_static"
+          ]
+        }
+      ],
+      "weeklyArchitecture": {
+        "withoutWeekendRock": "Lun: Calentamiento >=30m + No-Hangs/Fuerza VL20 -> Mar: DESCANSO/Movilidad -> Mié: Técnica + ARC/G-Tox -> Jue: DESCANSO -> Vie: Escalada específica (72h+ post-HTL) -> Sáb-Dom: Descanso o 1 día roca.",
+        "withWeekendRock": "Lun: DESCANSO / Movilidad suave (0 HTL) -> Mar: Calentamiento >=30m + No-Hangs/VL20 + Prehab -> Mié: DESCANSO -> Jue: Técnica fresca + ARC + Mental (RPE <=6) -> Vie: DESCANSO -> Sáb (o Dom): 1 día roca principal (evitar 2 días intensos seguidos)."
+      },
+      "fourPillarTargets": {
+        "strengthAndFingers": "No-Hangs submáximos / Density Hangs + VL20 sin fallo (separación >=72 h; 0 campus, 0 1-arm hangs).",
+        "techniqueFresh": "Máxima economía gestual, placa y lectura táctica en fresco.",
+        "mobilityAndPrehab": "Obligatorio >=2x/sem prehab hombro/escápula y movilidad cargada de cadera/torácica.",
+        "psychologyAndMental": "Gestión del esfuerzo, respiración 4\"-6\" y señal STOP ante movimientos arriesgados."
+      },
+      "citations": [
+        { "sourceId": "book_05_training_for_climbing", "pages": "479-481, 577", "note": "Reglas específicas >50 años: calentamiento >=30 min, exclusiones y descansos." },
+        { "sourceId": "book_01_climbing_bible_technical", "pages": "515", "note": "Espaciado ampliado para recuperación tendinosa y neural." }
+      ]
+    }
+  ]
+}

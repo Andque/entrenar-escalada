@@ -1,0 +1,60 @@
+[
+  {
+    "schemaVersion": 2,
+    "id": "bm_init_route",
+    "profileId": "personal",
+    "recordedAt": "2026-11-27",
+    "testType": "max_route_grade",
+    "axis": "endurance_pyramid",
+    "value": 12,
+    "unit": "idx",
+    "notes": "6c+ a vista, 7a en 2-3 pegues (escala francesa)",
+    "protocolRefId": "assessment_battery"
+  },
+  {
+    "schemaVersion": 2,
+    "id": "bm_init_pull",
+    "profileId": "personal",
+    "recordedAt": "2026-11-27",
+    "testType": "weighted_pullup_pct_bw",
+    "axis": "pull_strength",
+    "value": 138,
+    "unit": "%PC",
+    "notes": "18 dominadas máximas PC (68 kg) — confirmar 1RM lastrado con test 3-5RM en Sem 1",
+    "protocolRefId": "weighted_pullups_max"
+  },
+  {
+    "schemaVersion": 2,
+    "id": "bm_init_hang",
+    "profileId": "personal",
+    "recordedAt": "2026-11-27",
+    "testType": "max_hang_20mm_7s_pct_bw",
+    "axis": "fingers",
+    "value": 128,
+    "unit": "%PC",
+    "notes": "~40s PC en 20mm (ref. Hörst pp. 351-352) — validar con test 20mm 7s lastrado en Sem 1",
+    "protocolRefId": "max_hang_7_10s"
+  },
+  {
+    "schemaVersion": 2,
+    "id": "bm_mx9g0fj2_hang",
+    "profileId": "personal",
+    "recordedAt": "2026-12-04T20:35:16.766Z",
+    "testType": "max_hang_20mm_7s_pct_bw",
+    "axis": "fingers",
+    "value": 148,
+    "unit": "%BW",
+    "notes": "Test Dedos: 148% PC (100.6 kg)"
+  },
+  {
+    "schemaVersion": 2,
+    "id": "bm_mx9g0fj2_pull",
+    "profileId": "personal",
+    "recordedAt": "2026-12-04T20:35:16.766Z",
+    "testType": "weighted_pullup_pct_bw",
+    "axis": "pull_strength",
+    "value": 122,
+    "unit": "%BW",
+    "notes": "Test Tracción: 122% PC (83 kg)"
+  }
+]

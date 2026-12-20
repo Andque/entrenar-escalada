@@ -1,0 +1,192 @@
+import type {
+  BenchmarkEntry,
+  ClimberProfile,
+  ClimbingSendEntry,
+  CoachSyncBundleV2,
+  InjuryRuleV2,
+  MacrocyclePlan,
+  OutdoorTripRequest,
+  PlannedSession,
+  ProtocolProgressionSuggestion,
+  ProtocolV2,
+  PyramidDiagnostics,
+  SessionLog,
+  TrainingAnalytics,
+  WeeklyCheckIn,
+} from '../server/types.js';
+import type { DecisionRulesFile, MergeEntityCounts, TestsBenchmarksFile } from '../server/storage.js';
+import type { ProgressionReport } from '../server/progression.js';
+
+export interface AppStateResponse {
+  profile: ClimberProfile;
+  plan: MacrocyclePlan;
+  logs: SessionLog[];
+  benchmarks: BenchmarkEntry[];
+  sends: ClimbingSendEntry[];
+  checkins: WeeklyCheckIn[];
+  latestCheckIn: WeeklyCheckIn | null;
+  pyramidDiagnostics: PyramidDiagnostics;
+  progressionByProtocol: Record<string, ProtocolProgressionSuggestion>;
+  analytics: TrainingAnalytics;
+}
+
+export interface SyncMergeResponse {
+  merged: boolean;
+  counts: {
+    logs: MergeEntityCounts;
+    sends: MergeEntityCounts;
+    checkins: MergeEntityCounts;
+    benchmarks: MergeEntityCounts;
+  };
+  profileUpdated: boolean;
+  planUpdated: boolean;
+  bundle: CoachSyncBundleV2;
+}
+
+export interface LibraryResponse {
+  fuentes: Array<{
+    id: string;
+    kind: 'book' | 'paper';
+    title: string;
+    authors: string;
+    year: number;
+    publisherOrJournal: string;
+    identifier: string;
+    url?: string;
+    focusAreas: string[];
+  }>;
+  protocolos: ProtocolV2[];
+  reglasLesiones: Record<string, InjuryRuleV2>;
+  testsBenchmarks?: TestsBenchmarksFile;
+  reglasDecision?: DecisionRulesFile;
+}
+
+export type NewSessionLogInput = Omit<SessionLog, 'id' | 'srpeLoad' | 'schemaVersion' | 'lowerBackKneePain'> & {
+  schemaVersion?: 1 | 2;
+  lowerBackKneePain?: number;
+};
+
+export type NewBenchmarkInput = Omit<BenchmarkEntry, 'id' | 'schemaVersion'> & {
+  schemaVersion?: 1 | 2;
+};
+
+export type NewSendInput = Omit<ClimbingSendEntry, 'id'> & { id?: string };
+
+export type NewCheckInInput = Omit<WeeklyCheckIn, 'id' | 'recordedAt'> & {
+  id?: string;
+  recordedAt?: string;
+};
+
+async function request<T>(url: string, options?: RequestInit): Promise<T> {
+  const res = await fetch(url, {
+    headers: { 'Content-Type': 'application/json' },
+    ...options,
+  });
+  if (!res.ok) {
+    const text = await res.text();
+    throw new Error(text || `HTTP ${res.status}`);
+  }
+  return (await res.json()) as T;
+}
+
+export const api = {
+  getState: () => request<AppStateResponse>('/api/state'),
+  saveProfile: (profile: ClimberProfile) =>
+    request<{ profile: ClimberProfile }>('/api/profile', {
+      method: 'PUT',
+      body: JSON.stringify(profile),
+    }),
+  generatePlan: (profile?: ClimberProfile) =>
+    request<{ profile: ClimberProfile; plan: MacrocyclePlan }>('/api/plan/generate', {
+      method: 'POST',
+      body: JSON.stringify(profile ?? {}),
+    }),
+  updateSession: (sessionId: string, session: PlannedSession) =>
+    request<{ plan: MacrocyclePlan; analytics: TrainingAnalytics }>(
+      `/api/plan/session/${encodeURIComponent(sessionId)}`,
+      {
+        method: 'PUT',
+        body: JSON.stringify(session),
+      }
+    ),
+  applyAdaptation: (flagId: string, fromWeek?: number) =>
+    request<{ plan: MacrocyclePlan; analytics: TrainingAnalytics }>('/api/plan/adapt', {
+      method: 'POST',
+      body: JSON.stringify({ flagId, fromWeek }),
+    }),
+  applyOutdoorTrip: (trip: OutdoorTripRequest) =>
+    request<{
+      plan: MacrocyclePlan;
+      analytics: TrainingAnalytics;
+      affectedWeeks: number[];
+      affectedSessionIds: string[];
+      summary: string;
+    }>('/api/plan/outdoor-trip', {
+      method: 'POST',
+      body: JSON.stringify(trip),
+    }),
+  addLog: (log: NewSessionLogInput) =>
+    request<{ log: SessionLog; logs: SessionLog[] }>('/api/logs', {
+      method: 'POST',
+      body: JSON.stringify({ schemaVersion: 2, lowerBackKneePain: 0, ...log }),
+    }),
+  deleteLog: (id: string) =>
+    request<{ logs: SessionLog[] }>(`/api/logs/${encodeURIComponent(id)}`, {
+      method: 'DELETE',
+    }),
+  addBenchmark: (bm: NewBenchmarkInput) =>
+    request<{ benchmark: BenchmarkEntry; benchmarks: BenchmarkEntry[] }>('/api/benchmarks', {
+      method: 'POST',
+      body: JSON.stringify({ schemaVersion: 2, ...bm }),
+    }),
+  deleteBenchmark: (id: string) =>
+    request<{ benchmarks: BenchmarkEntry[] }>(`/api/benchmarks/${encodeURIComponent(id)}`, {
+      method: 'DELETE',
+    }),
+  getSends: () =>
+    request<{ sends: ClimbingSendEntry[]; pyramidDiagnostics: PyramidDiagnostics }>('/api/sends'),
+  addSend: (send: NewSendInput) =>
+    request<{ send: ClimbingSendEntry; sends: ClimbingSendEntry[]; pyramidDiagnostics: PyramidDiagnostics }>(
+      '/api/sends',
+      {
+        method: 'POST',
+        body: JSON.stringify(send),
+      }
+    ),
+  deleteSend: (id: string) =>
+    request<{ sends: ClimbingSendEntry[]; pyramidDiagnostics: PyramidDiagnostics }>(
+      `/api/sends/${encodeURIComponent(id)}`,
+      {
+        method: 'DELETE',
+      }
+    ),
+  getCheckIns: () =>
+    request<{ checkins: WeeklyCheckIn[]; latestCheckIn: WeeklyCheckIn | null }>('/api/checkins'),
+  addCheckIn: (checkin: NewCheckInInput) =>
+    request<{ checkin: WeeklyCheckIn; checkins: WeeklyCheckIn[]; latestCheckIn: WeeklyCheckIn | null }>(
+      '/api/checkins',
+      {
+        method: 'POST',
+        body: JSON.stringify(checkin),
+      }
+    ),
+  deleteCheckIn: (id: string) =>
+    request<{ checkins: WeeklyCheckIn[]; latestCheckIn: WeeklyCheckIn | null }>(
+      `/api/checkins/${encodeURIComponent(id)}`,
+      {
+        method: 'DELETE',
+      }
+    ),
+  getProgression: () => request<ProgressionReport>('/api/progression'),
+  getSyncBundle: () => request<CoachSyncBundleV2>('/api/sync/bundle'),
+  postSyncBundle: (bundle: unknown) =>
+    request<SyncMergeResponse>('/api/sync/bundle', {
+      method: 'POST',
+      body: JSON.stringify(bundle),
+    }),
+  getLibrary: () => request<LibraryResponse>('/api/library'),
+  exportText: async (format: 'md' | 'brief' | 'json') => {
+    const res = await fetch(`/api/plan/export?format=${format}`);
+    return await res.text();
+  },
+};

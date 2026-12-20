@@ -1,0 +1,1480 @@
+{
+  "schemaVersion": 2,
+  "description": "Reglas operativas IF -> THEN (34 reglas) y combinaciones estrictamente prohibidas (22 prohibiciones duras) del motor de entrenamiento, trazadas 100% a los 8 manuales auditados (book_01 a book_08) y evidencia clínica.",
+  "rules": [
+    {
+      "id": "rule_deload_rhythm",
+      "domain": "deloads",
+      "severity": "warning",
+      "condition": "Se han completado 2 o 3 semanas consecutivas de carga dura (ritmo 2:1 o 3:1) o el macrociclo anterior finalizó con alto estrés biológico",
+      "triggerMetrics": [
+        "consecutiveHardWeeks >= 2",
+        "macrocycleEndFatigue == high"
+      ],
+      "action": "Insertar 1 semana fácil / microciclo de Recuperación o Descarga (reducir volumen 25-50%, dejando 1 día de descanso entre sesiones y aprovechando para técnica, táctica y mental sin parón total).",
+      "appliesTo": [
+        "all"
+      ],
+      "citations": [
+        {
+          "sourceId": "book_01_climbing_bible_technical",
+          "pages": "596, 613",
+          "note": "Ritmo 2 duras + 1 fácil y plantilla 12 sem 3:1."
+        },
+        {
+          "sourceId": "book_04_science_of_climbing",
+          "pages": "249",
+          "note": "Microciclo de Recuperación 3-7 d al iniciar ATR tras fatiga alta."
+        },
+        {
+          "sourceId": "book_07_new_alpinism",
+          "pages": "294-298",
+          "note": "Ciclos 3:1 con descargas de -25% a -50% en Base."
+        }
+      ]
+    },
+    {
+      "id": "rule_acwr_load_spike",
+      "domain": "load_management",
+      "severity": "hard_constraint",
+      "condition": "ACWR > 1.35 o la carga semanal (horas x intensidad 0-10 / sRPE) presenta un pico brusco respecto al promedio de las últimas 4 semanas",
+      "triggerMetrics": [
+        "acwr > 1.35",
+        "weeklyLoadJumpPct > 25"
+      ],
+      "action": "Recortar inmediatamente el volumen de la semana siguiente un 25-40%, eliminar sesiones extra de alta carga tendinosa y priorizar recuperación activa hasta estabilizar la curva de carga.",
+      "appliesTo": [
+        "all"
+      ],
+      "citations": [
+        {
+          "sourceId": "book_01_climbing_bible_technical",
+          "pages": "517-519",
+          "note": "Fórmula horas x intensidad (0-10) y prevención de desviaciones bruscas."
+        },
+        {
+          "sourceId": "book_04_science_of_climbing",
+          "pages": "18-20",
+          "note": "Superar tolerancia máxima empuja a fase inflamatoria repetida/catabolismo."
+        }
+      ]
+    },
+    {
+      "id": "rule_missed_monthly_volume",
+      "domain": "load_management",
+      "severity": "warning",
+      "condition": "Se pierde >10% del volumen mensual planificado por pausas no planificadas (vs <=5% sin impacto grave)",
+      "triggerMetrics": [
+        "missedMonthlyVolumePct > 10"
+      ],
+      "action": "NO fingir que se cumplió ni saltar al siguiente escalón de carga; repetir y consolidar el volumen del bloque previo antes de volver a progresar.",
+      "appliesTo": [
+        "all"
+      ],
+      "citations": [
+        {
+          "sourceId": "book_07_new_alpinism",
+          "pages": "54",
+          "note": "Principio de Continuidad: <=5% continuar; >10% reajustar/repetir."
+        }
+      ]
+    },
+    {
+      "id": "rule_fatigue_af_and_autonomic",
+      "domain": "fatigue_monitoring",
+      "severity": "hard_constraint",
+      "condition": "En el diario se registran >2 sesiones 'C' seguidas o 'C + D' en 2 días, O Morning RHR > +10% durante 2+ días, O caída sostenida de HRV, O falta de motivación que persiste tras el calentamiento",
+      "triggerMetrics": [
+        "consecutiveC >= 3",
+        "cAndDIn2Days == true",
+        "morningRhrIncreasePct > 10",
+        "hrvDrop == true",
+        "postWarmupLowMotivation == true"
+      ],
+      "action": "PARAR y evaluar inmediatamente: cancelar sesiones al límite, reducir carga o tomar 1-3 días de descanso antes de caer en D/F y sobreentrenamiento.",
+      "appliesTo": [
+        "all"
+      ],
+      "citations": [
+        {
+          "sourceId": "book_07_new_alpinism",
+          "pages": "94-96, 108, 110, 288",
+          "note": "Reglas de corte escala A-F, RHR >10%, HRV y motivación post-calentamiento."
+        }
+      ]
+    },
+    {
+      "id": "rule_daily_board_freshness_check",
+      "domain": "fatigue_monitoring",
+      "severity": "warning",
+      "condition": "Caes más veces de lo habitual en el circuito fijo de calentamiento (5-10 bloques hasta ~80% máx) o tus aproximaciones en multipresa rinden inusualmente bajas",
+      "triggerMetrics": [
+        "warmupCircuitFails > baseline",
+        "hangboardWarmupDrop == true"
+      ],
+      "action": "NO intentar escalar al 100% ese día; cancelar proyectos límite y reconvertir a kilometraje (50-70% máx), trabajo técnico o terminar la sesión ahí.",
+      "appliesTo": [
+        "intermediate",
+        "advanced",
+        "elite"
+      ],
+      "citations": [
+        {
+          "sourceId": "book_02_beastmaking",
+          "pages": "57-59, 93, 115-118, 210, 216",
+          "note": "Chequeo diario de frescura en circuito de plafón y multipresa."
+        }
+      ]
+    },
+    {
+      "id": "rule_central_and_parasympathetic_fatigue",
+      "domain": "fatigue_monitoring",
+      "severity": "hard_constraint",
+      "condition": "Tras varios días libres persiste la incapacidad de generar fuerza/potencia pico (fatiga central), O aparecen síntomas parasimpáticos graves (FC baja anómala, fatiga crónica, insomnio, irritabilidad, amenorrea)",
+      "triggerMetrics": [
+        "persistentPeakPowerLoss == true",
+        "parasympatheticOvertrainingSigns == true"
+      ],
+      "action": "Fatiga central: añadir 2-10 días extra sin escalar ni entrenar. Sobreentrenamiento parasimpático avanzado: mínimo varias semanas de descanso completo seguidas de reintroducción muy gradual de ejercicio suave.",
+      "appliesTo": [
+        "all"
+      ],
+      "citations": [
+        {
+          "sourceId": "book_05_training_for_climbing",
+          "pages": "529",
+          "note": "Fatiga central exige 2-10 días adicionales (SNC tarda hasta 7x más en recuperar)."
+        },
+        {
+          "sourceId": "book_07_new_alpinism",
+          "pages": "106-107",
+          "note": "Sobreentrenamiento parasimpático requiere varias semanas de descanso completo."
+        }
+      ]
+    },
+    {
+      "id": "rule_illness_and_fever_return",
+      "domain": "fatigue_monitoring",
+      "severity": "hard_constraint",
+      "condition": "Aparecen síntomas iniciales de enfermedad (resfriado, malestar general) o fiebre",
+      "triggerMetrics": [
+        "illnessSymptoms == true",
+        "fever == true"
+      ],
+      "action": "PARAR de entrenar de inmediato (prohibido entrenar con fiebre). Al recuperarse, ejecutar 1 día de entrenamiento suave por cada día perdido por enfermedad antes de retomar intensidad.",
+      "appliesTo": [
+        "all"
+      ],
+      "citations": [
+        {
+          "sourceId": "book_07_new_alpinism",
+          "pages": "97-99",
+          "note": "Protocolo de parada por enfermedad/fiebre y retorno 1:1 en días suaves."
+        }
+      ]
+    },
+    {
+      "id": "rule_pain_0_10_and_24h",
+      "domain": "injury_pain",
+      "severity": "hard_constraint",
+      "condition": "Dolor articular/tendinoso (dedos, codo, hombro) >=4/10, O dolor >=3/10 que NO regresa a su baseline en <=24 h, O tendencia creciente en sesiones sucesivas",
+      "triggerMetrics": [
+        "fingerPain >= 4",
+        "elbowPain >= 4",
+        "shoulderPain >= 4",
+        "painNotBaselineAt24h == true"
+      ],
+      "action": "Reducir inmediatamente carga/intensidad (bajar a 2-3 días/sem o pausar, eliminar highTendonLoad, cambiar inclinación/presas) y activar reglas de biblioteca/reglas_lesiones.json. Si <=2/10 y vuelve a baseline en <=24 h sin tendencia creciente, continuar monitorizando.",
+      "appliesTo": [
+        "all"
+      ],
+      "citations": [
+        {
+          "sourceId": "book_01_climbing_bible_technical",
+          "pages": "523-524, 534",
+          "note": "Escala dolor 0-10 y regla de retorno a baseline en <=24 h."
+        },
+        {
+          "sourceId": "book_05_training_for_climbing",
+          "pages": "349, 563, 601",
+          "note": "Bajar a 2-3 días/sem o cesar ante cualquier dolor articular/tendinoso."
+        },
+        {
+          "sourceId": "book_02_beastmaking",
+          "pages": "110, 115, 118",
+          "note": "Errar del lado de la precaución ante molestias tweaky."
+        }
+      ]
+    },
+    {
+      "id": "rule_pulley_acute_and_rehab",
+      "domain": "injury_pain",
+      "severity": "hard_constraint",
+      "condition": "Chasquido/pop en dedo, sospecha de rotura de polea A2/A4 o dolor palmar que simula polea",
+      "triggerMetrics": [
+        "pulleyPopOrAcutePain == true",
+        "bowstringing == true"
+      ],
+      "action": "1.º Palpar entre metacarpianos para descartar lumbricales (book_02). 2.º Si bowstringing o >=2-3 poleas -> derivación médica/cirugía inmediata. 3.º En 1-2 poleas: cese de carga dura, aplicar POLICE/diagnóstico; progresión sin dolor en open hand >25 mm con báscula/Tindeq (o esperar 2 sem extra tras 0 dolor si recaídas previas, book_05) y usar H-taping >=6 meses.",
+      "appliesTo": [
+        "all"
+      ],
+      "citations": [
+        {
+          "sourceId": "book_01_climbing_bible_technical",
+          "pages": "539-543",
+          "note": "POLICE, conservador 1-2 poleas vs cirugía >=3, báscula/Tindeq y H-taping."
+        },
+        {
+          "sourceId": "book_05_training_for_climbing",
+          "pages": "563-567",
+          "note": "Cese, espera de 2 sem extra tras 0 dolor, bowstringing y H-taping 6 meses."
+        },
+        {
+          "sourceId": "book_02_beastmaking",
+          "pages": "71, 302",
+          "note": "Diagnóstico diferencial de lumbricales."
+        }
+      ]
+    },
+    {
+      "id": "rule_elbow_and_shoulder_red_flags",
+      "domain": "injury_pain",
+      "severity": "hard_constraint",
+      "condition": "Tendinopatía de codo medial/lateral/braquial activa, O dolor nocturno/catching/pérdida de fuerza en hombro",
+      "triggerMetrics": [
+        "elbowTendinopathyActive == true",
+        "shoulderNightPainOrCatching == true"
+      ],
+      "action": "Codo: bloquear campus, dominadas lastradas y bloqueos agudos; aplicar fuerza lenta/excéntrica 3x/sem (4-6 s excéntrico hasta 70-80% 1RM o 3x6-8 lentas; no AINEs >3-5 d). Hombro con dolor nocturno/catching: cese total sobre cabeza y RMN para descartar SLAP tear; en pinzamiento leve rehabilitar escápula/manguito bajo el nivel del hombro en días alternos.",
+      "appliesTo": [
+        "all"
+      ],
+      "citations": [
+        {
+          "sourceId": "book_04_science_of_climbing",
+          "pages": "213-214, 217-218",
+          "note": "Epicondilitis lateral excéntrico 4-6 s 3x/sem hasta 70-80% 1RM; fisioterapeuta."
+        },
+        {
+          "sourceId": "book_01_climbing_bible_technical",
+          "pages": "551-562",
+          "note": "Codo 3x6-8 (6-8 s/rep), codo de escalador y hombro calm down/build up."
+        },
+        {
+          "sourceId": "book_05_training_for_climbing",
+          "pages": "578-589",
+          "note": "Límite AINEs 3-5 d, rehab codo Fase I/II y banderas rojas SLAP tear."
+        }
+      ]
+    },
+    {
+      "id": "rule_weekend_outdoor_rock_prep",
+      "domain": "weekend_rock",
+      "severity": "info",
+      "condition": "El escalador tiene salida de rendimiento a roca el fin de semana (sábado-domingo o domingo proyecto)",
+      "triggerMetrics": [
+        "weekendOutdoorRock == true"
+      ],
+      "action": "Opción Sáb-Dom: dejar las 48 h previas libres de escalada dura (jueves máx. antagonistas/ARC suave, viernes descanso completo) y tomar 1 día de descanso activo el lunes. Opción pico Domingo: Lun-Mar duro -> Mié descanso -> Jue-Vie sesiones cortas y duras -> Sáb descanso -> Dom proyecto.",
+      "appliesTo": [
+        "all"
+      ],
+      "citations": [
+        {
+          "sourceId": "book_05_training_for_climbing",
+          "pages": "454, 470, 476",
+          "note": "48 h previas sin escalada dura y viernes descanso completo."
+        },
+        {
+          "sourceId": "book_01_climbing_bible_technical",
+          "pages": "598",
+          "note": "Mini-pico semanal para rendir el domingo."
+        }
+      ]
+    },
+    {
+      "id": "rule_two_consecutive_rock_days",
+      "domain": "weekend_rock",
+      "severity": "info",
+      "condition": "Se planifican 2 días consecutivos de escalada en roca (o salida imprevista a roca en semana de entrenamiento)",
+      "triggerMetrics": [
+        "consecutiveRockDays == 2",
+        "unplannedOutdoorRock == true"
+      ],
+      "action": "En 2 días seguidos: terminar el Día 1 con reserva, ingerir recarga líquida 4:1 CHO:PRO en <=30 min y elevar calorías el Día 2. Si surge roca imprevista entre semana: SUSTITUIR el Training Day equivalente (nunca sumarlo ni encadenar >2 días duros seguidos).",
+      "appliesTo": [
+        "all"
+      ],
+      "citations": [
+        {
+          "sourceId": "book_05_training_for_climbing",
+          "pages": "527, 531, 540-541, 601",
+          "note": "Recarga 4:1 CHO:PRO <=30 min y tope de 4 días/sem."
+        },
+        {
+          "sourceId": "book_08_self_coached_climber",
+          "pages": "320, 327",
+          "note": "Sustitución manteniendo estructura y límite <=2 días consecutivos."
+        }
+      ]
+    },
+    {
+      "id": "rule_doms_and_long_mountain_recovery",
+      "domain": "weekend_rock",
+      "severity": "warning",
+      "condition": "Aparecen agujetas (DOMS) en ciclo indoor/pretemporada, O se completa una gran escalada/encadenamiento >15-20 h",
+      "triggerMetrics": [
+        "domsIndoor == true",
+        "singleClimbHours > 15"
+      ],
+      "action": "DOMS en ciclo indoor: tomar >=24 h extra (1-2 días) para no truncar supercompensación y revisar enfriamiento (ARC + estiramientos). Gran escalada >15-20 h: obligatorios 3-5 días (mín. absoluto 3 días) de recuperación activa antes de volver a apretar.",
+      "appliesTo": [
+        "all"
+      ],
+      "citations": [
+        {
+          "sourceId": "book_05_training_for_climbing",
+          "pages": "545-546",
+          "note": ">=24 h extra ante DOMS en pretemporada."
+        },
+        {
+          "sourceId": "book_07_new_alpinism",
+          "pages": "525",
+          "note": "3-5 días de recuperación tras actividad >15-20 h."
+        },
+        {
+          "sourceId": "book_08_self_coached_climber",
+          "pages": "326",
+          "note": "Revisar falta de enfriamiento ante agujetas."
+        }
+      ]
+    },
+    {
+      "id": "rule_plateau_global_and_fingerboard",
+      "domain": "plateaus",
+      "severity": "warning",
+      "condition": "Estancamiento global (>=2 signos de entrenamiento plano o pirámide plana con >8-10 intentos/vía), O estancamiento en multipresa tras >=10 sesiones (4-8 sem), O estancamiento 2-3 años en 5.11-5.12 solo escalando",
+      "triggerMetrics": [
+        "plateauSigns >= 2",
+        "flatPyramidAttempts > 8",
+        "sameFingerProtocolSessions >= 10"
+      ],
+      "action": "1) Descartar fatiga tomando 1-2 semanas de descanso/descarga y repitiendo evaluación (book_05). 2) Rotar método/parámetros de multipresa cada 4-8 sem / >=10 sesiones (book_01, book_02). 3) En estancamiento 5.11-5.12 solo escalando, introducir entrenamiento polarizado (fuerza máx. aláctica + aeróbico local) y Bouldering Pyramids (book_05, book_08).",
+      "appliesTo": [
+        "intermediate",
+        "advanced",
+        "elite"
+      ],
+      "citations": [
+        {
+          "sourceId": "book_05_training_for_climbing",
+          "pages": "67, 215-216, 347",
+          "note": "Descanso 1-2 sem + retest y entrenamiento polarizado en 5.11-5.12."
+        },
+        {
+          "sourceId": "book_01_climbing_bible_technical",
+          "pages": "235",
+          "note": "Rotar métodos de multipresa cada 4-8 semanas (Eva López)."
+        },
+        {
+          "sourceId": "book_02_beastmaking",
+          "pages": "146, 359-361",
+          "note": "Regla de >=10 sesiones y cambio de estímulo."
+        },
+        {
+          "sourceId": "book_08_self_coached_climber",
+          "pages": "261, 292",
+          "note": "Pirámide plana >8-10 intentos y Bouldering Pyramids como plateau buster."
+        }
+      ]
+    },
+    {
+      "id": "rule_plateau_max_strength_and_me",
+      "domain": "plateaus",
+      "severity": "info",
+      "condition": "Estancamiento o regresión en Fuerza Máxima general/tracción, O mejora durante 2 semanas seguida de estancamiento en Water Jug Carries (ME)",
+      "triggerMetrics": [
+        "maxStrengthPlateau == true",
+        "mePlateauAfter2Weeks == true"
+      ],
+      "action": "En Fuerza Máxima: reducir series 1-2 sesiones por fatiga o insertar 1-2 sesiones de isométricos (3-5 x 5 s a varios ángulos, >=3 min descanso, book_07) o dominadas excéntricas/Negatives (book_02). En ME (Water Jug Carries): bajar frecuencia de 2x/sem a 1x/sem asegurando >=72 h de recuperación.",
+      "appliesTo": [
+        "intermediate",
+        "advanced",
+        "elite"
+      ],
+      "citations": [
+        {
+          "sourceId": "book_07_new_alpinism",
+          "pages": "197, 203, 284",
+          "note": "Isométricos rompe-meseta en Fuerza Máxima y bajada 2x->1x/sem en ME."
+        },
+        {
+          "sourceId": "book_02_beastmaking",
+          "pages": "254, 261-262",
+          "note": "Dominadas excéntricas (Negatives) ante estancamiento de tracción."
+        }
+      ]
+    },
+    {
+      "id": "rule_youth_under_16_protection",
+      "domain": "youth_under_16",
+      "severity": "hard_constraint",
+      "condition": "Escalador <16 años (o en etapa de crecimiento óseo/epífisis abierta hasta ~18 años)",
+      "triggerMetrics": [
+        "ageYears < 16",
+        "rapidGrowthSpurt == true"
+      ],
+      "action": "Limitar a máx. 3-4 días/sem alternando cuerda y bloque; PROHIBIR campus board, double dynos, MAW/MED, multipresa lastrada, hipergravedad, full crimp y restricción calórica; garantizar sueño 9-10 h/noche; reducir carga en estirones y progresar más lento en chicas puberales. Solo en pubertad supervisada se admiten Youth Deadhangs descargados 15-20 s (margen 3-5 s, book_03 p. 241).",
+      "appliesTo": [
+        "youth_under_16"
+      ],
+      "citations": [
+        {
+          "sourceId": "book_01_climbing_bible_technical",
+          "pages": "58, 207, 219-220, 568-570",
+          "note": "Prohibición crimp/campus/déficit calórico en jóvenes."
+        },
+        {
+          "sourceId": "book_03_climbing_bible_practical",
+          "pages": "183, 231-232, 238, 241",
+          "note": "Progresión lenta chicas, estirones, prohibición campus y Youth Deadhangs controlados."
+        },
+        {
+          "sourceId": "book_04_science_of_climbing",
+          "pages": "126",
+          "note": "Exclusión de MAW/MED en <16 años."
+        },
+        {
+          "sourceId": "book_05_training_for_climbing",
+          "pages": "481-492, 574-575, 593-594",
+          "note": "Pautas 6-18 años, sueño 9-10 h y esperar >=18 para double dynos."
+        }
+      ]
+    },
+    {
+      "id": "rule_youth_pip_pain_epiphyseal",
+      "domain": "youth_under_16",
+      "severity": "hard_constraint",
+      "condition": "Escalador <18 años (11-18) presenta dolor y/o hinchazón en la articulación interfalángica proximal (PIP) del dedo",
+      "triggerMetrics": [
+        "ageYears < 18",
+        "pipPainOrSwelling == true"
+      ],
+      "action": "CESE ABSOLUTO inmediato de escalada y carga de dedos + derivación médica (radiografía/RMN) para descartar fractura/lesión de placa epifisaria. Si se confirma: reposo obligatorio de 2 a 6 meses hasta ser totalmente asintomático (hasta 1 año si recurre).",
+      "appliesTo": [
+        "youth_under_16",
+        "youth_16_18"
+      ],
+      "citations": [
+        {
+          "sourceId": "book_01_climbing_bible_technical",
+          "pages": "568",
+          "note": "Parón obligatorio mínimo 2 meses + RMN/ecografía ante epifisiolisis."
+        },
+        {
+          "sourceId": "book_05_training_for_climbing",
+          "pages": "574-575, 593-594",
+          "note": "Cese absoluto + radiografía y reposo 2-6 meses (hasta 1 año si recurre)."
+        }
+      ]
+    },
+    {
+      "id": "rule_master_over_50",
+      "domain": "master_over_50",
+      "severity": "hard_constraint",
+      "condition": "Escalador con edad >50 años",
+      "triggerMetrics": [
+        "ageYears > 50"
+      ],
+      "action": "Exigir calentamiento obligatorio >=30 min completos; EVITAR campus dinámico, bloqueos/dominadas a 1 brazo, dinámicos frecuentes y búlder extremo repetido; prohibir días intensos consecutivos y tratar movimientos arriesgados como señal STOP.",
+      "appliesTo": [
+        "master_over_50"
+      ],
+      "citations": [
+        {
+          "sourceId": "book_05_training_for_climbing",
+          "pages": "479-481, 577",
+          "note": "Reglas específicas para >50 años (calentamiento >=30 min, descansos y exclusiones)."
+        }
+      ]
+    },
+    {
+      "id": "rule_aerobic_deficiency_ads",
+      "domain": "aerobic_endurance",
+      "severity": "hard_constraint",
+      "condition": "Ritmo de AeT a >10% del ritmo de AnT, o signos de ADS (disnea/boca abierta y salto rápido a Z2-Z3 al caminar o trotar suave)",
+      "triggerMetrics": [
+        "aetAntGapPct > 10",
+        "adsDetected == true"
+      ],
+      "action": "NO prescribir Zona 4 y minimizar Z2-Z3; dedicar >75% del volumen aeróbico a Zona 1 estricta (55-75% FC máx, bajo límite de respiración nasal) hasta acercar AeT a <=10% (<=5% élite) de AnT.",
+      "appliesTo": [
+        "all"
+      ],
+      "citations": [
+        {
+          "sourceId": "book_07_new_alpinism",
+          "pages": "65-67, 71",
+          "note": "Diagnóstico ADS y prescripción estricta de Z1 sin Z4."
+        }
+      ]
+    },
+    {
+      "id": "rule_local_aerobic_pump_ceiling",
+      "domain": "aerobic_endurance",
+      "severity": "warning",
+      "condition": "Durante entrenamiento aeróbico local (ARC / Long Endurance / Threshold) la congestión supera 2/5 (book_04), 3/10 (book_02) o aparece bombeo ardiente/jadeo fuerte (book_05)",
+      "triggerMetrics": [
+        "aerobicPumpScale5 > 2",
+        "longEndurancePump10 > 3",
+        "burningPumpInAerobic == true"
+      ],
+      "action": "Cortar el intervalo o bajar inmediatamente de la pared / reducir dificultad (añadir descarga o presas mejores) para permanecer en <25% MVC sin invadir la zona anaeróbica láctica; practicar reposo activo alternando manos 3-10 s en presas buenas.",
+      "appliesTo": [
+        "all"
+      ],
+      "citations": [
+        {
+          "sourceId": "book_04_science_of_climbing",
+          "pages": "161-163, 166-168",
+          "note": "Límite <=2/5 congestión (<25% MVC) y reposo activo 3-10 s."
+        },
+        {
+          "sourceId": "book_02_beastmaking",
+          "pages": "228, 232-233",
+          "note": "Techo 3/10 en Long Endurance."
+        },
+        {
+          "sourceId": "book_05_training_for_climbing",
+          "pages": "401, 404, 406",
+          "note": "Corte inmediato en ARC/Threshold/Route Intervals ante bombeo ardiente."
+        }
+      ]
+    },
+    {
+      "id": "rule_mental_yes_fall_vs_no_fall",
+      "domain": "mental_tactics",
+      "severity": "hard_constraint",
+      "condition": "Evaluación de una sección expuesta en pared (unidad de riesgo)",
+      "triggerMetrics": [
+        "fallZoneType == no_fall",
+        "fallZoneType == yes_fall"
+      ],
+      "action": "SI es zona no-fall (ruta R/X, repisa/obstáculo con lesión probable o caída muy superior a tu experiencia): NO comprometerte más allá del punto de no retorno; redefinir riesgo o retirarte sin culpa. SI es zona yes-fall (caída limpia/incremental): completar Preparation (Observe-Center-Accept-Focus), hacer transición abrupta (Commit) y actuar al 100% sin pedir Take! ni agarrar seguros.",
+      "appliesTo": [
+        "all"
+      ],
+      "citations": [
+        {
+          "sourceId": "book_06_rock_warriors_way",
+          "pages": "269, 274-276, 291-294, 397-403, 417",
+          "note": "Reglas estrictas yes-fall vs no-fall y transición abrupta Commit."
+        }
+      ]
+    },
+    {
+      "id": "rule_mental_fear_apnea_and_comfort_thoughts",
+      "domain": "mental_tactics",
+      "severity": "info",
+      "condition": "Aparece miedo vago (phantom fear), apnea/respiración torácica, impulso de gritar Take! o comfort thoughts en plena Action Phase",
+      "triggerMetrics": [
+        "phantomFear == true",
+        "breathHolding == true",
+        "comfortThoughtsInCrux == true"
+      ],
+      "action": "En reposo: describir objetivamente en 3 partes (Route/Fall/Climber) y hacer Complete Exhalation + Center Yourself. En acción: NO debatir con la mente consciente; activar Deliberate Breathing audible + Soft-Eyes + Delay & Dissociate y seguir moviéndose. En montaña: NO tomar decisiones críticas en oscuridad, con FC >100 bpm ni estómago vacío.",
+      "appliesTo": [
+        "all"
+      ],
+      "citations": [
+        {
+          "sourceId": "book_06_rock_warriors_way",
+          "pages": "151-154, 195-205, 315, 326-327, 374-376, 382, 404-405",
+          "note": "Protocolos Complete Exhalation, Deliberate Breathing, Delay & Dissociate y Liar Liar."
+        },
+        {
+          "sourceId": "book_07_new_alpinism",
+          "pages": "470, 478, 499",
+          "note": "Regla de decisión en montaña (no decidir con FC >100 bpm / hambre / oscuridad)."
+        }
+      ]
+    },
+    {
+      "id": "rule_tapering_protocol",
+      "domain": "tapering",
+      "severity": "warning",
+      "condition": "Faltan 1-3 semanas para el objetivo principal (viaje, competición o proyecto clave)",
+      "triggerMetrics": [
+        "weeksToTarget <= 3"
+      ],
+      "action": "Deportiva/Bloque/Competición: taper estándar de 2 semanas (o 3 sem en macrociclo largo; 1 sem en ciclo corto 3-2-1), recortando volumen 41-60%, manteniendo intensidad alta constante (NUNCA subir intensidad ni hacer tests), eliminando acondicionamiento general y cerrando con 2 días de descanso completo para regenerar piel. Alpinismo: 2 sem si >=4 meses de entreno (4-7 d si <4 meses), bajando volumen ~50% e intensidad. Si se busca extender pico >6 sem -> reinsertar 2-3 sem de Base.",
+      "appliesTo": [
+        "intermediate",
+        "advanced",
+        "elite"
+      ],
+      "citations": [
+        {
+          "sourceId": "book_04_science_of_climbing",
+          "pages": "237-239, 243, 246",
+          "note": "Tapering Mujika & Bosquet (-41-60% volumen, intensidad constante, +1.96%, no tests)."
+        },
+        {
+          "sourceId": "book_01_climbing_bible_technical",
+          "pages": "597-599",
+          "note": "Taper 2 sem (-40-60% duración) y 2 días descanso finales."
+        },
+        {
+          "sourceId": "book_02_beastmaking",
+          "pages": "61-62",
+          "note": "Taper 2 sem al ~40% volumen y regeneración de piel."
+        },
+        {
+          "sourceId": "book_05_training_for_climbing",
+          "pages": "452-453, 456",
+          "note": "Taper corto 1 sem (-50% Día -5, -75% Día -3, descanso Días -2/-1)."
+        },
+        {
+          "sourceId": "book_07_new_alpinism",
+          "pages": "327-329",
+          "note": "Taper alpino 2 sem / 4-7 d y extensión de pico >6 sem."
+        }
+      ]
+    },
+    {
+      "id": "rule_maintenance_and_detraining",
+      "domain": "maintenance",
+      "severity": "warning",
+      "condition": "Vacaciones, semana héctica, temporada de roca o parón planificado/imprevisto",
+      "triggerMetrics": [
+        "daysWithoutFingerLoad >= 10",
+        "daysWithoutAerobic >= 7",
+        "plannedTripIn2Weeks == true"
+      ],
+      "action": "Resistencia aeróbica (cae en 7-21 d): mantener 1-2 salidas Z1/ARC por semana. Fuerza de dedos/máxima: mínimo 1 sesión corta cada 7-10 días (NUNCA superar 14 días sin cargar dedos; en vacaciones usar tabla portátil 2x/sem). Si pausa >2 semanas sin carga -> retorno gradual durante varias semanas. Si pausa conocida con 2 sem de antelación -> sobrecargar 1 sem antes y usar el viaje como descarga.",
+      "appliesTo": [
+        "all"
+      ],
+      "citations": [
+        {
+          "sourceId": "book_01_climbing_bible_technical",
+          "pages": "515-516, 526, 642",
+          "note": "Umbral <=2 sem sin cargar dedos y mantenimiento portátil ~2 ses/sem."
+        },
+        {
+          "sourceId": "book_04_science_of_climbing",
+          "pages": "164, 255-256",
+          "note": "Ventanas de desentrenamiento (7 d flujo/glucógeno, 3 sem mitocondrias, 5-6 sem fuerza) y BFR 7 d."
+        },
+        {
+          "sourceId": "book_05_training_for_climbing",
+          "pages": "219-220, 470",
+          "note": "Pérdida 50% aeróbica en 7 d; mantenimiento mínimo en temporada."
+        },
+        {
+          "sourceId": "book_07_new_alpinism",
+          "pages": "99-100, 137, 225, 274, 328",
+          "note": "Fuerza 15 min c/10-14 d, aeróbico 1-2x/sem, sobrecarga pre-viaje y retorno gradual."
+        }
+      ]
+    },
+    {
+      "id": "rule_intrasession_velocity_and_form_stop",
+      "domain": "intrasession_autoregulation",
+      "severity": "hard_constraint",
+      "condition": "Durante la sesión: velocidad MPV en dominadas o campus cae 15-20% (VL20), O dedos se abren >15° en multipresa, O caes en el mov. 3 en bloque de fuerza máx., O RIR > 5 en fuerza dinámica",
+      "triggerMetrics": [
+        "velocityLossPct >= 15",
+        "fingerAngleOpenDeg > 15",
+        "limitBoulderFailMove <= 3"
+      ],
+      "action": "Cortar inmediatamente la serie/suspensión (fallo técnico o umbral VL20). En dominadas, si la 1.ª rep de una nueva serie inicia 15-20% más lenta que la inicial -> finalizar el ejercicio. En bloque límite, si caes en mov. 3 por fatiga -> finalizar el bloque de fuerza.",
+      "appliesTo": [
+        "all"
+      ],
+      "citations": [
+        {
+          "sourceId": "book_04_science_of_climbing",
+          "pages": "31, 130, 140, 155, 231",
+          "note": "Corte VL20 15-20% y parada en mov. 3 en bloque de fuerza máx."
+        },
+        {
+          "sourceId": "book_02_beastmaking",
+          "pages": "105, 130-131, 321-322",
+          "note": "Regla de apertura >15° en multipresa."
+        },
+        {
+          "sourceId": "book_03_climbing_bible_practical",
+          "pages": "149, 161, 173, 177",
+          "note": "Corte por pérdida de velocidad y rango efectivo RIR <=5."
+        }
+      ]
+    },
+    {
+      "id": "rule_alpine_short_horizon_skip_specific",
+      "domain": "periodization",
+      "severity": "warning",
+      "condition": "Objetivo multipitch/alpinismo con <12 semanas disponibles para Base (o <4 meses totales hasta el viaje)",
+      "triggerMetrics": [
+        "goalType == multipitch_endurance",
+        "availableBaseWeeks < 12"
+      ],
+      "action": "OMITIR el Período Específico y dedicar todo el tiempo disponible a construir Base aeróbica (Z1) y Fuerza Máxima hasta el Taper (4-7 días).",
+      "appliesTo": [
+        "multipitch_endurance"
+      ],
+      "citations": [
+        {
+          "sourceId": "book_07_new_alpinism",
+          "pages": "212, 306, 327",
+          "note": "Prohibido Período Específico con <12 semanas de Base; taper 4-7 días si <4 meses."
+        }
+      ]
+    },
+    {
+      "id": "rule_skin_and_conditions_management",
+      "domain": "skin_conditions",
+      "severity": "info",
+      "condition": "Aparece split, flapper, thin skin, exceso de sudor/calor o piel cristalizada/seca",
+      "triggerMetrics": [
+        "skinIssue != none",
+        "highHeatHumidity == true"
+      ],
+      "action": "Thin skin: descansar 1-2 días. Split: recortar piel suelta, lavar + antiséptico + vendar, lijar bordes grano 120 al casi curar y seguir vendando varias sesiones. Sudor/calor: ventilador, cepillar con cerdas naturales; Antihydral/Rhino SOLO 12-24 h antes por la noche (nunca justo antes). Piel seca/cristalizada: humedecer ligeramente o Rhino Spit / magnesio base agua.",
+      "appliesTo": [
+        "all"
+      ],
+      "citations": [
+        {
+          "sourceId": "book_02_beastmaking",
+          "pages": "94-95, 115-118, 157-160, 246-250",
+          "note": "Protocolo completo splits, calor/ventilador, Antihydral/Rhino 12-24 h y lija grano 120."
+        },
+        {
+          "sourceId": "book_01_climbing_bible_technical",
+          "pages": "426-427",
+          "note": "Manejo de splits, flappers y thin skin."
+        }
+      ]
+    },
+    {
+      "id": "rule_swayback_and_pullup_progression",
+      "domain": "general_strength_mobility",
+      "severity": "info",
+      "condition": "Presenta espalda del escalador (sway-back), O no puede hacer 1 dominada limpia, O supera 6 dominadas en fuerza / 3x12 regulares",
+      "triggerMetrics": [
+        "swayBackPosture == true",
+        "maxPullups == 0",
+        "maxPullups >= 6"
+      ],
+      "action": "Sway-back: 1.º inhibir 10 hipertónicos (SMR/PNF días libres) -> 2.º fortalecer 11 inhibidos. Si 0 dominadas: aplicar método excéntrico (4-5 x 1-6 @ 100-140% 1RM, bajada 3-9 s; NO bandas). Si supera 6 dominadas en bloque fuerza (book_01) o 3x12 regulares (book_03) / >=8 PC (book_05): añadir lastre u offset.",
+      "appliesTo": [
+        "all"
+      ],
+      "citations": [
+        {
+          "sourceId": "book_04_science_of_climbing",
+          "pages": "133-134, 215-217",
+          "note": "Secuencia sway-back y método excéntrico para 0 dominadas."
+        },
+        {
+          "sourceId": "book_01_climbing_bible_technical",
+          "pages": "240",
+          "note": "Subir carga al superar 6 dominadas limpias."
+        },
+        {
+          "sourceId": "book_03_climbing_bible_practical",
+          "pages": "172",
+          "note": "3x12 desbloquea Weighted Pull-Ups 4x4."
+        },
+        {
+          "sourceId": "book_05_training_for_climbing",
+          "pages": "413",
+          "note": ">=8 dominadas PC -> pasar a lastradas."
+        }
+      ]
+    },
+    {
+      "id": "rule_deterministic_load_and_duration_budget",
+      "domain": "load_management",
+      "severity": "hard_constraint",
+      "condition": "Se prescribe cualquier sesión con carga externa (multipresa, dominadas lastradas, fuerza general) o duración total planificada respecto al presupuesto de tiempo disponible del escalador",
+      "triggerMetrics": [
+        "hasExternalLoadPrescription == true",
+        "sessionBlocksMinutesSum > minutesPerSession"
+      ],
+      "action": "Precalcular todas las cargas en kg, % BW o % MVC a partir del último benchmark válido (margen ±2%, nunca rangos vagos sin número) y garantizar estrictamente que sum(blocks.durationMinutes) <= minutesPerSession; si falta tiempo, recortar bloques secundarios antes de sacrificar calentamiento o calidad neural.",
+      "appliesTo": [
+        "all"
+      ],
+      "citations": [
+        {
+          "sourceId": "book_01_climbing_bible_technical",
+          "pages": "540",
+          "note": "Cuantificación objetiva y dosificación exacta de carga en kg/% para evitar picos no medidos."
+        },
+        {
+          "sourceId": "book_04_science_of_climbing",
+          "pages": "124",
+          "note": "Prescripción exacta de cargas basadas en % MVC / carga de fallo y control estricto de volumen y tiempo efectivo."
+        }
+      ]
+    },
+    {
+      "id": "rule_pulley_a2_h_taping_and_lumbricals",
+      "domain": "injury_pain",
+      "severity": "hard_constraint",
+      "condition": "Tendinopatía, distensión o rotura parcial de polea A2 activa o en recuperación reciente (incluyendo fase de retorno a la escalada)",
+      "triggerMetrics": [
+        "pulleyA2Status in ['active', 'recovering']",
+        "pulleyInjuryActive == true"
+      ],
+      "action": "Exigir obligatoriamente: (1) H-taping biomecánico durante 2-6 meses en toda escalada/carga, (2) cribado diferencial y trabajo específico de lumbricales/deslizamientos tendinosos, (3) carga progresiva medible con báscula o dinamómetro (Tindeq) en agarre en extensión (open hand) sobre regleta >25 mm dentro de dolor <=2/10, y (4) VETO TOTAL de full_crimp (arqueo cerrado) durante todo el macrociclo.",
+      "appliesTo": [
+        "all"
+      ],
+      "citations": [
+        {
+          "sourceId": "book_01_climbing_bible_technical",
+          "pages": "540",
+          "note": "Carga medible con báscula/Tindeq en extensión >25 mm y soporte de H-taping."
+        },
+        {
+          "sourceId": "book_02_beastmaking",
+          "pages": "71, 302",
+          "note": "Cribado diferencial y trabajo de lumbricales ante dolor palmar/polea."
+        },
+        {
+          "sourceId": "book_05_training_for_climbing",
+          "pages": "567",
+          "note": "Protocolo H-taping 2-6 meses y exclusión de arqueo cerrado durante el retorno."
+        },
+        {
+          "sourceId": "ehiogu_2023",
+          "pages": "DOI 10.1249/JSR.0000000000001107",
+          "note": "Rehabilitación progresiva por fases de poleas anulares, remodelado de colágeno y protección biomecánica."
+        }
+      ]
+    },
+    {
+      "id": "rule_travel_equipment_and_post_trip_ramp",
+      "domain": "load_management",
+      "severity": "hard_constraint",
+      "condition": "Viaje de >=4-5 días sin acceso a rocódromo ni tabla fija (tripType == 'travel'), o primera semana de retorno tras un viaje sin carga digital estándar",
+      "triggerMetrics": [
+        "travelDaysWithoutGym >= 4",
+        "firstWeekPostTrip == true"
+      ],
+      "action": "Durante el viaje: prescribir ÚNICAMENTE protocolos compatibles con equipamiento de viaje (bloque portátil/no-hang, movilidad, core, aeróbico general; prohibir hangboard fijo, campus, system_board, lead_wall y boulder_gym). En la primera semana de vuelta: PROHIBIR lastre en regletas <16 mm y prohibir saltos >+15% de carga digital semanal para permitir readaptación tendinosa.",
+      "appliesTo": [
+        "all"
+      ],
+      "citations": [
+        {
+          "sourceId": "book_07_new_alpinism",
+          "pages": "99-100",
+          "note": "Mantenimiento mínimo durante viajes y rampa de retorno controlada para evitar lesiones por sobrecarga."
+        },
+        {
+          "sourceId": "book_01_climbing_bible_technical",
+          "pages": "642",
+          "note": "Mantenimiento con equipamiento portátil en vacaciones y reintroducción gradual de carga en dedos."
+        }
+      ]
+    },
+    {
+      "id": "rule_block_stop_criteria_and_amber_fallback",
+      "domain": "intrasession_autoregulation",
+      "severity": "hard_constraint",
+      "condition": "Sesión que contiene bloques de alta intensidad (HTL / finger_max, power_endurance / PE, pull_max) o escalador que llega con sueño <6.5 h (estado Ámbar)",
+      "triggerMetrics": [
+        "blockCategory in ['finger_max', 'power_endurance', 'pull_max']",
+        "sleepHoursLastNight < 6.5"
+      ],
+      "action": "Todo bloque intenso (HTL, PE, pull_max) debe especificar un criterio de parada objetivo: caída >5% de fuerza en calentamiento, pérdida de 15-20% de velocidad/altura (VL20), fallo técnico en el movimiento 3 o dolor articular/tendinoso >2/10. Además, debe declarar un sustituto Ámbar listo para ejecutar si el sueño es <6.5 h (ej. rebajar a técnica en fresco, kilometraje RPE <=6 o movilidad/prehab sin HTL).",
+      "appliesTo": [
+        "all"
+      ],
+      "citations": [
+        {
+          "sourceId": "book_04_science_of_climbing",
+          "pages": "128-129",
+          "note": "Autorregulación intrasesión, pérdida de fuerza >5% / velocidad 15-20% y criterio de parada en mov. 3."
+        },
+        {
+          "sourceId": "book_02_beastmaking",
+          "pages": "57-59, 115-118",
+          "note": "Chequeo de frescura en calentamiento y conversión a alternativa conservadora ante fatiga o mal sueño."
+        }
+      ]
+    },
+    {
+      "id": "rule_24h_post_rock_audit_gate",
+      "domain": "weekend_rock",
+      "severity": "hard_constraint",
+      "condition": "Lunes posterior a salida de escalada en roca de fin de semana, o evaluación de progresión de carga / activación de Plan B tras roca exterior",
+      "triggerMetrics": [
+        "weekendOutdoorRock == true",
+        "hoursPostOutdoorRock <= 24"
+      ],
+      "action": "Dejar el lunes libre de alta carga tendinosa (0 HTL, 0 multipresa máxima ni bloque límite) y evaluar toda decisión de subir carga o activar Plan B exactamente a las 24 h post-roca verificando dolor digital/articular (regla 24 h <=2/10 y retorno a baseline), estado de piel y fatiga autonómica.",
+      "appliesTo": [
+        "all"
+      ],
+      "citations": [
+        {
+          "sourceId": "book_01_climbing_bible_technical",
+          "pages": "534",
+          "note": "Regla de auditoría a las 24 h para validar respuesta tendinosa antes de cargar o progresar."
+        },
+        {
+          "sourceId": "book_05_training_for_climbing",
+          "pages": "454, 470",
+          "note": "Lunes de descanso activo sin alta carga tendinosa tras roca de fin de semana y control de recuperación."
+        }
+      ]
+    },
+    {
+      "id": "rule_four_pillar_balance_and_active_rests",
+      "domain": "periodization",
+      "severity": "warning",
+      "condition": "Diseño o revisión de cualquier macrociclo de >=4 semanas (y específicamente cuando el objetivo es escalada deportiva en vías >20 m)",
+      "triggerMetrics": [
+        "planWeeks >= 4",
+        "primaryDiscipline == 'sport_lead'"
+      ],
+      "action": "Todo macrociclo >=4 semanas debe balancear obligatoriamente los 4 pilares: (1) Fuerza/Dedos, (2) Técnica en fresco al inicio de sesión, (3) Movilidad/Prehab (dinámica pre, estática/PNF post o día libre) y (4) Psicología/Mental (respiración, compromiso, gestión de caídas). En deportiva >20 m, incluir además práctica explícita de reposos activos en pared (G-Tox, respiración nasal 4\"-6\" y empotramientos de rodilla/talón).",
+      "appliesTo": [
+        "all"
+      ],
+      "citations": [
+        {
+          "sourceId": "book_08_self_coached_climber",
+          "pages": "84, 211-215",
+          "note": "Integración obligatoria de técnica en fresco en todo ciclo."
+        },
+        {
+          "sourceId": "book_03_climbing_bible_practical",
+          "pages": "17, 28-29",
+          "note": "Técnica prioritaria antes del trabajo físico y drills aplicados."
+        },
+        {
+          "sourceId": "book_01_climbing_bible_technical",
+          "pages": "319-332, 591-598",
+          "note": "Equilibrio entre fuerza, movilidad/prehab y estructura de macrociclo."
+        },
+        {
+          "sourceId": "book_02_beastmaking",
+          "pages": "285-297",
+          "note": "Movilidad y mantenimiento estructural integrado."
+        },
+        {
+          "sourceId": "book_04_science_of_climbing",
+          "pages": "166-169, 215-217",
+          "note": "Reposos activos en pared y prevención postural/movilidad."
+        },
+        {
+          "sourceId": "book_06_rock_warriors_way",
+          "pages": "151-154, 284-285, 395-403",
+          "note": "Pilar mental estructurado (respiración, atención, gestión del riesgo y caídas)."
+        }
+      ]
+    },
+    {
+      "id": "rule_mobility_active_end_range_banon_consuegra",
+      "domain": "general_strength_mobility",
+      "severity": "warning",
+      "condition": "Prescripción de cualquier bloque de movilidad articular (cadera, hombros, columna torácica) pre-sesión, post-sesión o en día sin escalada",
+      "triggerMetrics": [
+        "category == mobility_flexibility",
+        "hasMobilityBlock == true"
+      ],
+      "action": "Priorizar el enfoque de Movilidad Activa y Fuerza en Rango Final (método Pau Bañón / Enso Movers / FRC) combinado con Sergio Consuegra (book_04): (1) Pre-escalada: solo movilidad dinámica/activa <8 s y CARs controlados (PROHIBIDO estático pasivo). (2) Post-escalada: secuencia anti-sway-back (activar inhibidos + estirar hipertónicos) y fuerza en final de rango al 50-70% (90/90 PAILs/RAILs + liftoffs, Frog isométrico activo, Cossack con pausa activa, Swimmers boca abajo y liftoffs torácicos en pared) evitando estiramiento pasivo flojo como método único. (3) Días sin escalada: PAILs/RAILs y PNF al 80-90% de contracción.",
+      "appliesTo": [
+        "all"
+      ],
+      "citations": [
+        {
+          "sourceId": "book_04_science_of_climbing",
+          "pages": "42, 54-55, 108, 198, 215-217",
+          "note": "Sergio Consuegra: prohibición de estiramiento estático >8 s pre-escalada, postura sway-back (inhibir hipertónicos -> activar inhibidos), sentadilla profunda y PNF en días sin escalada."
+        },
+        {
+          "sourceId": "book_02_beastmaking",
+          "pages": "285-292",
+          "note": "Movilidad activa aplicada al gesto de escalada (cadera, apertura y pies altos)."
+        },
+        {
+          "sourceId": "book_01_climbing_bible_technical",
+          "pages": "321-334",
+          "note": "Test de hombro/torácica y movilidad activa en rango útil (complementado con método Pau Bañón / Enso Movers: fuerza en rango final, CARs, PAILs/RAILs y liftoffs)."
+        }
+      ]
+    }
+  ],
+  "forbiddenCombinations": [
+    {
+      "id": "forbid_static_stretch_pre_climb",
+      "rule": "Estiramiento estático o pasivo >8 segundos (especialmente en antebrazos/dedos) inmediatamente antes o durante la escalada",
+      "rationale": "Activa la inhibición autogénica, reduce la fuerza un 17.3% (mano estirada) / 10.8% (mano opuesta) hasta un 30% durante 15-60 min y tiene 0% de efecto preventivo de lesiones.",
+      "validatorCheckHint": "block.category == 'mobility_static' && block.order < firstClimbingOrStrengthBlock.order",
+      "citations": [
+        {
+          "sourceId": "book_04_science_of_climbing",
+          "pages": "34, 42, 54-55, 108",
+          "note": "Inhibición autogénica >8 s (-17.3%/-10.8% hasta -30%, 15-60 min)."
+        },
+        {
+          "sourceId": "book_01_climbing_bible_technical",
+          "pages": "321, 323",
+          "note": "Prohibido estático largo pre-escalada."
+        },
+        {
+          "sourceId": "book_02_beastmaking",
+          "pages": "286",
+          "note": "Evitar estático largo de antebrazos pre-escalada."
+        },
+        {
+          "sourceId": "book_05_training_for_climbing",
+          "pages": "255, 264",
+          "note": "Reduce fuerza y potencia hasta 1 hora."
+        }
+      ]
+    },
+    {
+      "id": "forbid_mtor_ampk_reverse_order",
+      "rule": "Hacer resistencia aeróbica larga (AMPK) ANTES de fuerza máxima/potencia (mTOR), o hacer fuerza/escalada por la mañana y aeróbico por la tarde, o hacer Potencia/Campus ANTES que Fuerza Máxima o bajo fatiga",
+      "rationale": "La vía catabólica AMPK inhibe la vía anabólica mTOR y la fatiga degrada el reclutamiento neural/RFD y eleva el riesgo lesivo en campus y potencia.",
+      "validatorCheckHint": "aerobicBlock.order < maxStrengthBlock.order || campusBlock.order > enduranceBlock.order || (sameDayAerobic && aerobicTime > climbingTime)",
+      "citations": [
+        {
+          "sourceId": "book_04_science_of_climbing",
+          "pages": "229, 231-232",
+          "note": "Interferencia mTOR vs AMPK y orden Fuerza Máx -> Potencia."
+        },
+        {
+          "sourceId": "book_02_beastmaking",
+          "pages": "228-229, 231, 329",
+          "note": "'Definitely not before any kind of strength training'."
+        },
+        {
+          "sourceId": "book_05_training_for_climbing",
+          "pages": "217, 454",
+          "note": "En días dobles: aeróbico por la mañana y fuerza/escalada 6-8 h después, nunca al revés."
+        }
+      ]
+    },
+    {
+      "id": "forbid_high_tendon_load_under_48h",
+      "rule": "Programar dos sesiones con alta carga tendinosa (Max Hangs, Board límite, Campus, Repeaters intensos) separadas por menos de 48 horas, o usar la multipresa en 'día de descanso'",
+      "rationale": "Los tendones y el SNC requieren 48-72 h para remodelarse y recuperar sin acumular degradación tendinosa ('Fingerboarding is not a rest day').",
+      "validatorCheckHint": "hoursBetween(sessionA.highTendonLoad, sessionB.highTendonLoad) < 48",
+      "citations": [
+        {
+          "sourceId": "book_04_science_of_climbing",
+          "pages": "137, 172",
+          "note": "Separación 48-72 h multipresa máx; 70 h repeaters Anderson."
+        },
+        {
+          "sourceId": "book_01_climbing_bible_technical",
+          "pages": "225, 310, 591",
+          "note": ">=2 días de descanso entre sesiones de deadhangs y fuerza dura."
+        },
+        {
+          "sourceId": "book_02_beastmaking",
+          "pages": "36, 350",
+          "note": "Multipresa no es descanso (Alex Megos)."
+        }
+      ]
+    },
+    {
+      "id": "forbid_youth_campus_fullcrimp_weighted_diet",
+      "rule": "Prescribir campus board, double dynos, MAW/MED, multipresa lastrada, hipergravedad, full crimp sistemático o restricción calórica/pérdida de peso en menores de 16 años (y double dynos en <18 años)",
+      "rationale": "Riesgo grave de fractura de placas epifisarias (+600% en pico 11-16), daño articular permanente y tríada de la atleta / trastornos alimentarios.",
+      "validatorCheckHint": "profile.ageYears < 16 && category in ['campus','finger_max_weighted','hypergravity','caloric_deficit'] || (profile.ageYears < 18 && protocol == 'campus_double_dyno')",
+      "citations": [
+        {
+          "sourceId": "book_01_climbing_bible_technical",
+          "pages": "58, 207, 219-220, 253, 568-570",
+          "note": "Contraindicación absoluta de crimp, campus y pérdida de peso en jóvenes."
+        },
+        {
+          "sourceId": "book_03_climbing_bible_practical",
+          "pages": "183, 241",
+          "note": "Prohibición de campus board hasta cierre óseo."
+        },
+        {
+          "sourceId": "book_04_science_of_climbing",
+          "pages": "126",
+          "note": "Exclusión de MAW/MED en <16 años."
+        },
+        {
+          "sourceId": "book_05_training_for_climbing",
+          "pages": "380, 491, 574-575, 594",
+          "note": "Fracturas epifisarias y límite >=18 para double dynos."
+        }
+      ]
+    },
+    {
+      "id": "forbid_crimping_without_100_moves_warmup",
+      "rule": "Iniciar regletas duras, arqueo, multipresa máxima o campus antes de completar un calentamiento progresivo de >=100 movimientos",
+      "rationale": "Dispara el riesgo de tenosinovitis flexora, flash pump y rotura parcial/total de poleas A2 y A4.",
+      "validatorCheckHint": "session.highTendonLoad && session.warmupMoves < 100",
+      "citations": [
+        {
+          "sourceId": "book_04_science_of_climbing",
+          "pages": "214-215",
+          "note": ">=100 movimientos obligatorios antes de arquear fuerte."
+        },
+        {
+          "sourceId": "book_03_climbing_bible_practical",
+          "pages": "19, 25",
+          "note": ">100 movimientos de calentamiento antes de subir dificultad."
+        },
+        {
+          "sourceId": "book_01_climbing_bible_technical",
+          "pages": "627",
+          "note": "Calentamiento 10 min general + >100 movs."
+        }
+      ]
+    },
+    {
+      "id": "forbid_technique_after_fatigue",
+      "rule": "Programar entrenamiento técnico / aprendizaje motor después de una sesión físicamente exigente, bajo fatiga o con miedo en terreno demasiado difícil",
+      "rationale": "La fatiga destruye la concentración y consolida patrones motores defectuosos.",
+      "validatorCheckHint": "techniqueBlock.order > hardPhysicalBlock.order",
+      "citations": [
+        {
+          "sourceId": "book_01_climbing_bible_technical",
+          "pages": "168",
+          "note": "Prohibido entrenar técnica inmediatamente tras sesión física dura."
+        },
+        {
+          "sourceId": "book_03_climbing_bible_practical",
+          "pages": "17, 28-29",
+          "note": "Mandamiento #3: técnica siempre antes del físico."
+        },
+        {
+          "sourceId": "book_08_self_coached_climber",
+          "pages": "84, 211-215",
+          "note": "Practicar técnica fatigado o con miedo consolida malos hábitos."
+        }
+      ]
+    },
+    {
+      "id": "forbid_full_crimp_default_hangboard_and_campus",
+      "rule": "Usar full crimp (pulgar montado) en campus board o de forma por defecto en multipresa (especialmente en principiantes, intermedios, jóvenes, >50 o historial de polea)",
+      "rationale": "Multiplica drásticamente la carga en poleas A2/A4 y articulaciones DIP/PIP; en multipresa solo se contempla la progresión controlada en 3 etapas en adultos avanzados sanos sin historial lesivo.",
+      "validatorCheckHint": "protocol in ['campus','hangboard'] && grip == 'full_crimp' && !adultAdvancedHealthyStageProgression",
+      "citations": [
+        {
+          "sourceId": "book_04_science_of_climbing",
+          "pages": "127",
+          "note": "Nunca full crimp en multipresa."
+        },
+        {
+          "sourceId": "book_05_training_for_climbing",
+          "pages": "357, 361, 380",
+          "note": "Prohibido full crimp en multipresa y campus."
+        },
+        {
+          "sourceId": "book_01_climbing_bible_technical",
+          "pages": "222",
+          "note": "Excluido full crimp en Hang On / multipresa base."
+        }
+      ]
+    },
+    {
+      "id": "forbid_passive_deadhang_and_straight_arm_catch",
+      "rule": "Colgar pasivamente con hombros encogidos hacia las orejas en multipresa/dominadas/reposos, o recepcionar en campus/dinámicos/footless con brazo totalmente estirado y hombro laxo",
+      "rationale": "Causa directa de lesiones SLAP del labrum, inestabilidad anterior de hombro y estrés lesivo en codos.",
+      "validatorCheckHint": "session.warmupOrCueMissing('active_scapula') || protocol.allowsPassiveHang",
+      "citations": [
+        {
+          "sourceId": "book_05_training_for_climbing",
+          "pages": "365, 380, 413, 599-600",
+          "note": "Las 5 situaciones prohibidas de hombro / causa directa de SLAP tears."
+        },
+        {
+          "sourceId": "book_01_climbing_bible_technical",
+          "pages": "212-213, 252, 256",
+          "note": "Hombros deprimidos y prohibición de aterrizar con brazos estirados."
+        }
+      ]
+    },
+    {
+      "id": "forbid_campus_without_prereqs_or_double_dynos_unqualified",
+      "rule": "Iniciar campus board sin >=2 años, >=10 dominadas estrictas, >=5.11/V5 y dedos estables sin reajustar; o hacer Double Dynos sin >=4 años, 5.13/V9 y >=5 dominadas +33% PC",
+      "rationale": "Impacto pliométrico y tendinoso extremo que produce roturas de poleas, tendinopatías de codo y lesiones de hombro.",
+      "validatorCheckHint": "(category == 'campus' && (years < 2 || maxPullups < 10)) || (protocol == 'campus_double_dyno' && (years < 4 || weightedPullup5RM < 133))",
+      "citations": [
+        {
+          "sourceId": "book_02_beastmaking",
+          "pages": "242",
+          "note": "Mínimo >=10 dominadas estrictas para footless/campus."
+        },
+        {
+          "sourceId": "book_04_science_of_climbing",
+          "pages": "139-140",
+          "note": "Sin reajustar dedos y >=tantas dominadas como listones."
+        },
+        {
+          "sourceId": "book_05_training_for_climbing",
+          "pages": "380, 383",
+          "note": "Prerrequisitos exactos de campus y Double Dynos."
+        }
+      ]
+    },
+    {
+      "id": "forbid_strength_to_failure_vl40",
+      "rule": "Entrenar fuerza máxima o potencia al fallo muscular (VL40) o con dominadas superlentas",
+      "rationale": "Genera fatiga neural excesiva, cortisol/CK, hipertrofia indeseada, transformación de fibras IIx->IIa y caída de RFD/degradación tendinosa sin aportar más fuerza que VL20.",
+      "validatorCheckHint": "block.category in ['pull_max','general_strength','campus'] && (block.toFailure == true || block.tempo == 'super_slow')",
+      "citations": [
+        {
+          "sourceId": "book_04_science_of_climbing",
+          "pages": "31-32, 130, 138, 140, 214",
+          "note": "Evidencia VL20 vs VL40 y perjuicio de dominadas superlentas (Earp 2016)."
+        },
+        {
+          "sourceId": "book_07_new_alpinism",
+          "pages": "175, 195-196, 268",
+          "note": "Prohibido el fallo muscular en Fuerza Máxima y Transición."
+        }
+      ]
+    },
+    {
+      "id": "forbid_combining_both_max_hangs_or_highvol_repeaters_with_climbing",
+      "rule": "Mezclar en el mismo día 10-Second + 7-53, mezclar 4 sem MaxHangs + 4 sem IntHangs sin descarga, o combinar Repeaters de alto volumen (7:3 x 7-14) / Hang On al fallo con escalada regular el mismo día",
+      "rationale": "Fatiga acumulativa extrema que anula las adaptaciones (+1% vs +45% en estudio López-Rivera) y dispara el riesgo de sobreuso digital.",
+      "validatorCheckHint": "(hasProtocol('max_hang_10s') && hasProtocol('max_hang_7_53')) || (hasProtocol('repeaters_high_vol') && hasClimbingSameDay)",
+      "citations": [
+        {
+          "sourceId": "book_05_training_for_climbing",
+          "pages": "349, 364",
+          "note": "Nunca 10-Second y 7-53 el mismo día."
+        },
+        {
+          "sourceId": "book_04_science_of_climbing",
+          "pages": "170-171",
+          "note": "4 sem MaxHangs + 4 sem IntHangs sin descanso solo +1% vs +45%."
+        },
+        {
+          "sourceId": "book_01_climbing_bible_technical",
+          "pages": "222, 310",
+          "note": "Repeaters 7:3 (7-14 series) y Hang On como sesiones independientes."
+        }
+      ]
+    },
+    {
+      "id": "forbid_over_4_climbing_days_or_3_consecutive_hard_days",
+      "rule": "Programar >4 días/semana de escalada + entrenamiento específico, encadenar >=3 días duros consecutivos, o hacer Short Endurance (4x4) sin día de descanso al día siguiente",
+      "rationale": "Destruye la supercompensación y dispara lesiones por sobreuso y sobreentrenamiento (salvo contados outliers élite).",
+      "validatorCheckHint": "weeklyClimbingAndSpecificDays > 4 || consecutiveHardDays > 2 || (dayN.hasShortEndurance && !dayNPlus1.isRest)",
+      "citations": [
+        {
+          "sourceId": "book_05_training_for_climbing",
+          "pages": "454, 469, 601, 614",
+          "note": "Límite máx. 4 días/sem y no encadenar 3-4 días duros."
+        },
+        {
+          "sourceId": "book_08_self_coached_climber",
+          "pages": "320, 325",
+          "note": "Nunca >2 días seguidos ni 2-3 semanas solo de días duros."
+        },
+        {
+          "sourceId": "book_02_beastmaking",
+          "pages": "231-233, 329",
+          "note": "Día de descanso obligatorio tras Short Endurance / 4x4."
+        }
+      ]
+    },
+    {
+      "id": "forbid_chronic_lactic_pump_lust_and_zone2_black_hole",
+      "rule": "Abusar del entrenamiento anaeróbico láctico (>2-3 días/sem o >3-4 sem seguidas en book_05; >6-10 sem en book_08), o abusar de Zona 2/3/4 sin base aeróbica Z1 (ADS)",
+      "rationale": "La acidosis crónica (H+) inhibe el gen PGC-1alpha mRNA, daña mitocondrias y enzimas aeróbicas, destruye la resistencia y provoca sobreentrenamiento.",
+      "validatorCheckHint": "weeklyAnaerobicLacticDays > 3 || consecutivePeWeeks > 4 || (adsDetected && zone4Minutes > 0)",
+      "citations": [
+        {
+          "sourceId": "book_05_training_for_climbing",
+          "pages": "229, 347, 386-387",
+          "note": "Acidosis crónica daña mitocondrias; limitar bloques PE a 2-3 sem."
+        },
+        {
+          "sourceId": "book_07_new_alpinism",
+          "pages": "68-72, 136, 150-151",
+          "note": "Zona 2 'agujero negro' e inhibición de PGC-1alpha por acidosis."
+        },
+        {
+          "sourceId": "book_08_self_coached_climber",
+          "pages": "254",
+          "note": "Máx. 2 sesiones anaeróbicas/sem y 6-10 sem."
+        }
+      ]
+    },
+    {
+      "id": "forbid_unsafe_spine_and_shoulder_gym_exercises",
+      "rule": "Prescribir crunches, sit-ups, Russian twists, lower back extensions, planchas >15 s, press tras nuca, dominadas supinas/muy anchas con hombro doloroso, bajar de 90° en Dips, o impedir que rodillas pasen punteras / levantar talones en sentadilla",
+      "rationale": "Compresión/cizalla discal lumbar (hasta +1,000% carga lumbar en sentadilla restringida), daño suelo pélvico y pinzamiento subacromial.",
+      "validatorCheckHint": "exercise in ['crunches','sit_ups','russian_twists','lower_back_extensions','behind_neck_press'] || plankSeconds > 15",
+      "citations": [
+        {
+          "sourceId": "book_04_science_of_climbing",
+          "pages": "68, 134-135, 176-180, 188-191, 198",
+          "note": "Prohibiciones biomecánicas explícitas de columna, hombro y sentadilla (+1,000% Fry 2003)."
+        },
+        {
+          "sourceId": "book_05_training_for_climbing",
+          "pages": "302, 330",
+          "note": "Límite 90° en Dips y no rebotar barra en Deadlift/Bench Press."
+        }
+      ]
+    },
+    {
+      "id": "forbid_rotator_cuff_fatigue_in_warmup_and_pec_as_antagonist",
+      "rule": "Fatigar el manguito rotador con goma durante el calentamiento, o entrenar pectoral mayor como 'antagonista' del dorsal ancho, o fortalecer inhibidos antes de relajar hipertónicos",
+      "rationale": "Fatigar el manguito desestabiliza la cabeza humeral antes de escalar; pectoral y dorsal son ambos rotadores internos (empeoran el sway-back).",
+      "validatorCheckHint": "warmup.hasFatiguingRotatorCuff || swayBackProtocol.strengthenBeforeRelease",
+      "citations": [
+        {
+          "sourceId": "book_04_science_of_climbing",
+          "pages": "58, 110, 216-217",
+          "note": "Chopp et al. (2010) manguito en calentamiento y secuencia sway-back."
+        }
+      ]
+    },
+    {
+      "id": "forbid_elastic_bands_pullups_and_single_joint_1rm",
+      "rule": "Usar bandas elásticas para asistir dominadas, intentar 1RM en ejercicios monoarticulares (ej. curl bíceps) o entrenar 1-3RM con <18 meses consecutivos de fuerza",
+      "rationale": "Las bandas invierten la curva de asistencia (máxima abajo, nula arriba) y las cargas 1-3RM monoarticulares o sin base conllevan alto riesgo de rotura tendinosa.",
+      "validatorCheckHint": "exercise == 'band_assisted_pullup' || (isSingleJoint && reps <= 1) || (strengthMonths < 18 && reps <= 3)",
+      "citations": [
+        {
+          "sourceId": "book_04_science_of_climbing",
+          "pages": "122, 133",
+          "note": "Prohibición de bandas en dominadas, 1RM monoarticular y mínimo 18 meses para 1-3RM."
+        }
+      ]
+    },
+    {
+      "id": "forbid_cramming_or_testing_in_taper",
+      "rule": "Hacer 'cramming' (aumentar volumen/intensidad), subir la intensidad o usar las últimas sesiones como test máximo durante el Tapering",
+      "rationale": "Anula la supercompensación, acumula fatiga residual y destruye la piel justo antes del objetivo.",
+      "validatorCheckHint": "phase == 'peak_taper' && (volumeMultiplier > 0.65 || hasMaxTest == true)",
+      "citations": [
+        {
+          "sourceId": "book_04_science_of_climbing",
+          "pages": "237, 239",
+          "note": "Prohibido subir intensidad o testar en el taper."
+        },
+        {
+          "sourceId": "book_05_training_for_climbing",
+          "pages": "451-453",
+          "note": "Nunca hacer cramming en la semana pre-viaje."
+        }
+      ]
+    },
+    {
+      "id": "forbid_chronic_nsaids_alcohol_and_lowcarb_keto",
+      "rule": "Uso crónico de AINEs (>3-5 días) o para enmascarar dolor escalando, aplicar calor/Armaid sobre tendones o zonas hinchadas, alcohol post-entreno (>=3 bebidas), dietas low-carb/keto o fase de carga de creatina (10-20 g/día)",
+      "rationale": "Frenan la regeneración de colágeno y músculo, agravan la tendinopatía, vacían el glucógeno (limitando esfuerzos >30 min) y provocan retención de peso indeseada.",
+      "validatorCheckHint": "nsaidDays > 5 || diet == 'keto_low_carb' || armaidOnTendon == true",
+      "citations": [
+        {
+          "sourceId": "book_05_training_for_climbing",
+          "pages": "250, 501, 515-517, 537, 544-548, 578",
+          "note": "Prohibiciones nutricionales, AINEs >3-5 d y Armaid sobre tendón."
+        },
+        {
+          "sourceId": "book_07_new_alpinism",
+          "pages": "339, 345-346, 376, 380-381",
+          "note": "AINEs crónicos, >=3 bebidas alcohólicas, dietas low-carb e insulina pre-Z1."
+        },
+        {
+          "sourceId": "book_04_science_of_climbing",
+          "pages": "214",
+          "note": "No confiar en hielo/AINEs en tendinopatía."
+        }
+      ]
+    },
+    {
+      "id": "forbid_excess_running_crossfit_and_leg_hypertrophy_for_sport_boulder",
+      "rule": "Combinar escalada deportiva/bloque con >50 km/sem de carrera, CrossFit, culturismo o protocolos de hipertrofia de piernas/antagonistas",
+      "rationale": "Produce efecto catabólico sobre fuerza/potencia o ganancia de masa muscular improductiva que deteriora el ratio fuerza-peso.",
+      "validatorCheckHint": "goalType in ['boulder','sport_lead'] && (weeklyRunKm > 50 || hasLegHypertrophy == true || hasCrossfit == true)",
+      "citations": [
+        {
+          "sourceId": "book_05_training_for_climbing",
+          "pages": "196, 223, 234-235, 298, 336, 409",
+          "note": "Restricción de CrossFit, hipertrofia piernas/antagonistas y >50 km/sem carrera."
+        }
+      ]
+    },
+    {
+      "id": "forbid_excess_pack_load_downhill_or_wall_me",
+      "rule": "Superar 20% PC de lastre escalando en rocódromo (ME tren superior), superar 30% PC en caminatas Z1 largas, bajar cargado tras Water Jug Carries o exceder 10 s en Hill Sprints",
+      "rationale": "Alto riesgo de lesión digital en rocódromo, destrucción articular de rodillas al descender con peso y conversión de potencia explosiva en fatiga anaeróbica (>10 s).",
+      "validatorCheckHint": "wallMeAddedPctBw > 20 || z1PackPctBw > 30 || waterJugDownhillLoaded == true || hillSprintSeconds > 10",
+      "citations": [
+        {
+          "sourceId": "book_07_new_alpinism",
+          "pages": "273, 278, 282, 298",
+          "note": "Topes exactos de lastre (20% muro / 30% Z1), vaciar agua arriba y <=10 s Hill Sprints."
+        }
+      ]
+    },
+    {
+      "id": "forbid_unconditioned_return_after_long_layoff",
+      "rule": "Volver bruscamente al nivel previo de carga/intensidad tras reposo absoluto >2 semanas ('the challenge of being good') o parón de meses",
+      "rationale": "El músculo recupera fuerza en semanas pero los tendones/ligamentos necesitan meses; los picos tras parón provocan recaídas y roturas garantizadas.",
+      "validatorCheckHint": "daysSinceLastClimb > 14 && returnIntensityPct > 75",
+      "citations": [
+        {
+          "sourceId": "book_01_climbing_bible_technical",
+          "pages": "515-516, 524, 526, 642",
+          "note": "Peligro de retorno brusco tras >2 semanas sin carga."
+        },
+        {
+          "sourceId": "book_02_beastmaking",
+          "pages": "79, 114",
+          "note": "'Tendons don't like surprises'; adaptación tendinosa en meses/años."
+        },
+        {
+          "sourceId": "book_07_new_alpinism",
+          "pages": "225",
+          "note": "Respetar varios meses de progresión tras parón largo."
+        }
+      ]
+    },
+    {
+      "id": "forbid_mental_and_fall_practice_hazards",
+      "rule": "Practicar caídas en zonas con repisas, por debajo de la 3.ª chapa o con <30 pies de cuerda, dar caídas inesperadas por broma, usar visualización asociada (1.ª persona) para analizar errores/peligros, o aplicar BFR con riesgo cardiovascular",
+      "rationale": "Riesgo directo de trauma físico grave en caídas, destrucción de la confianza y amplificación patológica del miedo; riesgo vascular en BFR.",
+      "validatorCheckHint": "fallPractice.hasLedge || fallPractice.ropeOutFeet < 30 || visualizationErrorMode == 'associated' || (hasBfr && cvRisk)",
+      "citations": [
+        {
+          "sourceId": "book_06_rock_warriors_way",
+          "pages": "399-400",
+          "note": "Reglas críticas de seguridad en Falling Practice (<30 ft, repisas, recuperación cuerda)."
+        },
+        {
+          "sourceId": "book_01_climbing_bible_technical",
+          "pages": "365, 396",
+          "note": "Prohibido dar caídas inesperadas y prohibida visualización asociada para errores."
+        },
+        {
+          "sourceId": "book_08_self_coached_climber",
+          "pages": "284",
+          "note": "Prohibido practicar caídas bajo la 3.ª chapa o con repisas."
+        },
+        {
+          "sourceId": "book_04_science_of_climbing",
+          "pages": "166",
+          "note": "Contraindicación de BFR con riesgo cardiovascular."
+        }
+      ]
+    }
+  ]
+}

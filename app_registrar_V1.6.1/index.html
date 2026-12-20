@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#1B4989" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0d141f" media="(prefers-color-scheme: dark)" />
+    <meta name="application-name" content="Alpine Tracker" />
+    <meta name="apple-mobile-web-app-title" content="Alpine Tracker" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="format-detection" content="telephone=no" />
+    <meta name="author" content="Alpine Tracker" />
+    <meta name="keywords" content="alpinismo, escalada, montañismo, senderismo, esquí, GPS, GPX, desnivel, Strava, Garmin, actividades al aire libre" />
+    <title>Alpine Tracker</title>
+    <meta name="description" content="Logbook deportivo y auditoría de seguridad para escalada, alpinismo, senderismo, esquí y BTT." />
+
+    <!-- OpenGraph Metadata -->
+    <meta property="og:title" content="Alpine Tracker" />
+    <meta property="og:description" content="Logbook deportivo y auditoría de seguridad para escalada, alpinismo, senderismo, esquí y BTT." />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Alpine Tracker" />
+
+    <!-- Twitter Card Metadata -->
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Alpine Tracker" />
+    <meta name="twitter:description" content="Logbook deportivo y auditoría de seguridad para escalada, alpinismo, senderismo, esquí y BTT." />
+
+    <!-- Web App Manifest & Mobile Icons -->
+    <link rel="manifest" href="/manifest.json" />
+    <link rel="apple-touch-icon" href="/pwa-192x192.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap" />
+    <style>
+      /* Initial background color when app loads, before CSS/JS is fully parsed */
+      html, body {
+        background-color: #1B4989;
+      }
+      html.dark, html.dark body {
+        background-color: #0d141f;
+      }
+    </style>
+    <script>
+      (function() {
+        try {
+          if (!navigator.onLine) {
+            document.documentElement.classList.add('font-symbols-offline-fallback');
+          }
+          if ('fonts' in document) {
+            if (document.fonts.check('24px "Material Symbols Outlined"')) {
+              document.documentElement.classList.remove('font-symbols-offline-fallback');
+              document.documentElement.classList.add('font-symbols-loaded');
+            }
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <script>
+      (function() {
+        try {
+          const savedTheme = localStorage.getItem('darkMode');
+          const isDark = savedTheme !== null 
+            ? savedTheme === 'true' 
+            : window.matchMedia('(prefers-color-scheme: dark)').matches;
+          if (isDark) {
+            document.documentElement.classList.add('dark');
+            document.documentElement.style.colorScheme = 'dark';
+          } else {
+            document.documentElement.classList.remove('dark');
+            document.documentElement.style.colorScheme = 'light';
+          }
+        } catch (e) {
+          console.error(e);
+        }
+      })();
+
+      // Silence benign Vite HMR template WebSocket errors in sandboxed playground environment
+      window.addEventListener('unhandledrejection', function(e) {
+        const reason = e.reason;
+        if (!reason) return;
+        const msg = String(reason.message || reason || '').toLowerCase();
+        if (
+          msg.includes('websocket') || 
+          msg.includes('vite') || 
+          msg.includes('closed without opened') || 
+          msg.includes('failed to connect')
+        ) {
+          e.preventDefault();
+          e.stopPropagation();
+        }
+      }, true);
+
+      window.addEventListener('error', function(e) {
+        const msg = String(e.message || '').toLowerCase();
+        if (
+          msg.includes('websocket') || 
+          msg.includes('vite') || 
+          msg.includes('closed without opened') || 
+          msg.includes('failed to connect')
+        ) {
+          e.preventDefault();
+          e.stopPropagation();
+        }
+      }, true);
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+

@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 2,
+  "id": "profile_alex_7b",
+  "name": "Álex",
+  "routeScale": "french",
+  "boulderScale": "font",
+  "currentRouteGrade": "7a",
+  "currentBoulderGrade": "6B+",
+  "goalType": "specific_project",
+  "projectName": "Consolidar 7b en todos los estilos (roca primavera-verano)",
+  "projectTargetGrade": "7b",
+  "projectStyle": "mixed",
+  "targetDate": "2026-07-05",
+  "planWeeks": 12,
+  "daysPerWeek": 3,
+  "minutesPerSession": 135,
+  "yearsClimbing": 6,
+  "bodyWeightKg": 69,
+  "includeGeneralStrength": true,
+  "includeMobilityWork": true,
+  "equipment": [
+    "boulder_gym",
+    "lead_wall",
+    "system_board",
+    "spray_wall",
+    "hangboard",
+    "campus_board",
+    "weights_rings",
+    "outdoor_rock"
+  ],
+  "injuries": [],
+  "limiters": [
+    "power_endurance",
+    "technique",
+    "mobility_flexibility"
+  ],
+  "ageYears": 32,
+  "ageCategory": "adult",
+  "sex": "male",
+  "primaryDiscipline": "sport_lead",
+  "preferredDaysOfWeek": [1, 2, 3, 4],
+  "outdoorCalendar": {
+    "typicalWeekendOutdoor": true,
+    "upcomingTrips": []
+  },
+  "externalLoad": {
+    "otherSports": [
+      {
+        "name": "Bici commuting",
+        "hoursPerWeek": 3,
+        "intensity": "low",
+        "notes": "Desplazamiento Z1 aeróbico; separar >=6-8h de sesiones PM de fuerza/escalada."
+      },
+      {
+        "name": "Esquí de travesía",
+        "hoursPerWeek": 4,
+        "intensity": "moderate",
+        "notes": "Actividad habitual de fin de semana; evitar fallo de piernas entre semana y proteger 48h pre/post salida."
+      }
+    ],
+    "sleepHoursAvg": 7.5,
+    "lifeStressLevel": 2
+  },
+  "mentalProfile": {
+    "fallComfortLevel": 3,
+    "mainMentalLimiter": "lectura_visualizacion"
+  }
+}

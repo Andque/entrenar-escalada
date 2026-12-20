@@ -1,0 +1,170 @@
+{
+  "version": "1.0.0",
+  "categories": [
+    {
+      "id": "gym_pull_push",
+      "label": "Gym: Tracción, Bloqueos, Empuje y Antagonistas",
+      "shortLabel": "Gym Tren Superior",
+      "isGym": true,
+      "description": "Fuerza máxima, potencia y equilibrio estructural en barra, lastre, anillas, mancuernas, banca y polea."
+    },
+    {
+      "id": "gym_legs_posterior",
+      "label": "Gym: Pierna, Cadena Posterior y Talonaje",
+      "shortLabel": "Gym Tren Inferior",
+      "isGym": true,
+      "description": "Fuerza relativa sin hipertrofia superflua: bisagra de cadera, sentadillas, isquiotibiales para taloneo y canteo de tobillo."
+    },
+    {
+      "id": "core_tension",
+      "label": "Core y Tensión Corporal (Gym, Barra, Anillas y Pared)",
+      "shortLabel": "Core y Tensión",
+      "isGym": true,
+      "description": "Transferencia real pie-mano: palancas en barra, anti-rotación en polea, anillas y ejercicios con goma en desplome."
+    },
+    {
+      "id": "finger_strength",
+      "label": "Fuerza de Dedos y Multipresa",
+      "shortLabel": "Dedos y Multipresa",
+      "isGym": false,
+      "description": "MAW, MED, Max Hangs, Repeaters, Recruitment Pulls (PIMA), Density Hangs (HIMA), pinza y bloque portátil."
+    },
+    {
+      "id": "power_rfd",
+      "label": "Potencia, Bloque, Board y Campus (RFD)",
+      "shortLabel": "Potencia y Campus",
+      "isGym": false,
+      "description": "Tasa de desarrollo de fuerza (RFD200ms), bloque al límite, Moon/Kilter Board, dinámicos modernos y campus con control VL20."
+    },
+    {
+      "id": "endurance",
+      "label": "Resistencia en Pared (AeroCap, AeroPow, AnCap, PE)",
+      "shortLabel": "Resistencia",
+      "isGym": false,
+      "description": "Capilarización local (ARC, 5 On 3 Off), umbral aeróbico, intervalos lácticos (6 in 6, Boulder Triples, 4x4) y vías."
+    },
+    {
+      "id": "footwork",
+      "label": "Técnica de Pies",
+      "shortLabel": "Técnica de Pies",
+      "isGym": false,
+      "description": "Precisión visual, pies silenciosos, micro-canteo, adherencia, enraizamiento (Rooting), cambios de pie, talones y empeines."
+    },
+    {
+      "id": "movement_tactics",
+      "label": "Movimiento, Cadera, Lectura y Mental",
+      "shortLabel": "Movimiento y Mental",
+      "isGym": false,
+      "description": "Centro de gravedad, giros, banderas, drop-knee, ritmo Sloth/Monkey, Hover Hands, táctica redpoint/a vista, respiración y vuelo."
+    },
+    {
+      "id": "mobility_prehab",
+      "label": "Estiramiento, Movilidad, PNF y Prehab/Rehab",
+      "shortLabel": "Movilidad y Prehab",
+      "isGym": false,
+      "description": "Calentamiento progresivo, movilidad dinámica (<8s), elasticidad estática/PNF (CR/CRAC), SMR y rehabilitación tendinosa."
+    }
+  ],
+  "macrocyclePhases": [
+    {
+      "id": "base_accumulation",
+      "order": 1,
+      "label": "Fase 1 · Base, Acumulación y Aprendizaje Técnico",
+      "shortLabel": "1. Base / Acumulación",
+      "bookEquivalents": [
+        "Hörst (4-3-2-1): Fase 1 Técnica y Resistencia Base (4 sem)",
+        "Consuegra (ATR / Lineal): Preparación General / Mesociclo de Acumulación",
+        "Hague (Self-Coached): Capacidad Aeróbica Local + Técnica en Fresco",
+        "Lattice / Crimpd: AeroCap + Acondicionamiento Estructural",
+        "House & Johnston (New Alpinism): Transición y Base Aeróbica"
+      ],
+      "physiologicalGoal": "Construir repertorio motor sin fatiga, aumentar densidad capilar en antebrazo (flujo 10-25% MVC) y preparar tejido conectivo y fuerza general."
+    },
+    {
+      "id": "hypertrophy_conditioning",
+      "order": 2,
+      "label": "Fase 2 · Hipertrofia Funcional y Umbral Aeróbico",
+      "shortLabel": "2. Hipertrofia / AeroPow",
+      "bookEquivalents": [
+        "Hague (Self-Coached): Fase de Hipertrofia (CIRs, System Wall, Repeaters)",
+        "Consuegra: Acumulación Tardía (Fuerza Estructural y MAW Base)",
+        "Lattice / Crimpd: AeroPow + Repeaters de Fuerza / Density Hangs",
+        "Beastmaking (Feehally): Long Max Hangs (20s) y Repeaters"
+      ],
+      "physiologicalGoal": "Aumentar sección transversal útil de flexores, rigidez tendinosa y potencia aeróbica en umbral local."
+    },
+    {
+      "id": "max_strength",
+      "order": 3,
+      "label": "Fase 3 · Fuerza Máxima y Reclutamiento Neural",
+      "shortLabel": "3. Fuerza Máxima",
+      "bookEquivalents": [
+        "Hörst (4-3-2-1): Fase 2 Fuerza Máxima (3 sem)",
+        "Consuegra: Preparación Específica (MAW -> MED, VBT 85-95% 1RM VL20)",
+        "Hague (Self-Coached): Fase de Reclutamiento Neural",
+        "House & Johnston (New Alpinism): Periodo de Fuerza Máxima (85-90% 1RM Sin Fallo)",
+        "Climbing Bible (Mobråten): Bloque de Fuerza Máxima"
+      ],
+      "physiologicalGoal": "Maximizar sincronización y reclutamiento de unidades motoras de alto umbral (IIa/IIx) sin ganar masa corporal superflua."
+    },
+    {
+      "id": "power_rfd",
+      "order": 4,
+      "label": "Fase 4 · Potencia, RFD y Coordinación Dinámica",
+      "shortLabel": "4. Potencia / RFD",
+      "bookEquivalents": [
+        "Consuegra (ATR): Transformación I — Potencia, Campus VL20 y RFD200ms",
+        "Hörst: Fase 2 Potencia, Fuerza de Contacto y Campus",
+        "Lattice / Crimpd: AnPow (Limit Bouldering, Board, Power Pulls)",
+        "Climbing Bible Practical: Power & Dynamic Coordination"
+      ],
+      "physiologicalGoal": "Transferir la fuerza máxima a velocidad de aplicación de fuerza en los primeros 200 ms (fuerza de contacto y lanzamientos)."
+    },
+    {
+      "id": "power_endurance_pe",
+      "order": 5,
+      "label": "Fase 5 · Fuerza-Resistencia y Capacidad Anaeróbica",
+      "shortLabel": "5. Fuerza-Resistencia (PE)",
+      "bookEquivalents": [
+        "Hörst (4-3-2-1): Fase 3 Fuerza-Resistencia (acotada a 2-3 sem máx)",
+        "Consuegra (ATR): Transformación II — Intervalos Intensos y Recuperación Activa",
+        "Hague (Self-Coached): Resistencia Anaeróbica (4x4, Laps)",
+        "Lattice / Crimpd: AnCap (6 in 6, Boulder Triples, Linked Boulders)",
+        "House & Johnston: Conversión a Resistencia Muscular (ME)"
+      ],
+      "physiologicalGoal": "Tolerar acidosis glucolítica, sostener movimientos duros bajo congestión y acelerar el aclarado de lactato/H+ en reposos."
+    },
+    {
+      "id": "peak_taper",
+      "order": 6,
+      "label": "Fase 6 · Realización, Pico de Forma y Tapering",
+      "shortLabel": "6. Pico y Tapering",
+      "bookEquivalents": [
+        "Consuegra (ATR): Mesociclo de Realización + Tapering (-41 a -60% volumen)",
+        "Hörst (4-3-2-1): Fase 4 Pico de Rendimiento y Taper (1-2 sem)",
+        "Climbing Bible & Beastmaking: Peaking (2 sem al ~40-50% duración manteniendo intensidad)",
+        "Rock Warrior's Way: Ejecución Mental, Compromiso y Táctica Redpoint/A Vista"
+      ],
+      "physiologicalGoal": "Disipar fatiga residual conservando activación neuromuscular (PAP, MED breve) y máxima precisión táctica y mental para encadenar."
+    },
+    {
+      "id": "all_year_prehab_mobility",
+      "order": 7,
+      "label": "Transversal · Todo el Año, Descarga y Prevención/Rehab",
+      "shortLabel": "7. Transversal / Prehab",
+      "bookEquivalents": [
+        "Beastmaking (Feehally): Constantes anuales de movilidad y mantenimiento de manos",
+        "Hörst: Estabilizadores, Antagonistas (2x/sem) y SMR",
+        "Consuegra: Calentamiento >100 movs, PNF en días libres y Rehab excéntrica",
+        "Hooper's Beta / Dr. Vagy / Schöffl: Protección tendinosa y remodelado de colágeno"
+      ],
+      "physiologicalGoal": "Sostener salud articular, reserva de movilidad activa (ROM) y equilibrio escapular/antebraquial durante las 52 semanas del año."
+    }
+  ],
+  "environments": [
+    { "id": "gym_weights_rings", "label": "Sala de Gym (Pesas, Barra, Anillas, Polea)" },
+    { "id": "hangboard_campus", "label": "Multipresa, Bloque Portátil y Campus" },
+    { "id": "wall", "label": "Rocódromo / Pared (Bloque, Plafón, Cuerda)" },
+    { "id": "home_mat", "label": "Suelo / Esterilla / Goma (Casa o Zona Calentamiento)" }
+  ]
+}

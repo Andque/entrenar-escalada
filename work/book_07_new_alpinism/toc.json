@@ -1,0 +1,840 @@
+{
+  "book_id": "book_07_new_alpinism",
+  "source_file": "07_Training for the New Alpinism_ A Manual for the Climber as -- Steve House & Scott Johnston [House, Steve] -- 2014 -- Patagonia Books -- 80caebe2641fbfefc28051925b71fe51 -- Anna’s Archive (1).pdf",
+  "total_pages": 570,
+  "metadata": {
+    "format": "PDF 1.4",
+    "title": "Training for the New Alpinism: A Manual for the Climber as Athlete",
+    "author": "Steve House & Scott Johnston",
+    "subject": "",
+    "keywords": "Sports, Mountaineering, Fitness, Mountain Climbing",
+    "creator": "calibre (3.44.0) [https://calibre-ebook.com]",
+    "producer": "calibre 3.44.0 [https://calibre-ebook.com]",
+    "creationDate": "D:20190914121716+00'00'",
+    "modDate": "D:20190914201849+08'00'",
+    "trapped": "",
+    "encryption": null
+  },
+  "toc": [
+    {
+      "level": 1,
+      "title": "Title Page",
+      "page": 3
+    },
+    {
+      "level": 1,
+      "title": "Contents",
+      "page": 4
+    },
+    {
+      "level": 1,
+      "title": "Foreword: The Edge of the Map, by Mark Twight",
+      "page": 15
+    },
+    {
+      "level": 1,
+      "title": "Introduction: The Old Becomes New Again",
+      "page": 22
+    },
+    {
+      "level": 1,
+      "title": "Chapter 1: Training for the New Alpinism",
+      "page": 26
+    },
+    {
+      "level": 2,
+      "title": "First Steps, Missteps, by Steve House",
+      "page": 32
+    },
+    {
+      "level": 2,
+      "title": "Don’t Epic—Keep it Under Control, by Ueli Steck",
+      "page": 36
+    },
+    {
+      "level": 1,
+      "title": "Section 1: The Methodology and Physiology of Endurance Training",
+      "page": 39
+    },
+    {
+      "level": 2,
+      "title": "Chapter 2: The Methodology of Endurance Training",
+      "page": 41
+    },
+    {
+      "level": 3,
+      "title": "The Alpinist as Athlete",
+      "page": 41
+    },
+    {
+      "level": 4,
+      "title": "Getting Results, by Steve House",
+      "page": 43
+    },
+    {
+      "level": 4,
+      "title": "Transitions, by Zoe Hart",
+      "page": 45
+    },
+    {
+      "level": 3,
+      "title": "The Two Types of Training",
+      "page": 47
+    },
+    {
+      "level": 3,
+      "title": "A Brief Discussion of Physiology Basics",
+      "page": 48
+    },
+    {
+      "level": 3,
+      "title": "The Adaptation to a Training Stimulus",
+      "page": 50
+    },
+    {
+      "level": 3,
+      "title": "The Training Effect",
+      "page": 51
+    },
+    {
+      "level": 3,
+      "title": "The Guiding Principles: Continuity, Gradualness, and Modulation",
+      "page": 53
+    },
+    {
+      "level": 3,
+      "title": "Specificity",
+      "page": 56
+    },
+    {
+      "level": 3,
+      "title": "Preparation for Success",
+      "page": 58
+    },
+    {
+      "level": 3,
+      "title": "The Individuality of Training",
+      "page": 59
+    },
+    {
+      "level": 3,
+      "title": "Understanding the Language of Intensity",
+      "page": 59
+    },
+    {
+      "level": 3,
+      "title": "Training Cycles",
+      "page": 76
+    },
+    {
+      "level": 3,
+      "title": "Periodization",
+      "page": 76
+    },
+    {
+      "level": 3,
+      "title": "Fatigue and Recovery: How They Are Related",
+      "page": 83
+    },
+    {
+      "level": 4,
+      "title": "Forty Years of Climbing, by Christophe Moulin",
+      "page": 91
+    },
+    {
+      "level": 3,
+      "title": "Monitoring Your Training",
+      "page": 93
+    },
+    {
+      "level": 3,
+      "title": "Returning to Training after a Break",
+      "page": 96
+    },
+    {
+      "level": 3,
+      "title": "Overtraining",
+      "page": 100
+    },
+    {
+      "level": 4,
+      "title": "Deep Fatigue on Kunyang Chish East, by Steve House",
+      "page": 102
+    },
+    {
+      "level": 3,
+      "title": "Overtraining Can Lead to Overuse Injury",
+      "page": 107
+    },
+    {
+      "level": 3,
+      "title": "What Should You Feel?",
+      "page": 108
+    },
+    {
+      "level": 4,
+      "title": "TINSTAAFL: There Is No Such Thing As A Free Lunch, by Mark Twight",
+      "page": 111
+    },
+    {
+      "level": 2,
+      "title": "Chapter 3: The Physiology of Endurance Training",
+      "page": 120
+    },
+    {
+      "level": 3,
+      "title": "The Evolution of Endurance",
+      "page": 120
+    },
+    {
+      "level": 3,
+      "title": "The Aerobic Base",
+      "page": 120
+    },
+    {
+      "level": 4,
+      "title": "The North Face of the North Twin, by Steve House",
+      "page": 124
+    },
+    {
+      "level": 3,
+      "title": "Fuels for Energy",
+      "page": 127
+    },
+    {
+      "level": 3,
+      "title": "The Physiology of Endurance",
+      "page": 128
+    },
+    {
+      "level": 4,
+      "title": "Fitness, Fat, and Fuel, by Scott Johnston",
+      "page": 130
+    },
+    {
+      "level": 3,
+      "title": "Boosting Your Aerobic Power",
+      "page": 134
+    },
+    {
+      "level": 3,
+      "title": "More Pieces of the Aerobic Fitness Puzzle",
+      "page": 142
+    },
+    {
+      "level": 4,
+      "title": "Ultra-Training, by Krissy Moehl",
+      "page": 146
+    },
+    {
+      "level": 3,
+      "title": "Putting All the Pieces Together",
+      "page": 160
+    },
+    {
+      "level": 4,
+      "title": "Training for Alpine Climbing in the Former USSR, by Alexander Odintsov",
+      "page": 163
+    },
+    {
+      "level": 3,
+      "title": "The Base Is Crucial",
+      "page": 167
+    },
+    {
+      "level": 2,
+      "title": "Chapter 4: The Theory of Strength Training",
+      "page": 171
+    },
+    {
+      "level": 3,
+      "title": "Strength: Even for Endurance Athletes?",
+      "page": 171
+    },
+    {
+      "level": 4,
+      "title": "The Difference Between Power and Work, by Tony Yaniro",
+      "page": 178
+    },
+    {
+      "level": 4,
+      "title": "Strength on Mount Alberta, by Steve House",
+      "page": 180
+    },
+    {
+      "level": 2,
+      "title": "Chapter 5: The Methodology of Strength Training",
+      "page": 183
+    },
+    {
+      "level": 3,
+      "title": "What Is Strength?",
+      "page": 183
+    },
+    {
+      "level": 3,
+      "title": "What Is Strength Training?",
+      "page": 184
+    },
+    {
+      "level": 3,
+      "title": "Why Should Climbers Train Strength?",
+      "page": 185
+    },
+    {
+      "level": 3,
+      "title": "How Strength Training Works",
+      "page": 186
+    },
+    {
+      "level": 3,
+      "title": "Women and Strength",
+      "page": 187
+    },
+    {
+      "level": 3,
+      "title": "Lifting Weights",
+      "page": 188
+    },
+    {
+      "level": 4,
+      "title": "After Injury: The Long, Long Road Back, by Tony Yaniro",
+      "page": 189
+    },
+    {
+      "level": 3,
+      "title": "Strength Training Terms and Concepts",
+      "page": 191
+    },
+    {
+      "level": 3,
+      "title": "Core Strength",
+      "page": 192
+    },
+    {
+      "level": 3,
+      "title": "Periodization for Strength Training",
+      "page": 193
+    },
+    {
+      "level": 4,
+      "title": "The Value of Specific Strength Training, by Tony Yaniro",
+      "page": 201
+    },
+    {
+      "level": 1,
+      "title": "Section 2: Planning Your Training",
+      "page": 204
+    },
+    {
+      "level": 2,
+      "title": "Chapter 6: Assessing Your Fitness",
+      "page": 206
+    },
+    {
+      "level": 3,
+      "title": "Maximizing Your Fitness",
+      "page": 206
+    },
+    {
+      "level": 4,
+      "title": "Twelve Hundred Feet, by Caroline George",
+      "page": 207
+    },
+    {
+      "level": 3,
+      "title": "Judging Your Current Strengths",
+      "page": 210
+    },
+    {
+      "level": 3,
+      "title": "Setting Goals",
+      "page": 212
+    },
+    {
+      "level": 4,
+      "title": "The Quest to Climb Everest in a Day, by Chad Kellogg",
+      "page": 216
+    },
+    {
+      "level": 2,
+      "title": "Chapter 7: Transitioning into Training",
+      "page": 219
+    },
+    {
+      "level": 3,
+      "title": "Listen to Your Body",
+      "page": 219
+    },
+    {
+      "level": 3,
+      "title": "The Training Log",
+      "page": 220
+    },
+    {
+      "level": 3,
+      "title": "Training Plans: Steve’s Transition Period before Makalu 2009",
+      "page": 220
+    },
+    {
+      "level": 3,
+      "title": "Planning Your Transition Period",
+      "page": 223
+    },
+    {
+      "level": 3,
+      "title": "Strength Training During the Transition Period",
+      "page": 229
+    },
+    {
+      "level": 3,
+      "title": "Core Strength in the Transition Period",
+      "page": 229
+    },
+    {
+      "level": 4,
+      "title": "Bowls of Jell–O, Links of a Chain, by Scott Johnston",
+      "page": 240
+    },
+    {
+      "level": 3,
+      "title": "General Strength Training in the Transition Period",
+      "page": 246
+    },
+    {
+      "level": 2,
+      "title": "Chapter 8: Planning Your Base Period Training",
+      "page": 264
+    },
+    {
+      "level": 3,
+      "title": "The Importance of the Base",
+      "page": 264
+    },
+    {
+      "level": 4,
+      "title": "Training Is Teamwork, by Roger Schaeli",
+      "page": 265
+    },
+    {
+      "level": 3,
+      "title": "Fitting Strength Training into Your Base Period Plan",
+      "page": 266
+    },
+    {
+      "level": 3,
+      "title": "Max Strength Period",
+      "page": 267
+    },
+    {
+      "level": 3,
+      "title": "Conversion to Muscular Endurance Period",
+      "page": 277
+    },
+    {
+      "level": 3,
+      "title": "Building Your Own Base Period Endurance Plan",
+      "page": 287
+    },
+    {
+      "level": 4,
+      "title": "Marathon Pace, by Kelly Cordes",
+      "page": 289
+    },
+    {
+      "level": 2,
+      "title": "Chapter 9: Climb, Climb, Climb",
+      "page": 306
+    },
+    {
+      "level": 3,
+      "title": "Planning the Climbing-Specific Period",
+      "page": 306
+    },
+    {
+      "level": 4,
+      "title": "Training to Perform, by Will Gadd",
+      "page": 314
+    },
+    {
+      "level": 3,
+      "title": "Building Your Specific Period Plan",
+      "page": 317
+    },
+    {
+      "level": 2,
+      "title": "Chapter 10: Tapering",
+      "page": 327
+    },
+    {
+      "level": 3,
+      "title": "Taper Timing",
+      "page": 327
+    },
+    {
+      "level": 1,
+      "title": "Section 3: Tools for Training",
+      "page": 333
+    },
+    {
+      "level": 2,
+      "title": "Chapter 11: Nutrition: Eating with Purpose",
+      "page": 335
+    },
+    {
+      "level": 3,
+      "title": "Eating for Climbing Performance",
+      "page": 335
+    },
+    {
+      "level": 3,
+      "title": "The Components of Food",
+      "page": 335
+    },
+    {
+      "level": 3,
+      "title": "Key Nutritional Knowledge",
+      "page": 339
+    },
+    {
+      "level": 4,
+      "title": "Learning to Fuel, by Steve House",
+      "page": 341
+    },
+    {
+      "level": 3,
+      "title": "Eating While Training for Alpine Climbing",
+      "page": 347
+    },
+    {
+      "level": 4,
+      "title": "Three Sisters in a Day on Only M&M&#8217;s, by Scott Johnston",
+      "page": 354
+    },
+    {
+      "level": 3,
+      "title": "Post-Training Nutrition",
+      "page": 355
+    },
+    {
+      "level": 3,
+      "title": "Eating While Alpine Climbing",
+      "page": 359
+    },
+    {
+      "level": 4,
+      "title": "Hitting the Wall, by Vince Anderson",
+      "page": 366
+    },
+    {
+      "level": 3,
+      "title": "Hydration",
+      "page": 368
+    },
+    {
+      "level": 4,
+      "title": "A Few Case Studies in Eating While Alpine Climbing, by Steve House Vitamins, Minerals, and Supplements",
+      "page": 370
+    },
+    {
+      "level": 3,
+      "title": "Eat with Purpose",
+      "page": 382
+    },
+    {
+      "level": 4,
+      "title": "A Conversation with Peter Habeler, by Steve House",
+      "page": 384
+    },
+    {
+      "level": 2,
+      "title": "Chapter 12:Altitude: Climbing Higher, Faster",
+      "page": 391
+    },
+    {
+      "level": 3,
+      "title": "Altitude Physiology Basics",
+      "page": 391
+    },
+    {
+      "level": 3,
+      "title": "How to Acclimate: Two Strategies",
+      "page": 402
+    },
+    {
+      "level": 3,
+      "title": "High Altitude: Your First Time",
+      "page": 410
+    },
+    {
+      "level": 4,
+      "title": "My First 8,000er, by Gerlinde Kaltenbrunner",
+      "page": 411
+    },
+    {
+      "level": 3,
+      "title": "Acclimatizing: Tips and Tricks",
+      "page": 415
+    },
+    {
+      "level": 3,
+      "title": "Can You Pre-Acclimate at Your Low-Elevation Home?",
+      "page": 417
+    },
+    {
+      "level": 4,
+      "title": "Climb and Acclimatize, by Marko Prezelj",
+      "page": 418
+    },
+    {
+      "level": 3,
+      "title": "Preparing Your Body to Go High",
+      "page": 423
+    },
+    {
+      "level": 4,
+      "title": "The Khumbu Cough, by Steve House",
+      "page": 427
+    },
+    {
+      "level": 4,
+      "title": "Expedition Eating, by Steve Swenson",
+      "page": 431
+    },
+    {
+      "level": 3,
+      "title": "Hydration at High Altitude",
+      "page": 432
+    },
+    {
+      "level": 3,
+      "title": "Sleeping at Altitude",
+      "page": 434
+    },
+    {
+      "level": 3,
+      "title": "How Fast Do You De-Acclimate?",
+      "page": 434
+    },
+    {
+      "level": 3,
+      "title": "Altitude Illnesses and Their Causes",
+      "page": 435
+    },
+    {
+      "level": 4,
+      "title": "Alone with HAPE, by Steve House",
+      "page": 441
+    },
+    {
+      "level": 3,
+      "title": "Be Tough and Smart",
+      "page": 443
+    },
+    {
+      "level": 4,
+      "title": "The Art of Suffering, by Voytek Kurtyka",
+      "page": 446
+    },
+    {
+      "level": 2,
+      "title": "Chapter 13: _Mental Fitness: The Most Difficult 80 Percent",
+      "page": 454
+    },
+    {
+      "level": 3,
+      "title": "The Mental/Physical Balance",
+      "page": 454
+    },
+    {
+      "level": 3,
+      "title": "Your Ideal Mental State for Climbing?",
+      "page": 454
+    },
+    {
+      "level": 3,
+      "title": "Motivation",
+      "page": 454
+    },
+    {
+      "level": 4,
+      "title": "Eighty Percent, by Steve House",
+      "page": 456
+    },
+    {
+      "level": 4,
+      "title": "The Unbreakable Will, by Stephan Siegrist",
+      "page": 461
+    },
+    {
+      "level": 3,
+      "title": "Emotion",
+      "page": 465
+    },
+    {
+      "level": 4,
+      "title": "Prepare Yourself to Suffer, by Jean Troillet",
+      "page": 471
+    },
+    {
+      "level": 3,
+      "title": "Fear",
+      "page": 472
+    },
+    {
+      "level": 4,
+      "title": "Practicing Failing, by Scott Johnston",
+      "page": 475
+    },
+    {
+      "level": 4,
+      "title": "On Fear, by Danika Gilbert",
+      "page": 478
+    },
+    {
+      "level": 3,
+      "title": "Fulfillment",
+      "page": 480
+    },
+    {
+      "level": 3,
+      "title": "Concentration",
+      "page": 481
+    },
+    {
+      "level": 3,
+      "title": "Flow",
+      "page": 484
+    },
+    {
+      "level": 3,
+      "title": "Confidence",
+      "page": 488
+    },
+    {
+      "level": 4,
+      "title": "The Climb of the Future: 5.13c in 1978, by Tony Yaniro",
+      "page": 489
+    },
+    {
+      "level": 3,
+      "title": "Transcendence",
+      "page": 494
+    },
+    {
+      "level": 4,
+      "title": "The Necessity of Cycles, by Andreas Fransson",
+      "page": 496
+    },
+    {
+      "level": 3,
+      "title": "Non-Laziness and Practice",
+      "page": 499
+    },
+    {
+      "level": 1,
+      "title": "Section 4: Train, Practice, Climb",
+      "page": 503
+    },
+    {
+      "level": 2,
+      "title": "Chapter 14:Training by Climbing",
+      "page": 505
+    },
+    {
+      "level": 3,
+      "title": "Going Climbing Versus Training for Climbing",
+      "page": 505
+    },
+    {
+      "level": 3,
+      "title": "Your Best Days Climbing",
+      "page": 509
+    },
+    {
+      "level": 3,
+      "title": "Planning a Year’s Climbing as Training",
+      "page": 510
+    },
+    {
+      "level": 3,
+      "title": "Planning the Individual Periods",
+      "page": 510
+    },
+    {
+      "level": 4,
+      "title": "Cold and Hungry, by Scott Semple",
+      "page": 516
+    },
+    {
+      "level": 3,
+      "title": "A Base Period of Climbing",
+      "page": 518
+    },
+    {
+      "level": 4,
+      "title": "Mileage on the Real Thing, by Colin Haley",
+      "page": 521
+    },
+    {
+      "level": 3,
+      "title": "Take a Road Trip",
+      "page": 524
+    },
+    {
+      "level": 3,
+      "title": "Climb!",
+      "page": 526
+    },
+    {
+      "level": 3,
+      "title": "Recuperate and Regenerate",
+      "page": 527
+    },
+    {
+      "level": 4,
+      "title": "Les Droites, by Barry Blanchard",
+      "page": 529
+    },
+    {
+      "level": 4,
+      "title": "Two Attempts on the Southeast Face of Kyzyl-Asker, by Ines Papert",
+      "page": 532
+    },
+    {
+      "level": 2,
+      "title": "Chapter 15: The Art of Self-Knowledge",
+      "page": 536
+    },
+    {
+      "level": 1,
+      "title": "Glossary",
+      "page": 542
+    },
+    {
+      "level": 1,
+      "title": "Appendix: Helpful Nutrition Tables",
+      "page": 550
+    },
+    {
+      "level": 1,
+      "title": "Recommended Reading",
+      "page": 557
+    },
+    {
+      "level": 1,
+      "title": "References",
+      "page": 559
+    },
+    {
+      "level": 1,
+      "title": "Acknowledgments",
+      "page": 566
+    },
+    {
+      "level": 1,
+      "title": "Copyright",
+      "page": 567
+    }
+  ]
+}

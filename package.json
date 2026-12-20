@@ -1,0 +1,15 @@
+{
+  "name": "planificador-escalada-personal",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "npm --prefix dashboard run dev",
+    "build": "npm --prefix dashboard run build",
+    "test": "npm --prefix dashboard run test",
+    "typecheck": "npm --prefix dashboard run typecheck",
+    "mobile:dev": "npm --prefix mobile-app run dev",
+    "mobile:build": "npm --prefix mobile-app run build",
+    "mobile:test": "npm --prefix mobile-app run test",
+    "mobile:apk": "npm --prefix mobile-app run apk:debug"
+  }
+}

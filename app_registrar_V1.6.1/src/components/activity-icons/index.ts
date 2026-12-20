@@ -1,0 +1,15 @@
+export { AlpinismIcon } from './AlpinismIcon';
+export { AndarIcon } from './AndarIcon';
+export { ArtificialIcon } from './ArtificialIcon';
+export { BicicletaIcon } from './BicicletaIcon';
+export { BoulderIcon } from './BoulderIcon';
+export { ClasicaIcon } from './ClasicaIcon';
+export { ClimbingIcon } from './ClimbingIcon';
+export { DryToolingIcon } from './DryToolingIcon';
+export { EsquiAlpinoIcon } from './EsquiAlpinoIcon';
+export { HieloIcon } from './HieloIcon';
+export { MixtoIcon } from './MixtoIcon';
+export { MultilargoIcon } from './MultilargoIcon';
+export { PsicoblocIcon } from './PsicoblocIcon';
+export { OtherIcon } from './OtherIcon';
+export { SkiTouringIcon } from './SkiTouringIcon';

@@ -1,0 +1,682 @@
+{
+  "pulley_a2_a4": {
+    "schemaVersion": 2,
+    "injuryType": "pulley_a2_a4",
+    "label": "Lesión de polea anular (A2 / A4)",
+    "forbiddenCategories": {
+      "active": [
+        "campus",
+        "finger_max",
+        "power_boulder",
+        "finger_pe"
+      ],
+      "recovering": [
+        "campus"
+      ]
+    },
+    "forbiddenProtocolIds": {
+      "active": [
+        "limit_bouldering",
+        "board_hard_session",
+        "max_hang_7_10s",
+        "min_edge_hang",
+        "repeaters_7_3",
+        "horst_max_weight_7_53",
+        "horst_repeaters_10_5",
+        "full_crimp_3stage_prog",
+        "rfd_one_arm_levernier",
+        "hit_max_strength_wall",
+        "short_hard_hangs_5s",
+        "threshold_bouldering_recruitment",
+        "weighted_deadpoints_ballistic",
+        "complex_training_pap_reactive"
+      ],
+      "recovering": [
+        "min_edge_hang",
+        "one_arm_hang_prog",
+        "full_crimp_3stage_prog",
+        "rfd_one_arm_levernier",
+        "campus_laddering",
+        "campus_bumps_vl20",
+        "campus_double_dyno"
+      ]
+    },
+    "gripRestrictions": {
+      "active": "Prohibido arqueo cerrado (full crimp) y semiarqueo intenso; usar mano abierta / regleta >25mm sin dolor (<=2/10). Aplicar H-taping en A2 (circular en A4).",
+      "recovering": "Evitar full crimp; priorizar mano abierta y semiarqueo controlado sin que los dedos se abran >15°; mantener H-taping 2-6 meses.",
+      "history": "Evitar full crimp sistemático en multipresa; completar >=100 movimientos de calentamiento antes de regletas."
+    },
+    "requiredPrehabProtocolIds": {
+      "active": [
+        "pulley_progressive_rehab",
+        "tendon_glides_lumbricals"
+      ],
+      "recovering": [
+        "pulley_progressive_rehab",
+        "tendon_glides_lumbricals"
+      ],
+      "history": [
+        "tendon_glides_lumbricals"
+      ]
+    },
+    "safetyMessage": {
+      "active": "Polea A2/A4 activa: bloqueados campus, max hangs, repeaters intensos y bloque al límite; sustituido por carga progresiva controlada en mano abierta (<=2/10) y técnica.",
+      "recovering": "Polea en recuperación: bloqueado campus board, full crimp y regleta mínima; prehab progresivo y H-taping obligatorios.",
+      "history": "Historial de polea: calentamiento obligatorio >=100 movimientos y prohibido full crimp en multipresa."
+    },
+    "maxAcceptablePainScale0to10": 2,
+    "rule24hCheck": "El dolor durante/después de la carga no debe superar 2/10 y DEBE volver a su valor baseline inicial en <=24 horas sin aumento de rigidez matutina (Climbing Bible p. 534).",
+    "deloadTrigger": "Chasquido agudo (pop), bowstringing visible/palpable (>=2-3 poleas -> cirugía), dolor >2/10 durante la carga o tendencia creciente en 2 sesiones consecutivas.",
+    "returnToClimbCriteria": [
+      "Ausencia de hinchazón aguda y rango de flexo-extensión digital completo sin dolor.",
+      "Esperar 2 semanas adicionales sin dolor en vida diaria/terapia antes de volver a escalar vías fáciles (Hörst p. 564).",
+      "Tolerancia progresiva medida en báscula/Tindeq en regleta >=25mm (open hand) sin repunte de dolor a las 24h (Climbing Bible p. 540).",
+      "1-2 semanas de escalada fácil en cazos y buenos pies con H-taping (mantener H-taping >=6 meses en retorno a grados altos)."
+    ],
+    "citations": [
+      {
+        "sourceId": "ehiogu_2023",
+        "chapter": "Rehabilitation of Annular Pulley Injuries",
+        "pages": "DOI 10.1249/JSR.0000000000001107",
+        "rationale": "Carga progresiva controlada en regleta amplia para remodelado de colágeno."
+      },
+      {
+        "sourceId": "schoffl_2007",
+        "chapter": "Impact of H-Taping",
+        "pages": "DOI 10.1123/jab.23.1.52",
+        "rationale": "El H-taping reduce la distancia tendón-hueso (~12-16%)."
+      },
+      {
+        "sourceId": "schweizer_2008",
+        "chapter": "Pulley Biomechanics",
+        "pages": "DOI 10.1002/jst.68",
+        "rationale": "El arqueo cerrado multiplica hasta 4x la carga en poleas A2/A4."
+      },
+      {
+        "sourceId": "book_01_climbing_bible_technical",
+        "chapter": "Ch. 5: Load Management & Pulley Rehab",
+        "pages": "534, 537-543",
+        "rationale": "Regla 24h baseline, evaluación con báscula/Tindeq y tratamiento conservador en 1-2 poleas vs cirugía en >=3."
+      },
+      {
+        "sourceId": "book_05_training_for_climbing",
+        "chapter": "Ch. 13: Pulley A2/A4 7-Step Rehab",
+        "pages": "563-567",
+        "rationale": "Esperar 2 semanas extra sin dolor y mantener H-taping hasta 6 meses."
+      }
+    ]
+  },
+  "elbow_tendinopathy": {
+    "schemaVersion": 2,
+    "injuryType": "elbow_tendinopathy",
+    "label": "Tendinopatía de codo (epitrocleítis medial / epicondilitis lateral)",
+    "forbiddenCategories": {
+      "active": [
+        "campus",
+        "pull_max"
+      ],
+      "recovering": [
+        "campus"
+      ]
+    },
+    "forbiddenProtocolIds": {
+      "active": [
+        "weighted_pullups_max",
+        "lockoff_isometric",
+        "campus_laddering",
+        "campus_bumps_vl20",
+        "campus_double_dyno",
+        "one_arm_hang_prog",
+        "weighted_deadpoints_ballistic",
+        "complex_training_pap_reactive",
+        "footless_bouldering_topup"
+      ],
+      "recovering": [
+        "campus_laddering",
+        "campus_bumps_vl20",
+        "campus_double_dyno",
+        "weighted_deadpoints_ballistic"
+      ]
+    },
+    "gripRestrictions": {
+      "active": "Evitar bloqueos agudos (<90°), dominadas pronas/lastradas, desplomes duros y recepciones dinámicas con codo flexionado.",
+      "recovering": "Controlar fase excéntrica y evitar picos de tracción pesada; pasar temporalmente de bloque desplomado a vías más verticales.",
+      "history": "Mantener trabajo excéntrico/pesado preventivo de extensores y pronadores 2-3x/semana."
+    },
+    "requiredPrehabProtocolIds": {
+      "active": [
+        "elbow_eccentric_rehab",
+        "antagonist_wrist_forearm"
+      ],
+      "recovering": [
+        "elbow_eccentric_rehab",
+        "antagonist_wrist_forearm"
+      ],
+      "history": [
+        "antagonist_wrist_forearm"
+      ]
+    },
+    "safetyMessage": {
+      "active": "Tendinopatía de codo activa: bloqueados campus, bloqueos y dominadas máximas; añadido protocolo de carga tendinosa lenta (4-6s) 3x/sem.",
+      "recovering": "Codo en recuperación: bloqueado campus board y potencia balística; obligatorio excéntrico lento y control de carga.",
+      "history": "Historial de codo: mantener antagonistas extensores/pronadores 2x/sem y evitar volumen basura de dominadas."
+    },
+    "maxAcceptablePainScale0to10": 3,
+    "rule24hCheck": "Dolor sordo leve <=3/10 tolerable durante carga lenta; debe volver al nivel baseline en <=24h sin incrementar rigidez matutina (Climbing Bible pp. 534, 551).",
+    "deloadTrigger": "Dolor agudo/punzante durante el ejercicio, dolor en reposo creciente o empeoramiento al día siguiente -> regresar inmediatamente a Fase I de calma.",
+    "returnToClimbCriteria": [
+      "Rango de movimiento completo de codo/muñeca sin hinchazón ni dolor en actividades diarias.",
+      "Completar 2-4 semanas de fuerza lenta específica (3x/sem: pronación/pinch en medial; extensión excéntrica 4-6s en lateral) sin repunte 24h.",
+      "Retorno gradual en vías verticales centradas en pies durante 4-8 semanas antes de reintroducir desplomes o dominadas lastradas."
+    ],
+    "citations": [
+      {
+        "sourceId": "book_04_science_of_climbing",
+        "chapter": "Ch. 8: Epicondylitis Protocol",
+        "pages": "217-218",
+        "rationale": "Extensión de muñeca/pronación 3x/sem con excéntrico de 4-6s hasta 70-80% 1RM."
+      },
+      {
+        "sourceId": "book_01_climbing_bible_technical",
+        "chapter": "Ch. 5: Elbow Pain Rehab",
+        "pages": "549-560",
+        "rationale": "Carga tendinosa lenta (6-8s/rep, 3x6-8, 3x/sem) y gestión de carga en codo medial, lateral y braquial."
+      },
+      {
+        "sourceId": "book_05_training_for_climbing",
+        "chapter": "Ch. 13: Elbow Tendinopathy Rehab",
+        "pages": "579-585",
+        "rationale": "Fase I calma + Fase II Pronator Isolation / Reverse Wrist Curl excéntrico días alternos."
+      }
+    ]
+  },
+  "shoulder_impingement": {
+    "schemaVersion": 2,
+    "injuryType": "shoulder_impingement",
+    "label": "Pinzamiento / inestabilidad de hombro (manguito / SLAP)",
+    "forbiddenCategories": {
+      "active": [
+        "campus",
+        "pull_max"
+      ],
+      "recovering": [
+        "campus"
+      ]
+    },
+    "forbiddenProtocolIds": {
+      "active": [
+        "one_arm_hang_prog",
+        "campus_laddering",
+        "campus_bumps_vl20",
+        "campus_double_dyno",
+        "lockoff_isometric",
+        "general_strength_bodyweight_rings",
+        "rfd_one_arm_levernier",
+        "one_arm_lunging_feet_on",
+        "weighted_deadpoints_ballistic",
+        "complex_training_pap_reactive"
+      ],
+      "recovering": [
+        "campus_double_dyno",
+        "one_arm_hang_prog",
+        "rfd_one_arm_levernier",
+        "weighted_deadpoints_ballistic"
+      ]
+    },
+    "gripRestrictions": {
+      "active": "Evitar lanzamientos dinámicos, gastones forzados, cuelgues pasivos a brazo recto, dominadas supinas/muy anchas y suspensiones a 1 brazo; escápulas activas siempre.",
+      "recovering": "Retracción y depresión escapular obligatoria en toda suspensión; evitar fatiga extrema del manguito y fondos bajo 90°.",
+      "history": "Prohibido colgarse pasivamente con hombros encogidos hacia orejas; mantener prehab escapular 2x/sem."
+    },
+    "requiredPrehabProtocolIds": {
+      "active": [
+        "shoulder_scapular_prehab",
+        "climbers_back_postural_correction"
+      ],
+      "recovering": [
+        "shoulder_scapular_prehab",
+        "climbers_back_postural_correction"
+      ],
+      "history": [
+        "shoulder_scapular_prehab"
+      ]
+    },
+    "safetyMessage": {
+      "active": "Hombro activo: bloqueados campus, 1 brazo, lanzamientos y fondos; obligatorio trabajo escapular/manguito bajo el nivel del hombro sin dolor.",
+      "recovering": "Hombro en recuperación: bloqueado campus y 1 brazo; escápula activa obligatoria y corrección postural.",
+      "history": "Historial de hombro: evitar agarres supinos/muy anchos en dominadas y mantener estabilizadores 2x/sem."
+    },
+    "maxAcceptablePainScale0to10": 2,
+    "rule24hCheck": "Cero dolor nocturno y dolor <=2/10 durante rehabilitación con retorno total a baseline en <=24h (Hörst pp. 587-589).",
+    "deloadTrigger": "Dolor nocturno, chasquido/bloqueo intraarticular (catching) o pérdida de fuerza de agarre/brazo -> cese inmediato y evaluación médica/RMN por posible lesión SLAP.",
+    "returnToClimbCriteria": [
+      "Ausencia total de dolor nocturno y de sensación de inestabilidad o catching.",
+      "Test supino de movilidad hombro/torácica sin pinzamiento (Climbing Bible p. 334).",
+      "Completar rehabilitación escapular/manguito en días alternos por debajo del nivel del hombro y progresar sobre cabeza sin dolor (Hörst p. 588)."
+    ],
+    "citations": [
+      {
+        "sourceId": "book_05_training_for_climbing",
+        "chapter": "Ch. 6 & 13: Shoulder Stabilizers & Rehab",
+        "pages": "287-296, 585-589, 599-600",
+        "rationale": "5 situaciones prohibidas de hombro pasivo, protocolo días alternos bajo nivel de hombro y señales de alerta SLAP."
+      },
+      {
+        "sourceId": "book_04_science_of_climbing",
+        "chapter": "Ch. 8: Climber Back & Pull-up Grip",
+        "pages": "110-111, 134-135, 215-217",
+        "rationale": "Evitar agarres supinos/muy anchos, no fatigar manguito pre-escalada y fortalecer trapecio medio/inferior y rotadores externos."
+      },
+      {
+        "sourceId": "book_01_climbing_bible_technical",
+        "chapter": "Ch. 5: Shoulder Pain",
+        "pages": "561-562",
+        "rationale": "Calm down, build up + fisioterapia específica y revisión técnica."
+      }
+    ]
+  },
+  "finger_synovitis": {
+    "schemaVersion": 2,
+    "injuryType": "finger_synovitis",
+    "label": "Sinovitis / capsulitis interfalángica (PIP)",
+    "forbiddenCategories": {
+      "active": [
+        "campus",
+        "finger_max"
+      ],
+      "recovering": [
+        "campus"
+      ]
+    },
+    "forbiddenProtocolIds": {
+      "active": [
+        "min_edge_hang",
+        "limit_bouldering",
+        "full_crimp_3stage_prog",
+        "short_hard_hangs_5s",
+        "horst_max_weight_7_53",
+        "rfd_one_arm_levernier"
+      ],
+      "recovering": [
+        "min_edge_hang",
+        "full_crimp_3stage_prog"
+      ]
+    },
+    "gripRestrictions": {
+      "active": "Evitar regletas pequeñas y arqueo cerrado; priorizar presas grandes/romas, variar agarres y tendon glides diarios.",
+      "recovering": "Reducir volumen de crimp, variar ángulos de agarre y evitar sobrecarga en regletas <18mm.",
+      "history": "Variar tipos de agarre en cada sesión y mantener movilidad tendinosa/lumbricales."
+    },
+    "requiredPrehabProtocolIds": {
+      "active": [
+        "tendon_glides_lumbricals"
+      ],
+      "recovering": [
+        "tendon_glides_lumbricals"
+      ],
+      "history": [
+        "tendon_glides_lumbricals"
+      ]
+    },
+    "safetyMessage": {
+      "active": "Sinovitis PIP activa: eliminadas regletas mínimas, full crimp y campus; prioridad a presas amplias, variedad de agarres y tendon glides.",
+      "recovering": "Sinovitis en recuperación: evitar micro-regletas y full crimp; controlar rigidez matutina."
+    },
+    "maxAcceptablePainScale0to10": 2,
+    "rule24hCheck": "Rigidez e inflamación matutina de la articulación PIP no deben aumentar al día siguiente tras la sesión (Climbing Bible pp. 534, 548).",
+    "deloadTrigger": "Aumento de hinchazón capsular, pérdida de flexión completa del dedo o dolor >2/10 persistente >24h.",
+    "returnToClimbCriteria": [
+      "Desaparición de inflamación capsular aguda y recuperación de flexión completa simétrica.",
+      "Ausencia de rigidez matutina creciente durante 2 semanas consecutivas de escalada en presas grandes/variadas."
+    ],
+    "citations": [
+      {
+        "sourceId": "book_02_beastmaking",
+        "chapter": "Ch. 16: Hand Maintenance",
+        "pages": "302-308",
+        "rationale": "Tendon glides diarios y fortalecimiento suave de lumbricales e interóseos."
+      },
+      {
+        "sourceId": "book_01_climbing_bible_technical",
+        "chapter": "Ch. 5: Joint Pain",
+        "pages": "548",
+        "rationale": "Reducir carga de dedos, evitar exceso de crimp y variar tipos de agarre."
+      },
+      {
+        "sourceId": "book_05_training_for_climbing",
+        "chapter": "Ch. 13: Finger Joint Capsulitis",
+        "pages": "563, 574",
+        "rationale": "18% de lesiones digitales; descarga y variación articular."
+      }
+    ]
+  },
+  "wrist_strain": {
+    "schemaVersion": 2,
+    "injuryType": "wrist_strain",
+    "label": "Sobrecarga / esguince de muñeca (TFCC / túnel carpiano)",
+    "forbiddenCategories": {
+      "active": [
+        "campus"
+      ],
+      "recovering": [
+        "campus"
+      ]
+    },
+    "forbiddenProtocolIds": {
+      "active": [
+        "campus_laddering",
+        "campus_bumps_vl20",
+        "campus_double_dyno",
+        "weighted_deadpoints_ballistic"
+      ],
+      "recovering": [
+        "campus_double_dyno"
+      ]
+    },
+    "gripRestrictions": {
+      "active": "Evitar romos extremos y compresión con desviación cubital/radial; mantener muñeca estrictamente neutra y alineada en multipresa.",
+      "recovering": "Reintroducir romos/pinzas gradualmente manteniendo alineación neutra de muñeca."
+    },
+    "requiredPrehabProtocolIds": {
+      "active": [
+        "antagonist_wrist_forearm"
+      ],
+      "recovering": [
+        "antagonist_wrist_forearm"
+      ],
+      "history": [
+        "antagonist_wrist_forearm"
+      ]
+    },
+    "safetyMessage": {
+      "active": "Muñeca activa: bloqueado campus y potencia balística; evitar romos con desviación cubital y mantener muñeca neutra.",
+      "recovering": "Muñeca en recuperación: controlar romos/pinzas y reforzar estabilizadores de muñeca."
+    },
+    "maxAcceptablePainScale0to10": 2,
+    "rule24hCheck": "Dolor <=2/10 sin chasquido cubital y retorno completo a baseline en <=24h.",
+    "deloadTrigger": "Dolor agudo en carga axial/rotación cubital (signo TFCC) o parestesias nocturnas (sospecha túnel carpiano -> férula neutra nocturna 3-6 sem, Hörst p. 576).",
+    "returnToClimbCriteria": [
+      "Carga axial (apoyo de palma) y pronación/supinación resistida sin dolor.",
+      "Estabilidad en muñeca neutra durante suspensiones submáximas y escalada vertical."
+    ],
+    "citations": [
+      {
+        "sourceId": "book_04_science_of_climbing",
+        "chapter": "Ch. 8: Deadhang Form",
+        "pages": "127",
+        "rationale": "Muñeca neutra y alineada durante toda suspensión."
+      },
+      {
+        "sourceId": "book_05_training_for_climbing",
+        "chapter": "Ch. 6 & 13: Wrist Stabilizers & CTS",
+        "pages": "275-287, 576",
+        "rationale": "Estabilizadores de muñeca 2x/sem y férula neutra nocturna ante túnel carpiano."
+      },
+      {
+        "sourceId": "book_02_beastmaking",
+        "chapter": "Ch. 16: Forearm Extensor Curls",
+        "pages": "308-310",
+        "rationale": "Extensores pesados con muñeca sin bajar de la horizontal neutra."
+      }
+    ]
+  },
+  "skin_overuse": {
+    "schemaVersion": 2,
+    "injuryType": "skin_overuse",
+    "label": "Desgaste severo de piel / yemas (splits, flappers, thin skin)",
+    "forbiddenCategories": {
+      "active": [
+        "campus"
+      ],
+      "recovering": []
+    },
+    "forbiddenProtocolIds": {
+      "active": [
+        "min_edge_hang",
+        "campus_laddering",
+        "campus_bumps_vl20",
+        "campus_double_dyno",
+        "short_hard_hangs_5s"
+      ],
+      "recovering": [
+        "min_edge_hang"
+      ]
+    },
+    "gripRestrictions": {
+      "active": "Preferir regletas de madera (>=18mm) y presas lisas sobre resina abrasiva o micro-regletas <15mm; en thin skin descansar 1-2 días.",
+      "recovering": "Limar bordes irregulares antes de día de descanso, hidratar post-sesión con crema sin cera y evitar exceso de magnesio."
+    },
+    "requiredPrehabProtocolIds": {
+      "active": [],
+      "recovering": []
+    },
+    "safetyMessage": {
+      "active": "Piel comprometida: bloqueadas micro-regletas (<15mm) y campus; priorizar madera, técnica en presas cómodas o 1-2 días de regeneración.",
+      "recovering": "Piel en regeneración: limado suave, crema sin cera post-sesión y sin exceso de magnesio."
+    },
+    "maxAcceptablePainScale0to10": 3,
+    "rule24hCheck": "Yemas rosadas/sensibles (thin skin) deben recuperar grosor y perder hipersensibilidad tras 24-48h de descanso (Climbing Bible p. 426).",
+    "deloadTrigger": "Sangrado, grieta profunda (split) abierta o pérdida de dermis (flapper) -> detener sesión abrasiva, recortar piel suelta y descansar 1-3 días.",
+    "returnToClimbCriteria": [
+      "Cierre completo de grietas (splits) con bordes lijados (grano 120) y sin dolor punzante al presionar.",
+      "Retorno de capa córnea funcional (1-2 días de descanso en piel fina; vendaje protector solo si es imprescindible)."
+    ],
+    "citations": [
+      {
+        "sourceId": "book_02_beastmaking",
+        "chapter": "Ch. 5 & 12: Hold Size & Skincare",
+        "pages": "104, 154, 157-160, 246-250",
+        "rationale": "Por debajo de ~15mm la piel limita la sesión; protocolo de splits, lijado grano 120 y secantes 12-24h antes."
+      },
+      {
+        "sourceId": "book_01_climbing_bible_technical",
+        "chapter": "Ch. 4: Skincare Protocol",
+        "pages": "423-427",
+        "rationale": "Protocolo exacto para split, flapper y thin skin (1-2 días de descanso)."
+      }
+    ]
+  },
+  "youth_epiphysis_growth_plate": {
+    "schemaVersion": 2,
+    "injuryType": "youth_epiphysis_growth_plate",
+    "label": "Riesgo / lesión de placa epifisaria de crecimiento (jóvenes <16-18 años)",
+    "forbiddenCategories": {
+      "active": [
+        "campus",
+        "finger_max",
+        "finger_pe",
+        "power_boulder"
+      ],
+      "recovering": [
+        "campus",
+        "finger_max",
+        "finger_pe"
+      ],
+      "history": [
+        "campus"
+      ]
+    },
+    "forbiddenProtocolIds": {
+      "active": [
+        "max_hang_7_10s",
+        "min_edge_hang",
+        "repeaters_7_3",
+        "one_arm_hang_prog",
+        "long_max_hangs_20s",
+        "finger_curls_portable",
+        "horst_max_weight_7_53",
+        "horst_repeaters_10_5",
+        "full_crimp_3stage_prog",
+        "rfd_one_arm_levernier",
+        "hit_max_strength_wall",
+        "short_hard_hangs_5s",
+        "campus_laddering",
+        "campus_bumps_vl20",
+        "campus_double_dyno",
+        "weighted_deadpoints_ballistic",
+        "complex_training_pap_reactive",
+        "board_hard_session",
+        "threshold_bouldering_recruitment",
+        "weighted_pullups_max",
+        "max_strength_alpinism_no_fail",
+        "muscular_endurance_laps",
+        "assessment_battery"
+      ],
+      "recovering": [
+        "max_hang_7_10s",
+        "min_edge_hang",
+        "one_arm_hang_prog",
+        "horst_max_weight_7_53",
+        "full_crimp_3stage_prog",
+        "rfd_one_arm_levernier",
+        "hit_max_strength_wall",
+        "campus_laddering",
+        "campus_bumps_vl20",
+        "campus_double_dyno",
+        "weighted_deadpoints_ballistic",
+        "complex_training_pap_reactive"
+      ],
+      "history": [
+        "campus_double_dyno",
+        "one_arm_hang_prog",
+        "rfd_one_arm_levernier",
+        "full_crimp_3stage_prog"
+      ]
+    },
+    "gripRestrictions": {
+      "active": "CESE ABSOLUTO de escalada ante sospecha/confirmación de fractura epifisaria PIP hasta valoración médica (radiografía/RMN).",
+      "recovering": "Prohibido full crimp, regletas pequeñas, campus y lastre; solo presas grandes en mano abierta y vías moderadas.",
+      "history": "Limitar escalada a 3-4 días/sem alternando cuerda y bloque; prohibido campus/double dynos/hipergravedad hasta cierre epifisario (>=16-18 años)."
+    },
+    "requiredPrehabProtocolIds": {
+      "active": [
+        "warmup_youth_playful_base",
+        "mobility_hip_dynamic_static"
+      ],
+      "recovering": [
+        "warmup_youth_playful_base",
+        "tendon_glides_lumbricals"
+      ],
+      "history": [
+        "warmup_youth_playful_base",
+        "antagonist_wrist_forearm"
+      ]
+    },
+    "safetyMessage": {
+      "active": "Alerta epifisaria juvenil (<16-18 años): CESE ABSOLUTO de escalada y carga digital + consulta médica (RMN/radiografía). Ignorarla causa daño permanente.",
+      "recovering": "Recuperación epifisaria: prohibidos campus, multipresa intensa y arqueo; retorno exclusivamente en presas grandes y volumen lúdico técnico.",
+      "history": "Protección de crecimiento juvenil: prohibidos campus board, double dynos, hipergravedad y déficit calórico hasta cierre de placas (~18 años)."
+    },
+    "maxAcceptablePainScale0to10": 0,
+    "rule24hCheck": "Tolerancia CERO (0/10) a dolor o inflamación dorsal/articular en articulación media (PIP) en menores de 18 años; cualquier síntoma exige evaluación médica inmediata (Climbing Bible p. 568; Practical p. 241).",
+    "deloadTrigger": "Cualquier dolor (antes, durante o después) o inflamación en articulación PIP en <18 años, o pico rápido de crecimiento puberal (11-14 chicas / 12-16 chicos) -> cese/reducción inmediata.",
+    "returnToClimbCriteria": [
+      "Confirmación médica por imagen (radiografía/RMN) de consolidación completa tras parón obligatorio de 2 a 6 meses (Climbing Bible p. 568; Hörst pp. 574-575, 593-594).",
+      "Cero dolor a la palpación y en flexión completa de PIP.",
+      "Retorno gradual solo en presas grandes (open hand), máx. 3-4 días/sem, sin campus ni multipresa lastrada hasta cierre epifisario (~18 años)."
+    ],
+    "citations": [
+      {
+        "sourceId": "book_01_climbing_bible_technical",
+        "chapter": "Ch. 5: Young Climbers & Epiphyseal Plate Injuries",
+        "pages": "58, 219-220, 568-571",
+        "rationale": "Epífisis abierta hasta ~18 años; prohibidos crimp/deadhangs/campus y parón mínimo 2 meses si RMN/eco confirma lesión."
+      },
+      {
+        "sourceId": "book_03_climbing_bible_practical",
+        "chapter": "Ch. 3: Youth Strength & Safety",
+        "pages": "183, 231-241",
+        "rationale": "Campus estrictamente prohibido antes de fin de crecimiento óseo; reducir carga en picos de crecimiento."
+      },
+      {
+        "sourceId": "book_05_training_for_climbing",
+        "chapter": "Ch. 10 & 13: Youth Training & Growth Plate Fractures",
+        "pages": "481-492, 574-575, 592-595",
+        "rationale": "Cese absoluto + radiografía y reposo 2-6 meses (hasta 1 año si recurre); prohibido double dynos/hipergravedad hasta >=18 años."
+      }
+    ]
+  },
+  "lower_back_knee_overuse": {
+    "schemaVersion": 2,
+    "injuryType": "lower_back_knee_overuse",
+    "label": "Sobrecarga lumbar / rodilla (menisco, taloneo, drop-knee)",
+    "forbiddenCategories": {
+      "active": [
+        "general_strength"
+      ],
+      "recovering": []
+    },
+    "forbiddenProtocolIds": {
+      "active": [
+        "general_strength_weights",
+        "nordic_posterior_chain",
+        "max_strength_alpinism_no_fail",
+        "water_jug_carries_me",
+        "hill_sprints_leg_power",
+        "drill_twist_flag_dropknee"
+      ],
+      "recovering": [
+        "water_jug_carries_me",
+        "hill_sprints_leg_power",
+        "drill_twist_flag_dropknee"
+      ]
+    },
+    "gripRestrictions": {
+      "active": "Prohibido drop-knee forzado, taloneos (heel hooks) en rotación extrema, saltos de bajada en bloque, crunches/giros rusos e hiperextensiones lumbares.",
+      "recovering": "Limitar número diario de heel hooks, twisting y rockovers; destrepar siempre los bloques y usar alza de 2 cm en sentadilla si aparece butt wink.",
+      "history": "Calentar piernas igual que dedos, fortalecer cadena posterior/rodilla y vaciar peso antes de bajar en subidas lastradas."
+    },
+    "requiredPrehabProtocolIds": {
+      "active": [
+        "lower_back_knee_prehab",
+        "climbers_back_postural_correction"
+      ],
+      "recovering": [
+        "lower_back_knee_prehab",
+        "nordic_posterior_chain"
+      ],
+      "history": [
+        "lower_back_knee_prehab"
+      ]
+    },
+    "safetyMessage": {
+      "active": "Sobrecarga lumbar/rodilla activa: bloqueados drop-knees forzados, carga pesada de piernas y descensos/sprints; activado protocolo de estabilidad lumbar neutra y prehab de rodilla.",
+      "recovering": "Lumbar/rodilla en recuperación: limitar taloneos/drop-knees diarios, destrepar en bloque y progresar fuerza controlada sin dolor.",
+      "history": "Historial lumbar/rodilla: prohibidos crunches, Russian twists y bajar cargado en montaña; calentar piernas siempre."
+    },
+    "maxAcceptablePainScale0to10": 2,
+    "rule24hCheck": "Sin irradiación ciática ni bloqueo articular de rodilla; dolor mecánico <=2/10 volviendo a baseline en <=24h.",
+    "deloadTrigger": "Bloqueo/chasquido de rodilla (sospecha rotura meniscal), inflamación articular aguda o dolor lumbar irradiado -> evaluación médica/fisioterapéutica inmediata.",
+    "returnToClimbCriteria": [
+      "Ausencia de derrame/bloqueo en rodilla y flexión profunda simétrica (sentadilla) sin dolor ni butt wink.",
+      "Estabilidad lumbar neutra demostrada en plancha <=15s, glute bridge y kneeling superman sin compensación (Science of Climbing pp. 196-198).",
+      "Reintroducción progresiva de pasos altos, heel hooks y drop-knees limitando volumen diario (Climbing Bible pp. 566-567; Hörst pp. 589-592)."
+    ],
+    "citations": [
+      {
+        "sourceId": "book_01_climbing_bible_technical",
+        "chapter": "Ch. 5: Knee Injuries & Deep Squats",
+        "pages": "496, 566-567",
+        "rationale": "Prevenir lesiones de rodilla fortaleciendo piernas, calentando tren inferior y limitando heel hooks/twisting/rockovers diarios."
+      },
+      {
+        "sourceId": "book_04_science_of_climbing",
+        "chapter": "Ch. 8: Safe Core & Lower Body",
+        "pages": "68, 188-191, 198, 203-211",
+        "rationale": "Prohibir crunches/Russian twists/lower back extensions (cizalla discal); Nordic curl reduce 51% lesiones de isquios/rodilla."
+      },
+      {
+        "sourceId": "book_05_training_for_climbing",
+        "chapter": "Ch. 13: Knee Meniscus Rehab & Prevention",
+        "pages": "589-592",
+        "rationale": "Menisco causado por drop-knee forzado, pie alto con rotación externa y caídas desiguales en bloque; retorno 2-3 meses."
+      },
+      {
+        "sourceId": "book_07_new_alpinism",
+        "chapter": "Ch. 8: Water Jug Carries Knee Protection",
+        "pages": "278",
+        "rationale": "Vaciar siempre el agua en la cima antes de descender para proteger las rodillas."
+      }
+    ]
+  }
+}

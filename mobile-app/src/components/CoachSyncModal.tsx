@@ -1,0 +1,653 @@
+import { useEffect, useMemo, useRef, useState } from 'react';
+import {
+  CheckCircle2,
+  ClipboardCheck,
+  Download,
+  FileJson,
+  Layers,
+  Play,
+  RefreshCw,
+  ShieldCheck,
+  Upload,
+  Wifi,
+  X,
+} from 'lucide-react';
+import type {
+  ClimbingSendEntry,
+  CoachSyncBundleV2,
+  MasterPlanData,
+  MasterPlanSession,
+  WeeklyCheckIn,
+  WorkoutLogEntry,
+} from '../types.ts';
+import bundledMasterPlanJson from '../data/generated/master_plan.json';
+import {
+  computeLiveProgressionAdvice,
+  getProgressionBadgeClasses,
+} from '../lib/progressionEngine.ts';
+import {
+  detectCurrentMasterPlanWeek,
+  formatBidirectionalLanSyncSummary,
+  isMasterPlanSessionCompleted,
+  syncWithDashboardLan,
+} from '../lib/syncEngine.ts';
+
+interface Props {
+  open: boolean;
+  masterPlan: MasterPlanData | null;
+  selectedWeek?: number;
+  onSelectWeek?: (week: number) => void;
+  bodyWeightKg?: number;
+  workoutLogs: WorkoutLogEntry[];
+  climbingSends: ClimbingSendEntry[];
+  weeklyCheckIns: WeeklyCheckIn[];
+  lanUrl: string;
+  onChangeLanUrl: (url: string) => void;
+  onBuildOutgoingBundle: () => CoachSyncBundleV2;
+  onApplyIncomingBundle: (incoming: unknown) => {
+    addedLogs: number;
+    addedSends: number;
+    addedCheckins: number;
+    updatedPlan: boolean;
+  };
+  onImportBundledMasterPlan: (plan: MasterPlanData) => void;
+  onLaunchMasterSession: (session: MasterPlanSession, weekNumber: number) => void;
+  onLogMasterSession: (session: MasterPlanSession, weekNumber: number) => void;
+  onClose: () => void;
+}
+
+type ModalTab = 'master_plan' | 'sync';
+
+export function CoachSyncModal({
+  open,
+  masterPlan,
+  selectedWeek: controlledWeek,
+  onSelectWeek,
+  bodyWeightKg = 68,
+  workoutLogs,
+  climbingSends,
+  weeklyCheckIns,
+  lanUrl,
+  onChangeLanUrl,
+  onBuildOutgoingBundle,
+  onApplyIncomingBundle,
+  onImportBundledMasterPlan,
+  onLaunchMasterSession,
+  onLogMasterSession,
+  onClose,
+}: Props) {
+  const [modalTab, setModalTab] = useState<ModalTab>('master_plan');
+  const [localWeek, setLocalWeek] = useState<number>(() =>
+    detectCurrentMasterPlanWeek(masterPlan)
+  );
+  const [expandedSessionId, setExpandedSessionId] = useState<string | null>(null);
+  const [syncBusy, setSyncBusy] = useState(false);
+  const [statusMsg, setStatusMsg] = useState<{ kind: 'ok' | 'err'; text: string } | null>(null);
+  const fileInputRef = useRef<HTMLInputElement | null>(null);
+
+  const selectedWeek = controlledWeek ?? localWeek;
+  const setSelectedWeek = (week: number) => {
+    setLocalWeek(week);
+    onSelectWeek?.(week);
+  };
+
+  useEffect(() => {
+    if (controlledWeek !== undefined) {
+      setLocalWeek(controlledWeek);
+    }
+  }, [controlledWeek]);
+
+  const bundledMasterPlan = bundledMasterPlanJson as unknown as MasterPlanData;
+
+  const activeMicrocycle = useMemo(() => {
+    if (!masterPlan || !masterPlan.microcycles.length) return null;
+    return (
+      masterPlan.microcycles.find((m) => m.weekNumber === selectedWeek) ||
+      masterPlan.microcycles[0]
+    );
+  }, [masterPlan, selectedWeek]);
+
+  const activeMesocycle = useMemo(() => {
+    if (!masterPlan || !activeMicrocycle) return null;
+    return (
+      masterPlan.mesocycles.find((m) => m.id === activeMicrocycle.mesocycleId) ||
+      masterPlan.mesocycles[0] ||
+      null
+    );
+  }, [masterPlan, activeMicrocycle]);
+
+  if (!open) return null;
+
+  const formatMergeSummary = (stats: {
+    addedLogs: number;
+    addedSends: number;
+    addedCheckins: number;
+    updatedPlan: boolean;
+  }) => {
+    const parts = [
+      `+${stats.addedLogs} logs`,
+      `+${stats.addedSends} encadenes`,
+      `+${stats.addedCheckins} check-ins`,
+    ];
+    if (stats.updatedPlan) parts.push('Plan Maestro actualizado');
+    return `Sincronización completada (${parts.join(' · ')}).`;
+  };
+
+  const handleLanSync = async () => {
+    setSyncBusy(true);
+    setStatusMsg(null);
+    try {
+      const outgoing = onBuildOutgoingBundle();
+      const uploadedCounts = {
+        logs: outgoing.logs.length,
+        sends: outgoing.sends.length,
+        checkins: outgoing.checkins.length,
+      };
+      const incoming = await syncWithDashboardLan(lanUrl, outgoing);
+      const stats = onApplyIncomingBundle(incoming);
+      setStatusMsg({
+        kind: 'ok',
+        text: formatBidirectionalLanSyncSummary(uploadedCounts, stats),
+      });
+    } catch (err) {
+      setStatusMsg({
+        kind: 'err',
+        text: err instanceof Error ? err.message : 'Error al sincronizar por LAN.',
+      });
+    } finally {
+      setSyncBusy(false);
+    }
+  };
+
+  const handleExportJson = () => {
+    setStatusMsg(null);
+    const bundle = onBuildOutgoingBundle();
+    const json = JSON.stringify(bundle, null, 2);
+    const blob = new Blob([json], { type: 'application/json;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = 'coach-sync-bundle.json';
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    URL.revokeObjectURL(url);
+    setStatusMsg({
+      kind: 'ok',
+      text: `Exportado coach-sync-bundle.json (${bundle.logs.length} logs · ${bundle.sends.length} encadenes · ${bundle.checkins.length} check-ins).`,
+    });
+  };
+
+  const handleImportJsonFile = async (file: File | undefined) => {
+    if (!file) return;
+    setStatusMsg(null);
+    try {
+      const text = await file.text();
+      const parsed = JSON.parse(text);
+      const stats = onApplyIncomingBundle(parsed);
+      setStatusMsg({ kind: 'ok', text: formatMergeSummary(stats) });
+    } catch (err) {
+      setStatusMsg({
+        kind: 'err',
+        text:
+          err instanceof Error
+            ? err.message
+            : 'No se pudo leer el archivo coach-sync-bundle.json.',
+      });
+    } finally {
+      if (fileInputRef.current) fileInputRef.current.value = '';
+    }
+  };
+
+  const handleImportBundled = () => {
+    onImportBundledMasterPlan(bundledMasterPlan);
+    setSelectedWeek(detectCurrentMasterPlanWeek(bundledMasterPlan));
+    setStatusMsg({
+      kind: 'ok',
+      text: `Importado Plan Maestro empaquetado: "${bundledMasterPlan.title}" (${bundledMasterPlan.totalWeeks} semanas).`,
+    });
+  };
+
+  return (
+    <div className="fixed inset-0 z-50 bg-slate-950/65 flex items-end sm:items-center justify-center">
+      <div className="bg-white w-full max-w-2xl h-[92vh] sm:h-[88vh] rounded-t-2xl sm:rounded-2xl flex flex-col overflow-hidden shadow-2xl">
+        {/* Cabecera */}
+        <div className="px-4 py-3 border-b border-slate-200 flex items-center justify-between gap-2 bg-slate-900 text-white">
+          <div className="min-w-0">
+            <div className="text-[10px] font-mono uppercase tracking-wider text-emerald-400 font-bold">
+              Living Coach Loop · Bundle v2.1
+            </div>
+            <h2 className="text-sm font-bold truncate">Plan Maestro &amp; Sincronización</h2>
+          </div>
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Cerrar sincronización"
+            className="rounded-lg p-1.5 text-slate-300 hover:bg-white/10"
+          >
+            <X className="h-5 w-5" />
+          </button>
+        </div>
+
+        {/* Selector de pestaña */}
+        <div className="px-4 pt-3 bg-white">
+          <div className="grid grid-cols-2 gap-1 rounded-xl bg-slate-100 p-1">
+            <button
+              type="button"
+              onClick={() => setModalTab('master_plan')}
+              className={`rounded-lg py-2 text-xs font-bold inline-flex items-center justify-center gap-1.5 transition ${
+                modalTab === 'master_plan'
+                  ? 'bg-white text-slate-900 shadow-xs'
+                  : 'text-slate-600'
+              }`}
+            >
+              <Layers className="h-3.5 w-3.5" />
+              Plan Maestro (Coach)
+            </button>
+            <button
+              type="button"
+              onClick={() => setModalTab('sync')}
+              className={`rounded-lg py-2 text-xs font-bold inline-flex items-center justify-center gap-1.5 transition ${
+                modalTab === 'sync'
+                  ? 'bg-white text-[#0e4a80] shadow-xs'
+                  : 'text-slate-600'
+              }`}
+            >
+              <RefreshCw className="h-3.5 w-3.5" />
+              Sync LAN / JSON
+            </button>
+          </div>
+        </div>
+
+        {/* Mensaje de estado */}
+        {statusMsg && (
+          <div className="px-4 pt-2.5">
+            <div
+              className={`rounded-xl border px-3 py-2 text-xs flex items-start gap-2 ${
+                statusMsg.kind === 'ok'
+                  ? 'border-emerald-300 bg-emerald-50 text-emerald-950'
+                  : 'border-rose-300 bg-rose-50 text-rose-950'
+              }`}
+            >
+              <CheckCircle2 className="h-4 w-4 shrink-0 mt-0.5" />
+              <span>{statusMsg.text}</span>
+            </div>
+          </div>
+        )}
+
+        {/* Cuerpo scrollable */}
+        <div className="flex-1 overflow-y-auto p-4 space-y-4">
+          {modalTab === 'master_plan' ? (
+            <div className="space-y-4">
+              {/* Banner de importación / recarga del Plan Maestro empaquetado */}
+              <div className="rounded-xl border border-sky-200 bg-sky-50/70 p-3.5 space-y-2.5">
+                <div className="flex items-start justify-between gap-2">
+                  <div className="min-w-0">
+                    <div className="text-[10px] font-mono uppercase font-bold text-sky-900">
+                      Plan Personal Independiente (tus plantillas genéricas quedan intactas)
+                    </div>
+                    <div className="text-sm font-bold text-slate-900 mt-0.5">
+                      {masterPlan ? masterPlan.title : 'Plan Maestro (Coach) no cargado aún'}
+                    </div>
+                    {masterPlan && (
+                      <p className="text-[11px] text-slate-600 mt-0.5">
+                        {masterPlan.periodizationModelName} · Inicio {masterPlan.startDate}
+                      </p>
+                    )}
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  onClick={handleImportBundled}
+                  className="w-full rounded-xl bg-slate-900 text-white py-2 px-3 text-xs font-bold inline-flex items-center justify-center gap-1.5 hover:bg-slate-800"
+                >
+                  <Download className="h-3.5 w-3.5" />
+                  {masterPlan
+                    ? 'Recargar Plan Maestro empaquetado'
+                    : 'Importar Plan Maestro empaquetado'}
+                </button>
+              </div>
+
+              {masterPlan && activeMicrocycle && (
+                <>
+                  {/* Selector de semana (1..N) */}
+                  <div className="space-y-2">
+                    <div className="flex items-center justify-between text-xs">
+                      <span className="font-bold text-slate-900">
+                        Semanas ({masterPlan.microcycles.length})
+                      </span>
+                      {activeMesocycle && (
+                        <span className="text-[11px] font-mono text-slate-600 truncate max-w-[65%]">
+                          Meso {activeMesocycle.order}: {activeMesocycle.name}
+                        </span>
+                      )}
+                    </div>
+                    <div className="flex items-center gap-1.5 overflow-x-auto pb-1">
+                      {masterPlan.microcycles.map((mc) => {
+                        const active = mc.weekNumber === activeMicrocycle.weekNumber;
+                        const completedCount = mc.sessions.filter((s) =>
+                          isMasterPlanSessionCompleted(s.id, masterPlan.id, workoutLogs)
+                        ).length;
+                        return (
+                          <button
+                            key={mc.weekNumber}
+                            type="button"
+                            onClick={() => setSelectedWeek(mc.weekNumber)}
+                            className={`shrink-0 rounded-lg border px-2.5 py-1.5 text-xs font-mono font-bold transition ${
+                              active
+                                ? 'border-slate-900 bg-slate-900 text-white'
+                                : mc.isDeload
+                                  ? 'border-teal-300 bg-teal-50 text-teal-900'
+                                  : 'border-slate-200 bg-slate-50 text-slate-700'
+                            }`}
+                          >
+                            S{mc.weekNumber}
+                            {mc.isDeload ? ' · D' : ''}
+                            {completedCount > 0 ? ` ✓${completedCount}` : ''}
+                          </button>
+                        );
+                      })}
+                    </div>
+                    <div className="rounded-lg bg-slate-50 border border-slate-200 px-3 py-2 text-[11px] text-slate-700 flex items-center justify-between gap-2">
+                      <span>
+                        <strong>Foco Sem {activeMicrocycle.weekNumber}:</strong>{' '}
+                        {activeMicrocycle.intensityFocus}
+                      </span>
+                      {activeMicrocycle.isDeload && (
+                        <span className="shrink-0 rounded bg-teal-100 text-teal-900 px-1.5 py-0.5 font-mono font-bold">
+                          Descarga
+                        </span>
+                      )}
+                    </div>
+                  </div>
+
+                  {/* Sesiones de la semana */}
+                  <div className="space-y-3">
+                    {activeMicrocycle.sessions.map((session) => {
+                      const isExpanded = expandedSessionId === session.id;
+                      const isCompleted = isMasterPlanSessionCompleted(
+                        session.id,
+                        masterPlan.id,
+                        workoutLogs
+                      );
+                      return (
+                        <div
+                          key={session.id}
+                          className={`rounded-xl border overflow-hidden ${
+                            isCompleted
+                              ? 'border-emerald-300 bg-white'
+                              : 'border-slate-200 bg-white'
+                          }`}
+                        >
+                          <div
+                            className={`p-3.5 border-b space-y-2 ${
+                              isCompleted
+                                ? 'bg-emerald-50/50 border-emerald-200'
+                                : 'bg-slate-50/70 border-slate-200'
+                            }`}
+                          >
+                            <div className="flex items-start justify-between gap-2">
+                              <div className="min-w-0">
+                                <div className="flex flex-wrap items-center gap-1.5 text-[10px] font-mono">
+                                  <span className="rounded bg-slate-900 text-white px-1.5 py-0.5 font-bold">
+                                    {session.dayLabel}
+                                  </span>
+                                  <span className="rounded bg-slate-200 text-slate-800 px-1.5 py-0.5">
+                                    {session.durationMinutes} min · RPE {session.targetRpe}
+                                  </span>
+                                  {session.highTendonLoad && (
+                                    <span className="rounded bg-amber-100 text-amber-900 px-1.5 py-0.5 font-bold">
+                                      Alta carga tendinosa
+                                    </span>
+                                  )}
+                                  {isCompleted && (
+                                    <span className="rounded bg-emerald-600 text-white px-1.5 py-0.5 font-bold">
+                                      ✓ Completada
+                                    </span>
+                                  )}
+                                </div>
+                                <div className="text-sm font-bold text-slate-900 mt-1">
+                                  {session.title}
+                                </div>
+                                <p className="text-[11px] text-slate-600 mt-0.5">
+                                  {session.focus}
+                                </p>
+                              </div>
+                            </div>
+
+                            <div className="flex items-center gap-2 pt-0.5">
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  onLaunchMasterSession(session, activeMicrocycle.weekNumber)
+                                }
+                                className="flex-1 rounded-lg bg-emerald-600 text-white py-2 px-3 text-xs font-bold inline-flex items-center justify-center gap-1.5 hover:bg-emerald-700"
+                              >
+                                <Play className="h-3.5 w-3.5 fill-current" />
+                                Entrenar (Cronómetro)
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  onLogMasterSession(session, activeMicrocycle.weekNumber)
+                                }
+                                className="rounded-lg border border-slate-300 bg-white text-slate-800 py-2 px-3 text-xs font-bold inline-flex items-center justify-center gap-1 hover:bg-slate-100"
+                              >
+                                <ClipboardCheck className="h-3.5 w-3.5 text-emerald-700" />
+                                Registrar
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  setExpandedSessionId(isExpanded ? null : session.id)
+                                }
+                                className="rounded-lg border border-slate-200 bg-white text-slate-600 py-2 px-2.5 text-xs font-semibold hover:bg-slate-100"
+                              >
+                                {isExpanded ? 'Ocultar' : `${session.blocks.length} bloques`}
+                              </button>
+                            </div>
+                          </div>
+
+                          {isExpanded && (
+                            <div className="divide-y divide-slate-100">
+                              {session.blocks.map((block, idx) => {
+                                const advice = computeLiveProgressionAdvice(
+                                  block,
+                                  workoutLogs,
+                                  bodyWeightKg
+                                );
+                                return (
+                                  <div
+                                    key={`${session.id}-${block.protocolId}-${idx}`}
+                                    className="p-3 space-y-1.5 text-xs"
+                                  >
+                                    <div className="flex items-start justify-between gap-2">
+                                      <div className="font-bold text-slate-900 leading-snug">
+                                        {idx + 1}. {block.name}
+                                      </div>
+                                      {advice.action !== 'routine' && (
+                                        <span
+                                          className={`shrink-0 rounded-md border px-1.5 py-0.5 text-[10px] font-bold ${getProgressionBadgeClasses(
+                                            advice.action
+                                          )}`}
+                                          title={advice.rationale}
+                                        >
+                                          {advice.badgeLabel}
+                                        </span>
+                                      )}
+                                    </div>
+                                    <div className="text-[11px] font-mono text-slate-700">
+                                      {block.durationMinutes} min
+                                      {block.sets ? ` · ${block.sets} series` : ''}
+                                      {block.reps ? ` × ${block.reps}` : ''}
+                                      {typeof block.edgeSizeMm === 'number'
+                                        ? ` · ${block.edgeSizeMm}mm`
+                                        : ''}
+                                      {advice.lastLoadUsed ? ` · Última: ${advice.lastLoadUsed}` : ''}
+                                    </div>
+                                    <div className="text-[11px] text-sky-900 font-medium">
+                                      {block.intensityPrescription}
+                                      {block.targetGradeHint ? ` · ${block.targetGradeHint}` : ''}
+                                    </div>
+                                    {advice.action !== 'baseline' && advice.action !== 'routine' && (
+                                      <div
+                                        className={`rounded-lg border px-2 py-1 text-[11px] ${getProgressionBadgeClasses(
+                                          advice.action
+                                        )}`}
+                                      >
+                                        <strong>
+                                          {advice.action === 'rotate_stimulus'
+                                            ? 'Rotación recomendada:'
+                                            : 'Progresión hoy:'}
+                                        </strong>{' '}
+                                        {advice.deltaSummary} — {advice.rationale}
+                                      </div>
+                                    )}
+                                    {block.coachingCues.length > 0 && (
+                                      <ul className="list-disc pl-4 text-[11px] text-slate-600 space-y-0.5">
+                                        {block.coachingCues.slice(0, 2).map((cue, cIdx) => (
+                                          <li key={cIdx}>{cue}</li>
+                                        ))}
+                                      </ul>
+                                    )}
+                                  </div>
+                                );
+                              })}
+                            </div>
+                          )}
+                        </div>
+                      );
+                    })}
+                  </div>
+
+                  {masterPlan.safetyConstraintsApplied.length > 0 && (
+                    <div className="rounded-xl border border-slate-200 bg-slate-50 p-3 space-y-1.5 text-[11px] text-slate-700">
+                      <div className="font-bold text-slate-900 inline-flex items-center gap-1.5">
+                        <ShieldCheck className="h-3.5 w-3.5 text-emerald-700" />
+                        Reglas fisiológicas aplicadas en el Plan Maestro
+                      </div>
+                      <ul className="list-disc pl-4 space-y-0.5">
+                        {masterPlan.safetyConstraintsApplied.slice(0, 4).map((rule, idx) => (
+                          <li key={idx}>{rule}</li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+                </>
+              )}
+            </div>
+          ) : (
+            <div className="space-y-4">
+              {/* Resumen de datos locales */}
+              <div className="grid grid-cols-4 gap-2 text-center">
+                <div className="rounded-xl border border-slate-200 bg-slate-50 p-2.5">
+                  <div className="text-base font-mono font-bold text-slate-900">
+                    {workoutLogs.length}
+                  </div>
+                  <div className="text-[10px] text-slate-500">Logs</div>
+                </div>
+                <div className="rounded-xl border border-slate-200 bg-slate-50 p-2.5">
+                  <div className="text-base font-mono font-bold text-slate-900">
+                    {climbingSends.length}
+                  </div>
+                  <div className="text-[10px] text-slate-500">Encadenes</div>
+                </div>
+                <div className="rounded-xl border border-slate-200 bg-slate-50 p-2.5">
+                  <div className="text-base font-mono font-bold text-slate-900">
+                    {weeklyCheckIns.length}
+                  </div>
+                  <div className="text-[10px] text-slate-500">Check-ins</div>
+                </div>
+                <div className="rounded-xl border border-slate-200 bg-slate-50 p-2.5">
+                  <div className="text-base font-mono font-bold text-slate-900">
+                    {masterPlan ? `${masterPlan.totalWeeks}s` : '—'}
+                  </div>
+                  <div className="text-[10px] text-slate-500">Plan</div>
+                </div>
+              </div>
+
+              {/* Vía A: Wi-Fi LAN */}
+              <div className="rounded-2xl border border-slate-200 bg-white p-4 space-y-3">
+                <div className="flex items-start gap-2">
+                  <Wifi className="h-4 w-4 text-[#1d85e1] shrink-0 mt-0.5" />
+                  <div>
+                    <h3 className="text-xs font-bold text-slate-900">
+                      Vía A · Sincronización Wi-Fi LAN (Dashboard PC)
+                    </h3>
+                    <p className="text-[11px] text-slate-600 mt-0.5">
+                      Envía tus logs, encadenes y check-ins al PC y recibe el Plan Maestro actualizado en 1 toque.
+                    </p>
+                  </div>
+                </div>
+
+                <label className="block space-y-1">
+                  <span className="text-[11px] font-semibold text-slate-700">
+                    URL del Dashboard en tu red Wi-Fi
+                  </span>
+                  <input
+                    type="url"
+                    value={lanUrl}
+                    onChange={(e) => onChangeLanUrl(e.target.value)}
+                    placeholder="http://192.168.1.50:3001"
+                    className="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-xs font-mono text-slate-900"
+                  />
+                </label>
+
+                <button
+                  type="button"
+                  disabled={syncBusy}
+                  onClick={handleLanSync}
+                  className="w-full rounded-xl bg-[#1d85e1] text-white py-2.5 text-xs font-bold inline-flex items-center justify-center gap-1.5 hover:bg-[#1772c4] disabled:opacity-60"
+                >
+                  <RefreshCw className={`h-3.5 w-3.5 ${syncBusy ? 'animate-spin' : ''}`} />
+                  {syncBusy ? 'Sincronizando con el PC...' : 'Sincronizar LAN'}
+                </button>
+              </div>
+
+              {/* Vía B: Offline JSON */}
+              <div className="rounded-2xl border border-slate-200 bg-white p-4 space-y-3">
+                <div className="flex items-start gap-2">
+                  <FileJson className="h-4 w-4 text-emerald-700 shrink-0 mt-0.5" />
+                  <div>
+                    <h3 className="text-xs font-bold text-slate-900">
+                      Vía B · Offline (coach-sync-bundle.json)
+                    </h3>
+                    <p className="text-[11px] text-slate-600 mt-0.5">
+                      Exporta o importa el paquete v2.1 manualmente (cable USB, Drive, Telegram o AirDrop) sin necesitar Wi-Fi local.
+                    </p>
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                  <button
+                    type="button"
+                    onClick={handleExportJson}
+                    className="rounded-xl bg-slate-900 text-white py-2.5 px-3 text-xs font-bold inline-flex items-center justify-center gap-1.5 hover:bg-slate-800"
+                  >
+                    <Download className="h-3.5 w-3.5" />
+                    Exportar coach-sync-bundle.json
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => fileInputRef.current?.click()}
+                    className="rounded-xl border border-slate-300 bg-slate-50 text-slate-900 py-2.5 px-3 text-xs font-bold inline-flex items-center justify-center gap-1.5 hover:bg-slate-100"
+                  >
+                    <Upload className="h-3.5 w-3.5" />
+                    Importar coach-sync-bundle.json
+                  </button>
+                  <input
+                    ref={fileInputRef}
+                    type="file"
+                    accept=".json,application/json"
+                    className="hidden"
+                    onChange={(e) => handleImportJsonFile(e.target.files?.[0])}
+                  />
+                </div>
+              </div>
+            </div>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}
