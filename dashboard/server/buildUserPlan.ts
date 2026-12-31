@@ -16,12 +16,30 @@ function blockFrom(
   overrides?: Partial<
     Pick<
       SessionBlock,
-      'durationMinutes' | 'sets' | 'reps' | 'intensityPrescription' | 'targetGradeHint' | 'coachingCues'
+      | 'durationMinutes'
+      | 'sets'
+      | 'reps'
+      | 'intensityPrescription'
+      | 'addedWeightKg'
+      | 'targetGradeHint'
+      | 'coachingCues'
     >
   >
 ): SessionBlock {
   const p = protocolos.find((x: ProtocolDef) => x.id === id);
   if (!p) throw new Error(`Protocol not found in biblioteca/protocolos.json: ${id}`);
+  const prescription = overrides?.intensityPrescription ?? p.intensityPrescription;
+  let resolvedWeight = overrides?.addedWeightKg;
+  if (
+    resolvedWeight === undefined &&
+    (p.category === 'finger_max' || p.category === 'finger_pe' || p.category === 'pull_max')
+  ) {
+    const m = prescription.match(/([+-]?\d+(?:[.,]\d+)?)\s*kg\b/i);
+    if (m) {
+      const val = Number(m[1].replace(',', '.'));
+      if (Number.isFinite(val)) resolvedWeight = val;
+    }
+  }
   return {
     protocolId: p.id,
     name: p.name,
@@ -34,7 +52,8 @@ function blockFrom(
     workSeconds: p.workSeconds,
     restBetweenRepsSeconds: p.restBetweenRepsSeconds,
     restBetweenSetsSeconds: p.restBetweenSetsSeconds,
-    intensityPrescription: overrides?.intensityPrescription ?? p.intensityPrescription,
+    intensityPrescription: prescription,
+    addedWeightKg: resolvedWeight,
     edgeSizeMm: p.edgeSizeMm,
     gripTypes: p.gripTypes,
     targetGradeHint: overrides?.targetGradeHint,

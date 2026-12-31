@@ -577,6 +577,7 @@ export interface MasterPlanBlock {
   restBetweenRepsSeconds?: number;
   restBetweenSetsSeconds?: number;
   intensityPrescription: string;
+  addedWeightKg?: number;
   edgeSizeMm?: number;
   gripTypes: string[];
   targetGradeHint?: string;

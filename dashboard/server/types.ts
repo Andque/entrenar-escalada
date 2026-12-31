@@ -320,6 +320,7 @@ export const SessionBlockSchema = z.object({
   restBetweenRepsSeconds: z.number().optional(),
   restBetweenSetsSeconds: z.number().optional(),
   intensityPrescription: z.string(),
+  addedWeightKg: z.number().optional(),
   edgeSizeMm: z.number().optional(),
   gripTypes: z.array(z.string()).default([]),
   targetGradeHint: z.string().optional(),

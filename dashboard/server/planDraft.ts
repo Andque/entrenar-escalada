@@ -2208,6 +2208,67 @@ export function generateDraftPlan(
     }
   }
 
+  // Attach explicit numeric addedWeightKg to weighted finger/pull blocks (capped to progression.ts ceilings)
+  const bwKg = Math.max(40, Math.min(120, profile.bodyWeightKg ?? 70));
+  const fingerCeilingKg = Math.min(50, Math.round(bwKg * 0.6 * 10) / 10);
+  const pullCeilingKg = Math.min(60, Math.round(bwKg * 0.75 * 10) / 10);
+  const weightedFingerIds = new Set([
+    'max_hang_7_10s',
+    'short_hard_hangs_5s',
+    'horst_max_weight_7_53',
+    'long_max_hangs_20s',
+    'hit_max_strength_wall',
+  ]);
+  const weightedPullIds = new Set(['weighted_pullups_max']);
+  const fingerBmPct = context?.benchmarks
+    ?.filter((b) => b.testType === 'max_hang_20mm_7s_pct_bw')
+    .sort((a, b) => a.recordedAt.localeCompare(b.recordedAt))
+    .pop()?.value;
+  const pullBmPct = context?.benchmarks
+    ?.filter((b) => b.testType === 'weighted_pullup_pct_bw')
+    .sort((a, b) => a.recordedAt.localeCompare(b.recordedAt))
+    .pop()?.value;
+  const baseFingerKg =
+    fingerBmPct !== undefined
+      ? Math.max(0, Math.round(((fingerBmPct - 100) / 100) * bwKg * 0.88 * 2) / 2)
+      : tier === 'elite'
+        ? Math.round(bwKg * 0.3 * 2) / 2
+        : tier === 'advanced'
+          ? Math.round(bwKg * 0.2 * 2) / 2
+          : Math.round(bwKg * 0.1 * 2) / 2;
+  const basePullKg =
+    pullBmPct !== undefined
+      ? Math.max(0, Math.round(((pullBmPct - 100) / 100) * bwKg * 0.85 * 2) / 2)
+      : tier === 'elite'
+        ? Math.round(bwKg * 0.35 * 2) / 2
+        : tier === 'advanced'
+          ? Math.round(bwKg * 0.25 * 2) / 2
+          : Math.round(bwKg * 0.15 * 2) / 2;
+
+  for (const wk of microcycles) {
+    const deloadFactor = wk.isDeload ? 0.85 : 1.0;
+    for (const sess of wk.sessions) {
+      for (const blk of sess.blocks) {
+        if (blk.addedWeightKg !== undefined) continue;
+        const textKgMatch = blk.intensityPrescription.match(/([+-]?\d+(?:[.,]\d+)?)\s*kg\b/i);
+        const parsedTextKg = textKgMatch ? Number(textKgMatch[1].replace(',', '.')) : undefined;
+        if (weightedFingerIds.has(blk.protocolId)) {
+          const rawKg = parsedTextKg ?? Math.round(baseFingerKg * deloadFactor * 2) / 2;
+          blk.addedWeightKg = Math.min(fingerCeilingKg, Math.round(rawKg * 10) / 10);
+        } else if (weightedPullIds.has(blk.protocolId)) {
+          const rawKg = parsedTextKg ?? Math.round(basePullKg * deloadFactor * 2) / 2;
+          blk.addedWeightKg = Math.min(pullCeilingKg, Math.round(rawKg * 10) / 10);
+        } else if (
+          parsedTextKg !== undefined &&
+          (blk.category === 'finger_max' || blk.category === 'finger_pe' || blk.category === 'pull_max')
+        ) {
+          const cap = blk.category === 'pull_max' ? pullCeilingKg : fingerCeilingKg;
+          blk.addedWeightKg = Math.min(cap, Math.round(parsedTextKg * 10) / 10);
+        }
+      }
+    }
+  }
+
   const externalLoadNotes = (profile.externalLoad?.otherSports ?? []).map(
     (s) => `${s.name}: ${s.hoursPerWeek}h/sem (${s.intensity})${s.notes ? ` — ${s.notes}` : ''}`
   );

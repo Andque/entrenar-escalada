@@ -436,6 +436,7 @@ export interface SessionBlockV2 {
   restBetweenRepsSeconds?: number;
   restBetweenSetsSeconds?: number;
   intensityPrescription: string;
+  addedWeightKg?: number;    // External added/assisted load in kg for weighted finger/pull blocks (negative = assisted)
   edgeSizeMm?: number;
   gripTypes: string[];
   targetGradeHint?: string;
