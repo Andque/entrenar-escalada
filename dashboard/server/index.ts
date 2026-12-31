@@ -10,11 +10,17 @@ import {
 import { computeProgressionReport } from './progression.js';
 import { computePyramidDiagnostics } from './pyramidDiagnostics.js';
 import {
+  assertMacrocycleLimitsUnchanged,
+  closeMacrocycleAndCalibrateNext,
+  type RetestResultInput,
+} from './annualPlan.js';
+import {
   buildSyncBundle,
   ensureTrainingInitialized,
   loadLibrary,
   loadTrainingState,
   mergeSyncBundle,
+  readAnnualPlan,
   readCheckIns,
   readPendingProposal,
   readSends,
@@ -22,11 +28,13 @@ import {
   saveLogs,
   savePlan,
   saveProfile,
+  writeAnnualPlan,
   writeCheckIns,
   writePendingProposal,
   writeSends,
 } from './storage.js';
 import {
+  AnnualPlanSchema,
   BENCHMARK_DEFAULT_AXIS,
   BenchmarkEntrySchema,
   ClimberProfileSchema,
@@ -61,6 +69,7 @@ export function createApp() {
     const sends = readSends();
     const checkins = readCheckIns();
     const pendingProposal = readPendingProposal();
+    const annualPlan = readAnnualPlan();
     const { protocolos } = loadLibrary();
     const analytics = computeTrainingAnalytics(plan, profile, logs, benchmarks, {
       sends,
@@ -78,6 +87,7 @@ export function createApp() {
       pyramidDiagnostics: analytics.pyramidDiagnostics,
       progressionByProtocol: analytics.progressionByProtocol ?? {},
       pendingProposal,
+      annualPlan,
       analytics,
     });
   });
@@ -531,6 +541,153 @@ export function createApp() {
     const { protocolos } = loadLibrary();
     const report = computeProgressionReport(plan, logs, protocolos, profile.bodyWeightKg ?? 70);
     res.json(report);
+  });
+
+  // --- Phase 4: 12-Month Annual Plan Layer & Macrocycle Close-Out ---
+
+  app.get('/api/annual-plan', (_req, res) => {
+    try {
+      res.json({ annualPlan: readAnnualPlan() });
+    } catch (err) {
+      res.status(500).json({ error: String(err) });
+    }
+  });
+
+  app.put('/api/annual-plan', (req, res) => {
+    try {
+      const current = readAnnualPlan();
+      const parsed = AnnualPlanSchema.parse(req.body);
+      if (req.query.allowLimitReset !== 'true') {
+        assertMacrocycleLimitsUnchanged(current, parsed);
+      }
+      const saved = writeAnnualPlan(parsed);
+      res.json({ annualPlan: saved });
+    } catch (err) {
+      res.status(400).json({ error: String(err) });
+    }
+  });
+
+  app.post('/api/annual-plan/macrocycles/:id/close', (req, res) => {
+    try {
+      const retestResults = Array.isArray(req.body?.retestResults)
+        ? (req.body.retestResults as RetestResultInput[])
+        : [];
+      const currentAnnual = readAnnualPlan();
+      const { profile, plan, logs, benchmarks } = loadTrainingState();
+      const sends = readSends();
+      const { protocolos, reglasLesiones } = loadLibrary();
+
+      const result = closeMacrocycleAndCalibrateNext(
+        currentAnnual,
+        req.params.id,
+        retestResults,
+        benchmarks,
+        profile
+      );
+
+      const savedBenchmarks = saveBenchmarks([...benchmarks, ...result.newBenchmarks]);
+      const savedAnnual = writeAnnualPlan(result.annualPlan);
+
+      // Optional validated draft preview for the next macrocycle (never overwrites plan.json unless applyNextPlan=true AND validator passes)
+      let nextPlanPreview: {
+        plan: typeof plan;
+        validation: ReturnType<typeof runPlanValidator>;
+        applied: boolean;
+      } | null = null;
+
+      if (result.nextMacrocycle && req.body?.generateNextPlanDraft === true) {
+        const VALID_PROFILE_LIMITERS = new Set<
+          | 'finger_strength'
+          | 'power_endurance'
+          | 'aerobic_endurance'
+          | 'pull_power'
+          | 'general_strength'
+          | 'mobility_flexibility'
+          | 'technique'
+          | 'mental'
+        >([
+          'finger_strength',
+          'power_endurance',
+          'aerobic_endurance',
+          'pull_power',
+          'general_strength',
+          'mobility_flexibility',
+          'technique',
+          'mental',
+        ]);
+        const LIMITER_ALIAS: Record<
+          string,
+          | 'finger_strength'
+          | 'power_endurance'
+          | 'aerobic_endurance'
+          | 'pull_power'
+          | 'general_strength'
+          | 'mobility_flexibility'
+          | 'technique'
+          | 'mental'
+        > = {
+          pull_strength: 'pull_power',
+          aerobic_capacity: 'aerobic_endurance',
+          mobility_posture: 'mobility_flexibility',
+          mental_tactics: 'mental',
+        };
+        const mappedLimiters = Array.from(
+          new Set(
+            result.nextMacrocycle.targetLimiters
+              .map((l) => LIMITER_ALIAS[l] ?? l)
+              .filter((l): l is NonNullable<typeof profile.limiters>[number] =>
+                VALID_PROFILE_LIMITERS.has(l as NonNullable<typeof profile.limiters>[number])
+              )
+          )
+        );
+        const nextProfile = {
+          ...profile,
+          planWeeks: result.nextMacrocycle.totalWeeks,
+          limiters: mappedLimiters.length > 0 ? mappedLimiters : profile.limiters,
+        };
+        const pyramidDiagnostics = computePyramidDiagnostics(sends, nextProfile);
+        const draft = generateDraftPlan(nextProfile, protocolos, reglasLesiones, {
+          benchmarks: savedBenchmarks,
+          sends,
+          pyramidDiagnostics,
+          previousPlan: plan && !plan.isDraftTemplate ? plan : null,
+          recentLogs: logs,
+        });
+        draft.startDate = result.nextMacrocycle.startDate;
+        const validation = runPlanValidator(draft, nextProfile, logs);
+        let applied = false;
+        if (req.body?.applyNextPlan === true && validation.passed) {
+          const savedDraft = savePlan(draft);
+          const linkedAnnual = writeAnnualPlan({
+            ...savedAnnual,
+            macrocycles: savedAnnual.macrocycles.map((m) =>
+              m.id === result.nextMacrocycle!.id ? { ...m, linkedPlanId: savedDraft.id } : m
+            ),
+          });
+          applied = true;
+          nextPlanPreview = { plan: savedDraft, validation, applied };
+          res.json({
+            annualPlan: linkedAnnual,
+            closingEvaluation: result.closingEvaluation,
+            nextMacrocycle: result.nextMacrocycle,
+            savedBenchmarks,
+            nextPlanPreview,
+          });
+          return;
+        }
+        nextPlanPreview = { plan: draft, validation, applied };
+      }
+
+      res.json({
+        annualPlan: savedAnnual,
+        closingEvaluation: result.closingEvaluation,
+        nextMacrocycle: result.nextMacrocycle,
+        savedBenchmarks,
+        nextPlanPreview,
+      });
+    } catch (err) {
+      res.status(400).json({ error: String(err) });
+    }
   });
 
   return app;

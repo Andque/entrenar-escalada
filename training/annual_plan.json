@@ -1,0 +1,1187 @@
+{
+  "schemaVersion": 2,
+  "id": "annual_2027",
+  "profileId": "personal",
+  "seasonName": "Temporada Anual 2027 (52 semanas · 4 Macrociclos ATR/DUP)",
+  "startDate": "2027-01-04",
+  "endDate": "2028-01-02",
+  "totalWeeks": 52,
+  "updatedAt": "2026-12-31T00:48:25.149Z",
+  "rationale": "Capa anual de 12 meses que encadena 4 macrociclos de 13 semanas con límites fisiológicos y temporales fijos, ritmo de descarga 3:1, doble pico (primavera y otoño) y re-testeo de 5 ejes al cerrar cada macrociclo para calibrar el siguiente. Estructura de 4×13 semanas: criterio operativo basado en Consuegra (pp. 236-252), Mobråten & Christophersen (pp. 594-613) y House & Johnston (pp. 76-82, 294-324).",
+  "goals": [
+    {
+      "id": "goal_b_indoor_base",
+      "title": "Consolidar base de fuerza y técnica en sala",
+      "priority": "B",
+      "discipline": "sport_lead",
+      "targetDate": "2027-04-04",
+      "targetGrade": "Personalizar en Dashboard",
+      "location": "Rocódromo / Multipresa",
+      "notes": "Validar progreso con batería de 5 ejes en semana 13."
+    },
+    {
+      "id": "goal_a_primavera",
+      "title": "Objetivo Principal A · Pico de Primavera en Roca",
+      "priority": "A",
+      "discipline": "sport_lead",
+      "targetDate": "2027-06-27",
+      "targetGrade": "Personalizar grado objetivo",
+      "location": "Escuela principal primavera",
+      "notes": "Precedido por taper de volumen 41-60% en semanas 24-25."
+    },
+    {
+      "id": "goal_c_verano_viaje",
+      "title": "Viaje / bloque veraniego de volumen y estilo variado",
+      "priority": "C",
+      "discipline": "sport_lead",
+      "targetDate": "2027-08-29",
+      "targetGrade": "Pirámide a vista",
+      "location": "Roca altura / verano",
+      "notes": "Priorizar disfrute, variedad de estilos y salud articular."
+    },
+    {
+      "id": "goal_a_otono",
+      "title": "Objetivo Principal A · Pico de Otoño (Proyecto anual)",
+      "priority": "A",
+      "discipline": "sport_lead",
+      "targetDate": "2027-12-19",
+      "targetGrade": "Personalizar grado objetivo",
+      "location": "Escuela principal otoño",
+      "notes": "Cierre de temporada con taper en semana 48-49 y re-test final en semana 52."
+    }
+  ],
+  "phases": [
+    {
+      "id": "phase_m1_base",
+      "name": "Base aeróbica y técnica",
+      "phaseKind": "base_accumulation",
+      "macrocycleId": "macro_1_invierno",
+      "startDate": "2027-01-04",
+      "endDate": "2027-01-31",
+      "startWeek": 1,
+      "endWeek": 4,
+      "primaryFocus": "Capilarización ARC, economía gestual y acondicionamiento tendinoso.",
+      "citations": [
+        {
+          "sourceId": "book_07_new_alpinism",
+          "chapter": "Ch. 3 & 8: Annual Periodization (Transition -> Base -> Specific -> Taper)",
+          "pages": "76-82, 294-324",
+          "rationale": "Macro-fases anuales secuenciadas (Transición -> Base -> Específico -> Pico/Taper) y semanas de recuperación periódicas."
+        },
+        {
+          "sourceId": "book_01_climbing_bible_technical",
+          "chapter": "Ch. 6: Annual Planning, 2:1/3:1 Deload & 80/20 Maintenance",
+          "pages": "594-613, 642",
+          "rationale": "Planificación anual con ritmo de descarga 3:1/2:1, regla 80/20 de mantenimiento y control de huecos >21 días para evitar desentrenamiento de dedos."
+        }
+      ]
+    },
+    {
+      "id": "phase_m1_strength",
+      "name": "Fuerza máxima dedos y tracción",
+      "phaseKind": "strength_power",
+      "macrocycleId": "macro_1_invierno",
+      "startDate": "2027-02-01",
+      "endDate": "2027-03-28",
+      "startWeek": 5,
+      "endWeek": 12,
+      "primaryFocus": "Bloque MAW -> MED, bloque límite y dominadas lastradas con ritmo 3:1.",
+      "citations": [
+        {
+          "sourceId": "book_04_science_of_climbing",
+          "chapter": "Ch. 10: Periodization, ATR Multi-Peak & Tapering",
+          "pages": "236-252",
+          "rationale": "Periodización anual en bloques ATR multipico con descarga/tapering del 41-60% del volumen manteniendo intensidad y transición post-pico."
+        },
+        {
+          "sourceId": "book_01_climbing_bible_technical",
+          "chapter": "Ch. 6: Annual Planning, 2:1/3:1 Deload & 80/20 Maintenance",
+          "pages": "594-613, 642",
+          "rationale": "Planificación anual con ritmo de descarga 3:1/2:1, regla 80/20 de mantenimiento y control de huecos >21 días para evitar desentrenamiento de dedos."
+        }
+      ]
+    },
+    {
+      "id": "phase_m1_retest",
+      "name": "Descarga y re-test cierre M1",
+      "phaseKind": "transition",
+      "macrocycleId": "macro_1_invierno",
+      "startDate": "2027-03-29",
+      "endDate": "2027-04-04",
+      "startWeek": 13,
+      "endWeek": 13,
+      "primaryFocus": "Supercompensación, batería de 5 ejes y calibración de M2.",
+      "citations": [
+        {
+          "sourceId": "lopez_rivera_2022",
+          "chapter": "Test-Retest Reliability & Finger Strength Evaluation",
+          "pages": "1-7",
+          "rationale": "Re-evaluación estandarizada al cerrar cada macrociclo para cuantificar ganancia real y recalibrar cargas y limitantes del siguiente bloque."
+        },
+        {
+          "sourceId": "book_04_science_of_climbing",
+          "chapter": "Ch. 10: Periodization, ATR Multi-Peak & Tapering",
+          "pages": "236-252",
+          "rationale": "Periodización anual en bloques ATR multipico con descarga/tapering del 41-60% del volumen manteniendo intensidad y transición post-pico."
+        }
+      ]
+    },
+    {
+      "id": "phase_m2_strength_power",
+      "name": "Potencia de contacto y fuerza-mantenimiento",
+      "phaseKind": "strength_power",
+      "macrocycleId": "macro_2_primavera",
+      "startDate": "2027-04-05",
+      "endDate": "2027-05-09",
+      "startWeek": 14,
+      "endWeek": 18,
+      "primaryFocus": "Transferencia a bloque límite/dinámico y mantenimiento 80/20 de dedos.",
+      "citations": [
+        {
+          "sourceId": "book_01_climbing_bible_technical",
+          "chapter": "Ch. 6: Annual Planning, 2:1/3:1 Deload & 80/20 Maintenance",
+          "pages": "594-613, 642",
+          "rationale": "Planificación anual con ritmo de descarga 3:1/2:1, regla 80/20 de mantenimiento y control de huecos >21 días para evitar desentrenamiento de dedos."
+        },
+        {
+          "sourceId": "book_05_training_for_climbing",
+          "chapter": "Ch. 8 & 10: 4-3-2-1 / DUP Macrocycles & Lactic PE Cap",
+          "pages": "229, 386-387, 454-460",
+          "rationale": "Estructura de macrociclos encadenados (12-13 semanas) con tope estricto de <=3 semanas consecutivas de resistencia anaeróbica láctica."
+        }
+      ]
+    },
+    {
+      "id": "phase_m2_pe",
+      "name": "Fuerza-resistencia específica (<=3 sem pico)",
+      "phaseKind": "specific_pe",
+      "macrocycleId": "macro_2_primavera",
+      "startDate": "2027-05-10",
+      "endDate": "2027-06-06",
+      "startWeek": 19,
+      "endWeek": 22,
+      "primaryFocus": "Intervalos específicos en vía / 4x4 respetando tope <=3 sem anaeróbicas + descarga.",
+      "citations": [
+        {
+          "sourceId": "book_05_training_for_climbing",
+          "chapter": "Ch. 8 & 10: 4-3-2-1 / DUP Macrocycles & Lactic PE Cap",
+          "pages": "229, 386-387, 454-460",
+          "rationale": "Estructura de macrociclos encadenados (12-13 semanas) con tope estricto de <=3 semanas consecutivas de resistencia anaeróbica láctica."
+        },
+        {
+          "sourceId": "book_04_science_of_climbing",
+          "chapter": "Ch. 10: Periodization, ATR Multi-Peak & Tapering",
+          "pages": "236-252",
+          "rationale": "Periodización anual en bloques ATR multipico con descarga/tapering del 41-60% del volumen manteniendo intensidad y transición post-pico."
+        }
+      ]
+    },
+    {
+      "id": "phase_m2_taper",
+      "name": "Tapering y Pico A (Primavera) + Re-test",
+      "phaseKind": "peak_taper",
+      "macrocycleId": "macro_2_primavera",
+      "startDate": "2027-06-07",
+      "endDate": "2027-07-04",
+      "startWeek": 23,
+      "endWeek": 26,
+      "primaryFocus": "Recorte progresivo de volumen 41-60% manteniendo intensidad + ventana de encadene y re-test M2.",
+      "citations": [
+        {
+          "sourceId": "book_04_science_of_climbing",
+          "chapter": "Ch. 10: Periodization, ATR Multi-Peak & Tapering",
+          "pages": "236-252",
+          "rationale": "Periodización anual en bloques ATR multipico con descarga/tapering del 41-60% del volumen manteniendo intensidad y transición post-pico."
+        },
+        {
+          "sourceId": "lopez_rivera_2022",
+          "chapter": "Test-Retest Reliability & Finger Strength Evaluation",
+          "pages": "1-7",
+          "rationale": "Re-evaluación estandarizada al cerrar cada macrociclo para cuantificar ganancia real y recalibrar cargas y limitantes del siguiente bloque."
+        }
+      ]
+    },
+    {
+      "id": "phase_m3_transition",
+      "name": "Transición regenerativa post-pico A",
+      "phaseKind": "transition",
+      "macrocycleId": "macro_3_verano",
+      "startDate": "2027-07-05",
+      "endDate": "2027-07-18",
+      "startWeek": 27,
+      "endWeek": 28,
+      "primaryFocus": "Regeneración tendinosa/neural, movilidad y escalada lúdica de baja exigencia.",
+      "citations": [
+        {
+          "sourceId": "book_07_new_alpinism",
+          "chapter": "Ch. 3 & 8: Annual Periodization (Transition -> Base -> Specific -> Taper)",
+          "pages": "76-82, 294-324",
+          "rationale": "Macro-fases anuales secuenciadas (Transición -> Base -> Específico -> Pico/Taper) y semanas de recuperación periódicas."
+        },
+        {
+          "sourceId": "book_01_climbing_bible_technical",
+          "chapter": "Ch. 6: Annual Planning, 2:1/3:1 Deload & 80/20 Maintenance",
+          "pages": "594-613, 642",
+          "rationale": "Planificación anual con ritmo de descarga 3:1/2:1, regla 80/20 de mantenimiento y control de huecos >21 días para evitar desentrenamiento de dedos."
+        }
+      ]
+    },
+    {
+      "id": "phase_m3_base_strength",
+      "name": "Reconstrucción DUP de base y fuerza II",
+      "phaseKind": "strength_power",
+      "macrocycleId": "macro_3_verano",
+      "startDate": "2027-07-19",
+      "endDate": "2027-09-26",
+      "startWeek": 29,
+      "endWeek": 38,
+      "primaryFocus": "Ataque a nuevos limitantes revelados en re-test M2 manteniendo volumen sostenible en verano.",
+      "citations": [
+        {
+          "sourceId": "book_05_training_for_climbing",
+          "chapter": "Ch. 8 & 10: 4-3-2-1 / DUP Macrocycles & Lactic PE Cap",
+          "pages": "229, 386-387, 454-460",
+          "rationale": "Estructura de macrociclos encadenados (12-13 semanas) con tope estricto de <=3 semanas consecutivas de resistencia anaeróbica láctica."
+        },
+        {
+          "sourceId": "book_01_climbing_bible_technical",
+          "chapter": "Ch. 6: Annual Planning, 2:1/3:1 Deload & 80/20 Maintenance",
+          "pages": "594-613, 642",
+          "rationale": "Planificación anual con ritmo de descarga 3:1/2:1, regla 80/20 de mantenimiento y control de huecos >21 días para evitar desentrenamiento de dedos."
+        }
+      ]
+    },
+    {
+      "id": "phase_m3_retest",
+      "name": "Descarga y re-test cierre M3",
+      "phaseKind": "transition",
+      "macrocycleId": "macro_3_verano",
+      "startDate": "2027-09-27",
+      "endDate": "2027-10-03",
+      "startWeek": 39,
+      "endWeek": 39,
+      "primaryFocus": "Evaluación de 5 ejes para calibrar cargas del bloque de otoño.",
+      "citations": [
+        {
+          "sourceId": "lopez_rivera_2022",
+          "chapter": "Test-Retest Reliability & Finger Strength Evaluation",
+          "pages": "1-7",
+          "rationale": "Re-evaluación estandarizada al cerrar cada macrociclo para cuantificar ganancia real y recalibrar cargas y limitantes del siguiente bloque."
+        },
+        {
+          "sourceId": "giles_2021",
+          "chapter": "Finger Flexor Critical Force Assessment",
+          "pages": "1-8",
+          "rationale": "Evaluación reproducible de capacidad aeróbica/fuerza-resistencia local de antebrazo entre ciclos."
+        }
+      ]
+    },
+    {
+      "id": "phase_m4_specific",
+      "name": "Conversión específica a proyecto de otoño",
+      "phaseKind": "specific_pe",
+      "macrocycleId": "macro_4_otono",
+      "startDate": "2027-10-04",
+      "endDate": "2027-11-28",
+      "startWeek": 40,
+      "endWeek": 47,
+      "primaryFocus": "Simulación de estilo del proyecto objetivo, fuerza-resistencia en bloques <=3 sem y táctica.",
+      "citations": [
+        {
+          "sourceId": "book_04_science_of_climbing",
+          "chapter": "Ch. 10: Periodization, ATR Multi-Peak & Tapering",
+          "pages": "236-252",
+          "rationale": "Periodización anual en bloques ATR multipico con descarga/tapering del 41-60% del volumen manteniendo intensidad y transición post-pico."
+        },
+        {
+          "sourceId": "book_05_training_for_climbing",
+          "chapter": "Ch. 8 & 10: 4-3-2-1 / DUP Macrocycles & Lactic PE Cap",
+          "pages": "229, 386-387, 454-460",
+          "rationale": "Estructura de macrociclos encadenados (12-13 semanas) con tope estricto de <=3 semanas consecutivas de resistencia anaeróbica láctica."
+        }
+      ]
+    },
+    {
+      "id": "phase_m4_peak_close",
+      "name": "Tapering Pico B (Otoño) + Transición anual",
+      "phaseKind": "peak_taper",
+      "macrocycleId": "macro_4_otono",
+      "startDate": "2027-11-29",
+      "endDate": "2028-01-02",
+      "startWeek": 48,
+      "endWeek": 52,
+      "primaryFocus": "Ventana de rendimiento otoñal, descarga final y re-test de cierre de temporada.",
+      "citations": [
+        {
+          "sourceId": "book_04_science_of_climbing",
+          "chapter": "Ch. 10: Periodization, ATR Multi-Peak & Tapering",
+          "pages": "236-252",
+          "rationale": "Periodización anual en bloques ATR multipico con descarga/tapering del 41-60% del volumen manteniendo intensidad y transición post-pico."
+        },
+        {
+          "sourceId": "book_07_new_alpinism",
+          "chapter": "Ch. 3 & 8: Annual Periodization (Transition -> Base -> Specific -> Taper)",
+          "pages": "76-82, 294-324",
+          "rationale": "Macro-fases anuales secuenciadas (Transición -> Base -> Específico -> Pico/Taper) y semanas de recuperación periódicas."
+        },
+        {
+          "sourceId": "lopez_rivera_2022",
+          "chapter": "Test-Retest Reliability & Finger Strength Evaluation",
+          "pages": "1-7",
+          "rationale": "Re-evaluación estandarizada al cerrar cada macrociclo para cuantificar ganancia real y recalibrar cargas y limitantes del siguiente bloque."
+        }
+      ]
+    }
+  ],
+  "deloadWeeks": [
+    {
+      "weekNumber": 4,
+      "startDate": "2027-01-25",
+      "endDate": "2027-01-31",
+      "macrocycleId": "macro_1_invierno",
+      "kind": "deload_3_1",
+      "volumeCutPct": 40,
+      "rationale": "Descarga 3:1 tras bloque de base aeróbica (book_01 pp. 596, 613).",
+      "citations": [
+        {
+          "sourceId": "book_01_climbing_bible_technical",
+          "chapter": "Ch. 6: Annual Planning, 2:1/3:1 Deload & 80/20 Maintenance",
+          "pages": "594-613, 642",
+          "rationale": "Planificación anual con ritmo de descarga 3:1/2:1, regla 80/20 de mantenimiento y control de huecos >21 días para evitar desentrenamiento de dedos."
+        },
+        {
+          "sourceId": "book_05_training_for_climbing",
+          "chapter": "Ch. 8 & 10: 4-3-2-1 / DUP Macrocycles & Lactic PE Cap",
+          "pages": "229, 386-387, 454-460",
+          "rationale": "Estructura de macrociclos encadenados (12-13 semanas) con tope estricto de <=3 semanas consecutivas de resistencia anaeróbica láctica."
+        }
+      ]
+    },
+    {
+      "weekNumber": 8,
+      "startDate": "2027-02-22",
+      "endDate": "2027-02-28",
+      "macrocycleId": "macro_1_invierno",
+      "kind": "deload_3_1",
+      "volumeCutPct": 40,
+      "rationale": "Descarga 3:1 entre sub-bloques de fuerza máxima (absorción tendinosa).",
+      "citations": [
+        {
+          "sourceId": "book_01_climbing_bible_technical",
+          "chapter": "Ch. 6: Annual Planning, 2:1/3:1 Deload & 80/20 Maintenance",
+          "pages": "594-613, 642",
+          "rationale": "Planificación anual con ritmo de descarga 3:1/2:1, regla 80/20 de mantenimiento y control de huecos >21 días para evitar desentrenamiento de dedos."
+        },
+        {
+          "sourceId": "book_05_training_for_climbing",
+          "chapter": "Ch. 8 & 10: 4-3-2-1 / DUP Macrocycles & Lactic PE Cap",
+          "pages": "229, 386-387, 454-460",
+          "rationale": "Estructura de macrociclos encadenados (12-13 semanas) con tope estricto de <=3 semanas consecutivas de resistencia anaeróbica láctica."
+        }
+      ]
+    },
+    {
+      "weekNumber": 12,
+      "startDate": "2027-03-22",
+      "endDate": "2027-03-28",
+      "macrocycleId": "macro_1_invierno",
+      "kind": "deload_3_1",
+      "volumeCutPct": 45,
+      "rationale": "Descarga previa a semana de re-test de cierre de M1.",
+      "citations": [
+        {
+          "sourceId": "book_01_climbing_bible_technical",
+          "chapter": "Ch. 6: Annual Planning, 2:1/3:1 Deload & 80/20 Maintenance",
+          "pages": "594-613, 642",
+          "rationale": "Planificación anual con ritmo de descarga 3:1/2:1, regla 80/20 de mantenimiento y control de huecos >21 días para evitar desentrenamiento de dedos."
+        },
+        {
+          "sourceId": "book_05_training_for_climbing",
+          "chapter": "Ch. 8 & 10: 4-3-2-1 / DUP Macrocycles & Lactic PE Cap",
+          "pages": "229, 386-387, 454-460",
+          "rationale": "Estructura de macrociclos encadenados (12-13 semanas) con tope estricto de <=3 semanas consecutivas de resistencia anaeróbica láctica."
+        }
+      ]
+    },
+    {
+      "weekNumber": 13,
+      "startDate": "2027-03-29",
+      "endDate": "2027-04-04",
+      "macrocycleId": "macro_1_invierno",
+      "kind": "transition_retest",
+      "volumeCutPct": 50,
+      "rationale": "Cierre M1: batería de 5 ejes en estado fresco para calibrar M2 (lopez_rivera_2022).",
+      "citations": [
+        {
+          "sourceId": "book_07_new_alpinism",
+          "chapter": "Ch. 3 & 8: Annual Periodization (Transition -> Base -> Specific -> Taper)",
+          "pages": "76-82, 294-324",
+          "rationale": "Macro-fases anuales secuenciadas (Transición -> Base -> Específico -> Pico/Taper) y semanas de recuperación periódicas."
+        },
+        {
+          "sourceId": "lopez_rivera_2022",
+          "chapter": "Test-Retest Reliability & Finger Strength Evaluation",
+          "pages": "1-7",
+          "rationale": "Re-evaluación estandarizada al cerrar cada macrociclo para cuantificar ganancia real y recalibrar cargas y limitantes del siguiente bloque."
+        }
+      ]
+    },
+    {
+      "weekNumber": 17,
+      "startDate": "2027-04-26",
+      "endDate": "2027-05-02",
+      "macrocycleId": "macro_2_primavera",
+      "kind": "deload_3_1",
+      "volumeCutPct": 40,
+      "rationale": "Descarga 3:1 tras bloque de potencia antes de fase láctica.",
+      "citations": [
+        {
+          "sourceId": "book_01_climbing_bible_technical",
+          "chapter": "Ch. 6: Annual Planning, 2:1/3:1 Deload & 80/20 Maintenance",
+          "pages": "594-613, 642",
+          "rationale": "Planificación anual con ritmo de descarga 3:1/2:1, regla 80/20 de mantenimiento y control de huecos >21 días para evitar desentrenamiento de dedos."
+        },
+        {
+          "sourceId": "book_05_training_for_climbing",
+          "chapter": "Ch. 8 & 10: 4-3-2-1 / DUP Macrocycles & Lactic PE Cap",
+          "pages": "229, 386-387, 454-460",
+          "rationale": "Estructura de macrociclos encadenados (12-13 semanas) con tope estricto de <=3 semanas consecutivas de resistencia anaeróbica láctica."
+        }
+      ]
+    },
+    {
+      "weekNumber": 21,
+      "startDate": "2027-05-24",
+      "endDate": "2027-05-30",
+      "macrocycleId": "macro_2_primavera",
+      "kind": "deload_3_1",
+      "volumeCutPct": 45,
+      "rationale": "Descarga obligatoria tras 3 semanas de PE (book_05 pp. 229, 386-387).",
+      "citations": [
+        {
+          "sourceId": "book_01_climbing_bible_technical",
+          "chapter": "Ch. 6: Annual Planning, 2:1/3:1 Deload & 80/20 Maintenance",
+          "pages": "594-613, 642",
+          "rationale": "Planificación anual con ritmo de descarga 3:1/2:1, regla 80/20 de mantenimiento y control de huecos >21 días para evitar desentrenamiento de dedos."
+        },
+        {
+          "sourceId": "book_05_training_for_climbing",
+          "chapter": "Ch. 8 & 10: 4-3-2-1 / DUP Macrocycles & Lactic PE Cap",
+          "pages": "229, 386-387, 454-460",
+          "rationale": "Estructura de macrociclos encadenados (12-13 semanas) con tope estricto de <=3 semanas consecutivas de resistencia anaeróbica láctica."
+        }
+      ]
+    },
+    {
+      "weekNumber": 24,
+      "startDate": "2027-06-14",
+      "endDate": "2027-06-20",
+      "macrocycleId": "macro_2_primavera",
+      "kind": "taper_peak",
+      "volumeCutPct": 50,
+      "rationale": "Tapering pre-pico A (recorte volumen 41-60%, intensidad mantenida; book_04 pp. 237-239).",
+      "citations": [
+        {
+          "sourceId": "book_04_science_of_climbing",
+          "chapter": "Ch. 10: Periodization, ATR Multi-Peak & Tapering",
+          "pages": "236-252",
+          "rationale": "Periodización anual en bloques ATR multipico con descarga/tapering del 41-60% del volumen manteniendo intensidad y transición post-pico."
+        }
+      ]
+    },
+    {
+      "weekNumber": 26,
+      "startDate": "2027-06-28",
+      "endDate": "2027-07-04",
+      "macrocycleId": "macro_2_primavera",
+      "kind": "transition_retest",
+      "volumeCutPct": 55,
+      "rationale": "Cierre M2: re-test 5 ejes tras Pico A antes de transición de verano.",
+      "citations": [
+        {
+          "sourceId": "book_07_new_alpinism",
+          "chapter": "Ch. 3 & 8: Annual Periodization (Transition -> Base -> Specific -> Taper)",
+          "pages": "76-82, 294-324",
+          "rationale": "Macro-fases anuales secuenciadas (Transición -> Base -> Específico -> Pico/Taper) y semanas de recuperación periódicas."
+        },
+        {
+          "sourceId": "lopez_rivera_2022",
+          "chapter": "Test-Retest Reliability & Finger Strength Evaluation",
+          "pages": "1-7",
+          "rationale": "Re-evaluación estandarizada al cerrar cada macrociclo para cuantificar ganancia real y recalibrar cargas y limitantes del siguiente bloque."
+        }
+      ]
+    },
+    {
+      "weekNumber": 27,
+      "startDate": "2027-07-05",
+      "endDate": "2027-07-11",
+      "macrocycleId": "macro_3_verano",
+      "kind": "transition_retest",
+      "volumeCutPct": 60,
+      "rationale": "Semana de transición regenerativa post-pico A (book_07 pp. 76-82).",
+      "citations": [
+        {
+          "sourceId": "book_07_new_alpinism",
+          "chapter": "Ch. 3 & 8: Annual Periodization (Transition -> Base -> Specific -> Taper)",
+          "pages": "76-82, 294-324",
+          "rationale": "Macro-fases anuales secuenciadas (Transición -> Base -> Específico -> Pico/Taper) y semanas de recuperación periódicas."
+        },
+        {
+          "sourceId": "lopez_rivera_2022",
+          "chapter": "Test-Retest Reliability & Finger Strength Evaluation",
+          "pages": "1-7",
+          "rationale": "Re-evaluación estandarizada al cerrar cada macrociclo para cuantificar ganancia real y recalibrar cargas y limitantes del siguiente bloque."
+        }
+      ]
+    },
+    {
+      "weekNumber": 31,
+      "startDate": "2027-08-02",
+      "endDate": "2027-08-08",
+      "macrocycleId": "macro_3_verano",
+      "kind": "deload_3_1",
+      "volumeCutPct": 40,
+      "rationale": "Descarga 3:1 en bloque de reconstrucción estival.",
+      "citations": [
+        {
+          "sourceId": "book_01_climbing_bible_technical",
+          "chapter": "Ch. 6: Annual Planning, 2:1/3:1 Deload & 80/20 Maintenance",
+          "pages": "594-613, 642",
+          "rationale": "Planificación anual con ritmo de descarga 3:1/2:1, regla 80/20 de mantenimiento y control de huecos >21 días para evitar desentrenamiento de dedos."
+        },
+        {
+          "sourceId": "book_05_training_for_climbing",
+          "chapter": "Ch. 8 & 10: 4-3-2-1 / DUP Macrocycles & Lactic PE Cap",
+          "pages": "229, 386-387, 454-460",
+          "rationale": "Estructura de macrociclos encadenados (12-13 semanas) con tope estricto de <=3 semanas consecutivas de resistencia anaeróbica láctica."
+        }
+      ]
+    },
+    {
+      "weekNumber": 35,
+      "startDate": "2027-08-30",
+      "endDate": "2027-09-05",
+      "macrocycleId": "macro_3_verano",
+      "kind": "deload_3_1",
+      "volumeCutPct": 40,
+      "rationale": "Descarga 3:1 de asimilación de fuerza II.",
+      "citations": [
+        {
+          "sourceId": "book_01_climbing_bible_technical",
+          "chapter": "Ch. 6: Annual Planning, 2:1/3:1 Deload & 80/20 Maintenance",
+          "pages": "594-613, 642",
+          "rationale": "Planificación anual con ritmo de descarga 3:1/2:1, regla 80/20 de mantenimiento y control de huecos >21 días para evitar desentrenamiento de dedos."
+        },
+        {
+          "sourceId": "book_05_training_for_climbing",
+          "chapter": "Ch. 8 & 10: 4-3-2-1 / DUP Macrocycles & Lactic PE Cap",
+          "pages": "229, 386-387, 454-460",
+          "rationale": "Estructura de macrociclos encadenados (12-13 semanas) con tope estricto de <=3 semanas consecutivas de resistencia anaeróbica láctica."
+        }
+      ]
+    },
+    {
+      "weekNumber": 39,
+      "startDate": "2027-09-27",
+      "endDate": "2027-10-03",
+      "macrocycleId": "macro_3_verano",
+      "kind": "transition_retest",
+      "volumeCutPct": 50,
+      "rationale": "Cierre M3: re-test 5 ejes para calibrar el pico de otoño (M4).",
+      "citations": [
+        {
+          "sourceId": "book_07_new_alpinism",
+          "chapter": "Ch. 3 & 8: Annual Periodization (Transition -> Base -> Specific -> Taper)",
+          "pages": "76-82, 294-324",
+          "rationale": "Macro-fases anuales secuenciadas (Transición -> Base -> Específico -> Pico/Taper) y semanas de recuperación periódicas."
+        },
+        {
+          "sourceId": "lopez_rivera_2022",
+          "chapter": "Test-Retest Reliability & Finger Strength Evaluation",
+          "pages": "1-7",
+          "rationale": "Re-evaluación estandarizada al cerrar cada macrociclo para cuantificar ganancia real y recalibrar cargas y limitantes del siguiente bloque."
+        }
+      ]
+    },
+    {
+      "weekNumber": 43,
+      "startDate": "2027-10-25",
+      "endDate": "2027-10-31",
+      "macrocycleId": "macro_4_otono",
+      "kind": "deload_3_1",
+      "volumeCutPct": 45,
+      "rationale": "Descarga obligatoria tras 3 semanas específicas antes de consolidar resistencia.",
+      "citations": [
+        {
+          "sourceId": "book_01_climbing_bible_technical",
+          "chapter": "Ch. 6: Annual Planning, 2:1/3:1 Deload & 80/20 Maintenance",
+          "pages": "594-613, 642",
+          "rationale": "Planificación anual con ritmo de descarga 3:1/2:1, regla 80/20 de mantenimiento y control de huecos >21 días para evitar desentrenamiento de dedos."
+        },
+        {
+          "sourceId": "book_05_training_for_climbing",
+          "chapter": "Ch. 8 & 10: 4-3-2-1 / DUP Macrocycles & Lactic PE Cap",
+          "pages": "229, 386-387, 454-460",
+          "rationale": "Estructura de macrociclos encadenados (12-13 semanas) con tope estricto de <=3 semanas consecutivas de resistencia anaeróbica láctica."
+        }
+      ]
+    },
+    {
+      "weekNumber": 48,
+      "startDate": "2027-11-29",
+      "endDate": "2027-12-05",
+      "macrocycleId": "macro_4_otono",
+      "kind": "taper_peak",
+      "volumeCutPct": 50,
+      "rationale": "Tapering progresivo pre-Pico B de otoño (book_04 pp. 237-239).",
+      "citations": [
+        {
+          "sourceId": "book_04_science_of_climbing",
+          "chapter": "Ch. 10: Periodization, ATR Multi-Peak & Tapering",
+          "pages": "236-252",
+          "rationale": "Periodización anual en bloques ATR multipico con descarga/tapering del 41-60% del volumen manteniendo intensidad y transición post-pico."
+        }
+      ]
+    },
+    {
+      "weekNumber": 52,
+      "startDate": "2027-12-27",
+      "endDate": "2028-01-02",
+      "macrocycleId": "macro_4_otono",
+      "kind": "transition_retest",
+      "volumeCutPct": 60,
+      "rationale": "Cierre de temporada: transición regenerativa y re-test anual de 5 ejes.",
+      "citations": [
+        {
+          "sourceId": "book_07_new_alpinism",
+          "chapter": "Ch. 3 & 8: Annual Periodization (Transition -> Base -> Specific -> Taper)",
+          "pages": "76-82, 294-324",
+          "rationale": "Macro-fases anuales secuenciadas (Transición -> Base -> Específico -> Pico/Taper) y semanas de recuperación periódicas."
+        },
+        {
+          "sourceId": "lopez_rivera_2022",
+          "chapter": "Test-Retest Reliability & Finger Strength Evaluation",
+          "pages": "1-7",
+          "rationale": "Re-evaluación estandarizada al cerrar cada macrociclo para cuantificar ganancia real y recalibrar cargas y limitantes del siguiente bloque."
+        }
+      ]
+    }
+  ],
+  "macrocycles": [
+    {
+      "id": "macro_1_invierno",
+      "order": 1,
+      "name": "Macrociclo 1 · Base Aeróbica y Fuerza Máxima (Invierno)",
+      "status": "active",
+      "startDate": "2027-01-04",
+      "endDate": "2027-04-04",
+      "startWeek": 1,
+      "endWeek": 13,
+      "totalWeeks": 13,
+      "linkedPlanId": null,
+      "periodizationModelId": "atr_blocks",
+      "focus": "Construir capilarización (ARC), técnica fresca y fuerza máxima de dedos/tracción (MAW -> MED).",
+      "targetLimiters": [
+        "finger_strength",
+        "aerobic_capacity"
+      ],
+      "goalIds": [
+        "goal_b_indoor_base"
+      ],
+      "limits": {
+        "totalWeeks": 13,
+        "maxConsecutivePeakPeWeeks": 3,
+        "minHighTendonRestHours": 48,
+        "maxFingerAddedPctBw": 60,
+        "maxFingerAddedKg": 50,
+        "maxPullAddedPctBw": 75,
+        "maxPullAddedKg": 60
+      },
+      "retestBattery": [
+        {
+          "axis": "fingers",
+          "testType": "max_hang_20mm_7s_pct_bw",
+          "label": "Suspensión máxima 20 mm (7 s, %PC)",
+          "unit": "%PC",
+          "protocolNote": "Calentamiento >=100 mov., half crimp u open hand (sin full crimp), >=3 min descanso entre intentos (book_04 pp. 124-126; lopez_rivera_2022).",
+          "citations": [
+            {
+              "sourceId": "book_04_science_of_climbing",
+              "chapter": "Ch. 8: Finger Strength Assessment",
+              "pages": "124-126",
+              "rationale": "Medición de fuerza máxima relativa de flexores de dedos (%PC)."
+            },
+            {
+              "sourceId": "lopez_rivera_2022",
+              "chapter": "Test-Retest Reliability & Finger Strength Evaluation",
+              "pages": "1-7",
+              "rationale": "Re-evaluación estandarizada al cerrar cada macrociclo para cuantificar ganancia real y recalibrar cargas y limitantes del siguiente bloque."
+            }
+          ]
+        },
+        {
+          "axis": "pull_strength",
+          "testType": "weighted_pullup_pct_bw",
+          "label": "Dominada lastrada 1RM / Brzycki (%PC)",
+          "unit": "%PC",
+          "protocolNote": "Estimación segura 5RM o Brzycki 7-10 reps: 1RM = (PC + lastre) / (1.0278 - 0.0278*reps) (book_04 pp. 133-135; book_07 p. 271).",
+          "citations": [
+            {
+              "sourceId": "book_04_science_of_climbing",
+              "chapter": "Ch. 8: Upper-Body Pulling Strength",
+              "pages": "133-135",
+              "rationale": "Evaluación segura de fuerza máxima de tracción sin requerir 1RM al fallo."
+            }
+          ]
+        },
+        {
+          "axis": "endurance_pyramid",
+          "testType": "hang_20mm_continuous_seconds",
+          "label": "Resistencia continua en 20 mm (s)",
+          "unit": "s",
+          "protocolNote": "2 intentos al fallo técnico en regleta 20 mm con >=15 min de descanso entre intentos (book_05 pp. 351-352; giles_2021).",
+          "citations": [
+            {
+              "sourceId": "book_05_training_for_climbing",
+              "chapter": "Ch. 7: Finger Endurance Assessment",
+              "pages": "351-352",
+              "rationale": "Referencia de capacidad láctica/local de antebrazo (~45 s intermedio, 60-90 s avanzado, >90 s élite)."
+            },
+            {
+              "sourceId": "giles_2021",
+              "chapter": "Finger Flexor Critical Force Assessment",
+              "pages": "1-8",
+              "rationale": "Evaluación reproducible de capacidad aeróbica/fuerza-resistencia local de antebrazo entre ciclos."
+            }
+          ]
+        },
+        {
+          "axis": "mobility_posture",
+          "testType": "hip_mobility_score_1_5",
+          "label": "Movilidad de cadera / rana & sentadilla profunda (1-5)",
+          "unit": "score_1_5",
+          "protocolNote": "Evaluación bilateral de apertura de cadera, rotación externa y control postural en pared (book_04 pp. 214-224).",
+          "citations": [
+            {
+              "sourceId": "book_04_science_of_climbing",
+              "chapter": "Ch. 9: Mobility & Posture",
+              "pages": "214-224",
+              "rationale": "Detectar restricciones de cadera que aumentan carga innecesaria en dedos y codos."
+            }
+          ]
+        },
+        {
+          "axis": "mental_tactics",
+          "testType": "horst_self_assessment_mental",
+          "label": "Autoevaluación mental y táctica (0-50)",
+          "unit": "pts_0_50",
+          "protocolNote": "Cuestionario 10 ítems de gestión del miedo, respiración, compromiso y lectura a vista (book_05 pp. 35-45; book_06 pp. 269-276).",
+          "citations": [
+            {
+              "sourceId": "book_06_rock_warriors_way",
+              "chapter": "Attention, Falling & Commitment",
+              "pages": "269-276",
+              "rationale": "Auditoría periódica del pilar mental para cerrar brecha entre grado a vista y ensayado."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "macro_2_primavera",
+      "order": 2,
+      "name": "Macrociclo 2 · Conversión Específica y Pico A (Primavera)",
+      "status": "planned",
+      "startDate": "2027-04-05",
+      "endDate": "2027-07-04",
+      "startWeek": 14,
+      "endWeek": 26,
+      "totalWeeks": 13,
+      "linkedPlanId": null,
+      "periodizationModelId": "atr_blocks",
+      "focus": "Transferir fuerza a potencia/fuerza-resistencia específica (<=3 sem PE) y afinamiento (taper 41-60% vol) para objetivo A de primavera.",
+      "targetLimiters": [
+        "power_endurance",
+        "mental_tactics"
+      ],
+      "goalIds": [
+        "goal_a_primavera"
+      ],
+      "limits": {
+        "totalWeeks": 13,
+        "maxConsecutivePeakPeWeeks": 3,
+        "minHighTendonRestHours": 48,
+        "maxFingerAddedPctBw": 60,
+        "maxFingerAddedKg": 50,
+        "maxPullAddedPctBw": 75,
+        "maxPullAddedKg": 60
+      },
+      "retestBattery": [
+        {
+          "axis": "fingers",
+          "testType": "max_hang_20mm_7s_pct_bw",
+          "label": "Suspensión máxima 20 mm (7 s, %PC)",
+          "unit": "%PC",
+          "protocolNote": "Calentamiento >=100 mov., half crimp u open hand (sin full crimp), >=3 min descanso entre intentos (book_04 pp. 124-126; lopez_rivera_2022).",
+          "citations": [
+            {
+              "sourceId": "book_04_science_of_climbing",
+              "chapter": "Ch. 8: Finger Strength Assessment",
+              "pages": "124-126",
+              "rationale": "Medición de fuerza máxima relativa de flexores de dedos (%PC)."
+            },
+            {
+              "sourceId": "lopez_rivera_2022",
+              "chapter": "Test-Retest Reliability & Finger Strength Evaluation",
+              "pages": "1-7",
+              "rationale": "Re-evaluación estandarizada al cerrar cada macrociclo para cuantificar ganancia real y recalibrar cargas y limitantes del siguiente bloque."
+            }
+          ]
+        },
+        {
+          "axis": "pull_strength",
+          "testType": "weighted_pullup_pct_bw",
+          "label": "Dominada lastrada 1RM / Brzycki (%PC)",
+          "unit": "%PC",
+          "protocolNote": "Estimación segura 5RM o Brzycki 7-10 reps: 1RM = (PC + lastre) / (1.0278 - 0.0278*reps) (book_04 pp. 133-135; book_07 p. 271).",
+          "citations": [
+            {
+              "sourceId": "book_04_science_of_climbing",
+              "chapter": "Ch. 8: Upper-Body Pulling Strength",
+              "pages": "133-135",
+              "rationale": "Evaluación segura de fuerza máxima de tracción sin requerir 1RM al fallo."
+            }
+          ]
+        },
+        {
+          "axis": "endurance_pyramid",
+          "testType": "hang_20mm_continuous_seconds",
+          "label": "Resistencia continua en 20 mm (s)",
+          "unit": "s",
+          "protocolNote": "2 intentos al fallo técnico en regleta 20 mm con >=15 min de descanso entre intentos (book_05 pp. 351-352; giles_2021).",
+          "citations": [
+            {
+              "sourceId": "book_05_training_for_climbing",
+              "chapter": "Ch. 7: Finger Endurance Assessment",
+              "pages": "351-352",
+              "rationale": "Referencia de capacidad láctica/local de antebrazo (~45 s intermedio, 60-90 s avanzado, >90 s élite)."
+            },
+            {
+              "sourceId": "giles_2021",
+              "chapter": "Finger Flexor Critical Force Assessment",
+              "pages": "1-8",
+              "rationale": "Evaluación reproducible de capacidad aeróbica/fuerza-resistencia local de antebrazo entre ciclos."
+            }
+          ]
+        },
+        {
+          "axis": "mobility_posture",
+          "testType": "hip_mobility_score_1_5",
+          "label": "Movilidad de cadera / rana & sentadilla profunda (1-5)",
+          "unit": "score_1_5",
+          "protocolNote": "Evaluación bilateral de apertura de cadera, rotación externa y control postural en pared (book_04 pp. 214-224).",
+          "citations": [
+            {
+              "sourceId": "book_04_science_of_climbing",
+              "chapter": "Ch. 9: Mobility & Posture",
+              "pages": "214-224",
+              "rationale": "Detectar restricciones de cadera que aumentan carga innecesaria en dedos y codos."
+            }
+          ]
+        },
+        {
+          "axis": "mental_tactics",
+          "testType": "horst_self_assessment_mental",
+          "label": "Autoevaluación mental y táctica (0-50)",
+          "unit": "pts_0_50",
+          "protocolNote": "Cuestionario 10 ítems de gestión del miedo, respiración, compromiso y lectura a vista (book_05 pp. 35-45; book_06 pp. 269-276).",
+          "citations": [
+            {
+              "sourceId": "book_06_rock_warriors_way",
+              "chapter": "Attention, Falling & Commitment",
+              "pages": "269-276",
+              "rationale": "Auditoría periódica del pilar mental para cerrar brecha entre grado a vista y ensayado."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "macro_3_verano",
+      "order": 3,
+      "name": "Macrociclo 3 · Transición Activa y Reconstrucción de Fuerza II (Verano)",
+      "status": "planned",
+      "startDate": "2027-07-05",
+      "endDate": "2027-10-03",
+      "startWeek": 27,
+      "endWeek": 39,
+      "totalWeeks": 13,
+      "linkedPlanId": null,
+      "periodizationModelId": "dup_non_linear",
+      "focus": "Descarga/transición articular inicial, corrección de limitantes detectados en el re-test de M2 y segundo bloque de fuerza/técnica.",
+      "targetLimiters": [
+        "pull_strength",
+        "mobility_posture"
+      ],
+      "goalIds": [
+        "goal_c_verano_viaje"
+      ],
+      "limits": {
+        "totalWeeks": 13,
+        "maxConsecutivePeakPeWeeks": 3,
+        "minHighTendonRestHours": 48,
+        "maxFingerAddedPctBw": 60,
+        "maxFingerAddedKg": 50,
+        "maxPullAddedPctBw": 75,
+        "maxPullAddedKg": 60
+      },
+      "retestBattery": [
+        {
+          "axis": "fingers",
+          "testType": "max_hang_20mm_7s_pct_bw",
+          "label": "Suspensión máxima 20 mm (7 s, %PC)",
+          "unit": "%PC",
+          "protocolNote": "Calentamiento >=100 mov., half crimp u open hand (sin full crimp), >=3 min descanso entre intentos (book_04 pp. 124-126; lopez_rivera_2022).",
+          "citations": [
+            {
+              "sourceId": "book_04_science_of_climbing",
+              "chapter": "Ch. 8: Finger Strength Assessment",
+              "pages": "124-126",
+              "rationale": "Medición de fuerza máxima relativa de flexores de dedos (%PC)."
+            },
+            {
+              "sourceId": "lopez_rivera_2022",
+              "chapter": "Test-Retest Reliability & Finger Strength Evaluation",
+              "pages": "1-7",
+              "rationale": "Re-evaluación estandarizada al cerrar cada macrociclo para cuantificar ganancia real y recalibrar cargas y limitantes del siguiente bloque."
+            }
+          ]
+        },
+        {
+          "axis": "pull_strength",
+          "testType": "weighted_pullup_pct_bw",
+          "label": "Dominada lastrada 1RM / Brzycki (%PC)",
+          "unit": "%PC",
+          "protocolNote": "Estimación segura 5RM o Brzycki 7-10 reps: 1RM = (PC + lastre) / (1.0278 - 0.0278*reps) (book_04 pp. 133-135; book_07 p. 271).",
+          "citations": [
+            {
+              "sourceId": "book_04_science_of_climbing",
+              "chapter": "Ch. 8: Upper-Body Pulling Strength",
+              "pages": "133-135",
+              "rationale": "Evaluación segura de fuerza máxima de tracción sin requerir 1RM al fallo."
+            }
+          ]
+        },
+        {
+          "axis": "endurance_pyramid",
+          "testType": "hang_20mm_continuous_seconds",
+          "label": "Resistencia continua en 20 mm (s)",
+          "unit": "s",
+          "protocolNote": "2 intentos al fallo técnico en regleta 20 mm con >=15 min de descanso entre intentos (book_05 pp. 351-352; giles_2021).",
+          "citations": [
+            {
+              "sourceId": "book_05_training_for_climbing",
+              "chapter": "Ch. 7: Finger Endurance Assessment",
+              "pages": "351-352",
+              "rationale": "Referencia de capacidad láctica/local de antebrazo (~45 s intermedio, 60-90 s avanzado, >90 s élite)."
+            },
+            {
+              "sourceId": "giles_2021",
+              "chapter": "Finger Flexor Critical Force Assessment",
+              "pages": "1-8",
+              "rationale": "Evaluación reproducible de capacidad aeróbica/fuerza-resistencia local de antebrazo entre ciclos."
+            }
+          ]
+        },
+        {
+          "axis": "mobility_posture",
+          "testType": "hip_mobility_score_1_5",
+          "label": "Movilidad de cadera / rana & sentadilla profunda (1-5)",
+          "unit": "score_1_5",
+          "protocolNote": "Evaluación bilateral de apertura de cadera, rotación externa y control postural en pared (book_04 pp. 214-224).",
+          "citations": [
+            {
+              "sourceId": "book_04_science_of_climbing",
+              "chapter": "Ch. 9: Mobility & Posture",
+              "pages": "214-224",
+              "rationale": "Detectar restricciones de cadera que aumentan carga innecesaria en dedos y codos."
+            }
+          ]
+        },
+        {
+          "axis": "mental_tactics",
+          "testType": "horst_self_assessment_mental",
+          "label": "Autoevaluación mental y táctica (0-50)",
+          "unit": "pts_0_50",
+          "protocolNote": "Cuestionario 10 ítems de gestión del miedo, respiración, compromiso y lectura a vista (book_05 pp. 35-45; book_06 pp. 269-276).",
+          "citations": [
+            {
+              "sourceId": "book_06_rock_warriors_way",
+              "chapter": "Attention, Falling & Commitment",
+              "pages": "269-276",
+              "rationale": "Auditoría periódica del pilar mental para cerrar brecha entre grado a vista y ensayado."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "macro_4_otono",
+      "order": 4,
+      "name": "Macrociclo 4 · Pico B y Cierre de Temporada (Otoño)",
+      "status": "planned",
+      "startDate": "2027-10-04",
+      "endDate": "2028-01-02",
+      "startWeek": 40,
+      "endWeek": 52,
+      "totalWeeks": 13,
+      "linkedPlanId": null,
+      "periodizationModelId": "atr_blocks",
+      "focus": "Conversión específica a roca, taper progresivo para objetivo A de otoño y semana final de transición + re-test anual.",
+      "targetLimiters": [
+        "power_endurance",
+        "finger_strength"
+      ],
+      "goalIds": [
+        "goal_a_otono"
+      ],
+      "limits": {
+        "totalWeeks": 13,
+        "maxConsecutivePeakPeWeeks": 3,
+        "minHighTendonRestHours": 48,
+        "maxFingerAddedPctBw": 60,
+        "maxFingerAddedKg": 50,
+        "maxPullAddedPctBw": 75,
+        "maxPullAddedKg": 60
+      },
+      "retestBattery": [
+        {
+          "axis": "fingers",
+          "testType": "max_hang_20mm_7s_pct_bw",
+          "label": "Suspensión máxima 20 mm (7 s, %PC)",
+          "unit": "%PC",
+          "protocolNote": "Calentamiento >=100 mov., half crimp u open hand (sin full crimp), >=3 min descanso entre intentos (book_04 pp. 124-126; lopez_rivera_2022).",
+          "citations": [
+            {
+              "sourceId": "book_04_science_of_climbing",
+              "chapter": "Ch. 8: Finger Strength Assessment",
+              "pages": "124-126",
+              "rationale": "Medición de fuerza máxima relativa de flexores de dedos (%PC)."
+            },
+            {
+              "sourceId": "lopez_rivera_2022",
+              "chapter": "Test-Retest Reliability & Finger Strength Evaluation",
+              "pages": "1-7",
+              "rationale": "Re-evaluación estandarizada al cerrar cada macrociclo para cuantificar ganancia real y recalibrar cargas y limitantes del siguiente bloque."
+            }
+          ]
+        },
+        {
+          "axis": "pull_strength",
+          "testType": "weighted_pullup_pct_bw",
+          "label": "Dominada lastrada 1RM / Brzycki (%PC)",
+          "unit": "%PC",
+          "protocolNote": "Estimación segura 5RM o Brzycki 7-10 reps: 1RM = (PC + lastre) / (1.0278 - 0.0278*reps) (book_04 pp. 133-135; book_07 p. 271).",
+          "citations": [
+            {
+              "sourceId": "book_04_science_of_climbing",
+              "chapter": "Ch. 8: Upper-Body Pulling Strength",
+              "pages": "133-135",
+              "rationale": "Evaluación segura de fuerza máxima de tracción sin requerir 1RM al fallo."
+            }
+          ]
+        },
+        {
+          "axis": "endurance_pyramid",
+          "testType": "hang_20mm_continuous_seconds",
+          "label": "Resistencia continua en 20 mm (s)",
+          "unit": "s",
+          "protocolNote": "2 intentos al fallo técnico en regleta 20 mm con >=15 min de descanso entre intentos (book_05 pp. 351-352; giles_2021).",
+          "citations": [
+            {
+              "sourceId": "book_05_training_for_climbing",
+              "chapter": "Ch. 7: Finger Endurance Assessment",
+              "pages": "351-352",
+              "rationale": "Referencia de capacidad láctica/local de antebrazo (~45 s intermedio, 60-90 s avanzado, >90 s élite)."
+            },
+            {
+              "sourceId": "giles_2021",
+              "chapter": "Finger Flexor Critical Force Assessment",
+              "pages": "1-8",
+              "rationale": "Evaluación reproducible de capacidad aeróbica/fuerza-resistencia local de antebrazo entre ciclos."
+            }
+          ]
+        },
+        {
+          "axis": "mobility_posture",
+          "testType": "hip_mobility_score_1_5",
+          "label": "Movilidad de cadera / rana & sentadilla profunda (1-5)",
+          "unit": "score_1_5",
+          "protocolNote": "Evaluación bilateral de apertura de cadera, rotación externa y control postural en pared (book_04 pp. 214-224).",
+          "citations": [
+            {
+              "sourceId": "book_04_science_of_climbing",
+              "chapter": "Ch. 9: Mobility & Posture",
+              "pages": "214-224",
+              "rationale": "Detectar restricciones de cadera que aumentan carga innecesaria en dedos y codos."
+            }
+          ]
+        },
+        {
+          "axis": "mental_tactics",
+          "testType": "horst_self_assessment_mental",
+          "label": "Autoevaluación mental y táctica (0-50)",
+          "unit": "pts_0_50",
+          "protocolNote": "Cuestionario 10 ítems de gestión del miedo, respiración, compromiso y lectura a vista (book_05 pp. 35-45; book_06 pp. 269-276).",
+          "citations": [
+            {
+              "sourceId": "book_06_rock_warriors_way",
+              "chapter": "Attention, Falling & Commitment",
+              "pages": "269-276",
+              "rationale": "Auditoría periódica del pilar mental para cerrar brecha entre grado a vista y ensayado."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "citations": [
+    {
+      "sourceId": "book_04_science_of_climbing",
+      "chapter": "Ch. 10: Periodization, ATR Multi-Peak & Tapering",
+      "pages": "236-252",
+      "rationale": "Periodización anual en bloques ATR multipico con descarga/tapering del 41-60% del volumen manteniendo intensidad y transición post-pico."
+    },
+    {
+      "sourceId": "book_01_climbing_bible_technical",
+      "chapter": "Ch. 6: Annual Planning, 2:1/3:1 Deload & 80/20 Maintenance",
+      "pages": "594-613, 642",
+      "rationale": "Planificación anual con ritmo de descarga 3:1/2:1, regla 80/20 de mantenimiento y control de huecos >21 días para evitar desentrenamiento de dedos."
+    },
+    {
+      "sourceId": "book_07_new_alpinism",
+      "chapter": "Ch. 3 & 8: Annual Periodization (Transition -> Base -> Specific -> Taper)",
+      "pages": "76-82, 294-324",
+      "rationale": "Macro-fases anuales secuenciadas (Transición -> Base -> Específico -> Pico/Taper) y semanas de recuperación periódicas."
+    },
+    {
+      "sourceId": "book_05_training_for_climbing",
+      "chapter": "Ch. 8 & 10: 4-3-2-1 / DUP Macrocycles & Lactic PE Cap",
+      "pages": "229, 386-387, 454-460",
+      "rationale": "Estructura de macrociclos encadenados (12-13 semanas) con tope estricto de <=3 semanas consecutivas de resistencia anaeróbica láctica."
+    },
+    {
+      "sourceId": "lopez_rivera_2022",
+      "chapter": "Test-Retest Reliability & Finger Strength Evaluation",
+      "pages": "1-7",
+      "rationale": "Re-evaluación estandarizada al cerrar cada macrociclo para cuantificar ganancia real y recalibrar cargas y limitantes del siguiente bloque."
+    },
+    {
+      "sourceId": "giles_2021",
+      "chapter": "Finger Flexor Critical Force Assessment",
+      "pages": "1-8",
+      "rationale": "Evaluación reproducible de capacidad aeróbica/fuerza-resistencia local de antebrazo entre ciclos."
+    }
+  ]
+}

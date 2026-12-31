@@ -1,14 +1,15 @@
 import { useCallback, useEffect, useState } from 'react';
-import { Calendar, ClipboardList, BarChart3, User, BookOpen } from 'lucide-react';
+import { Calendar, CalendarRange, ClipboardList, BarChart3, User, BookOpen } from 'lucide-react';
 import type { PlannedSession } from '../server/types.js';
 import { api, type AppStateResponse, type LibraryResponse } from './api.js';
+import { AnnualPlanView } from './components/AnnualPlanView.js';
 import { LibraryView } from './components/LibraryView.js';
 import { LogView } from './components/LogView.js';
 import { PlanView } from './components/PlanView.js';
 import { ProfileView } from './components/ProfileView.js';
 import { ProgressAreasView } from './components/ProgressAreasView.js';
 
-type Tab = 'plan' | 'log' | 'progress' | 'profile' | 'library';
+type Tab = 'plan' | 'annual' | 'log' | 'progress' | 'profile' | 'library';
 
 export function App() {
   const [tab, setTab] = useState<Tab>('plan');
@@ -34,6 +35,7 @@ export function App() {
 
   const navItems: Array<{ id: Tab; label: string; icon: typeof Calendar }> = [
     { id: 'plan', label: 'Mi Plan', icon: Calendar },
+    { id: 'annual', label: 'Plan Anual (12m)', icon: CalendarRange },
     { id: 'log', label: 'Diario de Registro', icon: ClipboardList },
     { id: 'progress', label: 'Progreso y 6 Áreas', icon: BarChart3 },
     { id: 'profile', label: 'Mi Perfil', icon: User },
@@ -107,6 +109,13 @@ export function App() {
                   await refresh();
                 }}
                 onPlanUpdated={refresh}
+              />
+            )}
+            {tab === 'annual' && state.annualPlan && (
+              <AnnualPlanView
+                annualPlan={state.annualPlan}
+                benchmarks={state.benchmarks}
+                onUpdated={refresh}
               />
             )}
             {tab === 'log' && (

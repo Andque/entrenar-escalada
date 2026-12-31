@@ -661,3 +661,15 @@ Grounded in *The Self-Coached Climber* (`book_08_self_coached_climber` pp. 295�
    - **Narrow gap (`≤1` subgrade) with minimal redpoint attempts:** under-projecting → add structured redpoint projecting and limit bouldering blocks.
 3. **Terrain Style Asymmetry (`slab`, `vertical`, `overhang`, `dynamic`):**
    - Flag any style with `<10%` share (or `0` sends when `total ≥ 5`) as an avoidance blind spot, and any style `>60%` as over-specialization; route directly to targeted `query_coach_kb.py` technique/strength queries.
+
+---
+
+## 10. Annual Layer (`training/annual_plan.json` — `AnnualPlanV2`)
+
+Provides a 12-month (52-week) multi-peak season calendar chaining macrocycles (`M1..M4`) without altering each macrocycle's temporal or physiological limits (`startDate`, `endDate`, `totalWeeks`, `maxConsecutivePeakPeWeeks <= 3`, `minHighTendonRestHours >= 48`, finger load `<= +60% BW / 50 kg`, pull load `<= +75% BW / 60 kg`). Grounded in Consuegra (`book_04` pp. 236–252), Mobråten & Christophersen (`book_01` pp. 594–613, 642), House & Johnston (`book_07` pp. 76–82, 294–324), Hörst (`book_05` pp. 229, 386–387, 454–460), López-Rivera (`lopez_rivera_2022`), and Giles (`giles_2021`).
+
+- `goals[]`: Priority `A`/`B`/`C` goals with `targetDate`, `discipline`, `targetGrade`, `location`.
+- `phases[]`: Contiguous macro-phases (`transition`, `base_accumulation`, `strength_power`, `specific_pe`, `peak_taper`) across 52 weeks.
+- `deloadWeeks[]`: Explicit 3:1 deloads, pre-peak tapers (`41–60%` volume cut), and closing transition/re-test weeks.
+- `macrocycles[]`: Chained macrocycles with immutable `limits`, 5-axis `retestBattery[]`, and `closingEvaluation` populated on close-out (`POST /api/annual-plan/macrocycles/:id/close`), which saves new measurements to `training/benchmarks.json` and recalibrates the next macrocycle's `targetLimiters` and `focus` while strictly preserving all macrocycle limits.
+

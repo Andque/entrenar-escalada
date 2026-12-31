@@ -1,9 +1,13 @@
 import type {
+  AnnualMacrocycle,
+  AnnualPlan,
   BenchmarkEntry,
+  BenchmarkTestType,
   ClimberProfile,
   ClimbingSendEntry,
   CoachSyncBundleV2,
   InjuryRuleV2,
+  MacrocycleClosingEvaluation,
   MacrocyclePlan,
   OutdoorTripRequest,
   PlannedSession,
@@ -30,6 +34,7 @@ export interface AppStateResponse {
   pyramidDiagnostics: PyramidDiagnostics;
   progressionByProtocol: Record<string, ProtocolProgressionSuggestion>;
   pendingProposal?: WeeklyAdjustmentProposal | null;
+  annualPlan?: AnnualPlan;
   analytics: TrainingAnalytics;
 }
 
@@ -213,6 +218,39 @@ export const api = {
         method: 'POST',
       }
     ),
+  getAnnualPlan: () => request<{ annualPlan: AnnualPlan }>('/api/annual-plan'),
+  saveAnnualPlan: (annualPlan: AnnualPlan) =>
+    request<{ annualPlan: AnnualPlan }>('/api/annual-plan', {
+      method: 'PUT',
+      body: JSON.stringify(annualPlan),
+    }),
+  closeAnnualMacrocycle: (
+    macrocycleId: string,
+    payload: {
+      retestResults: Array<{
+        testType: BenchmarkTestType;
+        value: number;
+        unit?: string;
+        notes?: string;
+      }>;
+      generateNextPlanDraft?: boolean;
+      applyNextPlan?: boolean;
+    }
+  ) =>
+    request<{
+      annualPlan: AnnualPlan;
+      closingEvaluation: MacrocycleClosingEvaluation;
+      nextMacrocycle: AnnualMacrocycle | null;
+      savedBenchmarks: BenchmarkEntry[];
+      nextPlanPreview: {
+        plan: MacrocyclePlan;
+        validation: PlanValidationReport;
+        applied: boolean;
+      } | null;
+    }>(`/api/annual-plan/macrocycles/${encodeURIComponent(macrocycleId)}/close`, {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    }),
   getLibrary: () => request<LibraryResponse>('/api/library'),
   exportText: async (format: 'md' | 'brief' | 'json') => {
     const res = await fetch(`/api/plan/export?format=${format}`);

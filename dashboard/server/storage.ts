@@ -2,9 +2,11 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { z } from 'zod';
+import { createDefaultAnnualPlan } from './annualPlan.js';
 import { exportPlanToMarkdown } from './exporter.js';
 import { generateDraftPlan } from './planDraft.js';
 import {
+  AnnualPlanSchema,
   BENCHMARK_DEFAULT_AXIS,
   BenchmarkEntrySchema,
   ClimberProfileSchema,
@@ -15,6 +17,7 @@ import {
   SessionLogSchema,
   WeeklyAdjustmentProposalSchema,
   WeeklyCheckInSchema,
+  type AnnualPlan,
   type BenchmarkEntry,
   type ClimberProfile,
   type ClimbingSendEntry,
@@ -604,4 +607,27 @@ export function clearPendingProposal(): void {
     fs.unlinkSync(filePath);
   }
 }
+
+export function readAnnualPlan(): AnnualPlan {
+  const dir = getTrainingDir();
+  const filePath = path.join(dir, 'annual_plan.json');
+  if (!fs.existsSync(filePath)) {
+    const initial = createDefaultAnnualPlan();
+    writeJsonAtomic(filePath, initial);
+    return initial;
+  }
+  return AnnualPlanSchema.parse(readJson<unknown>(filePath));
+}
+
+export function writeAnnualPlan(annualPlan: AnnualPlan): AnnualPlan {
+  const dir = getTrainingDir();
+  const parsed = AnnualPlanSchema.parse({
+    ...annualPlan,
+    schemaVersion: 2,
+    updatedAt: new Date().toISOString(),
+  });
+  writeJsonAtomic(path.join(dir, 'annual_plan.json'), parsed);
+  return parsed;
+}
+
 
