@@ -97,6 +97,7 @@ export function App() {
                 sources={library.fuentes}
                 protocols={library.protocolos}
                 progressionByProtocol={state.progressionByProtocol}
+                pendingProposal={state.pendingProposal ?? null}
                 onSelectSessionToLog={(session, weekNumber) => {
                   setPrefill({ session, weekNumber });
                   setTab('log');

@@ -807,3 +807,77 @@ export interface TrainingAnalytics {
   latestCheckIn?: WeeklyCheckIn | null;
   externalLoadSummary?: ExternalLoadSummary;
 }
+
+// --- Phase 3: Weekly Adjustment Proposal & Validator Gate ---
+
+export const ValidatorFindingSchema = z.object({
+  severity: z.enum(['ERROR', 'WARNING']),
+  code: z.string(),
+  location: z.string(),
+  message: z.string(),
+  citation: z.string().default(''),
+});
+export type ValidatorFinding = z.infer<typeof ValidatorFindingSchema>;
+
+export const PlanValidationReportSchema = z.object({
+  passed: z.boolean(),
+  exitCode: z.number().int(),
+  errors: z.array(ValidatorFindingSchema).default([]),
+  warnings: z.array(ValidatorFindingSchema).default([]),
+  checkedAt: z.string(),
+});
+export type PlanValidationReport = z.infer<typeof PlanValidationReportSchema>;
+
+export const WeeklyProposalChangeSchema = z.object({
+  id: z.string().min(1),
+  weekNumber: z.number().int().min(1),
+  sessionId: z.string().min(1),
+  sessionTitle: z.string().min(1),
+  protocolId: z.string().optional(),
+  field: z.string().min(1),
+  before: z.string(),
+  after: z.string(),
+  reason: z.string().min(1),
+  citations: z.array(z.string()).default([]),
+});
+export type WeeklyProposalChange = z.infer<typeof WeeklyProposalChangeSchema>;
+
+export const WeeklyProposalTriggerSchema = z.object({
+  code: z.string().min(1),
+  severity: z.enum(['danger', 'warning', 'info']),
+  title: z.string().min(1),
+  evidence: z.string().min(1),
+  citations: z.array(z.string()).default([]),
+});
+export type WeeklyProposalTrigger = z.infer<typeof WeeklyProposalTriggerSchema>;
+
+export const WeeklyAdjustmentProposalSchema = z.object({
+  schemaVersion: z.literal(2).default(2),
+  id: z.string().min(1),
+  planId: z.string().min(1),
+  generatedAt: z.string().min(1),
+  sourceWeekNumber: z.number().int().min(1),
+  targetWeekNumber: z.number().int().min(1),
+  status: z.enum(['pending', 'approved', 'rejected']),
+  approvedAt: z.string().optional(),
+  rejectedAt: z.string().optional(),
+  summary: z.string().min(1),
+  metricsSnapshot: z.object({
+    logsAnalyzed7d: z.number().int().min(0),
+    maxFingerPain7d: z.number().min(0).max(10),
+    maxElbowPain7d: z.number().min(0).max(10),
+    maxShoulderPain7d: z.number().min(0).max(10),
+    maxOtherPain7d: z.number().min(0).max(10),
+    avgSleepHours7d: z.number().nullable(),
+    minSleepHours7d: z.number().nullable(),
+    pain24hFailed: z.boolean(),
+    recentGradesAF: z.array(z.string()),
+    acwr: z.number().nullable(),
+  }),
+  triggers: z.array(WeeklyProposalTriggerSchema).default([]),
+  changes: z.array(WeeklyProposalChangeSchema).default([]),
+  candidatePlan: MacrocyclePlanSchema,
+  validation: PlanValidationReportSchema.optional(),
+});
+export type WeeklyAdjustmentProposal = z.infer<typeof WeeklyAdjustmentProposalSchema>;
+

@@ -13,6 +13,7 @@ import {
   CoachSyncSourceSchema,
   MacrocyclePlanSchema,
   SessionLogSchema,
+  WeeklyAdjustmentProposalSchema,
   WeeklyCheckInSchema,
   type BenchmarkEntry,
   type ClimberProfile,
@@ -23,6 +24,7 @@ import {
   type MacrocyclePlan,
   type ProtocolV2,
   type SessionLog,
+  type WeeklyAdjustmentProposal,
   type WeeklyCheckIn,
 } from './types.js';
 
@@ -571,3 +573,35 @@ export function mergeSyncBundle(rawBundle: unknown): SyncMergeResult {
     bundle,
   };
 }
+
+export function readPendingProposal(): WeeklyAdjustmentProposal | null {
+  const dir = getTrainingDir();
+  const filePath = path.join(dir, 'pending_proposal.json');
+  if (!fs.existsSync(filePath)) return null;
+  try {
+    const raw = readJson<unknown>(filePath);
+    if (!raw || typeof raw !== 'object') return null;
+    const parsed = WeeklyAdjustmentProposalSchema.safeParse(raw);
+    return parsed.success ? parsed.data : null;
+  } catch {
+    return null;
+  }
+}
+
+export function writePendingProposal(
+  proposal: WeeklyAdjustmentProposal
+): WeeklyAdjustmentProposal {
+  const dir = getTrainingDir();
+  const parsed = WeeklyAdjustmentProposalSchema.parse({ ...proposal, schemaVersion: 2 });
+  writeJsonAtomic(path.join(dir, 'pending_proposal.json'), parsed);
+  return parsed;
+}
+
+export function clearPendingProposal(): void {
+  const dir = getTrainingDir();
+  const filePath = path.join(dir, 'pending_proposal.json');
+  if (fs.existsSync(filePath)) {
+    fs.unlinkSync(filePath);
+  }
+}
+
