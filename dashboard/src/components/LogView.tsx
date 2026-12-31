@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type ChangeEvent, type FormEvent } from 'react';
-import { Trash2, Download, Upload, Smartphone, ClipboardCheck, Video, Watch } from 'lucide-react';
+import { Trash2, Download, Upload, Smartphone, ClipboardCheck, Video, Watch, RefreshCw, Shield, Cloud } from 'lucide-react';
 import type {
   CheckInVideoClip,
   MacrocyclePlan,
@@ -9,7 +9,8 @@ import type {
   SessionType,
   WeeklyCheckIn,
 } from '../../server/types.js';
-import { api, type SyncMergeResponse } from '../api.js';
+import type { WatchImportSummary } from '../../server/watchImport.js';
+import { api, type RemoteSyncInfoResponse, type SyncMergeResponse } from '../api.js';
 
 interface Props {
   plan: MacrocyclePlan;
@@ -72,10 +73,116 @@ export function LogView({ plan, logs, checkins, prefillSession, onUpdated }: Pro
     setRpe(prefillSession.session.targetRpe);
   }, [prefillSession]);
 
-  // Sync móvil state
+  // Sync móvil & nube (GitHub Privado) state
   const fileInputRef = useRef<HTMLInputElement | null>(null);
+  const watchFileInputRef = useRef<HTMLInputElement | null>(null);
   const [syncBusy, setSyncBusy] = useState(false);
   const [syncFeedback, setSyncFeedback] = useState<{ ok: boolean; text: string } | null>(null);
+  const [remoteInfo, setRemoteInfo] = useState<RemoteSyncInfoResponse | null>(null);
+  const [ghRepo, setGhRepo] = useState('');
+  const [ghToken, setGhToken] = useState('');
+  const [ghBusy, setGhBusy] = useState(false);
+
+  // Importación de reloj (COROS vía Intervals.icu + archivo offline .FIT/.CSV/.JSON)
+  const [intervalsAthleteId, setIntervalsAthleteId] = useState('');
+  const [intervalsApiKey, setIntervalsApiKey] = useState('');
+  const [intervalsDays, setIntervalsDays] = useState(14);
+  const [watchBusy, setWatchBusy] = useState(false);
+  const [watchSummary, setWatchSummary] = useState<WatchImportSummary | null>(null);
+  const [watchError, setWatchError] = useState<string | null>(null);
+
+  useEffect(() => {
+    api
+      .getRemoteSyncInfo()
+      .then((info) => {
+        setRemoteInfo(info);
+        if (info.githubCloudRepo && !ghRepo) setGhRepo(info.githubCloudRepo);
+      })
+      .catch(() => setRemoteInfo(null));
+  }, []);
+
+  const handleSyncGitHubCloud = async (e: FormEvent) => {
+    e.preventDefault();
+    setGhBusy(true);
+    setSyncFeedback(null);
+    try {
+      const res = await api.syncCloudGitHub({
+        repoFullName: ghRepo.trim() || undefined,
+        token: ghToken.trim() || undefined,
+      });
+      setGhToken('');
+      const parts = [`Nube GitHub (${res.repoFullName}, privado) sincronizada`];
+      if (res.counts) {
+        parts.push(
+          `logs +${res.counts.logs.added}`,
+          `encadenes +${res.counts.sends.added}`,
+          `check-ins +${res.counts.checkins.added}`
+        );
+      }
+      if (res.proposal && res.proposal.changes.length > 0) {
+        parts.push(`Propuesta semanal generada (${res.proposal.changes.length} cambios pendientes en Mi Plan)`);
+      }
+      setSyncFeedback({ ok: true, text: `${parts.join(' · ')}.` });
+      await onUpdated();
+    } catch (err) {
+      setSyncFeedback({ ok: false, text: err instanceof Error ? err.message : String(err) });
+    } finally {
+      setGhBusy(false);
+    }
+  };
+
+  const handleImportIntervals = async (e: FormEvent) => {
+    e.preventDefault();
+    setWatchBusy(true);
+    setWatchError(null);
+    try {
+      const res = await api.importWatchIntervals({
+        athleteId: intervalsAthleteId.trim() || undefined,
+        apiKey: intervalsApiKey.trim() || undefined,
+        days: intervalsDays,
+      });
+      setWatchSummary(res.summary);
+      setIntervalsApiKey('');
+      await onUpdated();
+    } catch (err) {
+      setWatchError(err instanceof Error ? err.message : String(err));
+    } finally {
+      setWatchBusy(false);
+    }
+  };
+
+  const handleImportWatchFile = async (e: ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    setWatchBusy(true);
+    setWatchError(null);
+    try {
+      const isFit = file.name.toLowerCase().endsWith('.fit');
+      if (isFit) {
+        const bytes = new Uint8Array(await file.arrayBuffer());
+        let binary = '';
+        for (let i = 0; i < bytes.length; i++) binary += String.fromCharCode(bytes[i]);
+        const res = await api.importWatchFile({
+          filename: file.name,
+          contentBase64: btoa(binary),
+        });
+        setWatchSummary(res.summary);
+      } else {
+        const text = await file.text();
+        const res = await api.importWatchFile({
+          filename: file.name,
+          contentText: text,
+        });
+        setWatchSummary(res.summary);
+      }
+      await onUpdated();
+    } catch (err) {
+      setWatchError(err instanceof Error ? err.message : String(err));
+    } finally {
+      setWatchBusy(false);
+      if (watchFileInputRef.current) watchFileInputRef.current.value = '';
+    }
+  };
 
   // Check-In Semanal (2 min) state
   const latestLoggedWeek = logs.reduce((m, l) => Math.max(m, l.weekNumber), 1);
@@ -340,6 +447,209 @@ export function LogView({ plan, logs, checkins, prefillSession, onUpdated }: Pro
             }`}
           >
             {syncFeedback.text}
+          </div>
+        )}
+
+        {/* Nube 1 botón: GitHub Privado (funciona aunque el PC esté apagado) */}
+        <form
+          onSubmit={handleSyncGitHubCloud}
+          className="mt-3 pt-3 border-t border-slate-100 grid grid-cols-1 sm:grid-cols-12 gap-2 items-end text-xs"
+        >
+          <label className="sm:col-span-4 block space-y-1">
+            <span className="font-medium text-slate-700 inline-flex items-center gap-1">
+              <Cloud className="h-3.5 w-3.5 text-emerald-700" />
+              Repo PRIVADO GitHub (Nube 1 botón)
+            </span>
+            <input
+              type="text"
+              placeholder="Ej. Andque/entrenar-escalada-datos"
+              value={ghRepo}
+              onChange={(e) => setGhRepo(e.target.value)}
+              className="w-full rounded border border-slate-300 bg-slate-50 px-2 py-1.5 font-mono text-xs"
+            />
+          </label>
+          <label className="sm:col-span-5 block space-y-1">
+            <span className="font-medium text-slate-700">
+              Token GitHub PAT {remoteInfo?.githubCloudEnvConfigured ? '(activo en .env)' : '(Contents R/W, no se guarda en git)'}
+            </span>
+            <input
+              type="password"
+              placeholder={
+                remoteInfo?.githubCloudEnvConfigured
+                  ? 'Usando GITHUB_SYNC_TOKEN de .env'
+                  : 'Fine-grained PAT solo para ese repo privado'
+              }
+              value={ghToken}
+              onChange={(e) => setGhToken(e.target.value)}
+              className="w-full rounded border border-slate-300 bg-slate-50 px-2 py-1.5 font-mono text-xs"
+            />
+          </label>
+          <div className="sm:col-span-3">
+            <button
+              type="submit"
+              disabled={ghBusy}
+              className="w-full inline-flex items-center justify-center gap-1.5 rounded-md bg-emerald-700 px-3 py-1.5 text-xs font-semibold text-white hover:bg-emerald-800 disabled:opacity-50"
+            >
+              <Cloud className="h-3.5 w-3.5" />
+              {ghBusy ? 'Sincronizando nube...' : 'Sincronizar Nube (GitHub)'}
+            </button>
+          </div>
+        </form>
+
+        {remoteInfo && (
+          <div className="mt-3 pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-600">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="inline-flex items-center gap-1 font-medium text-slate-700">
+                <Shield className="h-3.5 w-3.5" />
+                Modo offline-first + LAN/Tailscale:
+              </span>
+              {remoteInfo.endpoints
+                .filter((ep) => ep.kind !== 'loopback')
+                .slice(0, 3)
+                .map((ep) => (
+                  <code
+                    key={ep.url}
+                    className={`rounded border px-1.5 py-0.5 font-mono text-[10px] ${
+                      ep.kind === 'tailscale'
+                        ? 'border-emerald-300 bg-emerald-50 text-emerald-900'
+                        : 'border-slate-200 bg-slate-50 text-slate-700'
+                    }`}
+                  >
+                    {ep.kind === 'tailscale' ? 'Tailscale: ' : 'LAN: '}
+                    {ep.url}
+                  </code>
+                ))}
+            </div>
+            <span
+              className={`rounded border px-2 py-0.5 font-mono text-[10px] ${
+                remoteInfo.authTokenEnabled
+                  ? 'border-emerald-300 bg-emerald-50 text-emerald-900'
+                  : 'border-amber-200 bg-amber-50 text-amber-900'
+              }`}
+            >
+              {remoteInfo.authTokenEnabled
+                ? 'X-Coach-Token activo'
+                : 'Sin COACH_SYNC_TOKEN (solo red de confianza)'}
+            </span>
+          </div>
+        )}
+      </div>
+
+      {/* Importar Reloj: COROS vía Intervals.icu + Archivo Offline (.FIT / .CSV / .JSON) */}
+      <div className="rounded-lg border border-slate-200 bg-white p-4 space-y-3">
+        <div className="flex flex-wrap items-start justify-between gap-3">
+          <div className="flex items-start gap-2.5">
+            <Watch className="h-5 w-5 text-indigo-700 mt-0.5 shrink-0" />
+            <div>
+              <h2 className="text-sm font-semibold text-slate-900">
+                Importar Reloj · COROS vía Intervals.icu o Archivo Offline (.FIT / .CSV / .JSON)
+              </h2>
+              <p className="text-xs text-slate-500">
+                Trae duración real (sRPE, Foster 2001), sueño nocturno (Walsh 2021) y pulso basal / HRV (House &amp; Johnston pp. 94–95). Nunca modifica <code className="font-mono">plan.json</code> sin tu aprobación y <code className="font-mono">validar_plan.py</code>.
+              </p>
+            </div>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2">
+            <input
+              ref={watchFileInputRef}
+              type="file"
+              accept=".fit,.csv,.json,application/json,text/csv"
+              onChange={handleImportWatchFile}
+              className="hidden"
+            />
+            <button
+              type="button"
+              disabled={watchBusy}
+              onClick={() => watchFileInputRef.current?.click()}
+              className="inline-flex items-center gap-1.5 rounded-md border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50 disabled:opacity-50"
+            >
+              <Upload className="h-3.5 w-3.5" />
+              Importar archivo offline (.fit / .csv / .json)
+            </button>
+          </div>
+        </div>
+
+        <form
+          onSubmit={handleImportIntervals}
+          className="grid grid-cols-1 sm:grid-cols-12 gap-2 items-end rounded-md border border-slate-200 bg-slate-50 p-3 text-xs"
+        >
+          <label className="sm:col-span-3 block space-y-1">
+            <span className="font-medium text-slate-700">
+              Intervals Athlete ID {remoteInfo?.intervalsEnvConfigured ? '(opcional, .env activo)' : ''}
+            </span>
+            <input
+              type="text"
+              placeholder="Ej. i12345 o 0"
+              value={intervalsAthleteId}
+              onChange={(e) => setIntervalsAthleteId(e.target.value)}
+              className="w-full rounded border border-slate-300 bg-white px-2 py-1.5 font-mono text-xs"
+            />
+          </label>
+          <label className="sm:col-span-4 block space-y-1">
+            <span className="font-medium text-slate-700">
+              Intervals API Key {remoteInfo?.intervalsEnvConfigured ? '(en .env)' : '(no se guarda en disco)'}
+            </span>
+            <input
+              type="password"
+              placeholder={remoteInfo?.intervalsEnvConfigured ? 'Usando INTERVALS_API_KEY de .env' : 'API Key personal de Intervals.icu'}
+              value={intervalsApiKey}
+              onChange={(e) => setIntervalsApiKey(e.target.value)}
+              className="w-full rounded border border-slate-300 bg-white px-2 py-1.5 font-mono text-xs"
+            />
+          </label>
+          <label className="sm:col-span-2 block space-y-1">
+            <span className="font-medium text-slate-700">Últimos días</span>
+            <input
+              type="number"
+              min={1}
+              max={60}
+              value={intervalsDays}
+              onChange={(e) => setIntervalsDays(Math.max(1, Math.min(60, Number(e.target.value) || 14)))}
+              className="w-full rounded border border-slate-300 bg-white px-2 py-1.5 font-mono text-xs"
+            />
+          </label>
+          <div className="sm:col-span-3">
+            <button
+              type="submit"
+              disabled={watchBusy}
+              className="w-full inline-flex items-center justify-center gap-1.5 rounded-md bg-indigo-700 px-3 py-1.5 text-xs font-semibold text-white hover:bg-indigo-800 disabled:opacity-50"
+            >
+              <RefreshCw className={`h-3.5 w-3.5 ${watchBusy ? 'animate-spin' : ''}`} />
+              {watchBusy ? 'Importando...' : 'Sincronizar COROS (Intervals)'}
+            </button>
+          </div>
+        </form>
+
+        {watchError && (
+          <div className="rounded border border-red-200 bg-red-50 px-3 py-2 text-xs text-red-900">
+            {watchError}
+          </div>
+        )}
+
+        {watchSummary && (
+          <div className="rounded border border-indigo-200 bg-indigo-50/60 p-3 space-y-2 text-xs">
+            <div className="flex flex-wrap gap-3 font-mono text-[11px] text-indigo-950">
+              <span>Fuente: {watchSummary.source}</span>
+              <span>Días sueño/pulso: {watchSummary.importedWellnessDays}</span>
+              <span>Actividades: {watchSummary.importedActivities}</span>
+              <span>Logs actualizados: {watchSummary.updatedLogsCount}</span>
+              <span>Sueño 7d: {watchSummary.avgSleepHours7d !== null ? `${watchSummary.avgSleepHours7d} h` : 'n/d'}</span>
+              <span>RHR 7d: {watchSummary.avgRestingHrBpm7d !== null ? `${watchSummary.avgRestingHrBpm7d} bpm` : 'n/d'}</span>
+              <span>HRV 7d: {watchSummary.avgOvernightHrvMs7d !== null ? `${watchSummary.avgOvernightHrvMs7d} ms` : 'n/d'}</span>
+            </div>
+            {watchSummary.alerts.map((al, i) => (
+              <div
+                key={i}
+                className={`rounded border px-2.5 py-1.5 text-[11px] ${
+                  al.severity === 'warning'
+                    ? 'border-amber-300 bg-amber-50 text-amber-950'
+                    : 'border-slate-200 bg-white text-slate-700'
+                }`}
+              >
+                {al.message}
+              </div>
+            ))}
           </div>
         )}
       </div>

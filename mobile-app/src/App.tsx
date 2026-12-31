@@ -86,6 +86,9 @@ const STORAGE_KEYS = {
   masterPlan: 'atlas_master_plan_v1',
   masterPlanSelectedWeek: 'atlas_master_plan_selected_week_v1',
   lanSyncUrl: 'atlas_sync_lan_url_v1',
+  lanSyncToken: 'atlas_sync_lan_token_v1',
+  githubSyncRepo: 'atlas_github_sync_repo_v1',
+  githubSyncToken: 'atlas_github_sync_token_v1',
 };
 
 function readStorage<T>(key: string, fallback: T): T {
@@ -189,6 +192,15 @@ export function App() {
   });
   const [lanSyncUrl, setLanSyncUrl] = useState<string>(() =>
     readStorage(STORAGE_KEYS.lanSyncUrl, 'http://192.168.1.50:3001')
+  );
+  const [lanSyncToken, setLanSyncToken] = useState<string>(() =>
+    readStorage(STORAGE_KEYS.lanSyncToken, '')
+  );
+  const [githubSyncRepo, setGithubSyncRepo] = useState<string>(() =>
+    readStorage(STORAGE_KEYS.githubSyncRepo, '')
+  );
+  const [githubSyncToken, setGithubSyncToken] = useState<string>(() =>
+    readStorage(STORAGE_KEYS.githubSyncToken, '')
   );
   const [sendToast, setSendToast] = useState<string | null>(null);
 
@@ -322,10 +334,13 @@ export function App() {
   useEffect(() => {
     try {
       localStorage.setItem(STORAGE_KEYS.lanSyncUrl, JSON.stringify(lanSyncUrl));
+      localStorage.setItem(STORAGE_KEYS.lanSyncToken, JSON.stringify(lanSyncToken));
+      localStorage.setItem(STORAGE_KEYS.githubSyncRepo, JSON.stringify(githubSyncRepo));
+      localStorage.setItem(STORAGE_KEYS.githubSyncToken, JSON.stringify(githubSyncToken));
     } catch {
       // ignore
     }
-  }, [lanSyncUrl]);
+  }, [lanSyncUrl, lanSyncToken, githubSyncRepo, githubSyncToken]);
 
   useEffect(() => {
     try {
@@ -580,6 +595,22 @@ export function App() {
     setWeeklyCheckIns(merged.weeklyCheckIns);
     if (merged.masterPlan) setMasterPlan(merged.masterPlan);
     return merged.stats;
+  };
+
+  const handleBuildMergedBundleAfterPull = (remoteBundle: unknown | null) => {
+    if (!remoteBundle) return handleBuildOutgoingBundle();
+    const merged = mergeIncomingSyncBundle(
+      { workoutLogs, climbingSends, weeklyCheckIns, masterPlan },
+      remoteBundle
+    );
+    return buildMobileSyncBundle({
+      user,
+      workoutLogs: merged.workoutLogs,
+      climbingSends: merged.climbingSends,
+      weeklyCheckIns: merged.weeklyCheckIns,
+      benchmarkHistory,
+      masterPlan: merged.masterPlan,
+    });
   };
 
   const handleLaunchMasterSession = (session: MasterPlanSession, weekNumber?: number) => {
@@ -1236,7 +1267,14 @@ export function App() {
         weeklyCheckIns={weeklyCheckIns}
         lanUrl={lanSyncUrl}
         onChangeLanUrl={setLanSyncUrl}
+        lanToken={lanSyncToken}
+        onChangeLanToken={setLanSyncToken}
+        githubRepo={githubSyncRepo}
+        onChangeGithubRepo={setGithubSyncRepo}
+        githubToken={githubSyncToken}
+        onChangeGithubToken={setGithubSyncToken}
         onBuildOutgoingBundle={handleBuildOutgoingBundle}
+        onBuildMergedBundleAfterPull={handleBuildMergedBundleAfterPull}
         onApplyIncomingBundle={handleApplyIncomingBundle}
         onImportBundledMasterPlan={setMasterPlan}
         onLaunchMasterSession={handleLaunchMasterSession}

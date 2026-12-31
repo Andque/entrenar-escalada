@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   CheckCircle2,
   ClipboardCheck,
+  Cloud,
   Download,
   FileJson,
   Layers,
@@ -26,6 +27,7 @@ import {
   computeLiveProgressionAdvice,
   getProgressionBadgeClasses,
 } from '../lib/progressionEngine.ts';
+import { syncWithGitHubCloudMobile } from '../lib/githubCloudSync.ts';
 import {
   approveProposalViaLan,
   detectCurrentMasterPlanWeek,
@@ -46,7 +48,14 @@ interface Props {
   weeklyCheckIns: WeeklyCheckIn[];
   lanUrl: string;
   onChangeLanUrl: (url: string) => void;
+  lanToken?: string;
+  onChangeLanToken?: (token: string) => void;
+  githubRepo?: string;
+  onChangeGithubRepo?: (repo: string) => void;
+  githubToken?: string;
+  onChangeGithubToken?: (token: string) => void;
   onBuildOutgoingBundle: () => CoachSyncBundleV2;
+  onBuildMergedBundleAfterPull?: (remoteBundle: unknown | null) => CoachSyncBundleV2;
   onApplyIncomingBundle: (incoming: unknown) => {
     addedLogs: number;
     addedSends: number;
@@ -72,7 +81,14 @@ export function CoachSyncModal({
   weeklyCheckIns,
   lanUrl,
   onChangeLanUrl,
+  lanToken = '',
+  onChangeLanToken,
+  githubRepo = '',
+  onChangeGithubRepo,
+  githubToken = '',
+  onChangeGithubToken,
   onBuildOutgoingBundle,
+  onBuildMergedBundleAfterPull,
   onApplyIncomingBundle,
   onImportBundledMasterPlan,
   onLaunchMasterSession,
@@ -85,6 +101,7 @@ export function CoachSyncModal({
   );
   const [expandedSessionId, setExpandedSessionId] = useState<string | null>(null);
   const [syncBusy, setSyncBusy] = useState(false);
+  const [cloudBusy, setCloudBusy] = useState(false);
   const [proposalBusy, setProposalBusy] = useState(false);
   const [pendingProposal, setPendingProposal] = useState<WeeklyAdjustmentProposalSummary | null>(
     null
@@ -140,6 +157,38 @@ export function CoachSyncModal({
     return `Sincronización completada (${parts.join(' · ')}).`;
   };
 
+  const handleGitHubCloudSync = async () => {
+    setCloudBusy(true);
+    setStatusMsg(null);
+    try {
+      const result = await syncWithGitHubCloudMobile({
+        config: {
+          repoFullName: githubRepo,
+          token: githubToken,
+        },
+        buildOutgoingBundle: onBuildOutgoingBundle,
+        applyIncomingBundle: onApplyIncomingBundle,
+        buildMergedBundleAfterPull:
+          onBuildMergedBundleAfterPull ?? (() => onBuildOutgoingBundle()),
+      });
+      const shortSha = result.commitSha ? result.commitSha.slice(0, 7) : 'ok';
+      setStatusMsg({
+        kind: 'ok',
+        text: `Nube GitHub sincronizada (${shortSha}) · ${formatMergeSummary(result.mergeStats)}`,
+      });
+    } catch (err) {
+      setStatusMsg({
+        kind: 'err',
+        text:
+          err instanceof Error
+            ? err.message
+            : 'Error sincronizando con tu repositorio privado en GitHub.',
+      });
+    } finally {
+      setCloudBusy(false);
+    }
+  };
+
   const handleLanSync = async () => {
     setSyncBusy(true);
     setStatusMsg(null);
@@ -150,7 +199,12 @@ export function CoachSyncModal({
         sends: outgoing.sends.length,
         checkins: outgoing.checkins.length,
       };
-      const { bundle: incoming, proposal } = await syncWithDashboardLanDetailed(lanUrl, outgoing);
+      const { bundle: incoming, proposal } = await syncWithDashboardLanDetailed(
+        lanUrl,
+        outgoing,
+        fetch,
+        lanToken
+      );
       const stats = onApplyIncomingBundle(incoming);
       setPendingProposal(proposal);
       setStatusMsg({
@@ -164,7 +218,7 @@ export function CoachSyncModal({
     } catch (err) {
       setStatusMsg({
         kind: 'err',
-        text: err instanceof Error ? err.message : 'Error al sincronizar por LAN.',
+        text: err instanceof Error ? err.message : 'Error al sincronizar por LAN/Tailscale.',
       });
     } finally {
       setSyncBusy(false);
@@ -176,7 +230,7 @@ export function CoachSyncModal({
     setProposalBusy(true);
     setStatusMsg(null);
     try {
-      const res = await approveProposalViaLan(lanUrl, pendingProposal.id);
+      const res = await approveProposalViaLan(lanUrl, pendingProposal.id, fetch, lanToken);
       if (res.plan) {
         onImportBundledMasterPlan(res.plan);
       }
@@ -199,7 +253,7 @@ export function CoachSyncModal({
     if (!pendingProposal) return;
     setProposalBusy(true);
     try {
-      await rejectProposalViaLan(lanUrl, pendingProposal.id);
+      await rejectProposalViaLan(lanUrl, pendingProposal.id, fetch, lanToken);
       setPendingProposal(null);
       setStatusMsg({
         kind: 'ok',
@@ -309,8 +363,8 @@ export function CoachSyncModal({
                   : 'text-slate-600'
               }`}
             >
-              <RefreshCw className="h-3.5 w-3.5" />
-              Sync LAN / JSON
+              <Cloud className="h-3.5 w-3.5" />
+              Nube / Sync
             </button>
           </div>
         </div>
@@ -622,32 +676,157 @@ export function CoachSyncModal({
                 </div>
               </div>
 
-              {/* Vía A: Wi-Fi LAN */}
+              {/* Vía 1 (Nube 1 Botón): Repositorio PRIVADO en GitHub sin PC encendido */}
+              <div className="rounded-2xl border-2 border-emerald-300 bg-emerald-50/60 p-4 space-y-3">
+                <div className="flex items-start gap-2">
+                  <Cloud className="h-4 w-4 text-emerald-700 shrink-0 mt-0.5" />
+                  <div>
+                    <h3 className="text-xs font-bold text-slate-900">
+                      Vía 1 · Enviar y Traer de la Nube (GitHub Privado · sin PC encendido)
+                    </h3>
+                    <p className="text-[11px] text-slate-600 mt-0.5">
+                      Sincronización bidireccional en 1 botón usando tu propio repositorio <strong>privado</strong> de datos ($0/mes, historial git). Bloquea automáticamente cualquier repo público por privacidad.
+                    </p>
+                  </div>
+                </div>
+
+                <button
+                  type="button"
+                  disabled={cloudBusy}
+                  onClick={handleGitHubCloudSync}
+                  className="w-full rounded-xl bg-emerald-700 text-white py-3 px-3 text-xs font-bold inline-flex items-center justify-center gap-2 hover:bg-emerald-800 disabled:opacity-60 shadow-xs"
+                >
+                  <Cloud className={`h-4 w-4 ${cloudBusy ? 'animate-pulse' : ''}`} />
+                  {cloudBusy
+                    ? 'Sincronizando con la nube GitHub...'
+                    : 'Enviar y Traer de la Nube (GitHub)'}
+                </button>
+
+                <details
+                  open={!githubRepo.trim() || !githubToken.trim()}
+                  className="rounded-xl border border-emerald-200 bg-white/90 px-3 py-2"
+                >
+                  <summary className="cursor-pointer text-[11px] font-bold text-slate-800 select-none">
+                    Configurar repo privado y token (solo 1 vez · guardado en este dispositivo)
+                  </summary>
+                  <div className="mt-2.5 space-y-2">
+                    {onChangeGithubRepo && (
+                      <label className="block space-y-1">
+                        <span className="text-[11px] font-semibold text-slate-700">
+                          Repositorio PRIVADO de datos (usuario/repo)
+                        </span>
+                        <input
+                          type="text"
+                          value={githubRepo}
+                          onChange={(e) => onChangeGithubRepo(e.target.value)}
+                          placeholder="Andque/entrenar-escalada-datos"
+                          className="w-full rounded-lg border border-slate-300 bg-slate-50 px-2.5 py-1.5 text-xs font-mono text-slate-900"
+                        />
+                      </label>
+                    )}
+                    {onChangeGithubToken && (
+                      <label className="block space-y-1">
+                        <span className="text-[11px] font-semibold text-slate-700">
+                          Fine-grained PAT (permiso Contents: Read &amp; Write solo en ese repo)
+                        </span>
+                        <input
+                          type="password"
+                          value={githubToken}
+                          onChange={(e) => onChangeGithubToken(e.target.value)}
+                          placeholder="github_pat_..."
+                          className="w-full rounded-lg border border-slate-300 bg-slate-50 px-2.5 py-1.5 text-xs font-mono text-slate-900"
+                        />
+                      </label>
+                    )}
+                    <p className="text-[10px] text-slate-500">
+                      El token nunca sale a terceros: solo viaja por HTTPS directo a api.github.com. Si el repo fuera público, la app aborta antes de subir nada.
+                    </p>
+                  </div>
+                </details>
+              </div>
+
+              {/* Vía 2 (Offline-First): Exportar / Importar archivo JSON sin servidor */}
+              <div className="rounded-2xl border border-slate-200 bg-slate-50/70 p-4 space-y-3">
+                <div className="flex items-start gap-2">
+                  <FileJson className="h-4 w-4 text-slate-700 shrink-0 mt-0.5" />
+                  <div>
+                    <h3 className="text-xs font-bold text-slate-900">
+                      Vía 2 · Offline-First (archivo JSON sin cobertura ni nube)
+                    </h3>
+                    <p className="text-[11px] text-slate-600 mt-0.5">
+                      Exporta o importa el paquete v2.1 sin internet ni servidor (Syncthing, Drive, USB o Telegram). Fusión idempotente por ID.
+                    </p>
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                  <button
+                    type="button"
+                    onClick={handleExportJson}
+                    className="rounded-xl bg-slate-900 text-white py-2.5 px-3 text-xs font-bold inline-flex items-center justify-center gap-1.5 hover:bg-slate-800"
+                  >
+                    <Download className="h-3.5 w-3.5" />
+                    Exportar coach-sync-bundle.json
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => fileInputRef.current?.click()}
+                    className="rounded-xl border border-slate-300 bg-white text-slate-900 py-2.5 px-3 text-xs font-bold inline-flex items-center justify-center gap-1.5 hover:bg-slate-100"
+                  >
+                    <Upload className="h-3.5 w-3.5" />
+                    Importar coach-sync-bundle.json
+                  </button>
+                  <input
+                    ref={fileInputRef}
+                    type="file"
+                    accept=".json,application/json"
+                    className="hidden"
+                    onChange={(e) => handleImportJsonFile(e.target.files?.[0])}
+                  />
+                </div>
+              </div>
+
+              {/* Vía 3: Wi-Fi LAN o Tailscale (si tienes el PC encendido) */}
               <div className="rounded-2xl border border-slate-200 bg-white p-4 space-y-3">
                 <div className="flex items-start gap-2">
                   <Wifi className="h-4 w-4 text-[#1d85e1] shrink-0 mt-0.5" />
                   <div>
                     <h3 className="text-xs font-bold text-slate-900">
-                      Vía A · Sincronización Wi-Fi LAN (Dashboard PC)
+                      Vía 3 · Directo al PC por Wi-Fi LAN o Tailscale (opcional)
                     </h3>
                     <p className="text-[11px] text-slate-600 mt-0.5">
-                      Envía tus logs, encadenes y check-ins al PC y recibe el Plan Maestro actualizado en 1 toque.
+                      Solo si tienes el Dashboard encendido en el PC (<span className="font-mono">192.168.x.x:3001</span> en casa o <span className="font-mono">100.x.y.z:3001</span> por Tailscale).
                     </p>
                   </div>
                 </div>
 
                 <label className="block space-y-1">
                   <span className="text-[11px] font-semibold text-slate-700">
-                    URL del Dashboard en tu red Wi-Fi
+                    URL del Dashboard (LAN o Tailscale)
                   </span>
                   <input
                     type="url"
                     value={lanUrl}
                     onChange={(e) => onChangeLanUrl(e.target.value)}
-                    placeholder="http://192.168.1.50:3001"
+                    placeholder="http://100.x.y.z:3001 o http://192.168.1.50:3001"
                     className="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-xs font-mono text-slate-900"
                   />
                 </label>
+
+                {onChangeLanToken && (
+                  <label className="block space-y-1">
+                    <span className="text-[11px] font-semibold text-slate-700">
+                      Token remoto opcional (X-Coach-Token)
+                    </span>
+                    <input
+                      type="password"
+                      value={lanToken}
+                      onChange={(e) => onChangeLanToken(e.target.value)}
+                      placeholder="Solo si activaste COACH_SYNC_TOKEN en el servidor"
+                      className="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-xs font-mono text-slate-900"
+                    />
+                  </label>
+                )}
 
                 <button
                   type="button"
@@ -656,7 +835,7 @@ export function CoachSyncModal({
                   className="w-full rounded-xl bg-[#1d85e1] text-white py-2.5 text-xs font-bold inline-flex items-center justify-center gap-1.5 hover:bg-[#1772c4] disabled:opacity-60"
                 >
                   <RefreshCw className={`h-3.5 w-3.5 ${syncBusy ? 'animate-spin' : ''}`} />
-                  {syncBusy ? 'Sincronizando con el PC...' : 'Sincronizar LAN'}
+                  {syncBusy ? 'Sincronizando con el PC...' : 'Sincronizar LAN / Tailscale'}
                 </button>
               </div>
 
@@ -726,47 +905,6 @@ export function CoachSyncModal({
                   </div>
                 </div>
               )}
-
-              {/* Vía B: Offline JSON */}
-              <div className="rounded-2xl border border-slate-200 bg-white p-4 space-y-3">
-                <div className="flex items-start gap-2">
-                  <FileJson className="h-4 w-4 text-emerald-700 shrink-0 mt-0.5" />
-                  <div>
-                    <h3 className="text-xs font-bold text-slate-900">
-                      Vía B · Offline (coach-sync-bundle.json)
-                    </h3>
-                    <p className="text-[11px] text-slate-600 mt-0.5">
-                      Exporta o importa el paquete v2.1 manualmente (cable USB, Drive, Telegram o AirDrop) sin necesitar Wi-Fi local.
-                    </p>
-                  </div>
-                </div>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                  <button
-                    type="button"
-                    onClick={handleExportJson}
-                    className="rounded-xl bg-slate-900 text-white py-2.5 px-3 text-xs font-bold inline-flex items-center justify-center gap-1.5 hover:bg-slate-800"
-                  >
-                    <Download className="h-3.5 w-3.5" />
-                    Exportar coach-sync-bundle.json
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => fileInputRef.current?.click()}
-                    className="rounded-xl border border-slate-300 bg-slate-50 text-slate-900 py-2.5 px-3 text-xs font-bold inline-flex items-center justify-center gap-1.5 hover:bg-slate-100"
-                  >
-                    <Upload className="h-3.5 w-3.5" />
-                    Importar coach-sync-bundle.json
-                  </button>
-                  <input
-                    ref={fileInputRef}
-                    type="file"
-                    accept=".json,application/json"
-                    className="hidden"
-                    onChange={(e) => handleImportJsonFile(e.target.files?.[0])}
-                  />
-                </div>
-              </div>
             </div>
           )}
         </div>
