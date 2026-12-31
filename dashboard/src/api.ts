@@ -20,8 +20,42 @@ import type {
   WeeklyAdjustmentProposal,
   WeeklyCheckIn,
 } from '../server/types.js';
+import type { DetectedSyncEndpoint } from '../server/remoteSyncSecurity.js';
 import type { DecisionRulesFile, MergeEntityCounts, TestsBenchmarksFile } from '../server/storage.js';
 import type { ProgressionReport } from '../server/progression.js';
+import type { WatchImportSummary } from '../server/watchImport.js';
+
+export interface RemoteSyncInfoResponse {
+  authTokenEnabled: boolean;
+  corsMode: 'explicit_allowlist' | 'private_lan_and_tailscale';
+  endpoints: DetectedSyncEndpoint[];
+  tailscaleDetected: boolean;
+  intervalsEnvConfigured: boolean;
+  githubCloudEnvConfigured?: boolean;
+  githubCloudRepo?: string | null;
+}
+
+export interface GitHubCloudSyncResponse {
+  synced: boolean;
+  repoFullName: string;
+  repoPrivate: boolean;
+  hadRemoteBundle: boolean;
+  counts: {
+    logs: MergeEntityCounts;
+    sends: MergeEntityCounts;
+    checkins: MergeEntityCounts;
+    benchmarks: MergeEntityCounts;
+  } | null;
+  commitSha: string | null;
+  proposal?: WeeklyAdjustmentProposal | null;
+}
+
+export interface WatchImportResponse {
+  summary: WatchImportSummary;
+  logs: SessionLog[];
+  checkins: WeeklyCheckIn[];
+  proposal?: WeeklyAdjustmentProposal | null;
+}
 
 export interface AppStateResponse {
   profile: ClimberProfile;
@@ -86,10 +120,35 @@ export type NewCheckInInput = Omit<WeeklyCheckIn, 'id' | 'recordedAt'> & {
   recordedAt?: string;
 };
 
+const DASHBOARD_TOKEN_KEY = 'climbing_dashboard_sync_token_v1';
+
+export function getStoredDashboardSyncToken(): string {
+  try {
+    return typeof localStorage !== 'undefined' ? (localStorage.getItem(DASHBOARD_TOKEN_KEY) ?? '') : '';
+  } catch {
+    return '';
+  }
+}
+
+export function setStoredDashboardSyncToken(token: string): void {
+  try {
+    if (typeof localStorage === 'undefined') return;
+    if (token.trim()) localStorage.setItem(DASHBOARD_TOKEN_KEY, token.trim());
+    else localStorage.removeItem(DASHBOARD_TOKEN_KEY);
+  } catch {
+    // ignore storage errors
+  }
+}
+
 async function request<T>(url: string, options?: RequestInit): Promise<T> {
+  const token = getStoredDashboardSyncToken();
   const res = await fetch(url, {
-    headers: { 'Content-Type': 'application/json' },
     ...options,
+    headers: {
+      'Content-Type': 'application/json',
+      ...(token ? { 'X-Coach-Token': token } : {}),
+      ...(options?.headers ?? {}),
+    },
   });
   if (!res.ok) {
     const text = await res.text();
@@ -251,9 +310,43 @@ export const api = {
       method: 'POST',
       body: JSON.stringify(payload),
     }),
+  getRemoteSyncInfo: () => request<RemoteSyncInfoResponse>('/api/remote-sync/info'),
+  syncCloudGitHub: (payload: {
+    repoFullName?: string;
+    token?: string;
+    branch?: string;
+    filePath?: string;
+  }) =>
+    request<GitHubCloudSyncResponse>('/api/sync/cloud/github', {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    }),
+  importWatchIntervals: (payload: {
+    athleteId?: string;
+    apiKey?: string;
+    days?: number;
+    overwriteExisting?: boolean;
+  }) =>
+    request<WatchImportResponse>('/api/watch/import/intervals', {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    }),
+  importWatchFile: (payload: {
+    filename: string;
+    contentBase64?: string;
+    contentText?: string;
+    overwriteExisting?: boolean;
+  }) =>
+    request<WatchImportResponse>('/api/watch/import/file', {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    }),
   getLibrary: () => request<LibraryResponse>('/api/library'),
   exportText: async (format: 'md' | 'brief' | 'json') => {
-    const res = await fetch(`/api/plan/export?format=${format}`);
+    const token = getStoredDashboardSyncToken();
+    const res = await fetch(`/api/plan/export?format=${format}`, {
+      headers: token ? { 'X-Coach-Token': token } : undefined,
+    });
     return await res.text();
   },
 };

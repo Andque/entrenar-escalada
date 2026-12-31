@@ -690,7 +690,8 @@ export interface LanSyncDetailedResult {
 export async function syncWithDashboardLanDetailed(
   baseUrl: string,
   outgoingBundle: CoachSyncBundleV2,
-  fetchImpl: typeof fetch = fetch
+  fetchImpl: typeof fetch = fetch,
+  authToken?: string
 ): Promise<LanSyncDetailedResult> {
   const cleanBase = normalizeLanBaseUrl(baseUrl);
   const endpoint = `${cleanBase}/api/sync/bundle`;
@@ -698,6 +699,7 @@ export async function syncWithDashboardLanDetailed(
   const controller = new AbortController();
   const timeoutId = setTimeout(() => controller.abort(), 8000);
 
+  const trimmedToken = authToken?.trim();
   let response: Response;
   try {
     response = await fetchImpl(endpoint, {
@@ -705,6 +707,7 @@ export async function syncWithDashboardLanDetailed(
       headers: {
         'Content-Type': 'application/json',
         Accept: 'application/json',
+        ...(trimmedToken ? { 'X-Coach-Token': trimmedToken } : {}),
       },
       body: JSON.stringify(outgoingBundle),
       signal: controller.signal,
@@ -714,11 +717,17 @@ export async function syncWithDashboardLanDetailed(
     const isAbort = err instanceof Error && err.name === 'AbortError';
     throw new Error(
       isAbort
-        ? `Tiempo de espera agotado conectando a ${cleanBase}. Comprueba que el PC esté encendido y en el mismo Wi-Fi.`
-        : `No se pudo conectar con ${cleanBase}. Verifica la IP del PC, que el Dashboard esté corriendo en el puerto 3001 o usa Vía B (Exportar/Importar JSON).`
+        ? `Tiempo de espera agotado conectando a ${cleanBase}. Comprueba que el PC esté encendido y accesible (Wi-Fi/Tailscale) o usa el modo Offline-First (.json).`
+        : `No se pudo conectar con ${cleanBase}. Verifica la IP (LAN o Tailscale), que el Dashboard esté corriendo en el puerto 3001 o usa el modo Offline-First (.json).`
     );
   }
   clearTimeout(timeoutId);
+
+  if (response.status === 401) {
+    throw new Error(
+      'Token de sincronización inválido o ausente (HTTP 401). Configura X-Coach-Token con el valor de COACH_SYNC_TOKEN del servidor.'
+    );
+  }
 
   if (!response.ok) {
     throw new Error(
@@ -748,22 +757,29 @@ export async function syncWithDashboardLanDetailed(
 }
 
 /**
- * Vía A (Wi-Fi LAN): POSTs the mobile CoachSyncBundleV2 to `<baseUrl>/api/sync/bundle`
+ * Vía A (Wi-Fi LAN / Tailscale): POSTs the mobile CoachSyncBundleV2 to `<baseUrl>/api/sync/bundle`
  * and returns the merged bundle from the local Dashboard PC server.
  */
 export async function syncWithDashboardLan(
   baseUrl: string,
   outgoingBundle: CoachSyncBundleV2,
-  fetchImpl: typeof fetch = fetch
+  fetchImpl: typeof fetch = fetch,
+  authToken?: string
 ): Promise<CoachSyncBundleV2> {
-  const { bundle } = await syncWithDashboardLanDetailed(baseUrl, outgoingBundle, fetchImpl);
+  const { bundle } = await syncWithDashboardLanDetailed(
+    baseUrl,
+    outgoingBundle,
+    fetchImpl,
+    authToken
+  );
   return bundle;
 }
 
 export async function approveProposalViaLan(
   baseUrl: string,
   proposalId: string,
-  fetchImpl: typeof fetch = fetch
+  fetchImpl: typeof fetch = fetch,
+  authToken?: string
 ): Promise<{
   approved: boolean;
   plan?: MasterPlanData;
@@ -771,11 +787,16 @@ export async function approveProposalViaLan(
   error?: string;
 }> {
   const cleanBase = normalizeLanBaseUrl(baseUrl);
+  const trimmedToken = authToken?.trim();
   const res = await fetchImpl(
     `${cleanBase}/api/proposals/${encodeURIComponent(proposalId)}/approve`,
     {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      headers: {
+        'Content-Type': 'application/json',
+        Accept: 'application/json',
+        ...(trimmedToken ? { 'X-Coach-Token': trimmedToken } : {}),
+      },
       body: JSON.stringify({}),
     }
   );
@@ -797,14 +818,20 @@ export async function approveProposalViaLan(
 export async function rejectProposalViaLan(
   baseUrl: string,
   proposalId: string,
-  fetchImpl: typeof fetch = fetch
+  fetchImpl: typeof fetch = fetch,
+  authToken?: string
 ): Promise<void> {
   const cleanBase = normalizeLanBaseUrl(baseUrl);
+  const trimmedToken = authToken?.trim();
   const res = await fetchImpl(
     `${cleanBase}/api/proposals/${encodeURIComponent(proposalId)}/reject`,
     {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      headers: {
+        'Content-Type': 'application/json',
+        Accept: 'application/json',
+        ...(trimmedToken ? { 'X-Coach-Token': trimmedToken } : {}),
+      },
     }
   );
   if (!res.ok) {

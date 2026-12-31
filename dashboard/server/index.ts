@@ -45,7 +45,23 @@ import {
   SessionLogSchema,
   WeeklyCheckInSchema,
 } from './types.js';
+import {
+  pullBundleFromGitHubCloud,
+  pushBundleToGitHubCloud,
+} from './githubCloudSync.js';
+import {
+  createCoachSyncAuthMiddleware,
+  detectRemoteSyncEndpoints,
+  isOriginAllowed,
+} from './remoteSyncSecurity.js';
 import { runPlanValidator } from './validatorRunner.js';
+import {
+  fetchIntervalsWatchMetrics,
+  mergeWatchMetricsIntoTrainingState,
+  parseFitActivityBuffer,
+  parseWatchCsvOrJson,
+  type WatchImportSource,
+} from './watchImport.js';
 import { generateWeeklyAdjustmentProposal } from './weeklyProposal.js';
 
 export function createApp() {
@@ -53,15 +69,26 @@ export function createApp() {
   const app = express();
   app.use(
     cors({
-      origin: '*',
+      origin: (origin, callback) => {
+        if (isOriginAllowed(origin)) {
+          callback(null, true);
+        } else {
+          callback(null, false);
+        }
+      },
       methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
-      allowedHeaders: ['Content-Type', 'Authorization'],
+      allowedHeaders: ['Content-Type', 'Authorization', 'X-Coach-Token'],
     })
   );
-  app.use(express.json({ limit: '5mb' }));
+  app.use(express.json({ limit: '10mb' }));
+  app.use(createCoachSyncAuthMiddleware());
 
   app.get('/api/health', (_req, res) => {
-    res.json({ ok: true, service: 'climbing-personal-planner' });
+    res.json({
+      ok: true,
+      service: 'climbing-personal-planner',
+      remoteAuthEnabled: Boolean((process.env.COACH_SYNC_TOKEN ?? '').trim()),
+    });
   });
 
   app.get('/api/state', (_req, res) => {
@@ -687,6 +714,201 @@ export function createApp() {
       });
     } catch (err) {
       res.status(400).json({ error: String(err) });
+    }
+  });
+
+  // --- Phase 5: Remote Sync (GitHub Cloud / Tailscale) Info & Watch Metrics Import ---
+
+  app.get('/api/remote-sync/info', (_req, res) => {
+    const info = detectRemoteSyncEndpoints();
+    res.json({
+      ...info,
+      intervalsEnvConfigured: Boolean(
+        (process.env.INTERVALS_ATHLETE_ID ?? '').trim() &&
+          (process.env.INTERVALS_API_KEY ?? '').trim()
+      ),
+      githubCloudEnvConfigured: Boolean(
+        (process.env.GITHUB_SYNC_REPO ?? '').trim() &&
+          (process.env.GITHUB_SYNC_TOKEN ?? '').trim()
+      ),
+      githubCloudRepo: (process.env.GITHUB_SYNC_REPO ?? '').trim() || null,
+    });
+  });
+
+  app.post('/api/sync/cloud/github', async (req, res) => {
+    try {
+      const repoFullName = String(
+        req.body?.repoFullName ?? process.env.GITHUB_SYNC_REPO ?? ''
+      ).trim();
+      const token = String(req.body?.token ?? process.env.GITHUB_SYNC_TOKEN ?? '').trim();
+      const branch = String(
+        req.body?.branch ?? process.env.GITHUB_SYNC_BRANCH ?? 'main'
+      ).trim();
+      const filePath = String(
+        req.body?.filePath ?? process.env.GITHUB_SYNC_PATH ?? 'coach-sync-bundle.json'
+      ).trim();
+
+      const cfg = { repoFullName, token, branch, filePath };
+      const pulled = await pullBundleFromGitHubCloud(cfg);
+
+      let counts = null;
+      let proposal = null;
+      let bundleToPush = buildSyncBundle('dashboard');
+
+      if (pulled.remoteBundle) {
+        const merged = mergeSyncBundle(pulled.remoteBundle);
+        counts = merged.counts;
+        bundleToPush = merged.bundle;
+        const { protocolos } = loadLibrary();
+        const generated = generateWeeklyAdjustmentProposal(
+          merged.state.plan,
+          merged.state.profile,
+          merged.state.logs,
+          merged.state.checkins,
+          protocolos
+        );
+        proposal = generated ? writePendingProposal(generated) : null;
+      }
+
+      const pushed = await pushBundleToGitHubCloud(
+        cfg,
+        bundleToPush,
+        pulled.sha,
+        `sync(dashboard): ${new Date().toISOString().slice(0, 16)} (${bundleToPush.logs.length} logs, ${bundleToPush.sends.length} sends)`
+      );
+
+      res.json({
+        synced: true,
+        repoFullName,
+        repoPrivate: pulled.repoPrivate,
+        hadRemoteBundle: Boolean(pulled.remoteBundle),
+        counts,
+        commitSha: pushed.commitSha,
+        proposal,
+      });
+    } catch (err) {
+      res.status(400).json({ error: err instanceof Error ? err.message : String(err) });
+    }
+  });
+
+  app.post('/api/watch/import/intervals', async (req, res) => {
+    try {
+      const athleteId = String(
+        req.body?.athleteId ?? process.env.INTERVALS_ATHLETE_ID ?? ''
+      ).trim();
+      const apiKey = String(req.body?.apiKey ?? process.env.INTERVALS_API_KEY ?? '').trim();
+      const days = Math.max(1, Math.min(60, Number(req.body?.days ?? 14) || 14));
+      const newestYmd =
+        typeof req.body?.newest === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(req.body.newest)
+          ? req.body.newest
+          : new Date().toISOString().slice(0, 10);
+      const oldestDate = new Date(`${newestYmd}T00:00:00.000Z`);
+      oldestDate.setUTCDate(oldestDate.getUTCDate() - days);
+      const oldestYmd =
+        typeof req.body?.oldest === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(req.body.oldest)
+          ? req.body.oldest
+          : oldestDate.toISOString().slice(0, 10);
+
+      const imported = await fetchIntervalsWatchMetrics({
+        athleteId,
+        apiKey,
+        oldestYmd,
+        newestYmd,
+      });
+
+      const { profile, plan, logs } = loadTrainingState();
+      const checkins = readCheckIns();
+      const merged = mergeWatchMetricsIntoTrainingState({
+        source: 'intervals_icu',
+        wellness: imported.wellness,
+        activities: imported.activities,
+        logs,
+        checkins,
+        plan,
+        overwriteExisting: Boolean(req.body?.overwriteExisting),
+      });
+
+      const savedLogs = saveLogs(merged.logs);
+      const savedCheckIns = writeCheckIns(merged.checkins);
+      const { protocolos } = loadLibrary();
+      const generatedProposal = generateWeeklyAdjustmentProposal(
+        plan,
+        profile,
+        savedLogs,
+        savedCheckIns,
+        protocolos
+      );
+      const proposal = generatedProposal ? writePendingProposal(generatedProposal) : null;
+
+      res.json({
+        summary: merged.summary,
+        logs: savedLogs,
+        checkins: savedCheckIns,
+        proposal,
+      });
+    } catch (err) {
+      res.status(400).json({ error: err instanceof Error ? err.message : String(err) });
+    }
+  });
+
+  app.post('/api/watch/import/file', (req, res) => {
+    try {
+      const filename = String(req.body?.filename ?? 'watch_export.json').trim();
+      const contentBase64 = typeof req.body?.contentBase64 === 'string' ? req.body.contentBase64 : '';
+      const contentText = typeof req.body?.contentText === 'string' ? req.body.contentText : '';
+      const sourceOverride = req.body?.source as WatchImportSource | undefined;
+
+      let source: WatchImportSource = sourceOverride ?? 'csv_json_file';
+      let wellness = [] as ReturnType<typeof parseWatchCsvOrJson>['wellness'];
+      let activities = [] as ReturnType<typeof parseWatchCsvOrJson>['activities'];
+
+      const isFit = filename.toLowerCase().endsWith('.fit');
+      if (isFit) {
+        if (!contentBase64) {
+          throw new Error('Los archivos .FIT deben enviarse codificados en contentBase64.');
+        }
+        const buf = Buffer.from(contentBase64, 'base64');
+        source = 'fit_file';
+        activities = [parseFitActivityBuffer(buf, filename)];
+      } else {
+        const text = contentText || (contentBase64 ? Buffer.from(contentBase64, 'base64').toString('utf-8') : '');
+        const parsed = parseWatchCsvOrJson(text, source);
+        wellness = parsed.wellness;
+        activities = parsed.activities;
+      }
+
+      const { profile, plan, logs } = loadTrainingState();
+      const checkins = readCheckIns();
+      const merged = mergeWatchMetricsIntoTrainingState({
+        source,
+        wellness,
+        activities,
+        logs,
+        checkins,
+        plan,
+        overwriteExisting: Boolean(req.body?.overwriteExisting),
+      });
+
+      const savedLogs = saveLogs(merged.logs);
+      const savedCheckIns = writeCheckIns(merged.checkins);
+      const { protocolos } = loadLibrary();
+      const generatedProposal = generateWeeklyAdjustmentProposal(
+        plan,
+        profile,
+        savedLogs,
+        savedCheckIns,
+        protocolos
+      );
+      const proposal = generatedProposal ? writePendingProposal(generatedProposal) : null;
+
+      res.json({
+        summary: merged.summary,
+        logs: savedLogs,
+        checkins: savedCheckIns,
+        proposal,
+      });
+    } catch (err) {
+      res.status(400).json({ error: err instanceof Error ? err.message : String(err) });
     }
   });
 
