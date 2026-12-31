@@ -120,8 +120,13 @@ function purgeExpiredCorosStates() {
   }
 }
 
-function getCorosEncryptionKey(): Buffer {
-  const secret = process.env.COROS_TOKEN_ENCRYPTION_KEY || process.env.STRAVA_TOKEN_ENCRYPTION_KEY || "alpine-coros-vault-default-key-32b!";
+export function getCorosEncryptionKey(): Buffer {
+  const secret = (process.env.COROS_TOKEN_ENCRYPTION_KEY || "").trim();
+  if (!secret) {
+    throw new Error(
+      "[SecurityConfigError] Falta la variable de entorno obligatoria COROS_TOKEN_ENCRYPTION_KEY. Configúrala antes de cifrar o descifrar tokens de COROS."
+    );
+  }
   return crypto.createHash("sha256").update(secret).digest();
 }
 
@@ -138,10 +143,11 @@ export function encryptCorosToken(plainText: string): string {
 export function decryptCorosToken(cipherPayload: string): string {
   if (!cipherPayload) return "";
   const parts = cipherPayload.split(":");
-  if (parts.length !== 3) return cipherPayload; // Fallback if plain
+  if (parts.length !== 3) return "";
+  const key = getCorosEncryptionKey();
   const [ivHex, authTagHex, encryptedHex] = parts;
   try {
-    const decipher = crypto.createDecipheriv(ALGORITHM, getCorosEncryptionKey(), Buffer.from(ivHex, "hex"));
+    const decipher = crypto.createDecipheriv(ALGORITHM, key, Buffer.from(ivHex, "hex"));
     decipher.setAuthTag(Buffer.from(authTagHex, "hex"));
     let decrypted = decipher.update(encryptedHex, "hex", "utf8");
     decrypted += decipher.final("utf8");

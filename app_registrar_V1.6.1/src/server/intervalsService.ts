@@ -218,14 +218,13 @@ export interface IntervalsVaultEntry {
 const INTERVALS_VAULT_FILE = path.join(process.cwd(), "data", ".intervals_vault.json");
 const tempIntervalsVault = new Map<string, IntervalsVaultEntry>();
 
-function getIntervalsEncryptionKey(): Buffer {
-  const secret =
-    process.env.INTERVALS_ENCRYPTION_KEY ||
-    process.env.STRAVA_TOKEN_ENCRYPTION_KEY ||
-    process.env.STRAVA_ENCRYPTION_KEY ||
-    process.env.JWT_SECRET ||
-    process.env.SESSION_SECRET ||
-    "alpine-tracker-strava-encryption-key-2026-production";
+export function getIntervalsEncryptionKey(): Buffer {
+  const secret = (process.env.INTERVALS_ENCRYPTION_KEY || "").trim();
+  if (!secret) {
+    throw new Error(
+      "[SecurityConfigError] Falta la variable de entorno obligatoria INTERVALS_ENCRYPTION_KEY. Configúrala antes de cifrar o descifrar credenciales de Intervals.icu."
+    );
+  }
   return crypto.createHash("sha256").update(secret).digest();
 }
 
@@ -245,11 +244,11 @@ export function decryptIntervalsSecret(cipherPayload?: string | null): string {
   if (!cipherPayload || typeof cipherPayload !== "string") return "";
   const parts = cipherPayload.split(":");
   if (parts.length !== 3) return "";
+  const key = getIntervalsEncryptionKey();
   try {
     const [ivHex, authTagHex, encryptedHex] = parts;
     const iv = Buffer.from(ivHex, "hex");
     const authTag = Buffer.from(authTagHex, "hex");
-    const key = getIntervalsEncryptionKey();
     const decipher = crypto.createDecipheriv("aes-256-gcm", key, iv);
     decipher.setAuthTag(authTag);
     let decrypted = decipher.update(encryptedHex, "hex", "utf8");

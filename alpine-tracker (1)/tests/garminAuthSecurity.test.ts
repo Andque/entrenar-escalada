@@ -186,6 +186,7 @@ describe('Garmin Auth & Login Security Test Suite', () => {
 
   describe('3. Cifrado AES-256-GCM de Tokens de Sesión Garmin (Bóveda Segura)', () => {
     it('cifra y descifra archivos de sesión de Garth con AES-256-GCM sin pérdidas', () => {
+      process.env.GARMIN_ENCRYPTION_KEY = 'test-garmin-encryption-key-unit-suite';
       const mockGarthSession = {
         'oauth1_token.json': JSON.stringify({ token: 'garth_oauth1_secret', secret: 'abc123xyz' }),
         'oauth2_token.json': JSON.stringify({ access_token: 'garth_oauth2_jwt', expires_in: 3600 }),
@@ -207,6 +208,7 @@ describe('Garmin Auth & Login Security Test Suite', () => {
     });
 
     it('devuelve null al intentar descifrar un payload con authTag manipulado o corrupto', () => {
+      process.env.GARMIN_ENCRYPTION_KEY = 'test-garmin-encryption-key-unit-suite';
       const mockGarthSession = { 'test.json': 'content' };
       const encrypted = encryptGarminSession(mockGarthSession);
 
@@ -218,6 +220,16 @@ describe('Garmin Auth & Login Security Test Suite', () => {
 
       const result = decryptGarminSession(corruptedPayload);
       expect(result).toBeNull();
+    });
+
+    it('falla con error claro si falta GARMIN_ENCRYPTION_KEY', () => {
+      const prev = process.env.GARMIN_ENCRYPTION_KEY;
+      delete process.env.GARMIN_ENCRYPTION_KEY;
+      try {
+        expect(() => encryptGarminSession({ 'test.json': 'content' })).toThrow(/GARMIN_ENCRYPTION_KEY/);
+      } finally {
+        if (prev !== undefined) process.env.GARMIN_ENCRYPTION_KEY = prev;
+      }
     });
   });
 });

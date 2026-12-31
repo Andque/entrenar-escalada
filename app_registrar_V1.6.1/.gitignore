@@ -15,4 +15,8 @@ key.properties
 release-keystore.jks
 google-services.json
 service-account*.json
+data/.strava_vault.json
+**/.strava_vault.json*
+data/.intervals_vault.json
+**/.intervals_vault.json*
 
