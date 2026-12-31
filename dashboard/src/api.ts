@@ -1,17 +1,23 @@
 import type {
+  AnnualMacrocycle,
+  AnnualPlan,
   BenchmarkEntry,
+  BenchmarkTestType,
   ClimberProfile,
   ClimbingSendEntry,
   CoachSyncBundleV2,
   InjuryRuleV2,
+  MacrocycleClosingEvaluation,
   MacrocyclePlan,
   OutdoorTripRequest,
   PlannedSession,
+  PlanValidationReport,
   ProtocolProgressionSuggestion,
   ProtocolV2,
   PyramidDiagnostics,
   SessionLog,
   TrainingAnalytics,
+  WeeklyAdjustmentProposal,
   WeeklyCheckIn,
 } from '../server/types.js';
 import type { DecisionRulesFile, MergeEntityCounts, TestsBenchmarksFile } from '../server/storage.js';
@@ -27,6 +33,8 @@ export interface AppStateResponse {
   latestCheckIn: WeeklyCheckIn | null;
   pyramidDiagnostics: PyramidDiagnostics;
   progressionByProtocol: Record<string, ProtocolProgressionSuggestion>;
+  pendingProposal?: WeeklyAdjustmentProposal | null;
+  annualPlan?: AnnualPlan;
   analytics: TrainingAnalytics;
 }
 
@@ -41,6 +49,7 @@ export interface SyncMergeResponse {
   profileUpdated: boolean;
   planUpdated: boolean;
   bundle: CoachSyncBundleV2;
+  proposal?: WeeklyAdjustmentProposal | null;
 }
 
 export interface LibraryResponse {
@@ -183,6 +192,64 @@ export const api = {
     request<SyncMergeResponse>('/api/sync/bundle', {
       method: 'POST',
       body: JSON.stringify(bundle),
+    }),
+  getPendingProposal: () =>
+    request<{ proposal: WeeklyAdjustmentProposal | null }>('/api/proposals/pending'),
+  generateProposal: (asOf?: string) =>
+    request<{ proposal: WeeklyAdjustmentProposal | null }>('/api/proposals/generate', {
+      method: 'POST',
+      body: JSON.stringify(asOf ? { asOf } : {}),
+    }),
+  approveProposal: (id: string, asOf?: string) =>
+    request<{
+      approved: boolean;
+      plan: MacrocyclePlan;
+      proposal: WeeklyAdjustmentProposal;
+      validation: PlanValidationReport;
+      analytics: TrainingAnalytics;
+    }>(`/api/proposals/${encodeURIComponent(id)}/approve`, {
+      method: 'POST',
+      body: JSON.stringify(asOf ? { asOf } : {}),
+    }),
+  rejectProposal: (id: string) =>
+    request<{ rejected: boolean; proposal: WeeklyAdjustmentProposal }>(
+      `/api/proposals/${encodeURIComponent(id)}/reject`,
+      {
+        method: 'POST',
+      }
+    ),
+  getAnnualPlan: () => request<{ annualPlan: AnnualPlan }>('/api/annual-plan'),
+  saveAnnualPlan: (annualPlan: AnnualPlan) =>
+    request<{ annualPlan: AnnualPlan }>('/api/annual-plan', {
+      method: 'PUT',
+      body: JSON.stringify(annualPlan),
+    }),
+  closeAnnualMacrocycle: (
+    macrocycleId: string,
+    payload: {
+      retestResults: Array<{
+        testType: BenchmarkTestType;
+        value: number;
+        unit?: string;
+        notes?: string;
+      }>;
+      generateNextPlanDraft?: boolean;
+      applyNextPlan?: boolean;
+    }
+  ) =>
+    request<{
+      annualPlan: AnnualPlan;
+      closingEvaluation: MacrocycleClosingEvaluation;
+      nextMacrocycle: AnnualMacrocycle | null;
+      savedBenchmarks: BenchmarkEntry[];
+      nextPlanPreview: {
+        plan: MacrocyclePlan;
+        validation: PlanValidationReport;
+        applied: boolean;
+      } | null;
+    }>(`/api/annual-plan/macrocycles/${encodeURIComponent(macrocycleId)}/close`, {
+      method: 'POST',
+      body: JSON.stringify(payload),
     }),
   getLibrary: () => request<LibraryResponse>('/api/library'),
   exportText: async (format: 'md' | 'brief' | 'json') => {

@@ -1,5 +1,19 @@
 import { useState, type FormEvent } from 'react';
-import { Copy, Download, Check, ChevronRight, AlertCircle, TrendingUp, ArrowDownRight, Minus, Mountain, X } from 'lucide-react';
+import {
+  Copy,
+  Download,
+  Check,
+  ChevronRight,
+  AlertCircle,
+  TrendingUp,
+  ArrowDownRight,
+  Minus,
+  Mountain,
+  X,
+  ShieldCheck,
+  ShieldAlert,
+  RefreshCw,
+} from 'lucide-react';
 import type {
   ClimberProfile,
   MacrocyclePlan,
@@ -8,6 +22,7 @@ import type {
   ProtocolProgressionSuggestion,
   SessionLog,
   SessionType,
+  WeeklyAdjustmentProposal,
 } from '../../server/types.js';
 import { api, type LibraryResponse } from '../api.js';
 import { SessionDrawer } from './SessionDrawer.js';
@@ -19,6 +34,7 @@ interface Props {
   sources: LibraryResponse['fuentes'];
   protocols: LibraryResponse['protocolos'];
   progressionByProtocol?: Record<string, ProtocolProgressionSuggestion>;
+  pendingProposal?: WeeklyAdjustmentProposal | null;
   onSelectSessionToLog: (session: PlannedSession, weekNumber: number) => void;
   onSessionUpdated: (updated: PlannedSession) => Promise<void>;
   onPlanUpdated?: () => Promise<void>;
@@ -55,6 +71,7 @@ export function PlanView({
   sources,
   protocols,
   progressionByProtocol,
+  pendingProposal,
   onSelectSessionToLog,
   onSessionUpdated,
   onPlanUpdated,
@@ -70,6 +87,60 @@ export function PlanView({
   const [tripLabel, setTripLabel] = useState('');
   const [tripBusy, setTripBusy] = useState(false);
   const [tripFeedback, setTripFeedback] = useState<string | null>(null);
+  const [proposalBusy, setProposalBusy] = useState(false);
+  const [proposalFeedback, setProposalFeedback] = useState<{ kind: 'ok' | 'err'; text: string } | null>(null);
+
+  const handleGenerateProposal = async () => {
+    setProposalBusy(true);
+    setProposalFeedback(null);
+    try {
+      const res = await api.generateProposal();
+      if (!res.proposal) {
+        setProposalFeedback({ kind: 'ok', text: 'Aún no hay registros recientes suficientes para proponer ajustes.' });
+      } else {
+        setProposalFeedback({ kind: 'ok', text: res.proposal.summary });
+      }
+      if (onPlanUpdated) await onPlanUpdated();
+    } catch (err) {
+      setProposalFeedback({ kind: 'err', text: `Error generando propuesta: ${String(err)}` });
+    } finally {
+      setProposalBusy(false);
+    }
+  };
+
+  const handleApproveProposal = async (id: string) => {
+    setProposalBusy(true);
+    setProposalFeedback(null);
+    try {
+      const res = await api.approveProposal(id);
+      setProposalFeedback({
+        kind: 'ok',
+        text: `Propuesta aplicada tras superar scripts/validar_plan.py (0 errores, ${res.validation.warnings.length} avisos).`,
+      });
+      if (onPlanUpdated) await onPlanUpdated();
+    } catch (err) {
+      setProposalFeedback({
+        kind: 'err',
+        text: `No se aplicó la propuesta: ${String(err)}`,
+      });
+    } finally {
+      setProposalBusy(false);
+    }
+  };
+
+  const handleRejectProposal = async (id: string) => {
+    setProposalBusy(true);
+    setProposalFeedback(null);
+    try {
+      await api.rejectProposal(id);
+      setProposalFeedback({ kind: 'ok', text: 'Propuesta descartada. El plan actual permanece sin cambios.' });
+      if (onPlanUpdated) await onPlanUpdated();
+    } catch (err) {
+      setProposalFeedback({ kind: 'err', text: `Error descartando propuesta: ${String(err)}` });
+    } finally {
+      setProposalBusy(false);
+    }
+  };
 
   const handleApplyTrip = async (e: FormEvent) => {
     e.preventDefault();
@@ -127,6 +198,129 @@ export function PlanView({
 
   return (
     <div className="space-y-6">
+      {/* Propuesta semanal pendiente (requiere aprobación humana + validar_plan.py) */}
+      {pendingProposal && pendingProposal.status === 'pending' && (
+        <div className="rounded-lg border-2 border-amber-300 bg-amber-50/70 p-5 space-y-4">
+          <div className="flex flex-wrap items-start justify-between gap-3">
+            <div>
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="rounded border border-amber-400 bg-amber-100 px-2 py-0.5 text-xs font-semibold text-amber-950">
+                  REVISIÓN SEMANAL PENDIENTE · Sem {pendingProposal.targetWeekNumber}
+                </span>
+                {pendingProposal.validation && (
+                  <span
+                    className={`inline-flex items-center gap-1 rounded border px-2 py-0.5 text-xs font-mono font-semibold ${
+                      pendingProposal.validation.passed
+                        ? 'border-emerald-300 bg-emerald-100 text-emerald-900'
+                        : 'border-red-300 bg-red-100 text-red-900'
+                    }`}
+                  >
+                    {pendingProposal.validation.passed ? (
+                      <ShieldCheck className="h-3.5 w-3.5" />
+                    ) : (
+                      <ShieldAlert className="h-3.5 w-3.5" />
+                    )}
+                    {pendingProposal.validation.passed
+                      ? `validar_plan.py PASS (0 errores)`
+                      : `validar_plan.py FAIL (${pendingProposal.validation.errors.length} error(es))`}
+                  </span>
+                )}
+              </div>
+              <h2 className="mt-2 text-base font-semibold text-slate-900">
+                Propuesta de ajuste para la semana {pendingProposal.targetWeekNumber} (sin aplicar aún)
+              </h2>
+              <p className="mt-1 text-xs text-slate-700">{pendingProposal.summary}</p>
+              <div className="mt-2 flex flex-wrap gap-3 text-[11px] font-mono text-slate-600">
+                <span>Logs 7d: {pendingProposal.metricsSnapshot.logsAnalyzed7d}</span>
+                <span>Dedos máx: {pendingProposal.metricsSnapshot.maxFingerPain7d}/10</span>
+                <span>Codo máx: {pendingProposal.metricsSnapshot.maxElbowPain7d}/10</span>
+                <span>Hombro máx: {pendingProposal.metricsSnapshot.maxShoulderPain7d}/10</span>
+                <span>
+                  Sueño 7d:{' '}
+                  {pendingProposal.metricsSnapshot.avgSleepHours7d !== null
+                    ? `${pendingProposal.metricsSnapshot.avgSleepHours7d} h`
+                    : 'n/d'}
+                </span>
+              </div>
+            </div>
+
+            <div className="flex flex-wrap gap-2">
+              <button
+                type="button"
+                disabled={proposalBusy || pendingProposal.changes.length === 0}
+                onClick={() => handleApproveProposal(pendingProposal.id)}
+                className="inline-flex items-center gap-1.5 rounded-md bg-emerald-700 px-3 py-2 text-xs font-semibold text-white hover:bg-emerald-800 disabled:opacity-50"
+              >
+                <ShieldCheck className="h-3.5 w-3.5" />
+                Aprobar y validar
+              </button>
+              <button
+                type="button"
+                disabled={proposalBusy}
+                onClick={() => handleRejectProposal(pendingProposal.id)}
+                className="inline-flex items-center gap-1.5 rounded-md border border-slate-300 bg-white px-3 py-2 text-xs font-medium text-slate-700 hover:bg-slate-50 disabled:opacity-50"
+              >
+                <X className="h-3.5 w-3.5" />
+                Descartar
+              </button>
+            </div>
+          </div>
+
+          {pendingProposal.changes.length > 0 ? (
+            <div className="overflow-x-auto rounded-md border border-amber-200 bg-white">
+              <table className="min-w-full divide-y divide-slate-200 text-xs">
+                <thead className="bg-slate-50 text-slate-600">
+                  <tr>
+                    <th className="px-3 py-2 text-left font-semibold">Sesión</th>
+                    <th className="px-3 py-2 text-left font-semibold">Cambio</th>
+                    <th className="px-3 py-2 text-left font-semibold">Antes → Después</th>
+                    <th className="px-3 py-2 text-left font-semibold">Por qué y referencias</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-100">
+                  {pendingProposal.changes.map((chg) => (
+                    <tr key={chg.id}>
+                      <td className="px-3 py-2 font-medium text-slate-900 whitespace-nowrap">
+                        Sem {chg.weekNumber} · {chg.sessionTitle}
+                      </td>
+                      <td className="px-3 py-2 font-mono text-slate-700">{chg.field}</td>
+                      <td className="px-3 py-2 font-mono">
+                        <span className="text-slate-500 line-through mr-1.5">{chg.before}</span>
+                        <span className="font-semibold text-slate-900">→ {chg.after}</span>
+                      </td>
+                      <td className="px-3 py-2 text-slate-700">
+                        <div>{chg.reason}</div>
+                        {chg.citations.length > 0 && (
+                          <div className="mt-1 text-[10px] text-slate-500">
+                            Fuentes: {chg.citations.join(' · ')}
+                          </div>
+                        )}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          ) : (
+            <div className="rounded-md border border-slate-200 bg-white px-3 py-2 text-xs text-slate-700">
+              No se requieren modificaciones para la semana {pendingProposal.targetWeekNumber}. Puedes descartar este aviso y mantener el plan tal cual.
+            </div>
+          )}
+        </div>
+      )}
+
+      {proposalFeedback && (
+        <div
+          className={`rounded-lg border px-4 py-3 text-xs ${
+            proposalFeedback.kind === 'ok'
+              ? 'border-emerald-300 bg-emerald-50 text-emerald-950'
+              : 'border-red-300 bg-red-50 text-red-950'
+          }`}
+        >
+          {proposalFeedback.text}
+        </div>
+      )}
+
       {/* Header del plan */}
       <div className="rounded-lg border border-slate-200 bg-white p-5">
         <div className="flex flex-wrap items-start justify-between gap-4">
@@ -158,6 +352,15 @@ export function PlanView({
           </div>
 
           <div className="flex flex-wrap gap-2">
+            <button
+              type="button"
+              disabled={proposalBusy}
+              onClick={handleGenerateProposal}
+              className="inline-flex items-center gap-1.5 rounded-md border border-amber-300 bg-amber-50 px-3 py-2 text-xs font-medium text-amber-950 hover:bg-amber-100 disabled:opacity-50"
+            >
+              <RefreshCw className="h-3.5 w-3.5" />
+              Revisar semana siguiente
+            </button>
             <button
               type="button"
               onClick={() => setTripOpen((v) => !v)}

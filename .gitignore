@@ -43,6 +43,10 @@ key.properties
 release-keystore.jks
 google-services.json
 service-account*.json
+**/.strava_vault.json
+**/.strava_vault.json*
+**/.intervals_vault.json
+**/.intervals_vault.json*
 
 # Android / Gradle build outputs & caches
 **/android/.gradle/

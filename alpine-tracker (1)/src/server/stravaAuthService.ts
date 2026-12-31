@@ -274,13 +274,24 @@ export function _resetOAuthStates(): void {
 
 /**
  * Returns encryption key derived from environment secrets using SHA-256.
+ * Fails explicitly if STRAVA_TOKEN_ENCRYPTION_KEY (or STRAVA_ENCRYPTION_KEY) is missing.
  */
-function getEncryptionKey(): Buffer {
-  const secret = process.env.STRAVA_ENCRYPTION_KEY ||
-                 process.env.JWT_SECRET ||
-                 process.env.SESSION_SECRET ||
-                 "alpine-tracker-strava-encryption-key-2026-production";
+export function getStravaEncryptionKey(): Buffer {
+  const secret = (
+    process.env.STRAVA_TOKEN_ENCRYPTION_KEY ||
+    process.env.STRAVA_ENCRYPTION_KEY ||
+    ""
+  ).trim();
+  if (!secret) {
+    throw new Error(
+      "[SecurityConfigError] Falta la variable de entorno obligatoria STRAVA_TOKEN_ENCRYPTION_KEY (o STRAVA_ENCRYPTION_KEY). Configúrala antes de cifrar o descifrar tokens de Strava."
+    );
+  }
   return crypto.createHash("sha256").update(secret).digest();
+}
+
+function getEncryptionKey(): Buffer {
+  return getStravaEncryptionKey();
 }
 
 /**

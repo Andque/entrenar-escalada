@@ -393,6 +393,8 @@ export function computeProtocolProgression(
   // 1.5 RE-ACCLIMATIZATION GATE after any hiatus > 14 days (book_01 pp. 515-516, 526; book_07 p. 225)
   // Case A: Currently > 14 days since the last performed session -> require 2 re-acclimatization sessions before +kg
   if (daysSinceLatest > 14) {
+    const cappedHiatusKg =
+      previousLoadKg !== undefined ? clampZodKg(Math.min(ceilingKg, previousLoadKg)) : undefined;
     return {
       protocolId: protocol.id,
       protocolName: protocol.name,
@@ -400,14 +402,14 @@ export function computeProtocolProgression(
       domain: protocol.domain,
       action: 'maintain',
       badgeLabel:
-        previousLoadKg !== undefined
-          ? `Reaclimatar ${formatSignedKg(previousLoadKg)} (0/2)`
+        cappedHiatusKg !== undefined
+          ? `Reaclimatar ${formatSignedKg(cappedHiatusKg)} (0/2)`
           : 'Reaclimatar tras parón (>14d)',
       deltaSummary:
-        previousLoadKg !== undefined
-          ? `Mantener ${formatSignedKg(previousLoadKg)} (parón de ${Math.round(daysSinceLatest)}d: 0/2 sesiones)`
+        cappedHiatusKg !== undefined
+          ? `Mantener ${formatSignedKg(cappedHiatusKg)} (parón de ${Math.round(daysSinceLatest)}d: 0/2 sesiones)`
           : `Mantener carga tras parón de ${Math.round(daysSinceLatest)}d (0/2 sesiones)`,
-      recommendedLoadKg: previousLoadKg !== undefined ? clampZodKg(previousLoadKg) : undefined,
+      recommendedLoadKg: cappedHiatusKg,
       previousLoadKg,
       previousEdgeSizeMm: latest.edgeSizeMm,
       previousRpe: latest.rpe,
@@ -445,6 +447,8 @@ export function computeProtocolProgression(
       postHiatusClean < 2 || (postHiatusClean === 2 && postHiatusSpanDays < 7);
     if (stillReacclimating) {
       const doneLabel = Math.min(2, postHiatusClean);
+      const cappedHiatusKg =
+        previousLoadKg !== undefined ? clampZodKg(Math.min(ceilingKg, previousLoadKg)) : undefined;
       return {
         protocolId: protocol.id,
         protocolName: protocol.name,
@@ -452,14 +456,14 @@ export function computeProtocolProgression(
         domain: protocol.domain,
         action: 'maintain',
         badgeLabel:
-          previousLoadKg !== undefined
-            ? `Reaclimatar ${formatSignedKg(previousLoadKg)} (${doneLabel}/2)`
+          cappedHiatusKg !== undefined
+            ? `Reaclimatar ${formatSignedKg(cappedHiatusKg)} (${doneLabel}/2)`
             : `Reaclimatar (${doneLabel}/2)`,
         deltaSummary:
-          previousLoadKg !== undefined
-            ? `Mantener ${formatSignedKg(previousLoadKg)} (reaclimatación ${doneLabel}/2 post-parón >14d)`
+          cappedHiatusKg !== undefined
+            ? `Mantener ${formatSignedKg(cappedHiatusKg)} (reaclimatación ${doneLabel}/2 post-parón >14d)`
             : `Mantener carga (reaclimatación ${doneLabel}/2 post-parón >14d)`,
-        recommendedLoadKg: previousLoadKg !== undefined ? clampZodKg(previousLoadKg) : undefined,
+        recommendedLoadKg: cappedHiatusKg,
         previousLoadKg,
         previousEdgeSizeMm: latest.edgeSizeMm,
         previousRpe: latest.rpe,

@@ -152,6 +152,7 @@ FULL_CRIMP_TOKENS = (
 
 NEGATION_TOKENS = (
     "prohib",
+    "veto",
     "evitar",
     "avoid",
     "forbid",
@@ -166,6 +167,54 @@ NEGATION_TOKENS = (
     "no closed",
     "sin closed",
 )
+
+TIER_ORDER: dict[str, int] = {
+    "novice": 0,
+    "intermediate": 1,
+    "advanced": 2,
+    "elite": 3,
+}
+
+FINGER_LOAD_CATEGORIES = {"finger_max", "finger_pe", "finger_aerobic"}
+PULL_LOAD_CATEGORIES = {"pull_max"}
+WEIGHTED_STRENGTH_CATEGORIES = {"pull_max", "general_strength", "core"}
+EXPLICIT_WEIGHTED_PROTOCOL_IDS = {
+    "max_hang_7_10s",
+    "short_hard_hangs_5s",
+    "horst_max_weight_7_53",
+    "long_max_hangs_20s",
+    "hit_max_strength_wall",
+    "weighted_pullups_max",
+}
+
+FRENCH_GRADE_RANK: dict[str, int] = {
+    "4a": 1, "4b": 1, "4c": 1,
+    "5a": 2, "5b": 2, "5c": 3, "5+": 3,
+    "6a": 4, "6a+": 5, "6b": 6, "6b+": 7, "6c": 7, "6c+": 8,
+    "7a": 8, "7a+": 9, "7b": 10, "7b+": 11, "7c": 12, "7c+": 13,
+    "8a": 14, "8a+": 16, "8b": 17, "8b+": 18, "8c": 19, "8c+": 20,
+    "9a": 21, "9a+": 22, "9b": 23, "9b+": 24, "9c": 25,
+}
+
+FONT_GRADE_RANK: dict[str, int] = {
+    "4": 1, "4+": 1, "5": 2, "5+": 3,
+    "6a": 4, "6a+": 5, "6b": 5, "6b+": 6, "6c": 7, "6c+": 8,
+    "7a": 9, "7a+": 10, "7b": 11, "7b+": 12, "7c": 14, "7c+": 16,
+    "8a": 17, "8a+": 18, "8b": 19, "8b+": 20, "8c": 21, "8c+": 22, "9a": 23,
+}
+
+VSCALE_GRADE_RANK: dict[str, int] = {
+    "v0": 2, "v1": 3, "v2": 4, "v3": 5, "v4": 6, "v5": 8, "v6": 9,
+    "v7": 10, "v8": 11, "v9": 13, "v10": 16, "v11": 17, "v12": 18,
+    "v13": 19, "v14": 20, "v15": 21, "v16": 22, "v17": 23,
+}
+
+YDS_GRADE_RANK: dict[str, int] = {
+    "5.7": 2, "5.8": 2, "5.9": 3, "5.10a": 4, "5.10b": 4, "5.10c": 5, "5.10d": 6,
+    "5.11a": 6, "5.11b": 7, "5.11c": 7, "5.11d": 8, "5.12a": 9, "5.12b": 10,
+    "5.12c": 11, "5.12d": 12, "5.13a": 13, "5.13b": 14, "5.13c": 16, "5.13d": 17,
+    "5.14a": 18, "5.14b": 19, "5.14c": 20, "5.14d": 21, "5.15a": 22, "5.15b": 23,
+}
 
 
 @dataclass
@@ -202,6 +251,116 @@ def parse_date(raw: str | None) -> datetime | None:
         return datetime.fromisoformat(s.replace("Z", "+00:00")).replace(tzinfo=None)
     except ValueError:
         return None
+
+
+def get_grade_rank(raw_grade: Any, is_boulder: bool = False) -> int:
+    if not raw_grade or not isinstance(raw_grade, str):
+        return 0
+    g = norm(raw_grade).split()[0]
+    if is_boulder:
+        return FONT_GRADE_RANK.get(g, VSCALE_GRADE_RANK.get(g, 0))
+    return FRENCH_GRADE_RANK.get(g, YDS_GRADE_RANK.get(g, 0))
+
+
+def infer_effective_climber_tier(profile: dict[str, Any], plan: dict[str, Any]) -> str | None:
+    explicit = norm(profile.get("climberTier"))
+    if explicit in TIER_ORDER:
+        return explicit
+
+    years_raw = profile.get("yearsClimbing")
+    years = float(years_raw) if isinstance(years_raw, (int, float)) else None
+    route_rank = get_grade_rank(profile.get("currentRouteGrade"), is_boulder=False)
+    boulder_rank = get_grade_rank(profile.get("currentBoulderGrade"), is_boulder=True)
+    peak_rank = max(route_rank, boulder_rank)
+
+    if years is None and peak_rank == 0:
+        plan_tier = norm(plan.get("climberTier"))
+        return plan_tier if plan_tier in TIER_ORDER else None
+
+    if years is not None and years < 1.0:
+        return "novice"
+    if peak_rank >= 16 or (years is not None and years >= 8.0 and peak_rank >= 14):
+        return "elite"
+    if peak_rank >= 10 or (years is not None and years >= 4.0 and peak_rank >= 8):
+        return "advanced"
+    if (years is not None and years >= 1.5) or peak_rank >= 6:
+        return "intermediate"
+    return "novice"
+
+
+def get_load_ceiling_kg(category: str, body_weight_kg: float | None) -> tuple[float | None, str]:
+    """Matches dashboard/server/progression.ts physiological ceilings (criterio operativo de seguridad)."""
+    bw = float(body_weight_kg) if isinstance(body_weight_kg, (int, float)) and body_weight_kg > 0 else 70.0
+    bw = max(40.0, min(120.0, bw))
+    if category in FINGER_LOAD_CATEGORIES:
+        return min(50.0, round(bw * 0.60, 1)), f"+60% PC ({round(bw * 0.60, 1):g} kg) / tope 50 kg"
+    if category in PULL_LOAD_CATEGORIES:
+        return min(60.0, round(bw * 0.75, 1)), f"+75% PC ({round(bw * 0.75, 1):g} kg) / tope 60 kg"
+    if category in WEIGHTED_STRENGTH_CATEGORIES:
+        return min(80.0, round(bw * 1.00, 1)), f"+100% PC ({round(bw * 1.00, 1):g} kg) / tope 80 kg"
+    return None, ""
+
+
+_KG_RANGE_RE = re.compile(
+    r"(?<![/\w])([+-]?\d+(?:[.,]\d+)?)\s*(?:-|–|a)\s*([+-]?\d+(?:[.,]\d+)?)\s*kg\b",
+    re.IGNORECASE,
+)
+_KG_SINGLE_RE = re.compile(r"(?<![/\w])([+-]?\d+(?:[.,]\d+)?)\s*kg\b", re.IGNORECASE)
+_BW_PREFIX_RE = re.compile(r"(?:peso\s+corporal|body\s*weight|\bbw\b|\bpc\b)\s*[:=~]?\s*$", re.IGNORECASE)
+
+
+def extract_kg_from_text(text: str | None) -> float | None:
+    if not text or not isinstance(text, str):
+        return None
+    candidates: list[float] = []
+
+    for m in _KG_RANGE_RE.finditer(text):
+        prefix = text[max(0, m.start() - 24) : m.start()]
+        if _BW_PREFIX_RE.search(prefix):
+            continue
+        raw_a, raw_b = m.group(1).replace(",", "."), m.group(2).replace(",", ".")
+        try:
+            a = float(raw_a)
+            b = float(raw_b)
+            # If the range started with '-' (e.g. "-10-5 kg" or "-10 a -5 kg"), keep sign on b if unsigned
+            if raw_a.startswith("-") and not raw_b.startswith(("+", "-")):
+                b = -abs(b)
+            candidates.append(max(a, b))
+        except ValueError:
+            continue
+
+    if candidates:
+        return max(candidates)
+
+    for m in _KG_SINGLE_RE.finditer(text):
+        prefix = text[max(0, m.start() - 24) : m.start()]
+        if _BW_PREFIX_RE.search(prefix):
+            continue
+        try:
+            candidates.append(float(m.group(1).replace(",", ".")))
+        except ValueError:
+            continue
+
+    return max(candidates) if candidates else None
+
+
+def resolve_block_load_kg(blk: dict[str, Any]) -> tuple[float | None, bool]:
+    """
+    Returns (load_kg, extracted_from_legacy_text).
+    Prefers explicit numeric field (`addedWeightKg`, `targetLoadKg`, `externalLoadKg`).
+    Falls back to parsing text (`intensityPrescription`, `reps`, `name`) for legacy plans.
+    """
+    for field in ("addedWeightKg", "targetLoadKg", "externalLoadKg"):
+        val = blk.get(field)
+        if isinstance(val, (int, float)) and not isinstance(val, bool):
+            return float(val), False
+
+    for field in ("intensityPrescription", "reps", "name"):
+        parsed = extract_kg_from_text(blk.get(field))
+        if parsed is not None:
+            return parsed, True
+
+    return None, False
 
 
 def is_dynamic_block(block: dict[str, Any], proto: dict[str, Any] | None) -> bool:
@@ -330,6 +489,7 @@ def validate_plan(
     plan_path: Path,
     profile_path: Path | None,
     logs_path: Path | None,
+    as_of: datetime | None = None,
 ) -> tuple[list[Finding], dict[str, Any]]:
     findings: list[Finding] = []
     stats: dict[str, Any] = {
@@ -433,11 +593,22 @@ def validate_plan(
         isinstance(age_years, (int, float)) and age_years >= 50
     )
 
+    profile_bw_raw = profile.get("bodyWeightKg")
+    profile_bw_kg = float(profile_bw_raw) if isinstance(profile_bw_raw, (int, float)) and profile_bw_raw > 0 else None
+    profile_years_raw = profile.get("yearsClimbing")
+    profile_years = (
+        float(profile_years_raw)
+        if isinstance(profile_years_raw, (int, float)) and not isinstance(profile_years_raw, bool)
+        else None
+    )
+    effective_climber_tier = infer_effective_climber_tier(profile, plan)
+
     profile_equipment_raw = profile.get("equipment")
     has_equipment_list = isinstance(profile_equipment_raw, list) and len(profile_equipment_raw) > 0
     profile_equipment: set[str] = set(profile_equipment_raw or [])
 
     profile_injuries = profile.get("injuries") or []
+    planned_sessions_meta: list[dict[str, Any]] = []
 
     # Check 3 setup: active/recovering pulley injury detection
     pulley_injury_statuses: list[str] = []
@@ -682,6 +853,7 @@ def validate_plan(
             session_has_lactic = False
             session_has_finger_max = False
             session_heavy_pe_pids: list[str] = []
+            session_finger_blocks: list[dict[str, Any]] = []
             session_has_climbing_work = stype in ("climbing", "hybrid")
 
             for b_idx, blk in enumerate(blocks):
@@ -847,6 +1019,90 @@ def validate_plan(
                             f"Protocol '{pid}' requires equipment {missing_eq}, which is not in profile.equipment {sorted(profile_equipment)}.",
                         )
 
+                # (q-a) External load ceiling check (matches progression.ts: fingers <= +60% BW / 50 kg; pull <= +75% BW / 60 kg)
+                load_kg, extracted_from_text = resolve_block_load_kg(blk)
+                ceiling_kg, ceiling_label = get_load_ceiling_kg(eff_cat, profile_bw_kg)
+                if load_kg is not None and ceiling_kg is not None:
+                    if extracted_from_text:
+                        add_warn(
+                            "LOAD_FIELD_MISSING_LEGACY",
+                            b_loc,
+                            f"Weighted block '{pid}' lacks numeric 'addedWeightKg' field; extracted {load_kg:+g} kg from text (legacy plan compatibility). Add numeric 'addedWeightKg' to weighted blocks.",
+                            "unified_schema.md §7; book_04 p. 124",
+                        )
+                    if load_kg > ceiling_kg:
+                        add_err(
+                            "LOAD_CEILING_EXCEEDED",
+                            b_loc,
+                            f"Block '{pid}' ({eff_cat}) prescribes added load {load_kg:+g} kg, exceeding safe ceiling {ceiling_kg:g} kg ({ceiling_label}).",
+                            "dashboard/server/progression.ts (criterio operativo de seguridad); book_04 pp. 31, 124-126; book_02 p. 131",
+                        )
+
+                # Track finger block load/edge for Rule (d) (pain 3/10 forbids finger load increase)
+                if eff_cat in FINGER_LOAD_CATEGORIES:
+                    blk_edge = blk.get("edgeSizeMm")
+                    if blk_edge is None and proto:
+                        blk_edge = proto.get("edgeSizeMm")
+                    session_finger_blocks.append(
+                        {
+                            "protocolId": pid,
+                            "category": eff_cat,
+                            "loadKg": load_kg,
+                            "edgeSizeMm": float(blk_edge) if isinstance(blk_edge, (int, float)) else None,
+                            "location": b_loc,
+                        }
+                    )
+
+                # (q-b) Protocol sets cap: ERROR when block.sets > proto.sets + 2
+                if proto:
+                    proto_sets_raw = proto.get("sets")
+                    blk_sets_raw = blk.get("sets")
+                    if (
+                        isinstance(proto_sets_raw, (int, float))
+                        and not isinstance(proto_sets_raw, bool)
+                        and proto_sets_raw > 0
+                        and isinstance(blk_sets_raw, (int, float))
+                        and not isinstance(blk_sets_raw, bool)
+                    ):
+                        max_allowed_sets = float(proto_sets_raw) + 2.0
+                        if float(blk_sets_raw) > max_allowed_sets:
+                            add_err(
+                                "PROTOCOL_SETS_EXCEEDED",
+                                b_loc,
+                                f"Block '{pid}' prescribes sets={float(blk_sets_raw):g}, exceeding protocol baseline ({float(proto_sets_raw):g}) by more than +2 sets (hard limit <= {max_allowed_sets:g}).",
+                                f"biblioteca/protocolos.json#{pid}; book_04 pp. 124-125, 170-171; lopez_rivera_2012; stien_2023 (tolerancia +2 series: criterio operativo del validador)",
+                            )
+
+                # (q-c) Climber eligibility: minYearsClimbing and minTier from protocolos.json
+                if proto:
+                    proto_min_years_raw = proto.get("minYearsClimbing")
+                    if (
+                        profile_years is not None
+                        and isinstance(proto_min_years_raw, (int, float))
+                        and not isinstance(proto_min_years_raw, bool)
+                        and float(proto_min_years_raw) > 0
+                        and profile_years < float(proto_min_years_raw)
+                    ):
+                        add_err(
+                            "PROTOCOL_MIN_YEARS_VIOLATION",
+                            b_loc,
+                            f"Protocol '{pid}' requires minYearsClimbing={float(proto_min_years_raw):g}, but climber has yearsClimbing={profile_years:g}.",
+                            f"biblioteca/protocolos.json#{pid}; book_04 p. 126; book_05 pp. 380-383; book_01 pp. 515-516",
+                        )
+
+                    proto_min_tier = norm(proto.get("minTier"))
+                    if (
+                        effective_climber_tier in TIER_ORDER
+                        and proto_min_tier in TIER_ORDER
+                        and TIER_ORDER[effective_climber_tier] < TIER_ORDER[proto_min_tier]
+                    ):
+                        add_err(
+                            "PROTOCOL_MIN_TIER_VIOLATION",
+                            b_loc,
+                            f"Protocol '{pid}' requires minTier='{proto_min_tier}', but climber effective tier is '{effective_climber_tier}' (yearsClimbing={profile_years}).",
+                            f"biblioteca/protocolos.json#{pid}; book_04 p. 126; book_05 pp. 380-383; book_08 pp. 304-315",
+                        )
+
             if session_has_lactic:
                 lactic_sessions_in_week += 1
 
@@ -871,6 +1127,18 @@ def validate_plan(
             if effective_htl and 1 <= dow <= 7:
                 abs_day = (wk - 1) * 7 + dow
                 high_tendon_schedule.append((abs_day, wk, dow, sid, stitle))
+
+            planned_sessions_meta.append(
+                {
+                    "weekNumber": wk,
+                    "dayOfWeek": dow,
+                    "sessionId": sid,
+                    "loc": loc,
+                    "sessDate": sess_date,
+                    "effectiveHtl": effective_htl,
+                    "fingerBlocks": session_finger_blocks,
+                }
+            )
 
             # (l) Track consecutive climbing days & consecutive hard days (RPE >= 6)
             if 1 <= dow <= 7:
@@ -1398,6 +1666,7 @@ def validate_plan(
 
     # ------------------------------------------------------------------
     # (j) Live logs.json clinical triggers (pain, 24h rule, A-F, RHR, ACWR)
+    #     + Phase 2 Rule (d): hard ERROR gates on recent 7-day pain
     # ------------------------------------------------------------------
     if logs:
         dated_logs: list[tuple[datetime | None, int, dict[str, Any]]] = []
@@ -1406,12 +1675,23 @@ def validate_plan(
                 dated_logs.append((parse_date(entry.get("loggedAt")), idx, entry))
         dated_logs.sort(key=lambda item: (item[0] or datetime.min, item[1]))
 
-        # Consider recent window: last 14 days from latest log (or last 7 entries if undated)
+        # Consider recent window: last 14 days from reference date (as_of or latest log)
         latest_dt = max((d for d, _, _ in dated_logs if d is not None), default=None)
-        if latest_dt is not None:
-            recent_logs = [(d, i, e) for d, i, e in dated_logs if d is None or (latest_dt - d).days <= 14]
+        ref_dt = as_of or latest_dt
+        if ref_dt is not None:
+            recent_logs = [
+                (d, i, e)
+                for d, i, e in dated_logs
+                if d is None or 0 <= (ref_dt.date() - d.date()).days <= 14
+            ]
+            recent_7d_logs = [
+                (d, i, e)
+                for d, i, e in dated_logs
+                if d is None or 0 <= (ref_dt.date() - d.date()).days <= 7
+            ]
         else:
             recent_logs = dated_logs[-7:]
+            recent_7d_logs = dated_logs[-7:]
 
         recent_grades: list[tuple[datetime | None, str, str]] = []
         rhr_values: list[float] = []
@@ -1472,6 +1752,196 @@ def validate_plan(
                         f"Recent session rated '{g}' on House & Johnston A-F scale -> mandatory fatigue evaluation / deload or 1-3 rest days.",
                         "book_07 pp. 95-96",
                     )
+
+        # --------------------------------------------------------------
+        # (q-d) Phase 2 Hard clinical pain gates on remaining sessions (7-day window)
+        # --------------------------------------------------------------
+        def extract_entry_pains(entry_dict: dict[str, Any]) -> dict[str, float]:
+            out: dict[str, float] = {}
+            for key in ("fingerPain", "elbowPain", "shoulderPain", "lowerBackKneePain"):
+                val = entry_dict.get(key)
+                if isinstance(val, (int, float)) and not isinstance(val, bool) and val > 0:
+                    out[key] = float(val)
+            return out
+
+        high_pain_7d_events: list[tuple[datetime | None, str, dict[str, float]]] = []
+        moderate_pain_7d_events: list[tuple[datetime | None, str, dict[str, float]]] = []
+        for dt, idx, entry in recent_7d_logs:
+            epains = extract_entry_pains(entry)
+            if not epains:
+                continue
+            max_p = max(epains.values())
+            lloc = f"logs.json[{idx}] ({entry.get('loggedAt', 'undated')})"
+            if max_p >= 4.0:
+                high_pain_7d_events.append((dt, lloc, epains))
+            elif max_p >= 3.0:
+                moderate_pain_7d_events.append((dt, lloc, epains))
+
+        if (high_pain_7d_events or moderate_pain_7d_events) and planned_sessions_meta:
+            completed_session_ids = {
+                str(e.get("sessionId"))
+                for _, _, e in dated_logs
+                if e.get("sessionId") and e.get("completed", True) is not False
+            }
+            plan_status = norm(plan.get("status"))
+
+            def _as_date(v: Any) -> Any:
+                return v.date() if isinstance(v, datetime) else v
+
+            dated_plan_dates = [_as_date(s["sessDate"]) for s in planned_sessions_meta if s.get("sessDate") is not None]
+            max_plan_date = max(dated_plan_dates) if dated_plan_dates else None
+
+            if plan_status == "completed":
+                remaining_sessions: list[dict[str, Any]] = []
+                prior_sessions: list[dict[str, Any]] = list(planned_sessions_meta)
+            elif ref_dt is not None and max_plan_date is not None and ref_dt.date() <= max_plan_date:
+                ref_date = ref_dt.date()
+                remaining_sessions = []
+                prior_sessions = []
+                for sm in planned_sessions_meta:
+                    s_dt = sm.get("sessDate")
+                    if s_dt is not None:
+                        s_date = _as_date(s_dt)
+                        if s_date > ref_date or (s_date == ref_date and sm["sessionId"] not in completed_session_ids):
+                            remaining_sessions.append(sm)
+                        else:
+                            prior_sessions.append(sm)
+                    else:
+                        if sm["sessionId"] not in completed_session_ids:
+                            remaining_sessions.append(sm)
+                        else:
+                            prior_sessions.append(sm)
+            else:
+                logged_weeks = [
+                    int(e["weekNumber"])
+                    for _, _, e in dated_logs
+                    if isinstance(e.get("weekNumber"), (int, float))
+                    and not isinstance(e.get("weekNumber"), bool)
+                    and 1 <= int(e["weekNumber"]) <= max(1, stats["totalWeeks"])
+                ]
+                if logged_weeks:
+                    max_logged_wk = max(logged_weeks)
+                    remaining_sessions = [
+                        sm
+                        for sm in planned_sessions_meta
+                        if sm["weekNumber"] > max_logged_wk
+                        or (sm["weekNumber"] == max_logged_wk and sm["sessionId"] not in completed_session_ids)
+                    ]
+                    prior_sessions = [sm for sm in planned_sessions_meta if sm not in remaining_sessions]
+                else:
+                    remaining_sessions = [
+                        sm for sm in planned_sessions_meta if sm["sessionId"] not in completed_session_ids
+                    ]
+                    prior_sessions = [
+                        sm for sm in planned_sessions_meta if sm["sessionId"] in completed_session_ids
+                    ]
+
+            # (d.1) Pain >= 4/10 in last 7 days + remaining highTendonLoad sessions -> HARD ERROR
+            if high_pain_7d_events:
+                rem_htl = [sm for sm in remaining_sessions if sm.get("effectiveHtl")]
+                if rem_htl:
+                    worst_ev = max(high_pain_7d_events, key=lambda x: max(x[2].values()))
+                    sample_locs = ", ".join(sm["loc"] for sm in rem_htl[:5])
+                    more = f" (+{len(rem_htl) - 5} more)" if len(rem_htl) > 5 else ""
+                    add_err(
+                        "PAIN_HIGH_REMAINING_HTL",
+                        f"{worst_ev[1]} -> {sample_locs}{more}",
+                        f"Pain >=4/10 reported in last 7 days ({worst_ev[2]}), but {len(rem_htl)} remaining session(s) still schedule highTendonLoad ({sample_locs}{more}). Remove highTendonLoad / adapt plan before continuing.",
+                        "book_01 pp. 523-524, 534; book_05 pp. 349, 563, 601; ehiogu_2023; Silbernagel 2007 (DOI 10.1177/0363546506298279) [ventana fija 7d: criterio operativo]",
+                    )
+
+            # (d.2) Pain == 3/10 (or >=3/10) in last 7 days + remaining finger load increases -> HARD ERROR
+            pain_3_events = moderate_pain_7d_events or high_pain_7d_events
+            if pain_3_events and remaining_sessions:
+                log_baseline_by_pid: dict[str, float] = {}
+                log_baseline_overall: float | None = None
+                for dt, _, entry in dated_logs:
+                    if ref_dt is not None and dt is not None and dt.date() > ref_dt.date():
+                        continue
+                    for ex in entry.get("exerciseEntries") or []:
+                        if not isinstance(ex, dict):
+                            continue
+                        ex_pid = str(ex.get("protocolId") or "")
+                        ex_proto = protocolos_map.get(ex_pid)
+                        ex_cat = norm((ex_proto or {}).get("category"))
+                        if ex_cat not in FINGER_LOAD_CATEGORIES:
+                            continue
+                        ex_load: float | None = None
+                        for lf in ("addedWeightKg", "loadKg", "targetLoadKg"):
+                            lv = ex.get(lf)
+                            if isinstance(lv, (int, float)) and not isinstance(lv, bool):
+                                ex_load = float(lv)
+                                break
+                        if ex_load is None:
+                            ex_load = extract_kg_from_text(ex.get("loadUsed"))
+                        if ex_load is not None:
+                            log_baseline_by_pid[ex_pid] = ex_load
+                            log_baseline_overall = ex_load
+
+                plan_prior_by_pid: dict[str, float] = {}
+                plan_prior_overall: float | None = None
+                plan_prior_edge_by_pid: dict[str, float] = {}
+                for sm in prior_sessions:
+                    for fb in sm.get("fingerBlocks") or []:
+                        fpid = fb["protocolId"]
+                        if fb["loadKg"] is not None:
+                            plan_prior_by_pid[fpid] = fb["loadKg"]
+                            plan_prior_overall = fb["loadKg"]
+                        if fb["edgeSizeMm"] is not None:
+                            plan_prior_edge_by_pid[fpid] = fb["edgeSizeMm"]
+
+                seen_rem_load_by_pid: dict[str, float] = {}
+                seen_rem_overall: float | None = None
+                seen_rem_edge_by_pid: dict[str, float] = {}
+                trigger_ev = moderate_pain_7d_events[-1] if moderate_pain_7d_events else high_pain_7d_events[-1]
+
+                for sm in remaining_sessions:
+                    for fb in sm.get("fingerBlocks") or []:
+                        fpid = fb["protocolId"]
+                        fload = fb["loadKg"]
+                        fedge = fb["edgeSizeMm"]
+                        floc = fb["location"]
+
+                        base_load = log_baseline_by_pid.get(fpid)
+                        if base_load is None:
+                            base_load = plan_prior_by_pid.get(fpid)
+                        if base_load is None:
+                            base_load = seen_rem_load_by_pid.get(fpid)
+                        if base_load is None:
+                            base_load = log_baseline_overall if log_baseline_overall is not None else plan_prior_overall
+                        if base_load is None:
+                            base_load = seen_rem_overall
+
+                        if fload is not None and base_load is not None and fload > base_load + 1e-6:
+                            add_err(
+                                "PAIN_3_FINGER_LOAD_INCREASE",
+                                f"{trigger_ev[1]} -> {floc}",
+                                f"Pain 3/10 reported in last 7 days ({trigger_ev[2]}), but remaining finger block '{fpid}' increases load from {base_load:+g} kg to {fload:+g} kg. Hold or reduce finger load until pain <=2/10 and 24h rule clears.",
+                                "book_01 pp. 523-524, 534; ehiogu_2023; Silbernagel 2007 (DOI 10.1177/0363546506298279) [ventana fija 7d: criterio operativo]",
+                            )
+
+                        base_edge = plan_prior_edge_by_pid.get(fpid)
+                        if base_edge is None:
+                            base_edge = seen_rem_edge_by_pid.get(fpid)
+                        if (
+                            fedge is not None
+                            and base_edge is not None
+                            and fedge < base_edge - 1e-6
+                            and (fload is None or base_load is None or fload >= base_load - 1e-6)
+                        ):
+                            add_err(
+                                "PAIN_3_FINGER_LOAD_INCREASE",
+                                f"{trigger_ev[1]} -> {floc}",
+                                f"Pain 3/10 reported in last 7 days ({trigger_ev[2]}), but remaining finger block '{fpid}' reduces edge depth ({base_edge:g} mm -> {fedge:g} mm) without lowering load, increasing finger tendon stress.",
+                                "book_01 pp. 523-524, 534; book_04 p. 124; lopez_rivera_2012; ehiogu_2023",
+                            )
+
+                        if fload is not None:
+                            seen_rem_load_by_pid.setdefault(fpid, fload)
+                            if seen_rem_overall is None:
+                                seen_rem_overall = fload
+                        if fedge is not None:
+                            seen_rem_edge_by_pid.setdefault(fpid, fedge)
 
         # Check >2 consecutive C or C+D in 2 days
         consec_c = 0
@@ -1565,6 +2035,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--plan", default="training/plan.json", help="Path to plan JSON (default: training/plan.json)")
     parser.add_argument("--profile", default="training/profile.json", help="Path to profile JSON (default: training/profile.json)")
     parser.add_argument("--logs", default="training/logs.json", help="Path to logs JSON (default: training/logs.json)")
+    parser.add_argument("--as-of", default=None, help="Optional ISO reference date (YYYY-MM-DD) for 7-day pain window evaluation")
     parser.add_argument("--json", action="store_true", help="Output machine-readable JSON report")
     return parser
 
@@ -1586,8 +2057,9 @@ def main(argv: list[str] | None = None) -> int:
     assert plan_path is not None
     profile_path = resolve_path(args.profile)
     logs_path = resolve_path(args.logs)
+    as_of_dt = parse_date(args.as_of) if args.as_of else None
 
-    findings, stats = validate_plan(plan_path, profile_path, logs_path)
+    findings, stats = validate_plan(plan_path, profile_path, logs_path, as_of=as_of_dt)
     errors = [f for f in findings if f.severity == "ERROR"]
     warnings = [f for f in findings if f.severity == "WARNING"]
 

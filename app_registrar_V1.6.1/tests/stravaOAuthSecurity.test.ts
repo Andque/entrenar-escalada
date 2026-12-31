@@ -19,6 +19,7 @@ describe('Strava OAuth Security & Protection Suite', () => {
     _resetOAuthStates();
     process.env.STRAVA_CLIENT_ID = 'test_strava_client_id_123';
     process.env.STRAVA_CLIENT_SECRET = 'test_strava_client_secret_xyz';
+    process.env.STRAVA_TOKEN_ENCRYPTION_KEY = 'test-strava-encryption-key-unit-suite';
   });
 
   describe('1. State Criptográficamente Aleatorio y Único', () => {
@@ -240,6 +241,19 @@ describe('Strava OAuth Security & Protection Suite', () => {
       const parts = encrypted.split(':');
       const tamperedCiphertext = parts[0] + ':' + parts[1] + ':' + 'badciphertext';
       expect(() => decryptToken(tamperedCiphertext)).toThrow();
+    });
+
+    it('falla con error claro si faltan STRAVA_TOKEN_ENCRYPTION_KEY y STRAVA_ENCRYPTION_KEY', () => {
+      const prevToken = process.env.STRAVA_TOKEN_ENCRYPTION_KEY;
+      const prevLegacy = process.env.STRAVA_ENCRYPTION_KEY;
+      delete process.env.STRAVA_TOKEN_ENCRYPTION_KEY;
+      delete process.env.STRAVA_ENCRYPTION_KEY;
+      try {
+        expect(() => encryptToken('strava_secret')).toThrow(/STRAVA_TOKEN_ENCRYPTION_KEY/);
+      } finally {
+        if (prevToken !== undefined) process.env.STRAVA_TOKEN_ENCRYPTION_KEY = prevToken;
+        if (prevLegacy !== undefined) process.env.STRAVA_ENCRYPTION_KEY = prevLegacy;
+      }
     });
   });
 

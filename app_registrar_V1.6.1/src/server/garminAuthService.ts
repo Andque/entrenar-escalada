@@ -21,10 +21,16 @@ const ephemeralGarminSessions = new Map<string, { sessionFiles: Record<string, s
 const EPHEMERAL_TTL_MS = 15 * 60 * 1000; // 15 minutes
 
 /**
- * Derives a 32-byte key for AES-256-GCM
+ * Derives a 32-byte key for AES-256-GCM.
+ * Fails explicitly if GARMIN_ENCRYPTION_KEY is missing.
  */
-function getGarminEncryptionKey(): Buffer {
-  const secret = process.env.GARMIN_ENCRYPTION_KEY || process.env.STRAVA_TOKEN_ENCRYPTION_KEY || "alpine-garmin-vault-default-secret-32b!";
+export function getGarminEncryptionKey(): Buffer {
+  const secret = (process.env.GARMIN_ENCRYPTION_KEY || "").trim();
+  if (!secret) {
+    throw new Error(
+      "[SecurityConfigError] Falta la variable de entorno obligatoria GARMIN_ENCRYPTION_KEY. Configúrala antes de cifrar o descifrar sesiones de Garmin."
+    );
+  }
   return crypto.createHash("sha256").update(secret).digest();
 }
 
@@ -60,9 +66,9 @@ export function encryptGarminSession(sessionFiles: Record<string, string>): Encr
  * Decrypts Garmin session files using AES-256-GCM
  */
 export function decryptGarminSession(payload: EncryptedGarminSession): Record<string, string> | null {
+  if (!payload.iv || !payload.authTag || !payload.encryptedData) return null;
+  const key = getGarminEncryptionKey();
   try {
-    if (!payload.iv || !payload.authTag || !payload.encryptedData) return null;
-    const key = getGarminEncryptionKey();
     const iv = Buffer.from(payload.iv, "hex");
     const authTag = Buffer.from(payload.authTag, "hex");
 

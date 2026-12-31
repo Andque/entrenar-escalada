@@ -2,9 +2,11 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { z } from 'zod';
+import { createDefaultAnnualPlan } from './annualPlan.js';
 import { exportPlanToMarkdown } from './exporter.js';
 import { generateDraftPlan } from './planDraft.js';
 import {
+  AnnualPlanSchema,
   BENCHMARK_DEFAULT_AXIS,
   BenchmarkEntrySchema,
   ClimberProfileSchema,
@@ -13,7 +15,9 @@ import {
   CoachSyncSourceSchema,
   MacrocyclePlanSchema,
   SessionLogSchema,
+  WeeklyAdjustmentProposalSchema,
   WeeklyCheckInSchema,
+  type AnnualPlan,
   type BenchmarkEntry,
   type ClimberProfile,
   type ClimbingSendEntry,
@@ -23,6 +27,7 @@ import {
   type MacrocyclePlan,
   type ProtocolV2,
   type SessionLog,
+  type WeeklyAdjustmentProposal,
   type WeeklyCheckIn,
 } from './types.js';
 
@@ -571,3 +576,58 @@ export function mergeSyncBundle(rawBundle: unknown): SyncMergeResult {
     bundle,
   };
 }
+
+export function readPendingProposal(): WeeklyAdjustmentProposal | null {
+  const dir = getTrainingDir();
+  const filePath = path.join(dir, 'pending_proposal.json');
+  if (!fs.existsSync(filePath)) return null;
+  try {
+    const raw = readJson<unknown>(filePath);
+    if (!raw || typeof raw !== 'object') return null;
+    const parsed = WeeklyAdjustmentProposalSchema.safeParse(raw);
+    return parsed.success ? parsed.data : null;
+  } catch {
+    return null;
+  }
+}
+
+export function writePendingProposal(
+  proposal: WeeklyAdjustmentProposal
+): WeeklyAdjustmentProposal {
+  const dir = getTrainingDir();
+  const parsed = WeeklyAdjustmentProposalSchema.parse({ ...proposal, schemaVersion: 2 });
+  writeJsonAtomic(path.join(dir, 'pending_proposal.json'), parsed);
+  return parsed;
+}
+
+export function clearPendingProposal(): void {
+  const dir = getTrainingDir();
+  const filePath = path.join(dir, 'pending_proposal.json');
+  if (fs.existsSync(filePath)) {
+    fs.unlinkSync(filePath);
+  }
+}
+
+export function readAnnualPlan(): AnnualPlan {
+  const dir = getTrainingDir();
+  const filePath = path.join(dir, 'annual_plan.json');
+  if (!fs.existsSync(filePath)) {
+    const initial = createDefaultAnnualPlan();
+    writeJsonAtomic(filePath, initial);
+    return initial;
+  }
+  return AnnualPlanSchema.parse(readJson<unknown>(filePath));
+}
+
+export function writeAnnualPlan(annualPlan: AnnualPlan): AnnualPlan {
+  const dir = getTrainingDir();
+  const parsed = AnnualPlanSchema.parse({
+    ...annualPlan,
+    schemaVersion: 2,
+    updatedAt: new Date().toISOString(),
+  });
+  writeJsonAtomic(path.join(dir, 'annual_plan.json'), parsed);
+  return parsed;
+}
+
+

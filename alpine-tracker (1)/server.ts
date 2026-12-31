@@ -562,7 +562,27 @@ try {
 
 const requireFirebaseUser = createRequireFirebaseUser(() => adminAuth);
 
+export function assertRequiredEncryptionKeys(env: NodeJS.ProcessEnv = process.env): void {
+  const missing: string[] = [];
+  if (!(env.STRAVA_TOKEN_ENCRYPTION_KEY || env.STRAVA_ENCRYPTION_KEY || "").trim()) {
+    missing.push("STRAVA_TOKEN_ENCRYPTION_KEY");
+  }
+  if (!(env.GARMIN_ENCRYPTION_KEY || "").trim()) {
+    missing.push("GARMIN_ENCRYPTION_KEY");
+  }
+  if (!(env.COROS_TOKEN_ENCRYPTION_KEY || "").trim()) {
+    missing.push("COROS_TOKEN_ENCRYPTION_KEY");
+  }
+  if (missing.length > 0) {
+    throw new Error(
+      `[FATAL][SecurityConfigError] Faltan variables de entorno de cifrado obligatorias: ${missing.join(", ")}. Configúralas en tu entorno o .env (ver .env.example) antes de arrancar el servidor.`
+    );
+  }
+}
+
 async function startServer() {
+  assertRequiredEncryptionKeys();
+
   // Start local Python Garmin Service only when explicitly enabled (Render is default)
   if (process.env.ENABLE_LOCAL_GARMIN_PYTHON === "true") {
     setImmediate(() => {
@@ -2982,4 +3002,7 @@ async function startServer() {
   });
 }
 
-startServer();
+startServer().catch((err) => {
+  console.error(err instanceof Error ? err.message : err);
+  process.exit(1);
+});

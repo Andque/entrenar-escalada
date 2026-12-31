@@ -320,6 +320,7 @@ export const SessionBlockSchema = z.object({
   restBetweenRepsSeconds: z.number().optional(),
   restBetweenSetsSeconds: z.number().optional(),
   intensityPrescription: z.string(),
+  addedWeightKg: z.number().optional(),
   edgeSizeMm: z.number().optional(),
   gripTypes: z.array(z.string()).default([]),
   targetGradeHint: z.string().optional(),
@@ -806,3 +807,225 @@ export interface TrainingAnalytics {
   latestCheckIn?: WeeklyCheckIn | null;
   externalLoadSummary?: ExternalLoadSummary;
 }
+
+// --- Phase 3: Weekly Adjustment Proposal & Validator Gate ---
+
+export const ValidatorFindingSchema = z.object({
+  severity: z.enum(['ERROR', 'WARNING']),
+  code: z.string(),
+  location: z.string(),
+  message: z.string(),
+  citation: z.string().default(''),
+});
+export type ValidatorFinding = z.infer<typeof ValidatorFindingSchema>;
+
+export const PlanValidationReportSchema = z.object({
+  passed: z.boolean(),
+  exitCode: z.number().int(),
+  errors: z.array(ValidatorFindingSchema).default([]),
+  warnings: z.array(ValidatorFindingSchema).default([]),
+  checkedAt: z.string(),
+});
+export type PlanValidationReport = z.infer<typeof PlanValidationReportSchema>;
+
+export const WeeklyProposalChangeSchema = z.object({
+  id: z.string().min(1),
+  weekNumber: z.number().int().min(1),
+  sessionId: z.string().min(1),
+  sessionTitle: z.string().min(1),
+  protocolId: z.string().optional(),
+  field: z.string().min(1),
+  before: z.string(),
+  after: z.string(),
+  reason: z.string().min(1),
+  citations: z.array(z.string()).default([]),
+});
+export type WeeklyProposalChange = z.infer<typeof WeeklyProposalChangeSchema>;
+
+export const WeeklyProposalTriggerSchema = z.object({
+  code: z.string().min(1),
+  severity: z.enum(['danger', 'warning', 'info']),
+  title: z.string().min(1),
+  evidence: z.string().min(1),
+  citations: z.array(z.string()).default([]),
+});
+export type WeeklyProposalTrigger = z.infer<typeof WeeklyProposalTriggerSchema>;
+
+export const WeeklyAdjustmentProposalSchema = z.object({
+  schemaVersion: z.literal(2).default(2),
+  id: z.string().min(1),
+  planId: z.string().min(1),
+  generatedAt: z.string().min(1),
+  sourceWeekNumber: z.number().int().min(1),
+  targetWeekNumber: z.number().int().min(1),
+  status: z.enum(['pending', 'approved', 'rejected']),
+  approvedAt: z.string().optional(),
+  rejectedAt: z.string().optional(),
+  summary: z.string().min(1),
+  metricsSnapshot: z.object({
+    logsAnalyzed7d: z.number().int().min(0),
+    maxFingerPain7d: z.number().min(0).max(10),
+    maxElbowPain7d: z.number().min(0).max(10),
+    maxShoulderPain7d: z.number().min(0).max(10),
+    maxOtherPain7d: z.number().min(0).max(10),
+    avgSleepHours7d: z.number().nullable(),
+    minSleepHours7d: z.number().nullable(),
+    pain24hFailed: z.boolean(),
+    recentGradesAF: z.array(z.string()),
+    acwr: z.number().nullable(),
+  }),
+  triggers: z.array(WeeklyProposalTriggerSchema).default([]),
+  changes: z.array(WeeklyProposalChangeSchema).default([]),
+  candidatePlan: MacrocyclePlanSchema,
+  validation: PlanValidationReportSchema.optional(),
+});
+export type WeeklyAdjustmentProposal = z.infer<typeof WeeklyAdjustmentProposalSchema>;
+
+// --- Phase 4: 12-Month Annual Plan Layer & Macrocycle Close-Out Re-Testing ---
+
+export const AnnualGoalPrioritySchema = z.enum(['A', 'B', 'C']);
+export type AnnualGoalPriority = z.infer<typeof AnnualGoalPrioritySchema>;
+
+export const AnnualGoalSchema = z.object({
+  id: z.string().min(1),
+  title: z.string().min(1),
+  priority: AnnualGoalPrioritySchema,
+  discipline: DisciplineSchema.default('sport_lead'),
+  targetDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'Expected YYYY-MM-DD'),
+  targetGrade: z.string().optional(),
+  location: z.string().optional(),
+  notes: z.string().optional(),
+});
+export type AnnualGoal = z.infer<typeof AnnualGoalSchema>;
+
+export const AnnualPhaseKindSchema = z.enum([
+  'transition',
+  'base_accumulation',
+  'strength_power',
+  'specific_pe',
+  'peak_taper',
+]);
+export type AnnualPhaseKind = z.infer<typeof AnnualPhaseKindSchema>;
+
+export const AnnualPhaseSchema = z.object({
+  id: z.string().min(1),
+  name: z.string().min(1),
+  phaseKind: AnnualPhaseKindSchema,
+  macrocycleId: z.string().min(1),
+  startDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+  endDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+  startWeek: z.number().int().min(1).max(53),
+  endWeek: z.number().int().min(1).max(53),
+  primaryFocus: z.string().min(1),
+  citations: z.array(CitationRefSchema).min(1),
+});
+export type AnnualPhase = z.infer<typeof AnnualPhaseSchema>;
+
+export const AnnualDeloadWeekSchema = z.object({
+  weekNumber: z.number().int().min(1).max(53),
+  startDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+  endDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+  macrocycleId: z.string().min(1),
+  kind: z.enum(['deload_3_1', 'taper_peak', 'transition_retest']),
+  volumeCutPct: z.number().min(20).max(70),
+  rationale: z.string().min(1),
+  citations: z.array(CitationRefSchema).min(1),
+});
+export type AnnualDeloadWeek = z.infer<typeof AnnualDeloadWeekSchema>;
+
+export const AnnualMacrocycleLimitsSchema = z.object({
+  totalWeeks: z.number().int().min(4).max(20),
+  maxConsecutivePeakPeWeeks: z.number().int().min(1).max(3).default(3),
+  minHighTendonRestHours: z.number().int().min(48).default(48),
+  maxFingerAddedPctBw: z.number().max(60).default(60),
+  maxFingerAddedKg: z.number().max(50).default(50),
+  maxPullAddedPctBw: z.number().max(75).default(75),
+  maxPullAddedKg: z.number().max(60).default(60),
+});
+export type AnnualMacrocycleLimits = z.infer<typeof AnnualMacrocycleLimitsSchema>;
+
+export const AnnualRetestItemSchema = z.object({
+  axis: BenchmarkAxisSchema,
+  testType: BenchmarkTestTypeSchema,
+  label: z.string().min(1),
+  unit: z.string().min(1),
+  protocolNote: z.string().min(1),
+  citations: z.array(CitationRefSchema).min(1),
+});
+export type AnnualRetestItem = z.infer<typeof AnnualRetestItemSchema>;
+
+export const RetestDeltaSchema = z.object({
+  axis: BenchmarkAxisSchema,
+  testType: BenchmarkTestTypeSchema,
+  label: z.string(),
+  unit: z.string(),
+  previousValue: z.number().nullable(),
+  newValue: z.number(),
+  delta: z.number().nullable(),
+  pctChange: z.number().nullable(),
+  direction: z.enum(['improved', 'flat', 'declined', 'baseline']),
+});
+export type RetestDelta = z.infer<typeof RetestDeltaSchema>;
+
+export const MacrocycleAdjustmentItemSchema = z.object({
+  field: z.string().min(1),
+  before: z.string(),
+  after: z.string(),
+  reason: z.string().min(1),
+  citations: z.array(z.string()).default([]),
+});
+export type MacrocycleAdjustmentItem = z.infer<typeof MacrocycleAdjustmentItemSchema>;
+
+export const MacrocycleClosingEvaluationSchema = z.object({
+  closedAt: z.string().min(1),
+  recordedBenchmarks: z.array(BenchmarkEntrySchema).default([]),
+  deltas: z.array(RetestDeltaSchema).default([]),
+  identifiedLimiters: z.array(z.string()).default([]),
+  summary: z.string().min(1),
+  nextMacrocycleId: z.string().nullable().default(null),
+  nextMacrocycleAdjustments: z.array(MacrocycleAdjustmentItemSchema).default([]),
+  limitsPreserved: z.literal(true).default(true),
+});
+export type MacrocycleClosingEvaluation = z.infer<typeof MacrocycleClosingEvaluationSchema>;
+
+export const AnnualMacrocycleSchema = z.object({
+  id: z.string().min(1),
+  order: z.number().int().min(1).max(6),
+  name: z.string().min(1),
+  status: z.enum(['planned', 'active', 'completed']),
+  startDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+  endDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+  startWeek: z.number().int().min(1).max(53),
+  endWeek: z.number().int().min(1).max(53),
+  totalWeeks: z.number().int().min(4).max(20),
+  linkedPlanId: z.string().nullable().default(null),
+  periodizationModelId: z.string().min(1),
+  focus: z.string().min(1),
+  targetLimiters: z.array(z.string()).default([]),
+  goalIds: z.array(z.string()).default([]),
+  limits: AnnualMacrocycleLimitsSchema,
+  retestBattery: z.array(AnnualRetestItemSchema).min(1),
+  calibrationNotes: z.string().optional(),
+  closingEvaluation: MacrocycleClosingEvaluationSchema.optional(),
+});
+export type AnnualMacrocycle = z.infer<typeof AnnualMacrocycleSchema>;
+
+export const AnnualPlanSchema = z.object({
+  schemaVersion: z.literal(2).default(2),
+  id: z.string().min(1),
+  profileId: z.string().default('personal'),
+  seasonName: z.string().min(1),
+  startDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+  endDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+  totalWeeks: z.number().int().min(48).max(53).default(52),
+  updatedAt: z.string().min(1),
+  rationale: z.string().min(1),
+  goals: z.array(AnnualGoalSchema).default([]),
+  phases: z.array(AnnualPhaseSchema).min(1),
+  deloadWeeks: z.array(AnnualDeloadWeekSchema).min(1),
+  macrocycles: z.array(AnnualMacrocycleSchema).min(2),
+  citations: z.array(CitationRefSchema).min(1),
+});
+export type AnnualPlan = z.infer<typeof AnnualPlanSchema>;
+
+

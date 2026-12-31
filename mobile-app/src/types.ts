@@ -577,6 +577,7 @@ export interface MasterPlanBlock {
   restBetweenRepsSeconds?: number;
   restBetweenSetsSeconds?: number;
   intensityPrescription: string;
+  addedWeightKg?: number;
   edgeSizeMm?: number;
   gripTypes: string[];
   targetGradeHint?: string;
@@ -747,3 +748,68 @@ export interface PyramidDiagnosticReport {
   recommendedFocus: string;
   citation: string;
 }
+
+export interface WeeklyProposalChangeItem {
+  id: string;
+  weekNumber: number;
+  sessionId: string;
+  sessionTitle: string;
+  protocolId?: string;
+  field: string;
+  before: string;
+  after: string;
+  reason: string;
+  citations: string[];
+}
+
+export interface WeeklyProposalValidationSummary {
+  passed: boolean;
+  exitCode: number;
+  errors: Array<{
+    severity: 'ERROR' | 'WARNING';
+    code: string;
+    location: string;
+    message: string;
+    citation: string;
+  }>;
+  warnings: Array<{
+    severity: 'ERROR' | 'WARNING';
+    code: string;
+    location: string;
+    message: string;
+    citation: string;
+  }>;
+  checkedAt: string;
+}
+
+export interface WeeklyAdjustmentProposalSummary {
+  id: string;
+  planId: string;
+  generatedAt: string;
+  sourceWeekNumber: number;
+  targetWeekNumber: number;
+  status: 'pending' | 'approved' | 'rejected';
+  summary: string;
+  metricsSnapshot: {
+    logsAnalyzed7d: number;
+    maxFingerPain7d: number;
+    maxElbowPain7d: number;
+    maxShoulderPain7d: number;
+    maxOtherPain7d: number;
+    avgSleepHours7d: number | null;
+    minSleepHours7d: number | null;
+    pain24hFailed: boolean;
+    recentGradesAF: string[];
+    acwr: number | null;
+  };
+  triggers: Array<{
+    code: string;
+    severity: 'danger' | 'warning' | 'info';
+    title: string;
+    evidence: string;
+    citations: string[];
+  }>;
+  changes: WeeklyProposalChangeItem[];
+  validation?: WeeklyProposalValidationSummary;
+}
+

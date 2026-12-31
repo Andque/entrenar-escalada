@@ -10,21 +10,31 @@ import {
 import { computeProgressionReport } from './progression.js';
 import { computePyramidDiagnostics } from './pyramidDiagnostics.js';
 import {
+  assertMacrocycleLimitsUnchanged,
+  closeMacrocycleAndCalibrateNext,
+  type RetestResultInput,
+} from './annualPlan.js';
+import {
   buildSyncBundle,
   ensureTrainingInitialized,
   loadLibrary,
   loadTrainingState,
   mergeSyncBundle,
+  readAnnualPlan,
   readCheckIns,
+  readPendingProposal,
   readSends,
   saveBenchmarks,
   saveLogs,
   savePlan,
   saveProfile,
+  writeAnnualPlan,
   writeCheckIns,
+  writePendingProposal,
   writeSends,
 } from './storage.js';
 import {
+  AnnualPlanSchema,
   BENCHMARK_DEFAULT_AXIS,
   BenchmarkEntrySchema,
   ClimberProfileSchema,
@@ -35,6 +45,8 @@ import {
   SessionLogSchema,
   WeeklyCheckInSchema,
 } from './types.js';
+import { runPlanValidator } from './validatorRunner.js';
+import { generateWeeklyAdjustmentProposal } from './weeklyProposal.js';
 
 export function createApp() {
   ensureTrainingInitialized();
@@ -56,6 +68,8 @@ export function createApp() {
     const { profile, plan, logs, benchmarks } = loadTrainingState();
     const sends = readSends();
     const checkins = readCheckIns();
+    const pendingProposal = readPendingProposal();
+    const annualPlan = readAnnualPlan();
     const { protocolos } = loadLibrary();
     const analytics = computeTrainingAnalytics(plan, profile, logs, benchmarks, {
       sends,
@@ -72,6 +86,8 @@ export function createApp() {
       latestCheckIn: analytics.latestCheckIn ?? null,
       pyramidDiagnostics: analytics.pyramidDiagnostics,
       progressionByProtocol: analytics.progressionByProtocol ?? {},
+      pendingProposal,
+      annualPlan,
       analytics,
     });
   });
@@ -286,13 +302,166 @@ export function createApp() {
   app.post('/api/sync/bundle', (req, res) => {
     try {
       const result = mergeSyncBundle(req.body);
+      const { protocolos } = loadLibrary();
+      // Generate next-week adjustment proposal without mutating training/plan.json
+      const generatedProposal = generateWeeklyAdjustmentProposal(
+        result.state.plan,
+        result.state.profile,
+        result.state.logs,
+        result.state.checkins,
+        protocolos
+      );
+      const proposal = generatedProposal ? writePendingProposal(generatedProposal) : null;
       res.json({
         merged: true,
         counts: result.counts,
         profileUpdated: result.profileUpdated,
         planUpdated: result.planUpdated,
         bundle: result.bundle,
+        proposal,
       });
+    } catch (err) {
+      res.status(400).json({ error: String(err) });
+    }
+  });
+
+  // --- Phase 3: Weekly Adjustment Proposal Review & Approval Gate ---
+
+  app.get('/api/proposals/pending', (_req, res) => {
+    res.json({ proposal: readPendingProposal() });
+  });
+
+  app.post('/api/proposals/generate', (req, res) => {
+    try {
+      const { profile, plan, logs } = loadTrainingState();
+      const checkins = readCheckIns();
+      const { protocolos } = loadLibrary();
+      const refRaw = typeof req.body?.asOf === 'string' ? req.body.asOf : undefined;
+      const refDate = refRaw && Number.isFinite(Date.parse(refRaw)) ? new Date(refRaw) : undefined;
+      const generated = generateWeeklyAdjustmentProposal(plan, profile, logs, checkins, protocolos, {
+        referenceDate: refDate,
+      });
+      const proposal = generated ? writePendingProposal(generated) : null;
+      res.json({ proposal });
+    } catch (err) {
+      res.status(400).json({ error: String(err) });
+    }
+  });
+
+  app.post('/api/proposals/:id/approve', (req, res) => {
+    try {
+      const pending = readPendingProposal();
+      if (!pending || pending.id !== req.params.id) {
+        res.status(404).json({ error: `Propuesta '${req.params.id}' no encontrada.` });
+        return;
+      }
+      if (pending.status !== 'pending') {
+        res.status(409).json({
+          error: `La propuesta '${pending.id}' ya tiene estado '${pending.status}'.`,
+          proposal: pending,
+        });
+        return;
+      }
+
+      const { profile, logs, benchmarks } = loadTrainingState();
+      const sends = readSends();
+      const checkins = readCheckIns();
+      const { protocolos } = loadLibrary();
+
+      // Mandatory hard gate: run scripts/validar_plan.py against candidatePlan before saving
+      const latestLogDate = logs
+        .map((l) => l.loggedAt)
+        .filter((d) => typeof d === 'string' && d.length >= 10)
+        .sort()
+        .slice(-1)[0];
+      const asOf =
+        typeof req.body?.asOf === 'string' && req.body.asOf.trim()
+          ? req.body.asOf.trim()
+          : latestLogDate?.slice(0, 10);
+
+      const validation = runPlanValidator(pending.candidatePlan, profile, logs, { asOf });
+      if (!validation.passed) {
+        const updatedInvalid = writePendingProposal({
+          ...pending,
+          validation,
+        });
+        res.status(422).json({
+          approved: false,
+          error:
+            'La propuesta no pasó scripts/validar_plan.py (exit 1); training/plan.json NO se ha modificado.',
+          validation,
+          proposal: updatedInvalid,
+        });
+        return;
+      }
+
+      const affectedWeeks = Array.from(
+        new Set(
+          pending.changes.length > 0
+            ? pending.changes.map((c) => c.weekNumber)
+            : [pending.targetWeekNumber]
+        )
+      ).sort((a, b) => a - b);
+
+      const nextPlan = {
+        ...pending.candidatePlan,
+        adaptationHistory: [
+          ...(pending.candidatePlan.adaptationHistory ?? []),
+          {
+            id: `adapt_${pending.id}`,
+            appliedAt: new Date().toISOString(),
+            flagId: pending.triggers.map((t) => t.code).join('+') || 'WEEKLY_REVIEW',
+            summary: `Aprobada propuesta ${pending.id} (${pending.changes.length} cambio(s) en Sem ${pending.targetWeekNumber}; validada por scripts/validar_plan.py).`,
+            affectedWeeks,
+            citations: [
+              {
+                sourceId: 'book_01_climbing_bible_technical',
+                chapter: 'Ch. 5: Pain Monitoring & Load Regulation',
+                pages: '523-524, 534',
+                rationale: 'Revisión semanal aprobada por el escalador y validada por validar_plan.py',
+              },
+            ],
+          },
+        ],
+      };
+
+      const savedPlan = savePlan(nextPlan);
+      const approvedProposal = writePendingProposal({
+        ...pending,
+        status: 'approved',
+        approvedAt: new Date().toISOString(),
+        validation,
+      });
+      const analytics = computeTrainingAnalytics(savedPlan, profile, logs, benchmarks, {
+        sends,
+        checkins,
+        protocolos,
+      });
+      res.json({
+        approved: true,
+        plan: savedPlan,
+        proposal: approvedProposal,
+        validation,
+        analytics,
+      });
+    } catch (err) {
+      res.status(400).json({ error: String(err) });
+    }
+  });
+
+  app.post('/api/proposals/:id/reject', (req, res) => {
+    try {
+      const pending = readPendingProposal();
+      if (!pending || pending.id !== req.params.id) {
+        res.status(404).json({ error: `Propuesta '${req.params.id}' no encontrada.` });
+        return;
+      }
+      const rejected = writePendingProposal({
+        ...pending,
+        status: 'rejected',
+        rejectedAt: new Date().toISOString(),
+      });
+      res.json({ rejected: true, proposal: rejected });
     } catch (err) {
       res.status(400).json({ error: String(err) });
     }
@@ -372,6 +541,153 @@ export function createApp() {
     const { protocolos } = loadLibrary();
     const report = computeProgressionReport(plan, logs, protocolos, profile.bodyWeightKg ?? 70);
     res.json(report);
+  });
+
+  // --- Phase 4: 12-Month Annual Plan Layer & Macrocycle Close-Out ---
+
+  app.get('/api/annual-plan', (_req, res) => {
+    try {
+      res.json({ annualPlan: readAnnualPlan() });
+    } catch (err) {
+      res.status(500).json({ error: String(err) });
+    }
+  });
+
+  app.put('/api/annual-plan', (req, res) => {
+    try {
+      const current = readAnnualPlan();
+      const parsed = AnnualPlanSchema.parse(req.body);
+      if (req.query.allowLimitReset !== 'true') {
+        assertMacrocycleLimitsUnchanged(current, parsed);
+      }
+      const saved = writeAnnualPlan(parsed);
+      res.json({ annualPlan: saved });
+    } catch (err) {
+      res.status(400).json({ error: String(err) });
+    }
+  });
+
+  app.post('/api/annual-plan/macrocycles/:id/close', (req, res) => {
+    try {
+      const retestResults = Array.isArray(req.body?.retestResults)
+        ? (req.body.retestResults as RetestResultInput[])
+        : [];
+      const currentAnnual = readAnnualPlan();
+      const { profile, plan, logs, benchmarks } = loadTrainingState();
+      const sends = readSends();
+      const { protocolos, reglasLesiones } = loadLibrary();
+
+      const result = closeMacrocycleAndCalibrateNext(
+        currentAnnual,
+        req.params.id,
+        retestResults,
+        benchmarks,
+        profile
+      );
+
+      const savedBenchmarks = saveBenchmarks([...benchmarks, ...result.newBenchmarks]);
+      const savedAnnual = writeAnnualPlan(result.annualPlan);
+
+      // Optional validated draft preview for the next macrocycle (never overwrites plan.json unless applyNextPlan=true AND validator passes)
+      let nextPlanPreview: {
+        plan: typeof plan;
+        validation: ReturnType<typeof runPlanValidator>;
+        applied: boolean;
+      } | null = null;
+
+      if (result.nextMacrocycle && req.body?.generateNextPlanDraft === true) {
+        const VALID_PROFILE_LIMITERS = new Set<
+          | 'finger_strength'
+          | 'power_endurance'
+          | 'aerobic_endurance'
+          | 'pull_power'
+          | 'general_strength'
+          | 'mobility_flexibility'
+          | 'technique'
+          | 'mental'
+        >([
+          'finger_strength',
+          'power_endurance',
+          'aerobic_endurance',
+          'pull_power',
+          'general_strength',
+          'mobility_flexibility',
+          'technique',
+          'mental',
+        ]);
+        const LIMITER_ALIAS: Record<
+          string,
+          | 'finger_strength'
+          | 'power_endurance'
+          | 'aerobic_endurance'
+          | 'pull_power'
+          | 'general_strength'
+          | 'mobility_flexibility'
+          | 'technique'
+          | 'mental'
+        > = {
+          pull_strength: 'pull_power',
+          aerobic_capacity: 'aerobic_endurance',
+          mobility_posture: 'mobility_flexibility',
+          mental_tactics: 'mental',
+        };
+        const mappedLimiters = Array.from(
+          new Set(
+            result.nextMacrocycle.targetLimiters
+              .map((l) => LIMITER_ALIAS[l] ?? l)
+              .filter((l): l is NonNullable<typeof profile.limiters>[number] =>
+                VALID_PROFILE_LIMITERS.has(l as NonNullable<typeof profile.limiters>[number])
+              )
+          )
+        );
+        const nextProfile = {
+          ...profile,
+          planWeeks: result.nextMacrocycle.totalWeeks,
+          limiters: mappedLimiters.length > 0 ? mappedLimiters : profile.limiters,
+        };
+        const pyramidDiagnostics = computePyramidDiagnostics(sends, nextProfile);
+        const draft = generateDraftPlan(nextProfile, protocolos, reglasLesiones, {
+          benchmarks: savedBenchmarks,
+          sends,
+          pyramidDiagnostics,
+          previousPlan: plan && !plan.isDraftTemplate ? plan : null,
+          recentLogs: logs,
+        });
+        draft.startDate = result.nextMacrocycle.startDate;
+        const validation = runPlanValidator(draft, nextProfile, logs);
+        let applied = false;
+        if (req.body?.applyNextPlan === true && validation.passed) {
+          const savedDraft = savePlan(draft);
+          const linkedAnnual = writeAnnualPlan({
+            ...savedAnnual,
+            macrocycles: savedAnnual.macrocycles.map((m) =>
+              m.id === result.nextMacrocycle!.id ? { ...m, linkedPlanId: savedDraft.id } : m
+            ),
+          });
+          applied = true;
+          nextPlanPreview = { plan: savedDraft, validation, applied };
+          res.json({
+            annualPlan: linkedAnnual,
+            closingEvaluation: result.closingEvaluation,
+            nextMacrocycle: result.nextMacrocycle,
+            savedBenchmarks,
+            nextPlanPreview,
+          });
+          return;
+        }
+        nextPlanPreview = { plan: draft, validation, applied };
+      }
+
+      res.json({
+        annualPlan: savedAnnual,
+        closingEvaluation: result.closingEvaluation,
+        nextMacrocycle: result.nextMacrocycle,
+        savedBenchmarks,
+        nextPlanPreview,
+      });
+    } catch (err) {
+      res.status(400).json({ error: String(err) });
+    }
   });
 
   return app;
